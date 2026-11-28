@@ -217,10 +217,16 @@ def solid(names):
     img.update()
 
 
-CLEAN = json.loads(a[4]) if len(a) > 4 else []
+def listed(s):
+    """A part list given as json, or as the path of a .json file holding one (Windows shells split a list with a
+    space in a name, like "Fur Dark")."""
+    return json.loads(Path(s).read_text(encoding="utf-8-sig") if s.endswith(".json") else s)
+
+
+CLEAN = listed(a[4]) if len(a) > 4 else []
 if CLEAN:
     clean_white(set(CLEAN))
-SOLID = json.loads(a[5]) if len(a) > 5 else []
+SOLID = listed(a[5]) if len(a) > 5 else []
 if SOLID:
     solid(SOLID)
 img.filepath_raw = str(OUT / (NAME + "_tex.png"))
@@ -296,11 +302,13 @@ def fall(t):
     return p
 
 
-for nm in ("skate", "fall"):
-    if nm in bpy.data.actions:
-        bpy.data.actions.remove(bpy.data.actions[nm])
-CK.make_action(rig, "skate", 40, skate)
-CK.make_action(rig, "fall", 24, fall)
+# only for a two-legged rig: a four-legged one (Rex, from rig_quad.py) comes with its own skate and fall
+if "upper_arm.L" in rig.data.bones:
+    for nm in ("skate", "fall"):
+        if nm in bpy.data.actions:
+            bpy.data.actions.remove(bpy.data.actions[nm])
+    CK.make_action(rig, "skate", 40, skate)
+    CK.make_action(rig, "fall", 24, fall)
 CK.rest_pose(rig)
 rig.data.pose_position = "POSE"
 bpy.ops.wm.save_as_mainfile(filepath=str(OUT / "rigged_remesh.blend"))
@@ -311,7 +319,8 @@ bpy.ops.object.select_all(action="DESELECT")
 K.export_glb(glb)
 sc.render.bake.use_selected_to_active = False
 sc.render.bake.margin = 6
-hair = [m for m in new.data.materials if RECIPES.get(m.name) == "hair"]
+# fur flows the way hair does (build_friend_detail.py passes the old Rex's fur as his "hair")
+hair = [m for m in new.data.materials if RECIPES.get(m.name) in ("hair", "fur")]
 # build_friend_detail.py runs main() when loaded, so only its definitions are run here (recipes R and _spread)
 code = (MAIN / "build_friend_detail.py").read_text(encoding="utf-8")
 ns = {"__name__": "bfd", "__file__": str(MAIN / "build_friend_detail.py")}
