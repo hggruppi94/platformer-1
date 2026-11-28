@@ -162,7 +162,12 @@ func travel(scene_path: String) -> void:
 	if old:
 		old.process_mode = Node.PROCESS_MODE_DISABLED
 	var packed: PackedScene
-	if ResourceLoader.load_threaded_request(scene_path, "PackedScene", true) == OK:
+	# One loader thread, no sub-threads (the last argument). With sub-threads on, Godot hands every model, texture and
+	# sub-scene to its own worker, and those workers share locks; on Hayden's PC two loads into the Void (28 Nov 2026,
+	# with the bigger AI-made Nina) crashed on a worker locking a lock another had already freed (both crash dumps:
+	# WorkerThread, ntdll RtlEnterCriticalSection, deep in nested sub-resource loads). One thread is a little slower
+	# but never races itself, and the cover keeps animating either way.
+	if ResourceLoader.load_threaded_request(scene_path, "PackedScene", false) == OK:
 		while true:
 			var st := ResourceLoader.load_threaded_get_status(scene_path)
 			if st == ResourceLoader.THREAD_LOAD_LOADED:
