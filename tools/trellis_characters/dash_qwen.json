@@ -1,0 +1,50 @@
+{
+ "name": "dash_qwen",
+ "about": "Dash in Nina's style (Nov 28 2026): Qwen front from Nina's front plus Dash from Sofi's cast picture, re-posed to arms out (a T-pose, so these joints are his own, not Nina's), right side, left side and back by Qwen, Pixal3D multi-view, colours projected back from all four (project_views.py).",
+ "reference": "source_art/reference/world/town - cast in front of the castle.webp",
+ "height": 1.2,
+ "weight_rules": false,
+ "secondary": true,
+ "front": "previews/rebuild_all/trellis/dash_qwen/front.png",
+ "rig": {
+  "box": [155, 52, 870, 980],
+  "torso_edge": [430, 600],
+  "shoulder_inner": [455, 570],
+  "armpit": 530,
+  "joints": {
+   "hips": [512, 715],
+   "spine": [512, 640],
+   "chest": [512, 545],
+   "neck": [512, 440],
+   "head_top": [512, 52],
+   "shoulder.R": [440, 475],
+   "elbow.R": [335, 488],
+   "wrist.R": [258, 494],
+   "fingers.R": [190, 494],
+   "shoulder.L": [585, 475],
+   "elbow.L": [690, 488],
+   "wrist.L": [767, 494],
+   "fingers.L": [835, 494],
+   "hip.R": [462, 740],
+   "knee.R": [447, 830],
+   "ankle.R": [438, 885],
+   "hip.L": [565, 740],
+   "knee.L": [578, 830],
+   "ankle.L": [592, 885]
+  }
+ },
+ "parts": [
+  {"name": "Skin", "rgb": [[240, 180, 150], [225, 160, 130], [250, 200, 175], [200, 130, 110], [235, 150, 140]]},
+  {"name": "Shoes", "rgb": [[20, 20, 20], [45, 45, 45], [240, 240, 240], [210, 210, 210]], "z": [0, 0.1]},
+  {"name": "Socks", "rgb": [[100, 100, 100], [80, 80, 80], [125, 125, 125]], "z": [0.08, 0.17]},
+  {"name": "Shorts", "rgb": [[200, 150, 80], [180, 130, 60], [220, 170, 100], [150, 105, 45]], "z": [0.16, 0.33]},
+  {"name": "Hoodie", "rgb": [[40, 50, 100], [30, 40, 80], [55, 65, 125], [20, 28, 60], [190, 190, 200]], "z": [0.27, 0.62]},
+  {"name": "Cap", "rgb": [[240, 240, 240], [215, 215, 215], [30, 30, 30], [55, 55, 55]], "z": [0.78, 1.01]},
+  {"name": "Hair", "rgb": [[120, 70, 40], [95, 55, 30], [150, 95, 60], [70, 40, 25]], "z": [0.72, 0.88]},
+  {"name": "Glasses", "rgb": [[15, 15, 15], [40, 40, 40], [60, 60, 65]], "z": [0.67, 0.8], "absx": [0, 0.18]},
+  {"name": "Face", "rgb": [[250, 250, 250], [150, 50, 50]], "z": [0.62, 0.7], "absx": [0, 0.1]}
+ ],
+ "voxel_weights": true,
+ "limb_blend": 0.06
+}
+

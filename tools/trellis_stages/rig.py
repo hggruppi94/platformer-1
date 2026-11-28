@@ -142,15 +142,18 @@ for _v in _bm.verts:
     else:
         _isls.append(_isl)
 # and slabs floating off to one side (Pixal3D sometimes leaves a flat piece half a metre away): a piece whose middle
-# is outside the biggest piece's box (plus 10% of her height) goes too
+# doesn't reach the biggest piece's box (plus 10% of her height) goes too. It used to go by the piece's middle, which
+# threw away Dash's legs (Nov 28 2026): Pixal3D made them as pieces of their own under his shorts, middles below the
+# body's box but their tops tucked up inside it.
 if _isls:
     _big = max(_isls, key=len)
     _lo = Vector((min(v.co.x for v in _big), min(v.co.y for v in _big), min(v.co.z for v in _big)))
     _hi = Vector((max(v.co.x for v in _big), max(v.co.y for v in _big), max(v.co.z for v in _big)))
     _pad = 0.1 * (_hi.z - _lo.z)
     for _isl in _isls:
-        _c = sum((v.co for v in _isl), Vector()) / len(_isl)
-        if any(_c[i] < _lo[i] - _pad or _c[i] > _hi[i] + _pad for i in range(3)):
+        _plo = [min(v.co[i] for v in _isl) for i in range(3)]
+        _phi = [max(v.co[i] for v in _isl) for i in range(3)]
+        if any(_phi[i] < _lo[i] - _pad or _plo[i] > _hi[i] + _pad for i in range(3)):
             _drop.extend(_isl)
 if _drop:
     bmesh.ops.delete(_bm, geom=_drop, context="VERTS")
