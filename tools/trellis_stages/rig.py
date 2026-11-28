@@ -87,10 +87,13 @@ try:
         _eye = _axis_angle(_cen[_white][:, :2])
         _low = _cen[:, 2] < _cen[:, 2].min() + 0.08 * (_cen[:, 2].max() - _cen[:, 2].min())
         _feet = _axis_angle(_cen[_low][:, :2]) if _low.sum() > 50 else _eye
-        _fine = -(_eye + _feet) / 2 if abs(_eye - _feet) < 25 else -_feet
+        # trust the eyes only when there are plenty of them and they roughly agree with the feet: a few stray white
+        # bits (teeth, a shine) once read as a 24 degree eye line and twisted a straight head
+        _eyes_ok = _white.sum() >= CFG.get("min_eye_faces", 40) and abs(_eye - _feet) < 12
+        _fine = -(_eye + _feet) / 2 if _eyes_ok else -_feet
         if abs(_fine) < 35:
             yaw += _fine
-        HEAD_TWIST = _eye + (_fine if abs(_fine) < 35 else 0)      # eye line's angle once the body is square
+        HEAD_TWIST = (_eye + (_fine if abs(_fine) < 35 else 0)) if _eyes_ok or _white.sum() >= 40 else 0.0
         print("FACING eyes found", int(_white.sum()), "faces; eye line", round(_eye, 1), "feet line",
               round(_feet, 1), "-> turning", round(yaw, 1), "(generator said", meta.get("yaw"), ")")
 except Exception as e:                                              # noqa: BLE001
