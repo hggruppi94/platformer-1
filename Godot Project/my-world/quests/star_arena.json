@@ -1,0 +1,23 @@
+{
+  "name": "The Star Arena",
+  "about": "Points the way to the Star Arena once it opens (scripts/arena.gd sets arena_open in the Void, and arena_found when you go in). Hayden, 28 Nov 2026: they couldn't find the entrance.",
+  "start": {
+    "flag": "arena_open"
+  },
+  "steps": [
+    {
+      "id": "find",
+      "text": "Find the Star Arena!",
+      "where": [
+        {"at": [-62, 86]}
+      ],
+      "done": {
+        "flag": "arena_found"
+      }
+    }
+  ],
+  "reward": {
+    "sparkles": 5,
+    "message": "You found the Star Arena! (+5 sparkles)"
+  }
+}

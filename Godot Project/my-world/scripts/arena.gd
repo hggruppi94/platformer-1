@@ -2,8 +2,10 @@ extends Node
 
 # Autoload "Arena": the Star Arena (Hayden, 12 Nov 2026: "I want to add an arena with unique bosses, and challenges like
 # slay 100 gloops etc."). An open-air stadium of its own (scenes/bosses/arena.tscn, everything built at load by
-# scripts/arena_level.gd), and the way in: the Arena Gate, put into the Void at play time on the flat ground at the foot
-# of the castle school's hill (GATE), like the Gloop Gate (scripts/bosses.gd). It opens once The First Night's done.
+# scripts/arena_level.gd), and the way in: the Arena Gate, put into the Void at play time at the end of the market's
+# south path (GATE), like the Gloop Gate (scripts/bosses.gd). It opens once The First Night's done. (Hayden, 28 Nov 2026:
+# "I havent found the entrance to the arena yet. Can we move it?": it was round the back of the castle school's hill,
+# so it moved to the market, where everyone arrives, and a little quest, "Find the Star Arena!", puts a star on it.)
 #
 # Blip runs it, a little yellow alien with a megaphone (the little aliens fill the stands). Talk to them, or the
 # Round Board beside them, to pick a round:
@@ -20,9 +22,12 @@ signal changed
 
 const TOWN := "res://scenes/town/town.tscn"
 const LEVEL := "res://scenes/bosses/arena.tscn"
-const GATE := Vector2(-64, -96)                # x, z: the Arena Gate, on the flat at the foot of the castle hill (checked
+const GATE := Vector2(-62, 86)                 # x, z: the Arena Gate, at the end of the market's south path (checked
                                               # flat, dry, off the paths, races and trees: tools/test_arena.gd)
-const GATE_FACING := Vector2(0.5, 0.866)       # it looks south-east, back towards the town
+const GATE_FACING := Vector2(-0.261, -0.965)   # it looks north, straight up the path into the market
+const FIND_QUEST := "star_arena"               # "Find the Star Arena!" (quests/star_arena.json): a star on the gate
+const OPEN_FLAG := "arena_open"                # starts it, once the gate's open and you've never been in
+const FOUND_FLAG := "arena_found"              # ends it: you've been in
 const GATE_WIDE := 7.0                         # the gateway's half-width (to the pillars' middles)
 
 # The rounds. "enemy": what comes out of the hatches. "goal": how many to pop (or waves: a list). "time": seconds
@@ -186,6 +191,7 @@ func _on_scene_changed() -> void:
 	if scene == null or scene.scene_file_path != TOWN or scene.get_node_or_null("Arena Gate") != null:
 		return
 	_place_gate(scene)
+	_offer_find_quest()
 	if coming_out:
 		coming_out = false
 		_land_by_gate.call_deferred()
@@ -208,10 +214,20 @@ func _land_by_gate() -> void:
 	player.velocity = Vector3.ZERO
 
 
+func _offer_find_quest() -> void:
+	# Once the gate's open, "Find the Star Arena!" starts (its star on the map and the compass shows the way), unless
+	# you've already been in (a save from before the move that's won a round)
+	if not gate_open() or Dialogue.flags.has(FOUND_FLAG) or Dialogue.flags.has(OPEN_FLAG):
+		return
+	Dialogue.set_flag(FOUND_FLAG if not records.is_empty() else OPEN_FLAG)
+
+
 func enter() -> void:
 	if not gate_open():
 		Game.message("Shut. \"Opening soon!\"")
 		return
+	if not Dialogue.flags.has(FOUND_FLAG):
+		Dialogue.set_flag(FOUND_FLAG)                # found it: "Find the Star Arena!" is done
 	Game.pending_message = ""
 	Game.go(LEVEL, "Entrance", "the Star Arena")
 

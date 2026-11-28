@@ -16,7 +16,7 @@ const ORDER := ["hero", "nina", "bruno", "dash", "rex", "rook", "pip", "clover",
 const BOARD := {
 	"rider": "Nina",
 	"name": "Skateboard",
-	"model": "res://models/characters/nina.glb",
+	"model": "res://models/characters/nina_ai.glb",
 	"kit": "board",
 	"stance": -PI / 2,          # she rides side-on to the board
 	"deck": 0.115,              # how high her feet are off the ground on it

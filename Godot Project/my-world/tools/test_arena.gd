@@ -1,8 +1,8 @@
 extends SceneTree
 
 # Checks the Star Arena (scripts/arena.gd, scripts/arena_level.gd, scenes/bosses/arena.tscn) and its three bosses
-# (scripts/glorp_mother.gd, scripts/big_buzz.gd, scripts/the_gloam.gd). In town: the Arena Gate stands at the foot of
-# the castle hill on flat, dry, open ground, off the paths, races and trees and clear of the other places put in at play
+# (scripts/glorp_mother.gd, scripts/big_buzz.gd, scripts/the_gloam.gd). In town: the Arena Gate stands at the end of
+# the market's south path, looking up it, on flat, dry, open ground, off the paths, races and trees and clear of the other places put in at play
 # time; it's shut until The First Night's done, then takes you in. In the arena: you face in down the tunnel, the floor,
 # hatches, spotlights, crowd, Blip and the Round Board are there, and you can walk in to the middle. Blip's menus start a
 # round. Every challenge round really plays (enemies out of the hatches, pops counted, Glorp bits too, waves, the clock
@@ -74,7 +74,9 @@ func _run() -> void:
 		_finish()
 		return
 	var at: Vector2 = arena.GATE
-	check(Vector2(15, -150).distance_to(at) < 110.0, "...at the foot of the castle school's hill (%.0f m from its middle)" % Vector2(15, -150).distance_to(at))
+	var market := Vector2(-72, 49)                 # (routines/places.json "market": where everyone arrives in the Void)
+	check(market.distance_to(at) < 45.0, "...just off the market, where everyone arrives (%.0f m)" % market.distance_to(at))
+	check(arena.GATE_FACING.dot((market - at).normalized()) > 0.95, "...looking up the path into the market")
 	check(gate.get("label") == "Star Arena", "...and it's on the map")
 	gate.get_parent().remove_child(gate)
 	await _physics(2)
@@ -159,6 +161,7 @@ func _run() -> void:
 	spot.act.call()
 	await _frames(6)
 	check(current_scene.scene_file_path == TOWN, "...and it doesn't let you in")
+	check(not quests.is_started(arena.FIND_QUEST), "...and no \"Find the Star Arena!\" quest yet")
 
 	# Opened
 	quests.state["first_night"] = {"step": 99, "since_day": 1, "done": true}
@@ -169,11 +172,21 @@ func _run() -> void:
 	gate = town.get_node("Arena Gate") as Node3D
 	spot = gate.get_node("Gate Spot")
 	check(str(spot.offer.call()) == "go in to the Star Arena", "after The First Night it offers the way in")
+	quests.check()
+	check(quests.is_started(arena.FIND_QUEST) and not quests.is_done(arena.FIND_QUEST), "...and \"Find the Star Arena!\" starts")
+	quests.follow_only(arena.FIND_QUEST)
+	var starred := false
+	for m in root.get_node("TownMap").call("quest_markers"):
+		if str(m.key) == arena.FIND_QUEST and Vector2(m.pos.x, m.pos.z).distance_to(at) < 3.0:
+			starred = true
+	check(starred, "...with its star on the gate (map and compass)")
 	spot.act.call()
 	await _frames(10)
 	await _physics(6)
 	var lv := current_scene as Node3D
 	check(lv.scene_file_path == arena.LEVEL, "going in takes you to the Star Arena")
+	quests.check()
+	check(quests.is_done(arena.FIND_QUEST), "...and that finishes \"Find the Star Arena!\"")
 	var p := lv.find_child("Player", true, false) as CharacterBody3D
 	check(p.global_position.distance_to(Vector3(0, 1.0, lv.TUNNEL_END - 4.0)) < 1.5, "...standing at the end of the tunnel")
 	var face := Vector3(sin(p.visual.rotation.y), 0, cos(p.visual.rotation.y))

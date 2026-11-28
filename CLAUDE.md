@@ -39,6 +39,13 @@ Read this first in every session so each iteration builds on the last one and do
 - `source_art/`: Blender characters and Sofi's reference pictures (characters, enemies, world, floor plans). These
   are the source of truth for how things look.
 - `previews/`: screenshots of recent work, one folder per feature.
+- `assets.csv`: the asset catalog (28 Nov 2026), one row per asset with five tags: type, place, how it's made, baked
+  detail, in game. Add a row when you add an asset, and update its row when you bake it or move it. It sits outside
+  the Godot project on purpose (Godot would try to import a .csv inside it as translations).
+- `models/props/` is sorted by place: one folder per place (`stars_hollow/`, `void_town/`, `rhythm_springs/`, `race/`,
+  each portal world and boss lair...), plus `shared/` for props used in more than one place, `nature/`, `furniture/`,
+  `surfaces/` and `bosses/` (tiling skins). Put a new prop in its place's folder, never loose in `models/props/`.
+  A model's extracted textures (`<name>_<image>.png`) and `.import` files move with it.
 
 ## How to work
 
@@ -98,6 +105,73 @@ For the full skill list, invoke `godot-prompter:using-godot-prompter`.
 - The player's hero is whoever the player makes; dialogue never assumes their name or gender (use `{player}`, `{they}`).
 
 ## Log (newest first)
+
+- 2026-11-28: **The Void's Nina is the AI-made Nina now** (Hayden, after playing her on the test branch: "she looks
+  great", "put her in main"). Made on Hayden's PC with the AI pipeline on branch `claude/ai-rebuild` (worktree
+  `pf1-ai-rebuild`, `tools/trellis_stages`: Qwen-Image-Edit turnaround, Pixal3D build, colours projected back, rig).
+  The AI mesh was lumpy and full of overlapping bits, so in Blender (through the Blender MCP) she was voxel-remeshed
+  into one skin, decimated to 57,755 faces, smoothed (Taubin), her colours baked back on from the old mesh (4096
+  texture), her rig weights and material names (Skin, Hair, Overalls...) copied across, and a `skate` and `fall`
+  added (char_kit poses, like build_nina.py's). Baked detail: normal map and AO from `char_detail.py` with
+  build_friend_detail.py's recipes (skin, hair, denim, knit, canvas, satin; Face left crisp), added to the glb
+  without touching its colour texture. Source: `source_art/characters/nina_ai.blend` -> `models/characters/nina_ai.glb`.
+  - Used for the Void's Nina (`characters.tscn`), her Skaters' Corner ride (`rides.gd`) and Make's party follower
+    (`party.gd`). `nina.glb` stays: clothes are made on it (`Clothes.NINA`) and the old hero body uses it.
+  - She's noticeably smaller than the old Nina (about 1.1 m tall) and her idle keeps her arms out a little.
+  - Tests: layout, map, doors, earth (both runs), party and races pass. walk_through (lake wading), dialogue and
+    routines' first runs, skate, skate_park and meetings fail exactly the same with the old Nina (run with Hayden's
+    save in place: not looked into here); dialogue and routines' second runs pass. Pictures: `previews/nina_ai/` (`tools/capture_side_by_side.gd`, old beside new).
+
+- 2026-11-28: **The Star Arena's gate moved to the market, with a quest star on it** (Hayden: "I havent found the
+  entrance to the arena yet. Can we move it?"). It stood round the back of the castle school's hill at (-64, -96), up
+  past the waterfalls, and nothing pointed there. `Arena.GATE` is now (-62, 86), at the end of the market's south path,
+  looking north up it (`GATE_FACING`); picked by scanning the Void for spots that pass every placement check in
+  `tools/test_arena.gd` (flat, dry, off paths/races/trees, clear of other play-time places) within 60 m of the market
+  and town square. New quest `quests/star_arena.json` ("Find the Star Arena!", star `{"at": [-62, 86]}`): `arena.gd`
+  sets `arena_open` in the Void once the gate's open (or `arena_found` straight away for a save that's already won a
+  round), and `arena_found` when you go in (+5 sparkles). The new goal got its mind-voice line (`dump_mind_lines.gd` +
+  `make_mind_voice.py --style C`). test_arena checks the spot, the quest starting, its map star and it finishing.
+  Previews: /mnt/project-files/world/previews/arena-move/.
+
+- 2026-11-28: **The voice in your mind says the Tuftlings' quest goals too** (the nightly build bot: test_mind_voice
+  failed on main, 31 of its 319 lines with no recording, e.g. "Give Bluebell's note to Fennick."). The Tuftlings'
+  quests (`quests/folk_*.json`) added goals, and every quest goal is a line the voice can say, but nobody re-ran the
+  voice tools. Re-ran `tools/dump_mind_lines.gd` (`audio/mind/lines.txt`: 26 new lines, 303 in all; the test's 319
+  counts repeats) and `tools/make_mind_voice.py --style C` with the Kokoro model files, which made the 26 new
+  `audio/mind/<key>.ogg`. Made in the cloud (Kokoro on the CPU, own Godot user folders, no save touched) and pushed
+  from the PC for LFS. Tests: mind_voice, dialogue and quests (both runs) pass. Anyone changing a quest goal or a mind
+  line must re-run both tools.
+
+- 2026-11-28: **The Tuftlings live in the Secret Garden: small furry archer folk with fangs and claws, eight with names,
+  homes and a quest each, and a crowd about the garden** (Hayden, from a picture of a little tan archer in a leaf skirt:
+  "A bunch of them that are small like the aliens ... different personalities, colors, outfits, and quests with male
+  and females", "the inhabitants of the secret garden", "add fangs", "and claws"). Built and tested in the cloud (own
+  Godot user folders, no save touched). "Tuftlings" and every name are working names.
+  - **Models:** `tools/build_garden_folk.py <id>` (Blender) -> `source_art/characters/garden_folk_<id>.blend`, about
+    0.55 to 0.9 m tall: big ears, big dark eyes, little fangs and claws ("Claw"), head wraps, feathers, leaf skirts,
+    bows and quivers in their own colours; idle, walk, run, wave, cheer, sit. Baked detail:
+    `build_friend_detail.py folk_<id>` -> `models/characters/garden_folk_<id>.glb`.
+  - **The eight** (`scripts/garden_folk.gd FOLK`): Fennick (brave lookout), Thistle (flowers), Moss (sleepy), Bluebell
+    (shy, writes notes), Bracken (grumpy, kind), Clem (digger), Tumble (the littlest), Rosehip (the wise old keeper),
+    four boys and four girls. Each has a burrow (baked `tools/build_prop_folk.py burrow`, solid) in a ring round the
+    Great Tree, **Tuftling Hollow**, and wanders near it (`scripts/garden_folk_walker.gd`). A crowd (`CROWD`) roams the
+    rest of the garden. Far ones rest and aren't drawn (`AWAKE_RANGE`).
+  - **Quests** (`quests/folk_*.json`, `dialogue/folk_*.json`, `folk_crowd.json`, three short lines a chat): Fennick's
+    Arrows, Flowers for Thistle, Tea for Moss, Bluebell's Note, Bracken's Lucky Acorn, Clem's Shiny Stones, Hide and
+    Seek (Tumble hides three times) and Fireflies for Rosehip (lights by the lanterns and the koi pond). Props baked by
+    `build_prop_folk.py arrow|posy|teacup|acorn|shiny_stone`. 78 sparkles in all.
+  - Tests: new `tools/test_garden_folk.gd`; secret_garden, `detail_portal_props -- secret`, dialogue and quests (both
+    runs), map, cosmic_dust and detail_all pass. Pictures: `tools/capture_garden_folk.gd -- <folder>` (project files,
+    characters/garden-folk).
+  - My choices Hayden may change: every name, look and quest, where the Hollow is, how many in the crowd.
+
+- 2026-11-28: **Talking to a sports host no longer freezes the game** (Hayden: "game crashed at the sports again").
+  `Sports.talk()` handed `Dialogue.say()` the host's own body (a plain Node3D) instead of its talk spot, so `say()`
+  locked the controls, then stopped at `begin_talk()` (only the spot has it): no talk box, controls locked for good,
+  and the editor's debugger stopping on the error looked like a crash. It passes the spot now. `test_sports` talks to
+  every host the way a player does (Interact on the spot) and checks the controls come back; it used to start the
+  games directly, which is why it never caught this. Also `clothes.gd _recolour()`: the main colour a lambda read was
+  never kept (a lambda can't change an outer local), so a garment's shades were worked out from white.
 
 - 2026-11-27: **Nightly: `test_detail_portal_props` passes again** (the nightly build bot). Since the swamps were baked
   (Nov 24, 2ca183d) the Mothmire's dead mangroves are "Detailed Tree"s too, so its Lanternmoor check "every tree is
