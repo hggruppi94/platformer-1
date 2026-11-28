@@ -118,8 +118,20 @@ For the full skill list, invoke `godot-prompter:using-godot-prompter`.
   - Used for the Void's Nina (`characters.tscn`), her Skaters' Corner ride (`rides.gd`) and Make's party follower
     (`party.gd`). `nina.glb` stays: clothes are made on it (`Clothes.NINA`) and the old hero body uses it.
   - She's noticeably smaller than the old Nina (about 1.1 m tall) and her idle keeps her arms out a little.
-  - Tests: layout, map, doors, walk_through, earth and dialogue (both runs), routines (both runs), party, skate,
-    skate_park, races and meetings. Pictures: `previews/nina_ai/` (`tools/capture_side_by_side.gd`, old beside new).
+  - Tests: layout, map, doors, earth (both runs), party and races pass. walk_through (lake wading), dialogue and
+    routines' first runs, skate, skate_park and meetings fail exactly the same with the old Nina (run with Hayden's
+    save in place: not looked into here); dialogue and routines' second runs pass. Pictures: `previews/nina_ai/` (`tools/capture_side_by_side.gd`, old beside new).
+
+- 2026-11-28: **The Star Arena's gate moved to the market, with a quest star on it** (Hayden: "I havent found the
+  entrance to the arena yet. Can we move it?"). It stood round the back of the castle school's hill at (-64, -96), up
+  past the waterfalls, and nothing pointed there. `Arena.GATE` is now (-62, 86), at the end of the market's south path,
+  looking north up it (`GATE_FACING`); picked by scanning the Void for spots that pass every placement check in
+  `tools/test_arena.gd` (flat, dry, off paths/races/trees, clear of other play-time places) within 60 m of the market
+  and town square. New quest `quests/star_arena.json` ("Find the Star Arena!", star `{"at": [-62, 86]}`): `arena.gd`
+  sets `arena_open` in the Void once the gate's open (or `arena_found` straight away for a save that's already won a
+  round), and `arena_found` when you go in (+5 sparkles). The new goal got its mind-voice line (`dump_mind_lines.gd` +
+  `make_mind_voice.py --style C`). test_arena checks the spot, the quest starting, its map star and it finishing.
+  Previews: /mnt/project-files/world/previews/arena-move/.
 
 - 2026-11-28: **The voice in your mind says the Tuftlings' quest goals too** (the nightly build bot: test_mind_voice
   failed on main, 31 of its 319 lines with no recording, e.g. "Give Bluebell's note to Fennick."). The Tuftlings'
