@@ -106,6 +106,21 @@ For the full skill list, invoke `godot-prompter:using-godot-prompter`.
 
 ## Log (newest first)
 
+- 2026-11-28: **The Void's Nina is the AI-made Nina now** (Hayden, after playing her on the test branch: "she looks
+  great", "put her in main"). Made on Hayden's PC with the AI pipeline on branch `claude/ai-rebuild` (worktree
+  `pf1-ai-rebuild`, `tools/trellis_stages`: Qwen-Image-Edit turnaround, Pixal3D build, colours projected back, rig).
+  The AI mesh was lumpy and full of overlapping bits, so in Blender (through the Blender MCP) she was voxel-remeshed
+  into one skin, decimated to 57,755 faces, smoothed (Taubin), her colours baked back on from the old mesh (4096
+  texture), her rig weights and material names (Skin, Hair, Overalls...) copied across, and a `skate` and `fall`
+  added (char_kit poses, like build_nina.py's). Baked detail: normal map and AO from `char_detail.py` with
+  build_friend_detail.py's recipes (skin, hair, denim, knit, canvas, satin; Face left crisp), added to the glb
+  without touching its colour texture. Source: `source_art/characters/nina_ai.blend` -> `models/characters/nina_ai.glb`.
+  - Used for the Void's Nina (`characters.tscn`), her Skaters' Corner ride (`rides.gd`) and Make's party follower
+    (`party.gd`). `nina.glb` stays: clothes are made on it (`Clothes.NINA`) and the old hero body uses it.
+  - She's noticeably smaller than the old Nina (about 1.1 m tall) and her idle keeps her arms out a little.
+  - Tests: layout, map, doors, walk_through, earth and dialogue (both runs), routines (both runs), party, skate,
+    skate_park, races and meetings. Pictures: `previews/nina_ai/` (`tools/capture_side_by_side.gd`, old beside new).
+
 - 2026-11-28: **The voice in your mind says the Tuftlings' quest goals too** (the nightly build bot: test_mind_voice
   failed on main, 31 of its 319 lines with no recording, e.g. "Give Bluebell's note to Fennick."). The Tuftlings'
   quests (`quests/folk_*.json`) added goals, and every quest goal is a line the voice can say, but nobody re-ran the

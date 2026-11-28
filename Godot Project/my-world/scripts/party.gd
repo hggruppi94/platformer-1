@@ -32,7 +32,7 @@ signal changed
 
 const FRIENDS := {
 	"nina_bruno": {"name": "Nina and Bruno", "move": "make", "verb": "Make", "flag": "make_taught", "earth": true,
-		"models": ["res://models/characters/nina.glb", "res://models/characters/bruno.glb"], "town": ["nina", "bruno_alien"],
+		"models": ["res://models/characters/nina_ai.glb", "res://models/characters/bruno.glb"], "town": ["nina", "bruno_alien"],
 		"colour": Color(1.0, 0.45, 0.75)},
 	"bramble": {"name": "Bramble", "move": "burrow", "verb": "Burrow", "world": "rootmind",
 		"models": ["res://models/characters/plant_girl.glb"], "town": ["bramble"], "colour": Color(0.45, 0.85, 0.4)},

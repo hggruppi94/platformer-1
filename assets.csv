@@ -33,6 +33,7 @@ Pip,Godot Project/my-world/models/characters/moth_kid.glb,Characters,Main cast (
 Mr. Palmer (Earth),Godot Project/my-world/models/characters/mr_palmer.glb,Characters,Townsfolk & NPCs,Stars Hollow (Earth),Blender script (char_kit),build_mr_palmer.py,Not baked,In game,56964
 Mr. Palmer (Void),Godot Project/my-world/models/characters/mr_palmer_alien.glb,Characters,Townsfolk & NPCs,The Void town,Blender script (char_kit),build_mr_palmer_alien.py,Not baked,In game,60104
 Nina,Godot Project/my-world/models/characters/nina.glb,Characters,Main cast (friends),Everywhere (friends),Blender script (char_kit),build_nina.py,Baked,In game,57856
+Nina (the Void),Godot Project/my-world/models/characters/nina_ai.glb,Characters,Main cast (friends),The Void town,AI shape (Qwen-Image-Edit + Pixal3D) remeshed + our rig,source_art/characters/nina_ai.blend,Baked,In game,57755
 Sprout,Godot Project/my-world/models/characters/plant_girl.glb,Characters,Main cast (friends),Everywhere (friends),Blender script (char_kit),build_plant_girl.py,Baked,In game,45142
 Rolo,Godot Project/my-world/models/characters/rolo.glb,Characters,Townsfolk & NPCs,The Void town,AI shape (Hunyuan3D-2.1) + our paint & rig,build_rolo.py,Baked,In game,47359
 Rook,Godot Project/my-world/models/characters/rook.glb,Characters,Main cast (friends),Everywhere (friends),Blender script (char_kit),build_rook.py,Not baked,In game,55932
