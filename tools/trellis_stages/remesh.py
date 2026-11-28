@@ -12,6 +12,7 @@
 #      touching its colour texture (the "tint" would replace it).
 # Run with Blender 5.3 (or 4.5):
 #   blender -b <rigged.blend> --python remesh.py -- <out dir> <name> <recipes json> [faces, default 56000]
+#       ['["Jeans", "Beanie"]': parts whose white-grey smears are painted over with the part's own colour]
 # recipes json: {"Skin": "skin", "Hair": "hair", ...} (char_detail's recipe names; "flat" for parts left crisp).
 # Writes <out dir>/rigged_remesh.blend, <out dir>/<name>.glb and <out dir>/<name>_tex.png.
 import bpy, sys, os, json, math, time
@@ -127,6 +128,62 @@ src.select_set(True)
 new.select_set(True)
 bpy.context.view_layer.objects.active = new
 bpy.ops.object.bake(type="DIFFUSE", pass_filter={"COLOR"})
+
+
+def clean_white(names):
+    """Parts that should have no white in them (jeans, a beanie): white-grey smears there are spots no picture saw
+    well, so they take the colour of the part round them, keeping their light and shade (Bruno's jeans, Nov 28)."""
+    W, H = img.size
+    px = np.empty(W * H * 4, np.float32)
+    img.pixels.foreach_get(px)
+    px = px.reshape(H, W, 4)
+    rgb = px[..., :3]
+    mx, mn = rgb.max(2), rgb.min(2)
+    sat = (mx - mn) / np.maximum(mx, 1e-4)
+    uv = new.data.uv_layers.active.data
+    want = {i for i, s in enumerate(new.material_slots) if s.material.name[:-4] in names}
+    mask = np.zeros((H, W), bool)
+    new.data.calc_loop_triangles()
+    for tri in new.data.loop_triangles:
+        if tri.material_index not in want:
+            continue
+        P = np.array([uv[l].uv[:] for l in tri.loops]) * [W, H]
+        x0, y0 = np.maximum(np.floor(P.min(0)).astype(int), 0)
+        x1, y1 = np.minimum(np.ceil(P.max(0)).astype(int), [W - 1, H - 1])
+        if x1 < x0 or y1 < y0:
+            continue
+        xs, ys = np.meshgrid(np.arange(x0, x1 + 1) + .5, np.arange(y0, y1 + 1) + .5)
+        p, q, r = P
+        dd = (q[1] - r[1]) * (p[0] - r[0]) + (r[0] - q[0]) * (p[1] - r[1])
+        if abs(dd) < 1e-9:
+            continue
+        l1 = ((q[1] - r[1]) * (xs - r[0]) + (r[0] - q[0]) * (ys - r[1])) / dd
+        l2 = ((r[1] - p[1]) * (xs - r[0]) + (p[0] - r[0]) * (ys - r[1])) / dd
+        mask[y0:y1 + 1, x0:x1 + 1] |= (l1 >= -.05) & (l2 >= -.05) & (1 - l1 - l2 >= -.05)
+
+    def box(x, r):
+        x = np.pad(x, r, mode="edge").astype(np.float64)
+        c = np.vstack([np.zeros((1, x.shape[1])), x.cumsum(0)])
+        x = c[2 * r + 1:] - c[:-2 * r - 1]
+        c = np.hstack([np.zeros((x.shape[0], 1)), x.cumsum(1)])
+        return (c[:, 2 * r + 1:] - c[:, :-2 * r - 1]) / ((2 * r + 1) ** 2)
+    bad = mask & (sat < 0.3) & (mx > 0.45)
+    good = mask & ~bad
+    gw = box(good.astype(float), 24)
+    local = np.stack([box(rgb[..., k] * good, 24) for k in range(3)], -1) / np.maximum(gw[..., None], 1e-6)
+    lum = rgb @ np.array([.2126, .7152, .0722])
+    llum = local @ np.array([.2126, .7152, .0722])
+    shade = np.clip(box(lum, 3) / np.maximum(llum, 1e-3), 0.8, 1.15)
+    alpha = np.clip(box(bad.astype(float), 2) * 1.6, 0, 1) * mask * (gw > 0.02)
+    rgb[:] = rgb * (1 - alpha[..., None]) + np.clip(local * shade[..., None], 0, 1) * alpha[..., None]
+    img.pixels.foreach_set(px.ravel())
+    img.update()
+    print("CLEANED", int(bad.sum()), "white texels in", sorted(names))
+
+
+CLEAN = json.loads(a[4]) if len(a) > 4 else []
+if CLEAN:
+    clean_white(set(CLEAN))
 img.filepath_raw = str(OUT / (NAME + "_tex.png"))
 img.file_format = "PNG"
 img.save()

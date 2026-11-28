@@ -45,6 +45,11 @@ fov = 0.3490658503988659
 cams = {"front": Matrix([[1, 0, 0, 0], [0, 0, -1, -d], [0, 1, 0, 0], [0, 0, 0, 1]]),
         "side": Matrix([[0, 0, 1, d], [1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 1]]),
         "back": Matrix([[-1, 0, 0, 0], [0, 0, 1, d], [0, 1, 0, 0], [0, 0, 0, 1]])}
+# The other side (Bruno, Nov 28 2026: no picture saw one side, so it kept the generator's white smears). side2.png is
+# a picture from -X, facing right; side.png flipped left to right does for a character that's much the same both sides.
+import os
+if os.path.exists(f"{views}/side2.png"):
+    cams["side2"] = Matrix([[0, 0, -1, -d], [-1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 1]])
 bvh = BVHTree.FromObject(ob, bpy.context.evaluated_depsgraph_get())
 t = math.tan(fov / 2)
 orig_uv = me.uv_layers.active.name
