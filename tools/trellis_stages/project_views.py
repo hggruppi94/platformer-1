@@ -69,13 +69,22 @@ def backdrop(name):
     bg = np.median(np.concatenate([px[:k, :k].reshape(-1, 3), px[:k, -k:].reshape(-1, 3),
                                    px[-k:, :k].reshape(-1, 3), px[-k:, -k:].reshape(-1, 3)]), 0)
     bpy.data.images.remove(im)
-    return px, bg
+    # and not near it either: a few pixels round every bit of backdrop count as backdrop too, since a picture that's
+    # slightly off puts the body's edge points just outside its own outline
+    near = np.abs(px - bg).max(2) < 0.06
+    r = 5
+    pad = np.pad(near, r)
+    grown = np.zeros_like(near)
+    for dy in range(-r, r + 1):
+        for dx in range(-r, r + 1):
+            grown |= pad[r + dy:r + dy + near.shape[0], r + dx:r + dx + near.shape[1]]
+    return grown, bg
 
 
 for name, M in cams.items():
     cpos = M.translation
     inv = M.inverted()
-    pic, bg = backdrop(name)
+    pic, bg = backdrop(name)               # pic: where the backdrop is (grown a little)
     ph, pw = pic.shape[:2]
     on_bg = 0
     # where each point lands in the picture (a UV layer per picture)
@@ -99,11 +108,14 @@ for name, M in cams.items():
             p_ = inv @ v.co
             ux = int((0.5 + 0.5 * (p_.x / -p_.z) / t) * pw)
             uy = int((0.5 + 0.5 * (p_.y / -p_.z) / t) * ph)
-            if hit[0] is None and 0 <= ux < pw and 0 <= uy < ph and np.abs(pic[uy, ux] - bg).max() < 0.06:
+            if hit[0] is None and 0 <= ux < pw and 0 <= uy < ph and pic[uy, ux]:
                 on_bg += 1
             elif hit[0] is None:
-                k = min(1.0, (f - 0.2) / 0.5)
-                w = k * k * (3 - 2 * k)
+                # only a fairly square-on look counts much (Nov 28, Bruno, Dash and Rex): the further a picture looks
+                # at a surface from the side, the further a small misfit moves its colours, so slanted looks smeared
+                # the edges of parts across each other; the generator's own paint is good there
+                k = min(1.0, max(0.0, (f - 0.45) / 0.4))
+                w = (k * k * (3 - 2 * k)) ** 2
                 seen += 1
         att.data[v.index].value = w
     print("PROJECT", name, "faces it", facing, "sees", seen, "of", len(me.vertices), "points,", on_bg, "on its backdrop")
@@ -143,14 +155,10 @@ comb = N.new("ShaderNodeCombineXYZ")
 for i in range(3):
     L.new(safe.outputs[0], comb.inputs[i])
 L.new(comb.outputs[0], div.inputs[1])
-# Any picture that sees a point at all beats the generator's paint, which is pale and washed out (Dash, Nov 28 2026:
-# his hoodie's sides, the backs of his shorts and his shoe tops, seen only at a slant, came out white-grey): the
-# pictures' share is 3 times their weight, up to all of it. The weights themselves are a plain smoothstep now (they
-# were squared, which left a slanted view with almost no say).
-k3 = N.new("ShaderNodeMath"); k3.operation = "MULTIPLY"; k3.inputs[1].default_value = 3.0
-L.new(wsum, k3.inputs[0])
+# The pictures' share is their weight, up to all of it; the rest is the generator's own paint (Dash's white-grey sides
+# turned out to be the pictures' backdrop, not the generator's paint, which is good)
 k = N.new("ShaderNodeMath"); k.operation = "MINIMUM"; k.inputs[1].default_value = 1.0
-L.new(k3.outputs[0], k.inputs[0])
+L.new(wsum, k.inputs[0])
 mix = N.new("ShaderNodeMix"); mix.data_type = "RGBA"
 L.new(k.outputs[0], mix.inputs["Factor"])
 L.new(old_tex.outputs[0], mix.inputs[6])
