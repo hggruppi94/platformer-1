@@ -53,9 +53,31 @@ if os.path.exists(f"{views}/side2.png"):
 bvh = BVHTree.FromObject(ob, bpy.context.evaluated_depsgraph_get())
 t = math.tan(fov / 2)
 orig_uv = me.uv_layers.active.name
+# A picture never paints its background onto the body (Dash, Nov 28 2026): where a picture doesn't line up exactly
+# with the shape (a side view Qwen framed a little differently), points near the outline land on the light grey
+# backdrop and came out white-grey. Such a point takes nothing from that picture.
+import numpy as np
+
+
+def backdrop(name):
+    im = bpy.data.images.load(f"{views}/{name}.png")
+    w_, h_ = im.size
+    px = np.empty(w_ * h_ * 4, np.float32)
+    im.pixels.foreach_get(px)
+    px = px.reshape(h_, w_, 4)[..., :3]
+    k = 12
+    bg = np.median(np.concatenate([px[:k, :k].reshape(-1, 3), px[:k, -k:].reshape(-1, 3),
+                                   px[-k:, :k].reshape(-1, 3), px[-k:, -k:].reshape(-1, 3)]), 0)
+    bpy.data.images.remove(im)
+    return px, bg
+
+
 for name, M in cams.items():
     cpos = M.translation
     inv = M.inverted()
+    pic, bg = backdrop(name)
+    ph, pw = pic.shape[:2]
+    on_bg = 0
     # where each point lands in the picture (a UV layer per picture)
     lay = me.uv_layers.new(name="P_" + name)
     for loop in me.loops:
@@ -74,12 +96,17 @@ for name, M in cams.items():
             facing += 1
             # the generated surface is bumpy, so a ray grazes its own bumps for the first few cm: start 5 cm out
             hit = bvh.ray_cast(v.co + to_cam * 0.05, to_cam, dist)
-            if hit[0] is None:
+            p_ = inv @ v.co
+            ux = int((0.5 + 0.5 * (p_.x / -p_.z) / t) * pw)
+            uy = int((0.5 + 0.5 * (p_.y / -p_.z) / t) * ph)
+            if hit[0] is None and 0 <= ux < pw and 0 <= uy < ph and np.abs(pic[uy, ux] - bg).max() < 0.06:
+                on_bg += 1
+            elif hit[0] is None:
                 k = min(1.0, (f - 0.2) / 0.5)
-                w = (k * k * (3 - 2 * k)) ** 2
+                w = k * k * (3 - 2 * k)
                 seen += 1
         att.data[v.index].value = w
-    print("PROJECT", name, "faces it", facing, "sees", seen, "of", len(me.vertices), "points")
+    print("PROJECT", name, "faces it", facing, "sees", seen, "of", len(me.vertices), "points,", on_bg, "on its backdrop")
 
 # the bake material: generator paint where no picture sees well, the pictures' weighted mix everywhere else
 mat = me.materials[0]
@@ -116,8 +143,14 @@ comb = N.new("ShaderNodeCombineXYZ")
 for i in range(3):
     L.new(safe.outputs[0], comb.inputs[i])
 L.new(comb.outputs[0], div.inputs[1])
+# Any picture that sees a point at all beats the generator's paint, which is pale and washed out (Dash, Nov 28 2026:
+# his hoodie's sides, the backs of his shorts and his shoe tops, seen only at a slant, came out white-grey): the
+# pictures' share is 3 times their weight, up to all of it. The weights themselves are a plain smoothstep now (they
+# were squared, which left a slanted view with almost no say).
+k3 = N.new("ShaderNodeMath"); k3.operation = "MULTIPLY"; k3.inputs[1].default_value = 3.0
+L.new(wsum, k3.inputs[0])
 k = N.new("ShaderNodeMath"); k.operation = "MINIMUM"; k.inputs[1].default_value = 1.0
-L.new(wsum, k.inputs[0])
+L.new(k3.outputs[0], k.inputs[0])
 mix = N.new("ShaderNodeMix"); mix.data_type = "RGBA"
 L.new(k.outputs[0], mix.inputs["Factor"])
 L.new(old_tex.outputs[0], mix.inputs[6])

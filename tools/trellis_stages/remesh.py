@@ -13,6 +13,7 @@
 # Run with Blender 5.3 (or 4.5):
 #   blender -b <rigged.blend> --python remesh.py -- <out dir> <name> <recipes json> [faces, default 56000]
 #       ['["Jeans", "Beanie"]': parts whose white-grey smears are painted over with the part's own colour]
+#       ['["Glasses"]': parts painted one even colour all over]
 # recipes json: {"Skin": "skin", "Hair": "hair", ...} (char_detail's recipe names; "flat" for parts left crisp).
 # Writes <out dir>/rigged_remesh.blend, <out dir>/<name>.glb and <out dir>/<name>_tex.png.
 import bpy, sys, os, json, math, time
@@ -130,16 +131,9 @@ bpy.context.view_layer.objects.active = new
 bpy.ops.object.bake(type="DIFFUSE", pass_filter={"COLOR"})
 
 
-def clean_white(names):
-    """Parts that should have no white in them (jeans, a beanie): white-grey smears there are spots no picture saw
-    well, so they take the colour of the part round them, keeping their light and shade (Bruno's jeans, Nov 28)."""
+def part_mask(names):
+    """Texels of the colour picture that the parts named lie on."""
     W, H = img.size
-    px = np.empty(W * H * 4, np.float32)
-    img.pixels.foreach_get(px)
-    px = px.reshape(H, W, 4)
-    rgb = px[..., :3]
-    mx, mn = rgb.max(2), rgb.min(2)
-    sat = (mx - mn) / np.maximum(mx, 1e-4)
     uv = new.data.uv_layers.active.data
     want = {i for i, s in enumerate(new.material_slots) if s.material.name[:-4] in names}
     mask = np.zeros((H, W), bool)
@@ -160,6 +154,24 @@ def clean_white(names):
         l1 = ((q[1] - r[1]) * (xs - r[0]) + (r[0] - q[0]) * (ys - r[1])) / dd
         l2 = ((r[1] - p[1]) * (xs - r[0]) + (p[0] - r[0]) * (ys - r[1])) / dd
         mask[y0:y1 + 1, x0:x1 + 1] |= (l1 >= -.05) & (l2 >= -.05) & (1 - l1 - l2 >= -.05)
+    return mask
+
+
+def read_px():
+    W, H = img.size
+    px = np.empty(W * H * 4, np.float32)
+    img.pixels.foreach_get(px)
+    return px.reshape(H, W, 4)
+
+
+def clean_white(names):
+    """Parts that should have no white in them (jeans, a beanie): white-grey smears there are spots no picture saw
+    well, so they take the colour of the part round them, keeping their light and shade (Bruno's jeans, Nov 28)."""
+    px = read_px()
+    rgb = px[..., :3]
+    mx, mn = rgb.max(2), rgb.min(2)
+    sat = (mx - mn) / np.maximum(mx, 1e-4)
+    mask = part_mask(names)
 
     def box(x, r):
         x = np.pad(x, r, mode="edge").astype(np.float64)
@@ -168,6 +180,15 @@ def clean_white(names):
         c = np.hstack([np.zeros((x.shape[0], 1)), x.cumsum(1)])
         return (c[:, 2 * r + 1:] - c[:, :-2 * r - 1]) / ((2 * r + 1) ** 2)
     bad = mask & (sat < 0.3) & (mx > 0.45)
+    # and, on dark clothes, pale-grey smears that aren't quite white (Dash's navy hoodie and grey socks, Nov 28):
+    # anything more than 1.7 times as bright as the part's own middle colour and duller than it
+    lum0 = rgb @ np.array([.2126, .7152, .0722])
+    for n in names:
+        pm = part_mask({n})
+        if pm.sum() < 100:
+            continue
+        ml, ms = np.median(lum0[pm]), np.median(sat[pm])
+        bad |= pm & (lum0 > 1.7 * ml) & (sat < max(0.15, 0.8 * ms))
     good = mask & ~bad
     gw = box(good.astype(float), 24)
     local = np.stack([box(rgb[..., k] * good, 24) for k in range(3)], -1) / np.maximum(gw[..., None], 1e-6)
@@ -181,9 +202,27 @@ def clean_white(names):
     print("CLEANED", int(bad.sum()), "white texels in", sorted(names))
 
 
+def solid(names):
+    """Parts that are one plain colour (Dash's sunglasses, Nov 28): the pictures' reflections and the generator's
+    guesses left them speckly, so each is painted its own middle colour (the median of its texels), all over."""
+    px = read_px()
+    rgb = px[..., :3]
+    for n in names:
+        mask = part_mask({n})
+        if mask.any():
+            med = np.median(rgb[mask], 0)
+            rgb[mask] = med
+            print("SOLID", n, [round(float(c), 3) for c in med])
+    img.pixels.foreach_set(px.ravel())
+    img.update()
+
+
 CLEAN = json.loads(a[4]) if len(a) > 4 else []
 if CLEAN:
     clean_white(set(CLEAN))
+SOLID = json.loads(a[5]) if len(a) > 5 else []
+if SOLID:
+    solid(SOLID)
 img.filepath_raw = str(OUT / (NAME + "_tex.png"))
 img.file_format = "PNG"
 img.save()
