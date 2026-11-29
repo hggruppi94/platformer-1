@@ -110,8 +110,8 @@ def tail(p, up, sway, curl):
 GAITS = {}
 
 # walk: lateral sequence, 4 beats
-W_T, W_DUTY = 32, 0.68
-W_STRIDE = 0.55 * LEG
+W_T, W_DUTY = 24, 0.66
+W_STRIDE = 0.75 * LEG
 W_TOUCH = {"LH": 0.0, "LF": 0.25, "RH": 0.5, "RF": 0.75}
 W_C = crouch_for(W_STRIDE)
 
@@ -124,14 +124,14 @@ def walk(t):
         neck_head(p, 0.05 * math.cos(2 * ph - 2 * math.pi * 0.25), turn=0.03 * math.sin(ph))
         tail(p, 0.15, 0.22 * math.sin(ph + 1.2), 0.25 * math.sin(ph + 0.4))
         p.offset = Vector((0.006 * LEG * math.sin(ph), 0, -W_C + 0.012 * LEG * math.cos(2 * ph)))
-    return gait(t, W_TOUCH, W_DUTY, W_STRIDE, 0.16 * LEG, body)
+    return gait(t, W_TOUCH, W_DUTY, W_STRIDE, 0.2 * LEG, body)
 
 
 GAITS["walk"] = (W_T, walk, W_STRIDE / (W_DUTY * W_T / 30))
 
 # trot: diagonal pairs, 2 beats
-T_T, T_DUTY = 20, 0.42
-T_STRIDE = 0.8 * LEG
+T_T, T_DUTY = 18, 0.42
+T_STRIDE = 0.9 * LEG
 T_TOUCH = {"LF": 0.0, "RH": 0.0, "RF": 0.5, "LH": 0.5}
 T_C = crouch_for(T_STRIDE)
 
