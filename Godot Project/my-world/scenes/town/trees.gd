@@ -38,6 +38,9 @@ uniform sampler2D detail_tint : source_color, hint_default_white;
 uniform sampler2D detail_normal : hint_normal;
 uniform sampler2D detail_orm : hint_default_white;
 uniform float detail_gain = 1.0;  // the tint baked pale; this brings its middle back to 1, so colours stay as they were
+// How much of the baked detail shows. All of it made the glowing orb canopies blotchy and lost their smooth glow (the
+// before/after check, 28 Nov 2026), so they keep under half of it: enough to read as scales up close.
+uniform float detail_strength = 0.4;
 varying vec3 local_pos;
 varying float seed;
 
@@ -69,10 +72,11 @@ void fragment() {
 	EMISSION = base * glow * shimmer * (1.0 + swirl * 0.5) + mix(base, vec3(1.0), 0.4) * rim * 1.1
 		+ vec3(1.0, 0.97, 1.0) * speck * 5.0;
 	if (detailed) {
-		ALBEDO *= texture(detail_tint, UV).rgb * detail_gain;
+		ALBEDO *= mix(vec3(1.0), texture(detail_tint, UV).rgb * detail_gain, detail_strength);
 		NORMAL_MAP = texture(detail_normal, UV).rgb;
-		AO = texture(detail_orm, UV).r;
-		AO_LIGHT_AFFECT = 0.7;
+		NORMAL_MAP_DEPTH = detail_strength;
+		AO = mix(1.0, texture(detail_orm, UV).r, detail_strength);
+		AO_LIGHT_AFFECT = 0.7 * detail_strength;
 	}
 }"""
 

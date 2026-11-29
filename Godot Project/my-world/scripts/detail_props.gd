@@ -13,38 +13,38 @@ extends RefCounted
 # anything with a meta.
 
 const WATCH := preload("res://scripts/batch_watch.gd")
-const LAMP := "res://models/props/street_lamp.glb"
-const BENCH := "res://models/props/park_bench.glb"
-const GAZEBO := "res://models/props/gazebo.glb"
-const STALL := "res://models/props/market_stall_%s.glb"
+const LAMP := "res://models/props/stars_hollow/street_lamp.glb"
+const BENCH := "res://models/props/stars_hollow/park_bench.glb"
+const GAZEBO := "res://models/props/stars_hollow/gazebo.glb"
+const STALL := "res://models/props/void_town/market_stall_%s.glb"
 const STALLS := ["Fruit", "Sweets", "Crystals", "Flowers", "Records", "Toys"]
-const PUMPKIN := "res://models/props/pumpkin.glb"
-const JACK := "res://models/props/jack_o_lantern.glb"
-const SCARECROW := "res://models/props/scarecrow.glb"
-const MAILBOX := "res://models/props/mailbox.glb"
-const SIGN := "res://models/props/sign_post.glb"
-const PICKET := "res://models/props/picket.glb"
-const FENCE_POST := "res://models/props/fence_post.glb"
-const PORCH := "res://models/props/porch.glb"
-const PORCH_ROOF := "res://models/props/porch_roof.glb"
-const FOUNTAIN := "res://models/props/void_fountain.glb"
-const VOID_LAMP := "res://models/props/void_lamp.glb"
-const HAY := "res://models/props/hay_bale.glb"
-const CORN := "res://models/props/corn_sheaf.glb"
-const FIRE_TRUCK := "res://models/props/fire_truck.glb"
-const BOAT := "res://models/props/rowing_boat.glb"
-const SLIDE := "res://models/props/slide_tower.glb"
-const SWINGS := "res://models/props/swing_set.glb"
-const SANDBOX := "res://models/props/sandbox.glb"
-const PLANTER := "res://models/props/mum_planter.glb"
-const COVERED_BRIDGE := "res://models/props/covered_bridge.glb"
-const FOOTBRIDGE := "res://models/props/footbridge.glb"
-const DOCK := "res://models/props/dock.glb"
-const TELESCOPE := "res://models/props/telescope.glb"
-const PALM := "res://models/props/palm.glb"
-const TIKI_TORCH := "res://models/props/tiki_torch.glb"
-const GROVE_LANTERN := "res://models/props/grove_lantern.glb"
-const SPRINGS_GATE := "res://models/props/springs_gate.glb"
+const PUMPKIN := "res://models/props/shared/pumpkin.glb"
+const JACK := "res://models/props/stars_hollow/jack_o_lantern.glb"
+const SCARECROW := "res://models/props/stars_hollow/scarecrow.glb"
+const MAILBOX := "res://models/props/stars_hollow/mailbox.glb"
+const SIGN := "res://models/props/void_town/sign_post.glb"
+const PICKET := "res://models/props/stars_hollow/picket.glb"
+const FENCE_POST := "res://models/props/stars_hollow/fence_post.glb"
+const PORCH := "res://models/props/stars_hollow/porch.glb"
+const PORCH_ROOF := "res://models/props/stars_hollow/porch_roof.glb"
+const FOUNTAIN := "res://models/props/void_town/void_fountain.glb"
+const VOID_LAMP := "res://models/props/void_town/void_lamp.glb"
+const HAY := "res://models/props/shared/hay_bale.glb"
+const CORN := "res://models/props/stars_hollow/corn_sheaf.glb"
+const FIRE_TRUCK := "res://models/props/stars_hollow/fire_truck.glb"
+const BOAT := "res://models/props/stars_hollow/rowing_boat.glb"
+const SLIDE := "res://models/props/stars_hollow/slide_tower.glb"
+const SWINGS := "res://models/props/stars_hollow/swing_set.glb"
+const SANDBOX := "res://models/props/stars_hollow/sandbox.glb"
+const PLANTER := "res://models/props/stars_hollow/mum_planter.glb"
+const COVERED_BRIDGE := "res://models/props/stars_hollow/covered_bridge.glb"
+const FOOTBRIDGE := "res://models/props/stars_hollow/footbridge.glb"
+const DOCK := "res://models/props/stars_hollow/dock.glb"
+const TELESCOPE := "res://models/props/stars_hollow/telescope.glb"
+const PALM := "res://models/props/rhythm_springs/palm.glb"
+const TIKI_TORCH := "res://models/props/rhythm_springs/tiki_torch.glb"
+const GROVE_LANTERN := "res://models/props/rhythm_springs/grove_lantern.glb"
+const SPRINGS_GATE := "res://models/props/rhythm_springs/springs_gate.glb"
 const STANDING_STONE := "res://models/props/glenmoor/standing_stone.glb"
 const CAIRN := "res://models/props/glenmoor/cairn.glb"
 const SUMMIT_CAIRN := "res://models/props/glenmoor/summit_cairn.glb"
@@ -104,32 +104,32 @@ const CORAL_DOME_GAIN := 1.12                     # lifts the dome's pale bake b
 # The model standing stone's size (tools/build_prop_glenmoor.py): each one's stretched to its own builder box
 const STANDING_STONE_SIZE := Vector3(1.2, 4.0, 0.8)
 const STONE_DARK_TINT := Color(0.8, 0.8, 0.84)    # "Stone Dark" over "Stone" (tools/build_glenmoor.gd)
-const CRYSTAL := "res://models/props/crystal.glb"
-const BASKETBALL_HOOP := "res://models/props/basketball_hoop.glb"
-const TENNIS_NET := "res://models/props/tennis_net.glb"
-const SOCCER_GOAL := "res://models/props/soccer_goal.glb"
-const ROCK_WALL := "res://models/props/rock_wall.glb"
-const OLD_SLIDE := "res://models/props/old_slide.glb"
-const BOARDWALK := "res://models/props/boardwalk.glb"
-const BOARDWALK_PILE := "res://models/props/boardwalk_pile.glb"
-const LANTERN_POST := "res://models/props/lantern_post.glb"
-const MOTHERSHIP_PAD := "res://models/props/mothership_pad.glb"
-const NOTICEBOARD := "res://models/props/noticeboard.glb"
-const SPRING_CAVE := "res://models/props/spring_cave.glb"
-const SPRING_RIM := "res://models/props/spring_rim.glb"
+const CRYSTAL := "res://models/props/shared/crystal.glb"
+const BASKETBALL_HOOP := "res://models/props/void_town/basketball_hoop.glb"
+const TENNIS_NET := "res://models/props/void_town/tennis_net.glb"
+const SOCCER_GOAL := "res://models/props/void_town/soccer_goal.glb"
+const ROCK_WALL := "res://models/props/void_town/rock_wall.glb"
+const OLD_SLIDE := "res://models/props/void_town/old_slide.glb"
+const BOARDWALK := "res://models/props/void_town/boardwalk.glb"
+const BOARDWALK_PILE := "res://models/props/void_town/boardwalk_pile.glb"
+const LANTERN_POST := "res://models/props/void_town/lantern_post.glb"
+const MOTHERSHIP_PAD := "res://models/props/void_town/mothership_pad.glb"
+const NOTICEBOARD := "res://models/props/void_town/noticeboard.glb"
+const SPRING_CAVE := "res://models/props/void_town/spring_cave.glb"
+const SPRING_RIM := "res://models/props/void_town/spring_rim.glb"
 const SPRING_GROTTOS := preload("res://scripts/spring_grottos.gd")
 const STONE_CRACK := preload("res://scripts/stone_crack.gd")
 const BOARDWALK_LEN := 4.0             # the model's length of deck, and its width 3 (tools/build_prop_void_5.py)
 const BOARDWALK_W := 3.0
 const BOARDWALKS := ["Boardwalk South", "Boardwalk North", "Boardwalk East", "Dock"]
-const SAILBOAT := "res://models/props/sailboat.glb"
-const DOME_DOOR := "res://models/props/dome_door.glb"
-const ANTIQUE_CAR := "res://models/props/antique_car.glb"
-const PICNIC_BASKET := "res://models/props/picnic_basket.glb"
-const CLOCK_CASE := "res://models/props/clock_case.glb"
-const CLOCK_HOOD := "res://models/props/clock_hood.glb"
-const COG := "res://models/props/cog.glb"
-const BOULDER := "res://models/props/boulder.glb"
+const SAILBOAT := "res://models/props/void_town/sailboat.glb"
+const DOME_DOOR := "res://models/props/void_town/dome_door.glb"
+const ANTIQUE_CAR := "res://models/props/void_town/antique_car.glb"
+const PICNIC_BASKET := "res://models/props/void_town/picnic_basket.glb"
+const CLOCK_CASE := "res://models/props/shared/clock_case.glb"
+const CLOCK_HOOD := "res://models/props/shared/clock_hood.glb"
+const COG := "res://models/props/shared/cog.glb"
+const BOULDER := "res://models/props/shared/boulder.glb"
 const KING_CROWN := "res://models/props/bosses/king_crown.glb"   # tools/build_prop_bosses.py, 10x the crown
 # The bake's gold comes out a shade of bronze (its shading pulls towards a dark gold and the AO darkens it again), so
 # its colour is lifted back to the bright gold of the old crown.
@@ -147,22 +147,22 @@ const BOSS_SKINS := {
 	"boss_fuzz": "res://models/props/bosses/boss_fuzz.glb",
 }
 const BOSS_SKIN_GAIN := 1.08
-const GADGET_STALL := "res://models/props/gadget_stall.glb"
-const WORKBENCH := "res://models/props/workbench.glb"
-const REQUEST_BOARD := "res://models/props/request_board.glb"
-const RACE_BOARD := "res://models/props/race_board.glb"
-const TUNE_UP := "res://models/props/tune_up.glb"
-const RUN_CLOCK := "res://models/props/run_clock.glb"
-const ARCH_TOWER := "res://models/props/arch_tower.glb"
-const ARCH_BANNER := "res://models/props/arch_banner.glb"
-const TREE_HOUSE := "res://models/props/tree_house.glb"
-const LAB_SHED := "res://models/props/lab_shed.glb"
-const LAB_KIT := "res://models/props/lab_kit.glb"
-const POOL_WALL := "res://models/props/pool_wall.glb"
-const POOL_LIP := "res://models/props/pool_lip.glb"
-const VEIN_ROCK := "res://models/props/vein_rock.glb"
-const VEIN_CRYSTALS := "res://models/props/vein_crystals.glb"
-const VEIN_STUBS := "res://models/props/vein_stubs.glb"
+const GADGET_STALL := "res://models/props/void_town/gadget_stall.glb"
+const WORKBENCH := "res://models/props/void_town/workbench.glb"
+const REQUEST_BOARD := "res://models/props/void_town/request_board.glb"
+const RACE_BOARD := "res://models/props/race/race_board.glb"
+const TUNE_UP := "res://models/props/race/tune_up.glb"
+const RUN_CLOCK := "res://models/props/race/run_clock.glb"
+const ARCH_TOWER := "res://models/props/race/arch_tower.glb"
+const ARCH_BANNER := "res://models/props/race/arch_banner.glb"
+const TREE_HOUSE := "res://models/props/void_town/tree_house.glb"
+const LAB_SHED := "res://models/props/void_town/lab_shed.glb"
+const LAB_KIT := "res://models/props/void_town/lab_kit.glb"
+const POOL_WALL := "res://models/props/void_town/pool_wall.glb"
+const POOL_LIP := "res://models/props/void_town/pool_lip.glb"
+const VEIN_ROCK := "res://models/props/shared/vein_rock.glb"
+const VEIN_CRYSTALS := "res://models/props/shared/vein_crystals.glb"
+const VEIN_STUBS := "res://models/props/shared/vein_stubs.glb"
 const TREE_HOUSE_MATS := ["Big Bark", "Tree House Wood", "Tree House Wall", "Tree House Roof"]
 const LAB_KEEP := "lab_keep"           # pieces of the lab that stay as they are (scripts/lab.gd: Hound Hero's picture)
 const ARCH_BANNER_HALF := 6.2          # half the model banner's width (tools/build_prop_void_gate.py arch_banner HW)
@@ -360,6 +360,8 @@ static func dress_void(scene: Node) -> Dictionary:
 		var hs := _springs(scene.get_node_or_null("Hot Springs"), cave, rim)
 		out.spring_caves = hs.x
 		out.spring_rims = hs.y
+	# (25 Nov 2026, the last props) Dash's bike, parked by the lake
+	out["bike"] = dress_bike(scene.get_node_or_null("Characters/Bike"))
 	var market := scene.get_node_or_null("Market Square")
 	if market == null:
 		return out
@@ -2047,163 +2049,34 @@ static func canyon_rock(mi: MeshInstance3D) -> bool:
 
 
 const SG := "res://models/props/secret_garden/"
-const FOUNTAIN_SG := SG + "fountain.glb"
-const SG_PETAL_GAIN := 1.2               # the head's petals are baked pale; this lifts each flower's tint back
-const SG_LEAVES := ["Old Leaves", "Great Leaves", "Garden Leaf", "Hedge"]
+const SG_LEAVES := ["Garden Leaf", "Rose Leaf", "Quarry Ivy"]
 
 static func dress_secret_garden(scene: Node) -> Dictionary:
-	# The Secret Garden (23 Nov 2026, tools/build_prop_secret_garden.py; scripts/secret_garden.gd builds it all from
-	# shapes as it loads): its ivy-covered brick walls (as 4 m lengths, ivy on the inside), the Rose Walk's arches, the
-	# fountain, the maze's hedges and sundial, the summerhouse, the Giant Flowers (petals tinted each flower's colour and
-	# glowing brighter when the garden wakes, as before), the Great Tree's trunk, roots and swing branch, and the
-	# benches. The leafy balls (tree crowns, bushes, hedge tops) become Stars Hollow's baked leaf balls in their own
-	# greens, and the outer trees' trunks its baked bark. The water, spray, wren, swing, seeds, signs and every
-	# collision stay.
-	var out := {"walls": 0, "arches": 0, "fountain": 0, "hedges": 0, "sundial": 0, "summerhouse": 0, "flowers": 0,
-		"tree": 0, "benches": 0, "leaf_balls": 0, "trunks": 0}
+	# The Secret Garden (rebuilt 26 Nov 2026: scripts/secret_garden.gd and its parts) puts on its own baked models as it's
+	# built (the ivy walls, hedges, rose arches, balusters, urns and every tree's trunk, limbs and leaves, through
+	# baked_mesh()), so all that's left here are the little leafy balls (urns' and arbours' leaves, rose bushes' tops,
+	# the quarry's ivy): they become Stars Hollow's baked leaf balls in their own greens. Every collision stays.
+	var out := {"leaf_balls": 0}
 	if scene.has_node("Detailed Garden"):
 		return out
 	var holder := Node3D.new()
 	holder.name = "Detailed Garden"
-	var many := {"ivy_wall": [], "rose_arch": [], "hedge": [], "garden_bench": [], "bark_trunk": []}
 	var leaves := {}                      # leaf material -> [transforms]
 	var leaf_mats := {}                   # ... and the old material
-	var glows: Variant = scene.get("_glows")
 	for k in scene.find_children("*", "MeshInstance3D", true, false):
 		var mi := k as MeshInstance3D
 		if mi.has_meta(OLD_META) or mi.get_parent() == null or _in_detailed(mi):
 			continue
-		var g := mi.get_parent() as Node3D
-		var parent := String(g.name)
-		var mat := _mat_name(mi)
-		var name := _base_name(mi)
-		var bm := mi.mesh as BoxMesh
 		var sm := mi.mesh as SphereMesh
-		var cm := mi.mesh as CylinderMesh
-		var xf := _to_scene(mi, scene)
-		if parent == "Garden Walls" and bm and name in ["South Wall", "North Wall", "Side Wall"]:
-			_hide(mi)
-			var along_x := bm.size.x > bm.size.z
-			var length := maxf(bm.size.x, bm.size.z)
-			var n := maxi(1, roundi(length / 4.0))
-			var yaw := 0.0
-			if along_x:
-				yaw = 0.0 if xf.origin.z < 75.0 else PI
-			else:
-				yaw = PI / 2.0 if xf.origin.x < 0.0 else -PI / 2.0
-			for i in n:
-				var off := -length / 2.0 + length * (i + 0.5) / n
-				var at := xf.origin + (Vector3(off, 0, 0) if along_x else Vector3(0, 0, off))
-				at.y -= bm.size.y / 2.0
-				many.ivy_wall.append(Transform3D(Basis(Vector3.UP, yaw) * Basis.from_scale(Vector3(length / n / 4.0, 1, 1)), at))
-			out.walls += 1
-		elif parent == "Garden Walls" and bm and name == "Coping":
-			_hide(mi)
-		elif parent == "Garden Walls" and sm and mat in ["Ivy", "Ivy Light"]:
-			_hide(mi)
-		elif parent == "Garden Walls" and cm and name == "Outer Tree":
-			_hide(mi)
-			many.bark_trunk.append(xf * Transform3D(Basis.from_scale(Vector3(1.2, cm.height, 1.2)), Vector3.ZERO))
-			out.trunks += 1
-		elif parent == "Rose Walk" and cm and name == "Arch Post":
-			_hide(mi)
-			if mi.position.x > 0.0:
-				many.rose_arch.append(Transform3D(xf.basis, xf.origin + Vector3(-1.9, -1.6, 0)))
-				out.arches += 1
-		elif parent == "Rose Walk" and mi.mesh is TorusMesh:
-			_hide(mi)
-		elif parent == "Rose Walk" and sm and mi.position.y > 2.4:
-			_hide(mi)                    # (the roses and leaves on the arches: the baked arch has its own)
-		elif parent == "Fountain Lawn" and name in ["Fountain Basin", "Fountain Column", "Fountain Bowl"]:
-			_hide(mi)
-			if not g.has_node("Detailed Fountain"):
-				_add(g, FOUNTAIN_SG, "Detailed Fountain", Transform3D())
-				out.fountain = 1
-		elif bm and name in ["Bench", "Alcove Bench"]:
-			_hide(mi)
-			many.garden_bench.append(xf * Transform3D(Basis.from_scale(Vector3(bm.size.x / 2.0, 1, 1)), Vector3.ZERO))
-			out.benches += 1
-		elif parent == "Hedge Maze" and bm and name == "Hedge":
-			_hide(mi)
-			var t := xf if bm.size.x > bm.size.z else Transform3D(xf.basis * Basis(Vector3.UP, PI / 2.0), xf.origin)
-			many.hedge.append(t)
-			out.hedges += 1
-		elif parent == "Hedge Maze" and name in ["Sundial", "Sundial Face"]:
-			_hide(mi)
-			if not g.has_node("Detailed Sundial"):
-				_add(g, SG + "sundial.glb", "Detailed Sundial", Transform3D(Basis(), Vector3(mi.position.x, 0, mi.position.z)))
-				out.sundial = 1
-		elif parent == "Lily Pond" and (name == "Summerhouse Post" or (sm and mat == "Summerhouse Roof")):
-			_hide(mi)
-			if not g.has_node("Detailed Summerhouse"):
-				_add(g, SG + "summerhouse.glb", "Detailed Summerhouse", Transform3D())
-				out.summerhouse = 1
-		elif parent.begins_with("Giant Flower ") and (name in ["Stem", "Flower Face", "Flower Middle"]
-				or (sm and mat.begins_with("Giant Petal"))):
-			_hide(mi)
-			if g.has_node("Detailed Head"):
-				continue
-			var face := g.get_node_or_null("Flower Face") as MeshInstance3D
-			var stem := g.get_node_or_null("Stem") as MeshInstance3D
-			if face == null or stem == null:
-				continue
-			var r := (face.mesh as CylinderMesh).top_radius
-			var top := face.position.y + 0.15
-			var s := r / 2.0
-			var head := _add(g, SG + "flower_head.glb", "Detailed Head", Transform3D(Basis.from_scale(Vector3.ONE * s),
-				Vector3(0, top, 0)))
-			if head:
-				var was := face.material_override as StandardMaterial3D
-				for hm: MeshInstance3D in head.find_children("*", "MeshInstance3D", true, false):
-					var base := hm.get_active_material(0) as StandardMaterial3D
-					if base == null or was == null:
-						continue
-					var copy := base.duplicate() as StandardMaterial3D
-					copy.resource_name = String(was.resource_name)
-					var c := was.albedo_color * SG_PETAL_GAIN
-					copy.albedo_color = Color(c.r, c.g, c.b, 1.0)
-					copy.emission_enabled = true
-					copy.emission = was.emission
-					copy.emission_energy_multiplier = was.emission_energy_multiplier
-					hm.set_surface_override_material(0, copy)
-					if glows is Array:
-						glows.append(copy)
-			_add(g, SG + "flower_middle.glb", "Detailed Middle", Transform3D(Basis.from_scale(Vector3.ONE * s),
-				Vector3(0, top + 0.06, 0)))
-			_add(g, SG + "flower_stem.glb", "Detailed Stem", Transform3D(Basis.from_scale(Vector3(1, stem.position.y * 2.0
-				/ 4.0, 1)), Vector3(0, stem.position.y, 0)))
-			out.flowers += 1
-		elif parent == "Great Tree" and cm and mat == "Old Bark":
-			_hide(mi)                    # (the trunk, the swing's branch and the roots)
-			if not g.has_node("Detailed Tree"):
-				_add(g, SG + "great_tree.glb", "Detailed Tree", Transform3D())
-				out.tree = 1
-		elif sm and mat in SG_LEAVES:
+		var mat := _mat_name(mi)
+		if sm and mat in SG_LEAVES:
 			_hide(mi)
 			var r := sm.radius
 			if not leaves.has(mat):
 				leaves[mat] = []
 				leaf_mats[mat] = mi.material_override
-			leaves[mat].append(xf * Transform3D(Basis.from_scale(Vector3(r, sm.height / 2.0, r)), Vector3.ZERO))
+			leaves[mat].append(_to_scene(mi, scene) * Transform3D(Basis.from_scale(Vector3(r, sm.height / 2.0, r)), Vector3.ZERO))
 			out.leaf_balls += 1
-	for kind: String in many:
-		if many[kind].is_empty():
-			continue
-		var path: String = NATURE % kind if kind == "bark_trunk" else SG + kind + ".glb"
-		var model := _scene(path)
-		if model == null:
-			continue
-		var mesh := _mesh_of(model)
-		if kind == "ivy_wall":
-			# (the wall's model came out of the bake centred on its middle: lift each length so its foot's on the ground)
-			var lift := Vector3(0, -mesh.get_aabb().position.y, 0)
-			for i in many[kind].size():
-				many[kind][i] = (many[kind][i] as Transform3D).translated(lift)
-		_multi(holder, mesh, many[kind], "Detailed " + kind.capitalize())
-		var mmi := holder.get_node("Detailed " + kind.capitalize()) as MultiMeshInstance3D
-		mmi.visibility_range_end = 0.0
-		if kind == "bark_trunk":
-			mmi.material_override = _nature_mat(mesh, Color(0.36, 0.26, 0.3), "bark_trunk")
 	var leaf := _scene(NATURE % "leaf_ball")
 	if leaf:
 		var mesh := _mesh_of(leaf)
@@ -2211,10 +2084,9 @@ static func dress_secret_garden(scene: Node) -> Dictionary:
 			var name := "Detailed Leaves " + mat
 			_multi(holder, mesh, leaves[mat], name)
 			var mmi := holder.get_node(name) as MultiMeshInstance3D
-			mmi.visibility_range_end = 0.0
+			mmi.visibility_range_end = 160.0
 			mmi.material_override = _nature_mat(mesh, (leaf_mats[mat] as StandardMaterial3D).albedo_color, "leaf_ball")
-			if not mat in ["Old Leaves", "Great Leaves"]:
-				mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	scene.add_child(holder)
 	return out
 
@@ -2524,6 +2396,15 @@ static func seraph_mesh(kind: String) -> Mesh:
 	if not on():
 		return null
 	var m := _scene("res://models/props/seraph/%s.glb" % kind)
+	return _mesh_of(m) if m else null
+
+
+static func baked_mesh(path: String) -> Mesh:
+	# Any baked model's mesh (a .glb under res://models/props/), or null if detailed props are off or it hasn't been
+	# imported yet, so the caller uses its plain shapes instead (the rebuilt Secret Garden, 26 Nov 2026).
+	if not on():
+		return null
+	var m := _scene(path)
 	return _mesh_of(m) if m else null
 
 
@@ -3274,7 +3155,16 @@ static func _crystals(scene: Node, model: PackedScene) -> int:
 			mat.albedo_color = tint
 			mat.emission_enabled = true
 			mat.emission = tint
-			mat.emission_energy_multiplier = old.emission_energy_multiplier
+			# The baked emission map only lights the few cracks, so with it the shards lost the soft glow they had
+			# before baking (the before/after check, 28 Nov 2026). The whole shard glows again, the cracks a bit more
+			# through the rim light.
+			mat.emission_texture = null
+			mat.emission_operator = BaseMaterial3D.EMISSION_OP_ADD
+			mat.ao_enabled = false
+			mat.emission_energy_multiplier = maxf(old.emission_energy_multiplier, 0.5) * 1.3
+			mat.rim_enabled = true
+			mat.rim = 0.6
+			mat.rim_tint = 0.8
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
 		mm.mesh = mesh
@@ -3921,6 +3811,61 @@ static func dress_patches(root: Node, pairs: Array) -> int:
 	return n
 
 
+static func world_patched(old: StandardMaterial3D, kind: String, scale := 1.0) -> StandardMaterial3D:
+	# Like patched(), but laid on in world space, for still things made at play time (cave rock, a museum's stones,
+	# the virtue trials' marble): neighbouring pieces then join up with no seams, like dress_buildings' rock and bark.
+	# Null when the detail pipeline is off or the patch isn't there, so callers keep their own look.
+	if old == null or not on():
+		return null
+	var key := "detail_world_%s_%d" % [kind, roundi(scale * 100.0)]
+	if old.has_meta(key):
+		return old.get_meta(key)
+	var p := patched(old, kind, scale)
+	if p == null:
+		return null
+	var m := p.duplicate() as StandardMaterial3D
+	m.uv1_world_triplanar = true
+	m.remove_meta("detail_moves")
+	m.set_meta(SURFACE_META, kind)
+	old.set_meta(key, m)
+	return m
+
+
+static func dress_place(root: Node, pairs: Array, multimeshes := false) -> int:
+	# A small place built in code at play time (the Undergardens, the Museum Garden, a virtue trial, the Knitting
+	# Class): every mesh in root wearing a material named in pairs ([[name, patch, scale], ...]) wears a world-space
+	# patched copy instead (world_patched). Nothing is added or hidden, glows are never named, so they stay crisp.
+	# A pair can end in "moves" for things that swim or turn (koi, a windmill's sails): those get the patch in their
+	# own space (patched), so it doesn't slide over them. With multimeshes, MultiMeshInstance3Ds are dressed too
+	# (world space suits them: a whole bed of crops then joins up). Returns how many changed (0 when done again or
+	# with the pipeline off).
+	var n := 0
+	if root == null or not on():
+		return n
+	var want := {}
+	for p in pairs:
+		want[String(p[0])] = p
+	var kinds := "GeometryInstance3D" if multimeshes else "MeshInstance3D"
+	for c in root.find_children("*", kinds, true, false):
+		if not (c is MeshInstance3D or c is MultiMeshInstance3D):
+			continue
+		var gi := c as GeometryInstance3D
+		var old := gi.material_override as StandardMaterial3D
+		if old == null or old.has_meta(SURFACE_META) or not want.has(old.resource_name):
+			continue
+		var p: Array = want[old.resource_name]
+		var scale := float(p[2] if p.size() > 2 else 1.0)
+		var m: StandardMaterial3D
+		if p.size() > 3 and String(p[3]) == "moves":
+			m = patched(old, p[1], scale)
+		else:
+			m = world_patched(old, p[1], scale)
+		if m:
+			gi.material_override = m
+			n += 1
+	return n
+
+
 static func patched(old: StandardMaterial3D, kind: String, scale := 1.0, offset := Vector3.ZERO) -> StandardMaterial3D:
 	# A copy of old wearing a tiling surface patch (tools/build_prop_surfaces.py), laid on in the mesh's own space
 	# (triplanar, SURFACE_TILE metres a patch, times scale), in old's own colour. One copy per material and patch, kept
@@ -3966,8 +3911,8 @@ static func patched(old: StandardMaterial3D, kind: String, scale := 1.0, offset 
 # from shapes (scenes/player/ride_kit.gd) or is the little skateboard scene, all plain colours. Each part says what it
 # is with meta "ride_part" (the skateboard's are known by name), and wears the patch for it: a deck's maple grain,
 # grip tape, brushed metal, a tyre's tread, a leaf's veins, or (the roller skates' boots) a pebbled leather from the
-# goblin skin made small. Glows, flames and see-through things stay as they are, and so does the bike (its own model:
-# it gets baked on its own).
+# goblin skin made small. Glows, flames and see-through things stay as they are. The bike is its own model
+# (models/props/shared/bike.glb, skinned so its wheels and pedals turn): see dress_bike() below.
 const RIDE_PATCH := {"deck": ["maple", 1.0], "grip": ["grip_tape", 1.0], "metal": ["brushed_metal", 1.0],
 	"tyre": ["tread", 1.0], "leaf": ["leaf_skin", 0.8], "stem": ["leaf_skin", 3.0], "boot": ["goblin_skin", 2.5]}
 const RIDE_BY_NAME := {"Deck": "deck", "Nose": "deck", "Tail": "deck", "Grip": "grip", "TruckFront": "metal",
@@ -3988,6 +3933,7 @@ static func dress_ride(ride: Node) -> int:
 	var n := 0
 	if ride == null or not on():
 		return n
+	n += dress_bike(ride)
 	for c in ride.find_children("*", "MeshInstance3D", true, false):
 		var mi := c as MeshInstance3D
 		var part := ride_part(mi)
@@ -4009,6 +3955,189 @@ static func dress_ride(ride: Node) -> int:
 		else:
 			mi.set_surface_override_material(0, m)
 		n += 1
+	return n
+
+
+# The bike (25 Nov 2026, the last props): Dash's BMX, which the Bike, the Hover Bike and the Rocket Bike are built on
+# (scenes/player/ride_kit.gd), and Dash's own bike parked in the Void. Its frame, rims and black parts wear brushed
+# metal and its seat a pebbled leather (the goblin skin made small), laid on in the bike's own space like the other
+# rides. Its tyres turn with their bones, and a patch laid on in the mesh's space would stay still while the wheel
+# spun under it, so the tyres get a copy of the mesh with real UVs instead: the tread wrapped round each wheel, so it
+# rolls with it. The number plate stays as it is.
+const BIKE_GLB := "res://models/props/shared/bike.glb"
+const BIKE_PATCH := {"Frame": ["brushed_metal", 1.0], "Rim": ["brushed_metal", 1.0], "Black": ["brushed_metal", 1.0],
+	"Seat": ["goblin_skin", 2.5], "Tire": ["tread", 2.0]}
+# The tyres' surface: its tread is wrapped round the wheel axis (the bike's x)
+const BIKE_TYRE := "Tire"
+static var _bike_meshes := {}
+
+
+static func is_bike(mi: MeshInstance3D) -> bool:
+	# (a dressed one wears its wrapped copy, which has no path of its own)
+	return mi != null and mi.mesh != null and (mi.has_meta("bike_dressed") or mi.mesh.resource_path.begins_with(BIKE_GLB))
+
+
+static func dress_bike(root: Node) -> int:
+	# Every bike under root (or root itself). Returns how many it dressed; 0 when they're dressed already.
+	var n := 0
+	if root == null or not on():
+		return n
+	var meshes := root.find_children("*", "MeshInstance3D", true, false)
+	if root is MeshInstance3D:
+		meshes.append(root)
+	for c in meshes:
+		var mi := c as MeshInstance3D
+		if not is_bike(mi) or mi.has_meta("bike_dressed"):
+			continue
+		var mesh := _bike_uv_mesh(mi.mesh)
+		var done := 0
+		for s in mesh.get_surface_count():
+			var old := mesh.surface_get_material(s) as StandardMaterial3D
+			if old == null or not BIKE_PATCH.has(old.resource_name):
+				continue
+			var p: Array = BIKE_PATCH[old.resource_name]
+			var m := patched(old, p[0], float(p[1]))
+			if m == null:
+				continue
+			if old.resource_name == BIKE_TYRE:
+				m = _unwrapped(m)
+			mi.set_surface_override_material(s, m)
+			done += 1
+		if done == 0:
+			continue
+		mi.mesh = mesh
+		mi.set_meta("bike_dressed", true)
+		n += 1
+	return n
+
+
+static func _unwrapped(m: StandardMaterial3D) -> StandardMaterial3D:
+	# The tyres' patched material read from the mesh's own UVs (which are in metres), not laid on from outside
+	if m.has_meta("detail_bike_uv"):
+		return m.get_meta("detail_bike_uv")
+	var u := m.duplicate() as StandardMaterial3D
+	u.uv1_triplanar = false
+	m.set_meta("detail_bike_uv", u)
+	return u
+
+
+static func _bike_uv_mesh(mesh: Mesh) -> Mesh:
+	# A copy of the bike's mesh whose tyres have UVs wrapped round their wheels (made once, shared by every bike). U
+	# runs across the tyre, V round it, both in metres; round each wheel V covers a whole number of patches, so the
+	# tread meets itself where it joins.
+	if _bike_meshes.has(mesh):
+		return _bike_meshes[mesh]
+	var out := ArrayMesh.new()
+	var arr := mesh as ArrayMesh
+	for s in mesh.get_surface_count():
+		var a := mesh.surface_get_arrays(s)
+		var mat := mesh.surface_get_material(s)
+		var flags := arr.surface_get_format(s) & Mesh.ARRAY_FLAG_USE_8_BONE_WEIGHTS if arr else 0
+		if mat and mat.resource_name == BIKE_TYRE:
+			a = _wrap_tyres(a, float(BIKE_PATCH[BIKE_TYRE][1]) / float(SURFACE_TILE["tread"]))
+		out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a, [], {}, flags)
+		out.surface_set_material(s, mat)
+		if arr:
+			out.surface_set_name(s, arr.surface_get_name(s))
+	_bike_meshes[mesh] = out
+	return out
+
+
+static func _wrap_tyres(a: Array, per_metre: float) -> Array:
+	# The tyre surface's arrays with UVs (and tangents) wrapped round each wheel. A wheel is everything on one side of
+	# the bike's middle (front z > 0, back z < 0); its hub is the middle of its points.
+	var v: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+	if v.is_empty():
+		return a
+	var mid := 0.0
+	for p in v:
+		mid += p.z
+	mid /= v.size()
+	var hub := {}
+	var count := {}
+	for side in [0, 1]:
+		hub[side] = Vector2.ZERO
+		count[side] = 0
+	for p in v:
+		var side := 1 if p.z > mid else 0
+		hub[side] += Vector2(p.y, p.z)
+		count[side] += 1
+	var reach := {}
+	for side in [0, 1]:
+		hub[side] /= maxf(1.0, float(count[side]))
+		reach[side] = 0.0
+	for p in v:
+		var side := 1 if p.z > mid else 0
+		reach[side] = maxf(reach[side], Vector2(p.y, p.z).distance_to(hub[side]))
+	# How far round a turn is, in metres, rounded so a turn is a whole number of patches
+	var turn := {}
+	for side in [0, 1]:
+		var tiles := maxf(1.0, roundf(TAU * float(reach[side]) * per_metre))
+		turn[side] = tiles / per_metre
+	var uv := PackedVector2Array()
+	var tan := PackedFloat32Array()
+	uv.resize(v.size())
+	tan.resize(v.size() * 4)
+	var angle := PackedFloat32Array()
+	angle.resize(v.size())
+	for i in v.size():
+		var p := v[i]
+		var side := 1 if p.z > mid else 0
+		var d := Vector2(p.y, p.z) - (hub[side] as Vector2)
+		var t := atan2(d.x, d.y)                               # round the x axis, from +z
+		angle[i] = t
+		uv[i] = Vector2(p.x, t / TAU * float(turn[side]))
+		# The tangent runs across the tyre, along U
+		tan[i * 4] = 1.0
+		tan[i * 4 + 1] = 0.0
+		tan[i * 4 + 2] = 0.0
+		tan[i * 4 + 3] = 1.0
+	a[Mesh.ARRAY_TEX_UV] = uv
+	a[Mesh.ARRAY_TANGENT] = tan
+	# Where the angle jumps from just under a half turn to just over minus one, a triangle would smear the whole turn
+	# across itself, so its points on the low side get copies a turn further round
+	var idx: PackedInt32Array = a[Mesh.ARRAY_INDEX] if a[Mesh.ARRAY_INDEX] != null else PackedInt32Array()
+	if idx.is_empty():
+		return a
+	var copies := {}
+	for tri in range(0, idx.size(), 3):
+		var lo := false
+		var hi := false
+		for k in 3:
+			var t := angle[idx[tri + k]]
+			lo = lo or t < -PI * 0.5
+			hi = hi or t > PI * 0.5
+		if not (lo and hi):
+			continue
+		for k in 3:
+			var i := idx[tri + k]
+			if angle[i] >= -PI * 0.5:
+				continue
+			if not copies.has(i):
+				copies[i] = _copy_vertex(a, i)
+				var side := 1 if v[i].z > mid else 0
+				var w: PackedVector2Array = a[Mesh.ARRAY_TEX_UV]
+				w[copies[i]] = w[i] + Vector2(0, float(turn[side]))
+				a[Mesh.ARRAY_TEX_UV] = w
+			idx[tri + k] = copies[i]
+	a[Mesh.ARRAY_INDEX] = idx
+	return a
+
+
+static func _copy_vertex(a: Array, i: int) -> int:
+	# Adds a copy of point i to every per-point array in a (the mesh's arrays); returns the copy's number
+	var n: int = (a[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()
+	for k in Mesh.ARRAY_MAX:
+		if k == Mesh.ARRAY_INDEX or a[k] == null:
+			continue
+		var x = a[k]
+		var size: int = x.size()
+		if size == 0 or size % n != 0:
+			continue
+		var stride := size / n
+		for j in stride:
+			x.append(x[i * stride + j])
+		a[k] = x
 	return n
 
 

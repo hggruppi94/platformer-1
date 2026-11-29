@@ -36,9 +36,10 @@ func _ready() -> void:
 	_ai_look(body)
 
 
-# Trial (Nov 29 2026, test branch only; Hayden: "Id like to see him in the game before I make a decision"): the AI-made
-# Tuskwinter (tools/trellis_stages, the same build as the friends) stands in the code-built one's place, at its size,
-# playing its own idle and walk, and its belly-flop wind-up while the fight warns of a flop.
+# Since Nov 29 2026 (Hayden, after fighting him in the test game: "Go ahead and merge him to main"): the AI-made
+# Tuskwinter (models/characters/tusk_ai.glb, the same build as the friends: tools/trellis_stages) stands in the
+# code-built one's place, at its size, playing its own idle and walk, and its belly-flop wind-up while the fight warns
+# of a flop. The code-built walrus is still made (hidden): its size places the new one, and without the model it shows.
 const AI_MODEL := "res://models/characters/tusk_ai.glb"
 var _ai_anim: AnimationPlayer
 var _ai_move := ""

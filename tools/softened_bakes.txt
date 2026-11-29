@@ -1,0 +1,42 @@
+Bakes softened after the before/after check of every bake (28 Nov 2026), with tools/soften_bake.py.
+Each file was softened once. If a model is baked again, its new textures start strong again: soften them the same way
+(or not, if the new bake looks right).
+
+Path (under Godot Project/my-world/models/)              kind    keep  floor   why
+props/race/stand_void_stand_void_orm.png                 orm     0.5   0.6     grandstands grey and grimy
+props/race/stand_earth_stand_earth_orm.png               orm     0.5   0.6     grandstands grey and grimy
+props/stars_hollow/covered_bridge_covered_bridge_orm.png orm     0.5   0.55    inside of the covered bridge nearly black
+props/boulder_canyon/canyon_wall_canyon_wall_orm.png     orm     0.5   0.55    canyon walls read as a brick wall
+props/boulder_canyon/canyon_wall_canyon_wall_normal.png  normal  0.55          (same)
+props/shard_isle/island_rock_island_rock_color.png       color   0.5           strong wavy stripes on the island rock
+props/shard_isle/island_rock_island_rock_normal.png      normal  0.6           (same)
+props/bosses/boss_scales_boss_scales_normal.png          normal  0.45, 0.6     Grumblefin looked knitted (twice)
+props/bosses/boss_scales_boss_scales_color.png           color   0.4, 0.4      (same, twice)
+props/bosses/boss_scales_boss_scales_orm.png             orm     0.5   0.6     (same)
+props/bosses/boss_warts_boss_warts_color.png             color   0.4, 0.5      dark blotches on Bubblebeard (twice)
+props/bosses/boss_warts_boss_warts_normal.png            normal  0.6           (same)
+props/bosses/boss_warts_boss_warts_orm.png               orm     0.5   0.6     (same)
+props/nature/leaf_ball_leaf_ball_orm.png                 orm     0.5   0.55    Stars Hollow's autumn trees busy and dark up close
+props/nature/leaf_ball_leaf_ball_color.png               color   0.6           (same)
+characters/bike_boy_detail_ao.png                        ao      0.45  0.6     dark smudge round the jaw (Dash)
+characters/bruno_detail_ao.png                           ao      0.45  0.6     dark smudge round the jaw
+characters/human_boy_detail_ao.png                       ao      0.45  0.6     dark smudge round the jaw
+characters/wolf_detail_ao.png                            ao      0.45  0.6     dark patches on Rex's muzzle and leg
+characters/melody_detail_tint.png                        tint    0.4           blotchy, speckled face fur
+characters/melody_detail_ao.png                          ao      0.5   0.55    (same)
+characters/melody_detail_normal.png                      normal  0.6           (same, and the dress's fine stripes)
+characters/cattle_girl_detail_tint.png                   tint    0.4           blotchy face fur, speckled horns (Heather)
+characters/cattle_girl_detail_ao.png                     ao      0.5   0.55    (same)
+characters/cattle_girl_detail_normal.png                 normal  0.6           (same)
+
+Recoloured by hand (not with the tool): props/seraph/*_color.png, every metal texel (metal over a half in its ORM)
+set to a soft gold (247, 206, 96) keeping a little of its light and dark, because the Seraph's gold had baked orange
+and blotchy. The feathers' gold tips, the wheels, the crown and the sunburst changed; the eyes have no metal.
+
+Brightened by hand: props/race/stand_void_stand_void_color.png x1.4 and stand_earth's x1.25, because the grandstands
+still read grey after their occlusion was softened (their baked colours are darker than the builder's).
+
+Changed in code instead: the Void's crystals glow whole again (detail_props.gd _crystals: no emission map, added
+emission, no AO, a rim), and the Void's tree canopies show 0.4 of their baked detail (scenes/town/trees.gd
+detail_strength). Not fixed: the Undergardens' roots still look like stacked bricks (a finer bark didn't help), and
+the soccer field's colour changes by itself all day (its own shader), so it wasn't the bake.

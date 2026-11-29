@@ -39,6 +39,13 @@ Read this first in every session so each iteration builds on the last one and do
 - `source_art/`: Blender characters and Sofi's reference pictures (characters, enemies, world, floor plans). These
   are the source of truth for how things look.
 - `previews/`: screenshots of recent work, one folder per feature.
+- `assets.csv`: the asset catalog (28 Nov 2026), one row per asset with five tags: type, place, how it's made, baked
+  detail, in game. Add a row when you add an asset, and update its row when you bake it or move it. It sits outside
+  the Godot project on purpose (Godot would try to import a .csv inside it as translations).
+- `models/props/` is sorted by place: one folder per place (`stars_hollow/`, `void_town/`, `rhythm_springs/`, `race/`,
+  each portal world and boss lair...), plus `shared/` for props used in more than one place, `nature/`, `furniture/`,
+  `surfaces/` and `bosses/` (tiling skins). Put a new prop in its place's folder, never loose in `models/props/`.
+  A model's extracted textures (`<name>_<image>.png`) and `.import` files move with it.
 
 ## How to work
 
@@ -98,6 +105,275 @@ For the full skill list, invoke `godot-prompter:using-godot-prompter`.
 - The player's hero is whoever the player makes; dialogue never assumes their name or gender (use `{player}`, `{they}`).
 
 ## Log (newest first)
+
+- 2026-11-29: **Tuskwinter is AI-made too, the first boss built like the friends** (Hayden: "I would like a trial boss
+  image of before and after", then after fighting him in the test game: "Go ahead and merge him to main"). Qwen
+  pictures in Nina's style from the code-built walrus, Pixal3D, colours projected back, `rig_quad.py` (his flippers
+  as paws; a json `"yaw"` turns a shape built from a three-quarter front to face -Y) and `boss_walrus.py` for his
+  `idle` and his belly-flop `windup`; colour texture sharpened a little. Source `source_art/characters/tusk_ai.blend`
+  -> `models/characters/tusk_ai.glb`, 61k triangles. `frost_gloop.gd _ai_look()` puts it where the code-built walrus
+  stood, at its size (that walrus is still made, hidden), playing idle, walk, and windup while the fight's flop
+  warning shows; the fight is unchanged.
+  - Speed check (`tools/perf_characters.gd`, a crowd of models timed in a window): on Hayden's RTX 4070 SUPER 27 of
+    the new friends cost the CPU 0.66 ms a frame against 1.45 ms for the old ones (far fewer materials); the Void's
+    Market measured the same with either. Every new character is 61k to 74k triangles (the old 45k to 104k).
+  - Still rough: his skin is a bit lumpy close up; his tusks and chain stretch a little when he rears up.
+
+- 2026-11-29: **The eight friends are AI-made like Nina: Bruno, Dash, Rex, Pip, Melody, Heather, Bramble and Rook**
+  (Hayden, after each one's pictures and 3D on the page: "They look great ... merge them into the main game"). Made on
+  Hayden's PC on branch `claude/ai-rebuild` (worktree `pf1-ai-rebuild`), the same way as Nina: a Qwen-Image-Edit front
+  in Nina's style, side, mirrored side and back (`tools/trellis_stages/align_views.py` lines them up and makes the
+  backdrop plain), Pixal3D multi-view, colours projected back (`project_views.py`: only square-on looks paint, never
+  a picture's own backdrop), rig, then `remesh.py` (one skin, about 56k faces, smoothed, colours baked back, detail
+  normal and AO from `char_detail.py`'s recipes). Sources: `source_art/characters/<name>_ai.blend` ->
+  `models/characters/<name>_ai.glb`; each one's json in `tools/trellis_characters/<name>_qwen.json`.
+  - **Swapped in** wherever the old ones were loaded (`characters.tscn`, `rides.gd`, `races.gd`, `party.gd`, the portal
+    worlds, the endings). Names and animation names are the old ones. The old glbs stay: the creator's Kid, Moth, Cow and
+    Dog-kid bodies (`hero.gd`) still use bike_boy, moth_kid, cattle_girl and rook.
+  - **Their own bits:** Pip's bug wings and a `fly` (`wings.py`), Melody's pop-star look (Hayden picked it) with her
+    `dance` and `sass` (`moves.py`), Heather 7% taller and slimmer (`reshape.py`), Bramble's Snappy `trap` bone, six
+    wriggling rootlets and her old moves (`plant.py`).
+  - **Rex on four paws** (`rig_quad.py`: the old wolf.glb's bone names): his walk and idle copied from Quaternius's
+    animated Husky (CC0, poly.pizza/m/wcWiuEqwzq, kept outside the project in `ai3d/quaternius`; `quad_retarget.py`),
+    his trot and gallop timed and posed from Muybridge's dog plates 706 and 709 (public domain; `quad_gait.py`), paws
+    planted by two-bone IK. Hayden picked that mix.
+  - **Rook** is built and rigged standing (pictures of him on all fours came out as push-ups), and `quad_boy.py` puts
+    every move on all fours with Rex's gait timings, plus his `bark`, `skate`, `jump` and `fall`.
+  - `rig.py`: an arm bone only keeps points within its own measured thickness (Melody's flared skirt rode up with her
+    arms); hair beside an arm stays on it (Heather). `capture_lineup.gd` (any number of characters in a row, any
+    animation) and `capture_gait.gd` (a four-legged gait over a striped floor at its own speed, `sheet=<n>` poses, a
+    list cross-fading) for pictures.
+  - Still rough: small smudges here and there (Bruno's cheek, Dash's pockets, Rex's back fur), Melody's jacket hem
+    stretches a little when she lifts an arm, Rook's back slopes up when he gallops.
+  - Tests: the whole suite in the worktree (its own user folder, save untouched; see the PR).
+
+- 2026-11-28: **Baked detail that came out worse is toned down** (Hayden asked for a before/after check of every
+  bake, "Check everything", then "Go" on fixing what it found). Pictures of every baked place, character, boss, enemy
+  and ride with baking off and on: 34 of 54 better, 17 mixed, 2 worse (the page: claude.ai/artifact/97RxwXBqyUt11mw7yECwRz).
+  Made on Hayden's PC (save put aside and back by each picture tool, one Godot window at a time).
+  - **New `tools/soften_bake.py <png> ao|tint|orm|color|normal --keep K [--floor F]`** pulls a baked texture's strength
+    down without baking again; `tools/softened_bakes.txt` lists every file softened and with what numbers (soften each
+    file once; a re-bake starts strong again).
+  - Fixed: the race grandstands' grime and grey (softer occlusion, brighter colour), the dark smudges round Dash's,
+    Bruno's, the boy hero's and Rex's jaws, Melody's and Heather's blotchy fur and Melody's shimmering dress, the black
+    inside of the covered bridge, the Seraph's orange blotchy gold (soft yellow gold now), Grumblefin's knitted look,
+    Bubblebeard's blotches, Shard Isle's striped rock, the canyon walls a little, Stars Hollow's busy autumn trees.
+  - In code: the Void's crystals glow whole again (`detail_props.gd _crystals`), the Void's tree canopies show 0.4 of
+    their baked detail (`trees.gd detail_strength`), so the orb trees keep their smooth glow.
+  - Not fixed: the Undergardens' roots still look like stacked bricks. The soccer field's pink in the "after" picture
+    is its own colour-cycling shader, not the bake.
+  - Tests: detail_all, trees, boss_detail, friend_detail, detail_props and garden_caves pass. Pictures:
+    `previews/bake_review/` (before, baked, fixed).
+  - **From now on a new model gets a "before" picture for Hayden's OK before it's baked.**
+
+- 2026-11-28: **The Void's Nina is the AI-made Nina now** (Hayden, after playing her on the test branch: "she looks
+  great", "put her in main"). Made on Hayden's PC with the AI pipeline on branch `claude/ai-rebuild` (worktree
+  `pf1-ai-rebuild`, `tools/trellis_stages`: Qwen-Image-Edit turnaround, Pixal3D build, colours projected back, rig).
+  The AI mesh was lumpy and full of overlapping bits, so in Blender (through the Blender MCP) she was voxel-remeshed
+  into one skin, decimated to 57,755 faces, smoothed (Taubin), her colours baked back on from the old mesh (4096
+  texture), her rig weights and material names (Skin, Hair, Overalls...) copied across, and a `skate` and `fall`
+  added (char_kit poses, like build_nina.py's). Baked detail: normal map and AO from `char_detail.py` with
+  build_friend_detail.py's recipes (skin, hair, denim, knit, canvas, satin; Face left crisp), added to the glb
+  without touching its colour texture. Source: `source_art/characters/nina_ai.blend` -> `models/characters/nina_ai.glb`.
+  - Used for the Void's Nina (`characters.tscn`), her Skaters' Corner ride (`rides.gd`) and Make's party follower
+    (`party.gd`). `nina.glb` stays: clothes are made on it (`Clothes.NINA`) and the old hero body uses it.
+  - She's noticeably smaller than the old Nina (about 1.1 m tall) and her idle keeps her arms out a little.
+  - Tests: layout, map, doors, earth (both runs), party and races pass. walk_through (lake wading), dialogue and
+    routines' first runs, skate, skate_park and meetings fail exactly the same with the old Nina (run with Hayden's
+    save in place: not looked into here); dialogue and routines' second runs pass. Pictures: `previews/nina_ai/` (`tools/capture_side_by_side.gd`, old beside new).
+
+- 2026-11-28: **The Star Arena's gate moved to the market, with a quest star on it** (Hayden: "I havent found the
+  entrance to the arena yet. Can we move it?"). It stood round the back of the castle school's hill at (-64, -96), up
+  past the waterfalls, and nothing pointed there. `Arena.GATE` is now (-62, 86), at the end of the market's south path,
+  looking north up it (`GATE_FACING`); picked by scanning the Void for spots that pass every placement check in
+  `tools/test_arena.gd` (flat, dry, off paths/races/trees, clear of other play-time places) within 60 m of the market
+  and town square. New quest `quests/star_arena.json` ("Find the Star Arena!", star `{"at": [-62, 86]}`): `arena.gd`
+  sets `arena_open` in the Void once the gate's open (or `arena_found` straight away for a save that's already won a
+  round), and `arena_found` when you go in (+5 sparkles). The new goal got its mind-voice line (`dump_mind_lines.gd` +
+  `make_mind_voice.py --style C`). test_arena checks the spot, the quest starting, its map star and it finishing.
+  Previews: /mnt/project-files/world/previews/arena-move/.
+
+- 2026-11-28: **The voice in your mind says the Tuftlings' quest goals too** (the nightly build bot: test_mind_voice
+  failed on main, 31 of its 319 lines with no recording, e.g. "Give Bluebell's note to Fennick."). The Tuftlings'
+  quests (`quests/folk_*.json`) added goals, and every quest goal is a line the voice can say, but nobody re-ran the
+  voice tools. Re-ran `tools/dump_mind_lines.gd` (`audio/mind/lines.txt`: 26 new lines, 303 in all; the test's 319
+  counts repeats) and `tools/make_mind_voice.py --style C` with the Kokoro model files, which made the 26 new
+  `audio/mind/<key>.ogg`. Made in the cloud (Kokoro on the CPU, own Godot user folders, no save touched) and pushed
+  from the PC for LFS. Tests: mind_voice, dialogue and quests (both runs) pass. Anyone changing a quest goal or a mind
+  line must re-run both tools.
+
+- 2026-11-28: **The Tuftlings live in the Secret Garden: small furry archer folk with fangs and claws, eight with names,
+  homes and a quest each, and a crowd about the garden** (Hayden, from a picture of a little tan archer in a leaf skirt:
+  "A bunch of them that are small like the aliens ... different personalities, colors, outfits, and quests with male
+  and females", "the inhabitants of the secret garden", "add fangs", "and claws"). Built and tested in the cloud (own
+  Godot user folders, no save touched). "Tuftlings" and every name are working names.
+  - **Models:** `tools/build_garden_folk.py <id>` (Blender) -> `source_art/characters/garden_folk_<id>.blend`, about
+    0.55 to 0.9 m tall: big ears, big dark eyes, little fangs and claws ("Claw"), head wraps, feathers, leaf skirts,
+    bows and quivers in their own colours; idle, walk, run, wave, cheer, sit. Baked detail:
+    `build_friend_detail.py folk_<id>` -> `models/characters/garden_folk_<id>.glb`.
+  - **The eight** (`scripts/garden_folk.gd FOLK`): Fennick (brave lookout), Thistle (flowers), Moss (sleepy), Bluebell
+    (shy, writes notes), Bracken (grumpy, kind), Clem (digger), Tumble (the littlest), Rosehip (the wise old keeper),
+    four boys and four girls. Each has a burrow (baked `tools/build_prop_folk.py burrow`, solid) in a ring round the
+    Great Tree, **Tuftling Hollow**, and wanders near it (`scripts/garden_folk_walker.gd`). A crowd (`CROWD`) roams the
+    rest of the garden. Far ones rest and aren't drawn (`AWAKE_RANGE`).
+  - **Quests** (`quests/folk_*.json`, `dialogue/folk_*.json`, `folk_crowd.json`, three short lines a chat): Fennick's
+    Arrows, Flowers for Thistle, Tea for Moss, Bluebell's Note, Bracken's Lucky Acorn, Clem's Shiny Stones, Hide and
+    Seek (Tumble hides three times) and Fireflies for Rosehip (lights by the lanterns and the koi pond). Props baked by
+    `build_prop_folk.py arrow|posy|teacup|acorn|shiny_stone`. 78 sparkles in all.
+  - Tests: new `tools/test_garden_folk.gd`; secret_garden, `detail_portal_props -- secret`, dialogue and quests (both
+    runs), map, cosmic_dust and detail_all pass. Pictures: `tools/capture_garden_folk.gd -- <folder>` (project files,
+    characters/garden-folk).
+  - My choices Hayden may change: every name, look and quest, where the Hollow is, how many in the crowd.
+
+- 2026-11-28: **Talking to a sports host no longer freezes the game** (Hayden: "game crashed at the sports again").
+  `Sports.talk()` handed `Dialogue.say()` the host's own body (a plain Node3D) instead of its talk spot, so `say()`
+  locked the controls, then stopped at `begin_talk()` (only the spot has it): no talk box, controls locked for good,
+  and the editor's debugger stopping on the error looked like a crash. It passes the spot now. `test_sports` talks to
+  every host the way a player does (Interact on the spot) and checks the controls come back; it used to start the
+  games directly, which is why it never caught this. Also `clothes.gd _recolour()`: the main colour a lambda read was
+  never kept (a lambda can't change an outer local), so a garment's shades were worked out from white.
+
+- 2026-11-27: **Nightly: `test_detail_portal_props` passes again** (the nightly build bot). Since the swamps were baked
+  (Nov 24, 2ca183d) the Mothmire's dead mangroves are "Detailed Tree"s too, so its Lanternmoor check "every tree is
+  sized to its own trunk" counted 65 trees against 31 lantern trees and failed. It now leaves out the ones under
+  "Swamp" (the swamp's own part checks those). Its "dressing the moor again changes nothing" check stopped with a
+  script error on the swamp's counts (a dictionary inside the result) and never ran; it reads them now, and passes.
+  Only the test changed. The whole suite passed on main 7a405e0 (cracks, swamps and title failed once with three tests
+  running at once and passed alone; earth, first_hour, layout and races all passed).
+
+- 2026-11-27: **More baked models in the Secret Garden: leaded windows, rose bushes, cliff ivy and the supertrees**
+  (Hayden: "Bake more details"). Built and tested in the cloud (own Godot user folders, no save touched). New kinds in
+  `tools/build_prop_estate.py`: `window_light` (a leaded glass light in a stone mullion frame, glowing amber),
+  `rose_bush` (a leafy bush with roses), `ivy_clump`, `supertree_trunk` (planted lattice with glowing blooms) and
+  `supertree_canopy` (the steel funnel's ribs and rim), in `models/props/estate/`. They replace the plain shapes: the
+  Old House's window panes ("Leaded Light" per light), the Formal Garden's and the Rose Walk's bush balls (MultiMeshes
+  "Formal Rose Bushes", "Rose Bushes"), the Sunken Quarry's ivy ("Cliff Ivy") and each supertree's planting and canopy
+  ribs ("Detailed Supertree Trunk/Canopy"; "Supertree Canopy" is in `SOLID_SKIP_NAMES` so the spiral stays clear).
+  With the detail pipeline off the old shapes come back. Tests: `test_detail_portal_props -- secret` (new checks),
+  secret_garden and detail_all pass. Pictures in the project files under world/previews/secret_garden_bakes.
+
+- 2026-11-27: **The Secret Garden gets baked detail everywhere, proper collision, and more pink and white flowers
+  mixed in** (Hayden: "A lot of it needs baked details and proper collision on surfaces. I would like there to be more
+  pink and white flowers as well make sure the garden does not look like a garden of simply pink flowers as that is
+  tacky. so spread them out"). Built and tested in the cloud (own Godot user folders, no save touched).
+  - **Detail:** every part's stone, paving, brick, slate, wood, bark and metal wears a baked patch (`secret_garden_kit.gd
+    COMMON_SURFACES`, plus each part's own `SURFACES`); the balusters and urns too. `detail_props.gd dress_place()` takes
+    `multimeshes` (MultiMeshes too) and a 4th "moves" entry (laid on in the object's own space). The garden's own walls,
+    old door, hedges and grass are dressed by `secret_garden.gd _dress_own()`. Glows, water, glass and the potager's
+    lavender and marigolds stay plain.
+  - **Collision** (`secret_garden.gd _solidify()`, deferred once the parts' bodies are in): every solid-looking mesh with
+    nothing solid in it gets a body of its own shape (a box for boxes, else its convex hull): about 480 rocks, stepping
+    stones, roofs, chimneys, roots, rims, lanterns, the Treetop Walk's legs, topiaries and giant lily pads. Plants, water,
+    glows, fish, sails, the doorway, column bases and everything walked as a ramp are left out (`SOLID_SKIP_MATS`,
+    `SOLID_SKIP_NAMES`, `SOLID_SKIP_UNDER`). `solidified` says how many.
+  - **Flowers:** the wild flowers are now the baked flower head made small, tinted, in a jittered grid all over the open
+    ground in 40 m patches (`_scatter()`, `FLOWER_COLOURS`): about half pink and white, the rest lilac, blue, butter
+    yellow, peach and violet, every patch mixed, with tufts of long grass between (`flower_counts` for tests). White
+    cherries (`blossom_white`, with a blush top) joined the pink ones in the arboretum, round the lake, the Japanese
+    Garden and the Cypress Walk.
+  - Tests: `test_secret_garden` (the collision, the flower mix, both blossom trees, the walls and door detailed, and every
+    walk still goes); `test_detail_portal_props -- secret`, detail_all, map, farming, garden_caves, cosmic_dust and
+    world_detail pass. Pictures: `tools/capture_secret_garden.gd` (project files, world/previews/secret_garden_detail).
+  - My choices Hayden may change: the flower colours and how many, which things are solid.
+
+- 2026-11-26: **The Secret Garden is rebuilt from scratch, far bigger: a hillside estate of 16 gardens inspired by
+  the world's best gardens and arboretums** (Hayden: "you should start over from scratch and make it 10x better", "and
+  make it way bigger. utilize inspiration from the worlds best arboretums and gardens"; inspired by, never a copy). It's
+  about 276 x 322 m now, rising 24 m from the door to the Old House. Built and tested in the cloud (own Godot user
+  folders, no save touched). The door, the wren, the five sleeping seeds, the rewards, flags and saves work as before.
+  - **How it's built:** `secret_garden.gd` makes the land (`secret_garden_land.gd`: terraces, lakes, islands, streams,
+    `PATHS`) and four parts, each a child sharing `secret_garden_kit.gd` (slabs, stairs, bridges, balustrades, hedges,
+    trees, wading zones; lists `bridges`, `stairs`, `trees` for the tests): **estate** (`secret_garden_estate.gd`: the
+    Old House, Overlook Terrace, Formal Garden and Great Fountain, Water Stairs, Tulip Slope, Cypress Walk),
+    **waters** (`secret_garden_waters.gd`, water in `garden_water.gdshader`: Temple Lake with its round Lake Temple and a
+    rowboat (Stourhead), the roofed Palladian Bridge (Stowe), the Lily Pond and Green Bridge under wisteria (Giverny),
+    the Japanese Garden with koi, Koi Falls, the red Moon Bridge, lanterns, a raked dry garden and a tea house (Portland,
+    Ryoan-ji), the Rose Walk's arches), **groves** (`secret_garden_groves.gd`: the Great Tree with its Crown Deck and the
+    Treetop Walk (Kew), the arboretum's groves, the Glasshouse (Kew's Palm House), the Supertree Grove with a spiral up
+    the tallest (Gardens by the Bay)), **rooms** (`secret_garden_rooms.gd`: the Hedge Maze (Hampton Court) and its
+    Lookout, the Potager (Villandry), the Rill Court with arching jets (the Alhambra), the Sunken Quarry Garden
+    (Butchart)).
+  - **Seeds:** the walk seed on the Lake Temple's steps, the pond seed on the Lily Pond's island, the tree seed on the
+    Crown Deck, the flower seed on top of the tallest supertree, the maze seed in the maze's heart.
+  - **Baked detail:** new `tools/build_prop_estate.py <out.glb> baluster|urn|tiered_fountain` (fluted, beaded
+    weathered stone with lichen; a gadrooned urn with egg-and-dart; the fountain's two tiers with lion masks, brackets
+    and shells), in `models/props/estate/`. The walls, hedges, rose arches, benches, sundial and trees use the older
+    bakes; every stone, paving and wood material wears a baked patch (`dress_place`); `detail_props.gd
+    dress_secret_garden()` now only swaps the little leafy balls (`SG_LEAVES`).
+  - Tests: `test_secret_garden` rewritten (really walks from the door to the Overlook, up the grand stair, through the
+    maze to its heart, over every bridge, up the Treetop Walk, the supertree's spiral, down into the quarry, and wakes
+    the garden once); `test_detail_portal_props -- secret`, detail_all, map, cosmic_dust, world_detail, farming and
+    garden_caves pass. Pictures: `tools/capture_secret_garden.gd -- <folder> [<prefix>]` (project files,
+    world/previews/secret_garden_rebuild). `tools/capture_detail_secret_garden.gd` is gone (its views no longer exist).
+  - My choices Hayden may change: which gardens, their names, where each seed sits, how big it all is.
+
+- 2026-11-26: **The Secret Garden is the grounds of an old estate now, after the Doheny gardens at Greystone in Beverly
+  Hills** (Hayden: "Can you make the secret garden look like the doheny estate garden in beverley hills with
+  architecture, fountain, bridges, trees"; inspired by, not a copy). Built and tested in the cloud (own Godot user
+  folders, no save touched). First we read open-source stair and house builders (Hayden's rule), all MIT:
+  GreatOdds/Stairs3D (steps drawn, a smooth slope under them for "simple collision"), synthetic-borealis/Godot-CSGStairs
+  and Oli4k/building-generator (houses built as named surfaces: walls, roof, trim, chimney).
+  - **`scripts/secret_garden_estate.gd`** (a child "Estate" made by `secret_garden.gd _estate()`, borrowing its
+    helpers; nothing rebuilt): the **Old House**, a grey stone Tudor-style manor along the north wall (steep slate
+    roofs, stone gable ends with finials, three front gables, quoins, mullioned windows glowing amber, clustered
+    chimneys, an oak front door that stays locked); the **Upper Terrace** in front of it (`TERRACE_Y` 2.4 m, paved,
+    stone balustrade with vase balusters and urns, planters with topiary, benches, two lion-head wall spouts), reached
+    by a **grand stair** and two side stairs (`STAIRS`: steps drawn, walked on as a ramp over their nosings); the
+    **Fountain Court** (a wide 16-sided pool round the old fountain, `POOL_R`, with eight arching jets, inside a
+    parterre of four hedged beds of flowers); the **Brook** (`BROOK`) from the east spout down to the Lily Pond, wadeable,
+    with two stone footbridges; the balustraded **Pond Bridge** out to the island (between the summerhouse's posts);
+    ten great **oaks** (`OAKS`) and a **cypress allee** up the middle path. The old garden (Rose Walk, maze, pond,
+    giant flowers, Great Tree, seeds, rewards, flags) is unchanged and where it was.
+  - **Baked detail:** every new stone, slate, paving, brick, bark, rock and door material wears a baked surface patch
+    (`ESTATE_SURFACES` through `detail_props.gd dress_place`; the balusters and urns, two MultiMeshes, through
+    `world_patched`); the parterre's hedges are the maze's baked hedge squashed down (`dress_secret_garden`, parent
+    "Parterre", `SG_HEDGE`); oaks' and cypresses' leaves are baked leaf balls (`SG_LEAVES`).
+  - Tests: `test_secret_garden` (new: the estate's there, really walks up the grand stair onto the terrace, can't walk
+    into the house, along and down the east stair, over all three bridges, no wild flowers on the terrace);
+    `test_detail_portal_props -- secret`, farming, garden_caves, cosmic_dust and map pass. Pictures:
+    `tools/capture_secret_garden.gd -- <folder>` shots 13 to 21 (project files, world/previews/secret_garden_estate).
+  - My choices Hayden may change: the house's size and look, the stone colour, where the brook runs, how many oaks.
+- 2026-11-26: **Tuskwinter no longer goes giant and flat in its fight** (Hayden: "during the tuskwinter fight, he
+  glitches and becomes giant and flat"). Its belly-flop's "jump" wind-up and a throw's wind-up from `boss_moves.gd`
+  could be on its body at once, and each `boss_tell.gd` took the other's pose as the boss's own shape, so every frame
+  they multiplied each other (wider and flatter without end) and neither could put it back. Any boss with two
+  wind-ups at once could do it. Now the wind-ups on one Visual share one record on it (meta `boss_tell_stack`: the
+  boss's own shape and the tells on it); only the first writes, with all their poses put together, and the last one
+  done (or cleared with queue_free) puts the shape back. `test_boss_tells` checks two at once on a 2.2-size boss and two
+  cleared early (it failed before: 4,432,745,984 wide, 0 tall); boss_moves, frozen_moment, gloop_king, guardians,
+  skyreach_trail, tower_climb and boss_versions pass.
+
+- 2026-11-25: **The bike has baked detail: brushed metal frame, a pebbly seat and real tread round its tyres** (the
+  last props of Hayden's "keep baking details on assets in the game already"). Built and tested in the cloud (own Godot
+  user folders, no save touched). `detail_props.gd dress_bike()` (called by `dress_ride()`, so the BMX, Hover Bike and
+  Rocket Bike, and by `dress_void()` for Dash's parked bike): the frame, rims and black parts wear brushed metal and
+  the seat the goblin skin (`BIKE_PATCH`). The bike is skinned and its wheels spin, so a pattern laid on from outside
+  would slide over them: the tyres get their own UVs instead (`_bike_uv_mesh()`, `_wrap_tyres()`: one shared copy of
+  the mesh, U across the tyre and V round it, a whole number of tread patches a turn, its seam stitched), read by a
+  copy of the tread material with triplanar off. The ice cream cone and the crate aren't used anywhere in the game
+  (the crate only in the old `scenes/world.tscn`), so there's nothing to bake. Tests: new `tools/test_bike_detail.gd`;
+  ride_detail, skate and ride_upgrades pass. Pictures in the project files under characters/ride-detail/bike.
+
+- 2026-11-25: **The small new places have baked detail: the cave kit's rock, the Undergardens' roots, Old Ember's
+  chamber, the Museum Garden's exhibits, the virtue trials' marble and the Knitting Class** (the places batch of
+  Hayden's "keep baking details on assets in the game already"). Built and tested in the cloud (own Godot user
+  folders, no save touched). No new bakes: the existing tiling patches, laid on in world space.
+  - **`detail_props.gd world_patched(old, kind, scale)`** (a shared patched copy in world space, cached on the old
+    material) and **`dress_place(root, [[material name, kind, scale], ...])`** (swaps every unpatched material of that
+    name under a place; doing it again changes nothing). Loaded at run time (`load()`, not preload) from the places.
+  - **Every cave `cave_kit.gd` builds** (the Undergardens, the Glimmer Caves, the Ember Tunnel, the Hot Springs'
+    grottos, the chaos trials' bits) wears the rock patch, still coloured by its vertex colours and unlit by the sky.
+    The Undergardens' roots, steps and the Old Taproot wear bark (`garden_caves.gd` names them "Root Bark" / "Root");
+    the volcano's lava rock, basalt, vent rims and the chest's basalt wear rock (the Ember Chest's lid, which opens, is
+    left plain); the Museum Garden's Sky Stone, Geode and fossil rock, its paving and stone, the arbor's wood and the
+    First Saucer's metal (`museum_garden.gd GARDEN_SURFACES`); a virtue trial's marble wears stone and its islands'
+    undersides rock; the Knitting Class's desks, legs and chair wear maple and its rug, cushions and baskets the woven
+    cloth (`knitting_class.gd CLASS_SURFACES`). Glows, gold, lava, water and see-through things stay plain. With the
+    detail pipeline off nothing changes.
+  - Tests: new `tools/test_places_detail.gd`; garden_caves, glimmer_caves, volcano, virtue_trials, spring_grottos,
+    new_characters, council, school_floors, chaos_trials, detail_all, world_detail and boss_detail pass. Pictures:
+    `tools/capture_places_detail.gd -- <folder> [--old-props]` (project files, world/previews/places_detail).
+  - My choices Hayden may change: how strong each patch is, which pieces get which.
 
 - 2026-11-25: **Rolo the rhino joins Hermez at the Lily Pond, made from an AI tool's mesh** (Hayden picked the
   Hunyuan3D-2.1 Rolo out of five free tools: `previews/meshy_trial/rolo_all_tools.png`). Built on Hayden's PC (save

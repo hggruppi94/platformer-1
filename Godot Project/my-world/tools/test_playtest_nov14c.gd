@@ -106,8 +106,8 @@ func _check_doubles() -> void:
 	var fols: Array = party.followers()
 	check(fols.size() == 1 and (fols[0] as Node3D).is_visible_in_tree(), "Bramble's copy walks with you in the school")
 	# Something else puts Bramble here too (a cutscene, a quest): the copy steps aside, and comes back after
-	var other := (load("res://models/characters/plant_girl.glb") as PackedScene).instantiate() as Node3D
-	other.set_meta("model_source", "res://models/characters/plant_girl.glb")
+	var other := (load("res://models/characters/bramble_ai.glb") as PackedScene).instantiate() as Node3D
+	other.set_meta("model_source", "res://models/characters/bramble_ai.glb")
 	current_scene.add_child(other)
 	await _wait(2.6)
 	check(not fols.is_empty() and not (fols[0] as Node3D).is_visible_in_tree() and party.doubles().is_empty(),
