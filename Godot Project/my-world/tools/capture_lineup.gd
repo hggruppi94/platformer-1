@@ -4,17 +4,21 @@ extends SceneTree
 # close up, all in their idle, then walk frames (for a GIF). Opens a window (not --headless):
 #
 #   godot --path "Godot Project/my-world" --script res://tools/capture_lineup.gd -- <output folder> <model> [<model>...]
+#       [anim=<animation for the moving frames, default walk>]
 #
 # Touches no save (it builds its own little world and never starts the game).
 
 var out_dir := "user://lineup"
 var models: Array = []
+var move := "walk"          # the moving frames' animation: "anim=<name>" as the last argument (falls back to walk)
 
 
 func _initialize() -> void:
 	var args := OS.get_cmdline_user_args()
 	out_dir = args[0]
 	models = args.slice(1)
+	if models.size() > 0 and str(models[-1]).begins_with("anim="):
+		move = str(models.pop_back()).substr(5)
 	DirAccess.make_dir_recursive_absolute(out_dir)
 	DisplayServer.window_set_size(Vector2i(1600, 800))
 	_run.call_deferred()
@@ -73,7 +77,7 @@ func _run() -> void:
 		await _shot(s[0])
 	cam.look_at_from_position(shots[1][1], shots[1][2])
 	for p in players:
-		p.play("walk" if p.has_animation("walk") else "idle")
+		p.play(move if p.has_animation(move) else ("walk" if p.has_animation("walk") else "idle"))
 	for f in 30:
 		for p in players:
 			p.seek(f / 30.0 * p.current_animation_length, true)
