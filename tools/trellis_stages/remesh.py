@@ -332,12 +332,11 @@ def fall(t):
 
 
 # only for a two-legged rig: a four-legged one (Rex, from rig_quad.py) comes with its own skate and fall
+# (and only the ones it hasn't got: Bramble's plant.py makes her own)
 if "upper_arm.L" in rig.data.bones:
-    for nm in ("skate", "fall"):
-        if nm in bpy.data.actions:
-            bpy.data.actions.remove(bpy.data.actions[nm])
-    CK.make_action(rig, "skate", 40, skate)
-    CK.make_action(rig, "fall", 24, fall)
+    for nm, frames, fn in (("skate", 40, skate), ("fall", 24, fall)):
+        if nm not in bpy.data.actions:
+            CK.make_action(rig, nm, frames, fn)
 CK.rest_pose(rig)
 rig.data.pose_position = "POSE"
 bpy.ops.wm.save_as_mainfile(filepath=str(OUT / "rigged_remesh.blend"))

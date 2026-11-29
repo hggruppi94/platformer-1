@@ -1,0 +1,48 @@
+{
+ "name": "bramble_qwen",
+ "about": "Bramble (the plant girl) in Nina's style (Nov 29 2026, Hayden: 'Bramble looks good to go'): Qwen front from Bruno's front plus her reference (source_art/reference/Plant girl.jpg), smoothed and the water drops taken off, side (and its mirror) and back by Qwen, Pixal3D multi-view, colours projected back. Her legs are bones inside her roots; plant.py adds Snappy's jaw, the rootlets and her moves.",
+ "reference": "source_art/reference/Plant girl.jpg",
+ "height": 1.15,
+ "weight_rules": false,
+ "secondary": false,
+ "front": "previews/rebuild_all/trellis/bramble_qwen/front.png",
+ "rig": {
+  "box": [200, 40, 830, 985],
+  "torso_edge": [420, 605],
+  "shoulder_inner": [440, 590],
+  "armpit": 640,
+  "joints": {
+   "hips": [512, 780],
+   "spine": [512, 690],
+   "chest": [512, 590],
+   "neck": [512, 500],
+   "head_top": [512, 40],
+   "shoulder.R": [445, 590],
+   "elbow.R": [395, 625],
+   "wrist.R": [335, 650],
+   "fingers.R": [275, 665],
+   "shoulder.L": [580, 590],
+   "elbow.L": [630, 650],
+   "wrist.L": [680, 640],
+   "fingers.L": [705, 600],
+   "hip.R": [470, 800],
+   "knee.R": [455, 870],
+   "ankle.R": [440, 930],
+   "hip.L": [555, 800],
+   "knee.L": [570, 870],
+   "ankle.L": [585, 930]
+  }
+ },
+ "parts": [
+  {"name": "Leaves", "rgb": [[70, 150, 60], [50, 120, 45], [100, 175, 80], [35, 95, 40], [150, 195, 90]]},
+  {"name": "Face", "rgb": [[175, 210, 120], [150, 195, 100], [200, 225, 150], [235, 170, 185]], "z": [0.45, 0.78], "absx": [0, 0.2]},
+  {"name": "Purple", "rgb": [[130, 80, 160], [100, 60, 140], [160, 110, 190]], "z": [0.25, 1.01]},
+  {"name": "Gold", "rgb": [[220, 150, 70], [200, 120, 50], [235, 180, 100]], "z": [0.3, 0.8]},
+  {"name": "Snappy", "rgb": [[170, 40, 120], [140, 30, 100], [200, 70, 150], [230, 210, 200]], "z": [0.38, 0.72]},
+  {"name": "Antlers", "rgb": [[170, 130, 80], [140, 100, 60], [200, 160, 110]], "z": [0.7, 1.01]},
+  {"name": "Roots", "rgb": [[175, 130, 50], [140, 100, 35], [205, 160, 80], [110, 75, 30]], "z": [0, 0.3]},
+  {"name": "Eyes", "rgb": [[30, 70, 45], [20, 45, 30], [80, 50, 40]], "z": [0.55, 0.7], "absx": [0, 0.16]}
+ ],
+ "voxel_weights": true,
+ "limb_blend": 0.06
+}
