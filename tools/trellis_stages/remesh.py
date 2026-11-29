@@ -235,20 +235,49 @@ img.save()
 img.pack()
 print("COLOURS baked", round(time.time() - t0), "s")
 
-# weights
+# weights: each new point takes them from the old points of its own part, nearest four blended by distance (Heather,
+# Nov 29 2026: her hair hangs over her arm, so the nearest old surface to some arm points was hair, and the arm
+# followed the hair bone and tore into a flat sheet when she raised it). A part with no old points of its own falls
+# back to all of them.
+from mathutils.kdtree import KDTree
 for vg in src.vertex_groups:
     new.vertex_groups.new(name=vg.name)
-dt = new.modifiers.new("dt", "DATA_TRANSFER")
-dt.object = src
-dt.use_vert_data = True
-dt.data_types_verts = {"VGROUP_WEIGHTS"}
-dt.vert_mapping = "POLYINTERP_NEAREST"
-dt.layers_vgroup_select_src = "ALL"
-dt.layers_vgroup_select_dst = "NAME"
+src_names = {g.index: g.name for g in src.vertex_groups}
+old_w = [{src_names[g.group]: g.weight for g in v.groups} for v in om.vertices]
+old_mat = [None] * len(om.vertices)
+for p in om.polygons:
+    for vi in p.vertices:
+        old_mat[vi] = p.material_index
+trees = {}
+for mi in set(m for m in old_mat if m is not None) | {None}:
+    idx = [i for i, m in enumerate(old_mat) if mi is None or m == mi]
+    kd = KDTree(len(idx))
+    for i in idx:
+        kd.insert(om.vertices[i].co, i)
+    kd.balance()
+    trees[mi] = (kd, len(idx))
+nm_ = new.data
+votes = [dict() for _ in nm_.vertices]
+for p in nm_.polygons:
+    for vi in p.vertices:
+        votes[vi][p.material_index] = votes[vi].get(p.material_index, 0) + 1
+groups_new = {g.name: g for g in new.vertex_groups}
+for v in nm_.vertices:
+    mi = max(votes[v.index], key=votes[v.index].get) if votes[v.index] else None
+    kd, n_ = trees.get(mi) if trees.get(mi, (None, 0))[1] >= 4 else trees[None]
+    acc = {}
+    tot = 0.0
+    for co_, i, d in kd.find_n(v.co, 4):
+        k = 1.0 / (d + 1e-4) ** 2
+        tot += k
+        for b, w in old_w[i].items():
+            acc[b] = acc.get(b, 0.0) + w * k
+    for b, w in acc.items():
+        if w / tot > 0.01:
+            groups_new[b].add([v.index], w / tot, "REPLACE")
 bpy.ops.object.select_all(action="DESELECT")
 new.select_set(True)
 bpy.context.view_layer.objects.active = new
-bpy.ops.object.modifier_apply(modifier="dt")
 bpy.ops.object.vertex_group_normalize_all(lock_active=False)
 am = new.modifiers.new("Armature", "ARMATURE")
 am.object = rig

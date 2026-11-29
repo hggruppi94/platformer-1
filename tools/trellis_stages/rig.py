@@ -339,10 +339,28 @@ if SEC:
     gb = ob.vertex_groups.get("bow") or ob.vertex_groups.new(name="bow")
     zc_ = B["hair"][0][2]
     gname = {g.index: g.name for g in ob.vertex_groups}
+    kept_arm = 0
+
+    def _seg(p, bone):
+        a_, b_ = Vector(bone[0]), Vector(bone[1])
+        ab = b_ - a_
+        k_ = max(0.0, min(1.0, (p - a_).dot(ab) / max(ab.length_squared, 1e-9)))
+        return (a_ + ab * k_ - p).length
+
     for vi in hair_v | bow_v:
         v = me.vertices[vi]
         w = 1.0 if vi in bow_v else min(1.0, max(0.0, (zc_ - v.co.z) / 0.18))
         if w <= 0:
+            continue
+        # an arm under long hair is painted hair-coloured in the front picture, so it's sorted as hair; a point
+        # that's mostly an arm's stays with the arm (Heather, Nov 29 2026: her right arm followed the hair bone and
+        # tore into a flat sheet when she raised it)
+        # (and only close to an arm's bones: hair hanging beside an arm also has arm weight, and must still swing)
+        if vi in hair_v and sum(g.weight for g in v.groups if gname[g.group].split(".")[0] in
+                                ("upper_arm", "forearm", "hand")) > 0.5 and min(
+                _seg(v.co, B[f"{b_}.{s_}"]) for b_ in ("upper_arm", "forearm", "hand") for s_ in ("L", "R")
+                if f"{b_}.{s_}" in B) < 0.08:
+            kept_arm += 1
             continue
         tgt = gb if vi in bow_v else gh
         for g in list(v.groups):
@@ -350,6 +368,7 @@ if SEC:
             if n not in ("hair", "bow"):
                 ob.vertex_groups[n].add([vi], g.weight * (1 - w), "REPLACE")
         tgt.add([vi], w, "REPLACE")
+    print("SECONDARY hair points kept on their arm", kept_arm)
 
 
 # Weights by rule (after the guide in Hayden's X link; only with "weight_rules": true in the json). Tested on the
