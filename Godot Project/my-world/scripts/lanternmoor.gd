@@ -372,7 +372,7 @@ func _add_pip() -> void:
 	var m := get_node_or_null("Pip") as Node3D
 	if m == null:
 		return
-	var packed := load("res://models/characters/moth_kid.glb") as PackedScene
+	var packed := load("res://models/characters/pip_ai.glb") as PackedScene
 	if packed:
 		var p := packed.instantiate() as Node3D
 		p.name = "Model"

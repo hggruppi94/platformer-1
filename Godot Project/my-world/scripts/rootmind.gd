@@ -451,7 +451,7 @@ func _add_bramble() -> void:
 	var m := get_node_or_null("Bramble") as Node3D
 	if m == null:
 		return
-	var packed := load("res://models/characters/plant_girl.glb") as PackedScene
+	var packed := load("res://models/characters/bramble_ai.glb") as PackedScene
 	if packed:
 		var b := packed.instantiate() as Node3D
 		b.name = "Model"

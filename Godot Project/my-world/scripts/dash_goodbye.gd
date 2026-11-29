@@ -42,10 +42,10 @@ const SEAM_AT := Vector3(0, 62, -70)             # the golden seam in the sky, f
 # the clock, the colour of the beam that takes them home]. A model is a .glb, or "script:method" for one made in code,
 # as in scripts/chaos_ending.gd
 const FRIENDS := [
-	["Bramble", "res://models/characters/plant_girl.glb", Vector3(3.2, 0, 7.5), Color(0.55, 1.0, 0.45)],
-	["Pip", "res://models/characters/moth_kid.glb", Vector3(4.8, 0, 8.6), Color(1.0, 0.85, 0.5)],
-	["Melody", "res://models/characters/melody.glb", Vector3(-6.4, 0, 10.2), Color(0.85, 0.5, 1.0)],
-	["Heather", "res://models/characters/cattle_girl.glb", Vector3(6.4, 0, 10.2), Color(1.0, 0.7, 0.85)],
+	["Bramble", "res://models/characters/bramble_ai.glb", Vector3(3.2, 0, 7.5), Color(0.55, 1.0, 0.45)],
+	["Pip", "res://models/characters/pip_ai.glb", Vector3(4.8, 0, 8.6), Color(1.0, 0.85, 0.5)],
+	["Melody", "res://models/characters/melody_ai.glb", Vector3(-6.4, 0, 10.2), Color(0.85, 0.5, 1.0)],
+	["Heather", "res://models/characters/heather_ai.glb", Vector3(6.4, 0, 10.2), Color(1.0, 0.7, 0.85)],
 	["Flurry", "res://scripts/frozen_moment.gd:flurry_model", Vector3(-7.4, 0, 12.6), Color(0.7, 0.9, 1.0)],
 	["Otto", "res://scripts/tide_reef.gd:otto_model", Vector3(7.4, 0, 12.6), Color(0.35, 0.85, 1.0)],
 ]
