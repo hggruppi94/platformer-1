@@ -5,7 +5,9 @@ extends SceneTree
 # trot and run with new ones). It moves at the speed its own paws go back while they're down (measured from the
 # animation), so paws that are planted properly stand still on a stripe. Opens a window (not --headless):
 #
-#   godot --path "Godot Project/my-world" --script res://tools/capture_gait.gd -- <output folder> <model> <animation> [<paw bone>]
+#   godot --path "Godot Project/my-world" --script res://tools/capture_gait.gd -- <output folder> <model> <animation> [<paw bone>] [sheet=<n>]
+# sheet=<n>: instead, n still poses evenly through one loop (sheet_0.png ...), standing still and seen from his left
+# so he faces right, to set beside a row of Muybridge's photographs.
 #
 # Writes frame_00.png ... (two loops of the animation, 15 frames a second) and prints the speed it used.
 # Touches no save (it builds its own little world and never starts the game).
@@ -14,6 +16,7 @@ var out_dir := ""
 var model := ""
 var anim_name := "walk"
 var paw := "paw_front.L"
+var sheet := 0
 
 
 func _initialize() -> void:
@@ -21,8 +24,11 @@ func _initialize() -> void:
 	out_dir = args[0]
 	model = args[1]
 	anim_name = args[2]
-	if args.size() > 3:
-		paw = args[3]
+	for extra in args.slice(3):
+		if str(extra).begins_with("sheet="):
+			sheet = int(str(extra).substr(6))
+		else:
+			paw = str(extra)
 	DirAccess.make_dir_recursive_absolute(out_dir)
 	DisplayServer.window_set_size(Vector2i(900, 500))
 	_run.call_deferred()
@@ -82,6 +88,13 @@ func _run() -> void:
 	cam.fov = 35
 	world.add_child(cam)
 	cam.current = true
+	if sheet > 0:
+		for i in sheet:
+			player.seek(length * i / sheet, true)
+			cam.look_at_from_position(Vector3(-2.6, 0.45, 0), Vector3(0, 0.35, 0))
+			await _shot("sheet_%d" % i)
+		quit()
+		return
 	var frames := int(round(length * 2.0 * 15.0))
 	for f in frames:
 		var t := f / 15.0

@@ -74,11 +74,11 @@ def paw_target(k, t, touch, duty, stride, lift):
     return Vector((rest.x, y, z)), False, s
 
 
-def gait(t, touch, duty, stride, lift, body):
+def gait(t, touch, duty, stride, lift, body, front_lift=1.0):
     p = Pose(B)
     body(p, t)
     for k, (up, low, paw) in LEGS.items():
-        tgt, down, s = paw_target(k, t, touch[k], duty, stride, lift)
+        tgt, down, s = paw_target(k, t, touch[k], duty, stride, lift * (front_lift if k.endswith("F") else 1.0))
         front = k.endswith("F")
         pole = Vector((0, 1, 0)) if front else Vector((0, -1, 0))       # elbows bend back, stifles forward
         p.ik(up, low, tgt, pole)
@@ -130,7 +130,7 @@ def walk(t):
 GAITS["walk"] = (W_T, walk, W_STRIDE / (W_DUTY * W_T / 30))
 
 # trot: diagonal pairs, 2 beats
-T_T, T_DUTY = 18, 0.42
+T_T, T_DUTY = 18, 0.47
 T_STRIDE = 0.9 * LEG
 T_TOUCH = {"LF": 0.0, "RH": 0.0, "RF": 0.5, "LH": 0.5}
 T_C = crouch_for(T_STRIDE)
@@ -144,7 +144,7 @@ def trot(t):
         bob = math.cos(4 * math.pi * (t - mid))          # lowest in the middle of each pair's stance
         spine(p, flex=0.015 * bob, bend=0.03 * math.sin(ph), roll=0.035 * math.sin(ph))
         neck_head(p, 0.04 * bob)
-        tail(p, 0.25, 0.28 * math.sin(ph + 1.4), 0.3 * math.sin(ph + 0.6))
+        tail(p, 0.05, 0.28 * math.sin(ph + 1.4), 0.3 * math.sin(ph + 0.6))   # Muybridge's trotting dog carries it low
         p.offset = Vector((0.004 * LEG * math.sin(ph), 0, -T_C - 0.03 * LEG * bob))
     return gait(t, T_TOUCH, T_DUTY, T_STRIDE, 0.22 * LEG, body)
 
@@ -153,7 +153,7 @@ GAITS["trot"] = (T_T, trot, T_STRIDE / (T_DUTY * T_T / 30))
 
 # run: rotary gallop
 G_T, G_DUTY = 14, 0.26
-G_STRIDE = 1.0 * LEG
+G_STRIDE = 1.25 * LEG
 G_TOUCH = {"LH": 0.0, "RH": 0.09, "RF": 0.42, "LF": 0.52}
 G_C = crouch_for(G_STRIDE)
 
@@ -162,14 +162,16 @@ def run(t):
     ph = 2 * math.pi * t
 
     def body(p, t):
-        # curled as the hind paws land (t ~ 0), stretched as the front paws land (t ~ 0.47)
-        c = math.cos(2 * math.pi * (t - 0.02))
-        spine(p, flex=0.16 * c, roll=0.02 * math.sin(ph))
+        # Muybridge's plate 709: stretched right out in the float after the hind paws push off (t ~ 0.33), curled
+        # tight in the float after the front paws (t ~ 0.85), with the hind paws reaching under the chest
+        c = math.cos(2 * math.pi * (t - 0.85))
+        spine(p, flex=0.22 * c, roll=0.02 * math.sin(ph))
         neck_head(p, 0.12 * math.cos(2 * math.pi * (t - 0.5)))
         tail(p, 0.35 - 0.15 * c, 0.12 * math.sin(ph), 0.2 * math.sin(ph + 1.0))
-        float_up = max(0.0, math.cos(2 * math.pi * (t - 0.8))) ** 2       # the gathered float after the fronts
-        p.offset = Vector((0, 0, -G_C + 0.09 * LEG * float_up - 0.03 * LEG * max(0.0, c)))
-    return gait(t, G_TOUCH, G_DUTY, G_STRIDE, 0.3 * LEG, body)
+        float_up = max(max(0.0, math.cos(2 * math.pi * (t - 0.85))) ** 4,           # the gathered float
+                       0.7 * max(0.0, math.cos(2 * math.pi * (t - 0.35))) ** 6)     # and the stretched one
+        p.offset = Vector((0, 0, -G_C + 0.09 * LEG * float_up))
+    return gait(t, G_TOUCH, G_DUTY, G_STRIDE, 0.3 * LEG, body, front_lift=1.5)   # fronts fold right up
 
 
 GAITS["run"] = (G_T, run, G_STRIDE / (G_DUTY * G_T / 30))
