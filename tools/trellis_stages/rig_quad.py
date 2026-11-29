@@ -54,6 +54,12 @@ V = verts()
 place(Matrix.Translation((-(V[:, 0].min() + V[:, 0].max()) / 2, -(V[:, 1].min() + V[:, 1].max()) / 2, -V[:, 2].min())))
 V = verts()
 place(Matrix.Scale(HEIGHT / V[:, 2].max(), 4))
+if CFG.get("yaw"):
+    # a front picture drawn from a little to the side builds a shape turned that way (Tuskwinter, Nov 29 2026): the
+    # json's "yaw" (degrees) turns it to face straight down -Y
+    place(Matrix.Rotation(math.radians(CFG["yaw"]), 4, "Z"))
+    V = verts()
+    place(Matrix.Translation((-(V[:, 0].min() + V[:, 0].max()) / 2, -(V[:, 1].min() + V[:, 1].max()) / 2, 0)))
 V = verts()
 if V[V[:, 2].argmax(), 1] > 0:
     place(Matrix.Rotation(math.pi, 4, "Z"))

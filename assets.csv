@@ -42,6 +42,7 @@ Melody,Godot Project/my-world/models/characters/melody_ai.glb,Characters,Main ca
 Heather,Godot Project/my-world/models/characters/heather_ai.glb,Characters,Main cast (friends),Everywhere (friends),AI shape (Qwen-Image-Edit + Pixal3D) remeshed + our rig,source_art/characters/heather_ai.blend,Baked,In game,67067
 Bramble,Godot Project/my-world/models/characters/bramble_ai.glb,Characters,Main cast (friends),Everywhere (friends),AI shape (Qwen-Image-Edit + Pixal3D) remeshed + our rig,source_art/characters/bramble_ai.blend,Baked,In game,70740
 Rook,Godot Project/my-world/models/characters/rook_ai.glb,Characters,Main cast (friends),Everywhere (friends),AI shape (Qwen-Image-Edit + Pixal3D) remeshed + our rig,source_art/characters/rook_ai.blend,Baked,In game,72027
+Tuskwinter,Godot Project/my-world/models/characters/tusk_ai.glb,Characters,Bosses,Frozen Moment,AI shape (Qwen-Image-Edit + Pixal3D) remeshed + our rig,source_art/characters/tusk_ai.blend,Baked,In game,61294
 Sprout,Godot Project/my-world/models/characters/plant_girl.glb,Characters,Main cast (friends),Everywhere (friends),Blender script (char_kit),build_plant_girl.py,Baked,Not in game (replaced by bramble_ai),45142
 Rolo,Godot Project/my-world/models/characters/rolo.glb,Characters,Townsfolk & NPCs,The Void town,AI shape (Hunyuan3D-2.1) + our paint & rig,build_rolo.py,Baked,In game,47359
 Rook,Godot Project/my-world/models/characters/rook.glb,Characters,Main cast (friends),Everywhere (friends),Blender script (char_kit),build_rook.py,Not baked,Creator body only (replaced by rook_ai),55932

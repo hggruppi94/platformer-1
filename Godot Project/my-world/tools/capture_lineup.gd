@@ -10,6 +10,7 @@ extends SceneTree
 
 var out_dir := "user://lineup"
 var models: Array = []
+var zoom := 1.0           # "zoom=<k>": spread out and step back k times (a big boss beside a kid)
 var move := "walk"          # the moving frames' animation: "anim=<name>" as the last argument (falls back to walk)
 
 
@@ -17,8 +18,12 @@ func _initialize() -> void:
 	var args := OS.get_cmdline_user_args()
 	out_dir = args[0]
 	models = args.slice(1)
-	if models.size() > 0 and str(models[-1]).begins_with("anim="):
-		move = str(models.pop_back()).substr(5)
+	while models.size() > 0 and (str(models[-1]).begins_with("anim=") or str(models[-1]).begins_with("zoom=")):
+		var a := str(models.pop_back())
+		if a.begins_with("anim="):
+			move = a.substr(5)
+		else:
+			zoom = float(a.substr(5))
 	DirAccess.make_dir_recursive_absolute(out_dir)
 	DisplayServer.window_set_size(Vector2i(1600, 800))
 	_run.call_deferred()
@@ -49,7 +54,7 @@ func _run() -> void:
 	floor_mesh.material_override = fm
 	world.add_child(floor_mesh)
 	var players: Array[AnimationPlayer] = []
-	var gap := 1.05
+	var gap := 1.05 * zoom
 	var x0 := -gap * (models.size() - 1) / 2.0
 	for i in models.size():
 		var body: Node3D = load(models[i]).instantiate()
@@ -73,9 +78,12 @@ func _run() -> void:
 		["04_back", Vector3(-w * 0.2, 0.95, -0.6 - w * 0.75), Vector3(0, 0.55, 0)],
 	]
 	for s in shots:
+		s[1] = Vector3(s[1].x, s[1].y * zoom, s[1].z)
+		s[2] = s[2] * zoom
 		cam.look_at_from_position(s[1], s[2])
 		await _shot(s[0])
-	cam.look_at_from_position(shots[1][1], shots[1][2])
+	var moving: Array = shots[1] if zoom == 1.0 else shots[0]     # a big boss: film the moves from the front
+	cam.look_at_from_position(moving[1], moving[2])
 	for p in players:
 		p.play(move if p.has_animation(move) else ("walk" if p.has_animation("walk") else "idle"))
 	for f in 30:
