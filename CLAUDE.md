@@ -106,6 +106,34 @@ For the full skill list, invoke `godot-prompter:using-godot-prompter`.
 
 ## Log (newest first)
 
+- 2026-11-29: **The eight friends are AI-made like Nina: Bruno, Dash, Rex, Pip, Melody, Heather, Bramble and Rook**
+  (Hayden, after each one's pictures and 3D on the page: "They look great ... merge them into the main game"). Made on
+  Hayden's PC on branch `claude/ai-rebuild` (worktree `pf1-ai-rebuild`), the same way as Nina: a Qwen-Image-Edit front
+  in Nina's style, side, mirrored side and back (`tools/trellis_stages/align_views.py` lines them up and makes the
+  backdrop plain), Pixal3D multi-view, colours projected back (`project_views.py`: only square-on looks paint, never
+  a picture's own backdrop), rig, then `remesh.py` (one skin, about 56k faces, smoothed, colours baked back, detail
+  normal and AO from `char_detail.py`'s recipes). Sources: `source_art/characters/<name>_ai.blend` ->
+  `models/characters/<name>_ai.glb`; each one's json in `tools/trellis_characters/<name>_qwen.json`.
+  - **Swapped in** wherever the old ones were loaded (`characters.tscn`, `rides.gd`, `races.gd`, `party.gd`, the portal
+    worlds, the endings). Names and animation names are the old ones. The old glbs stay: the creator's Kid, Moth, Cow and
+    Dog-kid bodies (`hero.gd`) still use bike_boy, moth_kid, cattle_girl and rook.
+  - **Their own bits:** Pip's bug wings and a `fly` (`wings.py`), Melody's pop-star look (Hayden picked it) with her
+    `dance` and `sass` (`moves.py`), Heather 7% taller and slimmer (`reshape.py`), Bramble's Snappy `trap` bone, six
+    wriggling rootlets and her old moves (`plant.py`).
+  - **Rex on four paws** (`rig_quad.py`: the old wolf.glb's bone names): his walk and idle copied from Quaternius's
+    animated Husky (CC0, poly.pizza/m/wcWiuEqwzq, kept outside the project in `ai3d/quaternius`; `quad_retarget.py`),
+    his trot and gallop timed and posed from Muybridge's dog plates 706 and 709 (public domain; `quad_gait.py`), paws
+    planted by two-bone IK. Hayden picked that mix.
+  - **Rook** is built and rigged standing (pictures of him on all fours came out as push-ups), and `quad_boy.py` puts
+    every move on all fours with Rex's gait timings, plus his `bark`, `skate`, `jump` and `fall`.
+  - `rig.py`: an arm bone only keeps points within its own measured thickness (Melody's flared skirt rode up with her
+    arms); hair beside an arm stays on it (Heather). `capture_lineup.gd` (any number of characters in a row, any
+    animation) and `capture_gait.gd` (a four-legged gait over a striped floor at its own speed, `sheet=<n>` poses, a
+    list cross-fading) for pictures.
+  - Still rough: small smudges here and there (Bruno's cheek, Dash's pockets, Rex's back fur), Melody's jacket hem
+    stretches a little when she lifts an arm, Rook's back slopes up when he gallops.
+  - Tests: the whole suite in the worktree (its own user folder, save untouched; see the PR).
+
 - 2026-11-28: **Baked detail that came out worse is toned down** (Hayden asked for a before/after check of every
   bake, "Check everything", then "Go" on fixing what it found). Pictures of every baked place, character, boss, enemy
   and ride with baking off and on: 34 of 54 better, 17 mixed, 2 worse (the page: claude.ai/artifact/97RxwXBqyUt11mw7yECwRz).

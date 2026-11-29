@@ -205,7 +205,7 @@ const TRACKS := {
 		"tunnel_name": "HOLLOW LOG",
 		"prizes": [22, 16, 12, 9, 6, 4, 3, 2],
 		"rivals": ["rook", "green_man", "dash", "bruno", "clover", "nina", "rex"],
-		"starter": {"name": "Pip", "model": "res://models/characters/moth_kid.glb", "scale": 1.0},
+		"starter": {"name": "Pip", "model": "res://models/characters/pip_ai.glb", "scale": 1.0},
 	},
 	# In the Far Future (scripts/far_future.gd): the Skyway, a sky road ten metres up that rings Lumen City (built by
 	# tools/build_far_future.gd from these same points, so the line lies on its deck). Dash, Rex and Rook race; the
@@ -239,7 +239,7 @@ const HUBS := {
 			"extras": [{"kind": "cap", "color": Color(0.1, 0.1, 0.12)}, {"kind": "scarf", "color": Color(0.95, 0.55, 0.15)}]}},
 	# Where the old Hollow Run started, in Dark Hollow: Pip's glow knows the way in the dark
 	"dark_hollow": {"name": "Races", "scene": DARK_HOLLOW, "at": Vector2(8, 40), "toward": Vector2(-14, 40), "place": "Dark Hollow",
-		"starter": {"name": "Pip", "model": "res://models/characters/moth_kid.glb", "scale": 1.0}},
+		"starter": {"name": "Pip", "model": "res://models/characters/pip_ai.glb", "scale": 1.0}},
 }
 # Earth kids who race, and the ride from scripts/rides.gd each one rides (Nina's board, Bruno's SK8 Deck...)
 const TOWNSFOLK_RIDES := {"nina_earth": "nina", "bruno": "bruno", "ozzie": "nina", "juniper": "nina", "theo": "nina", "prue": "nina"}

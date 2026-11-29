@@ -27,7 +27,7 @@ const CAP := "dash_cap"                     # what he gives you (shop/items.json
 const HOME_IN_LUMEN := ["dash", "rex", "rook"]   # who lives in Lumen City, and isn't in the Void any more after
 
 
-const TWIN_MODEL := "res://models/characters/bike_boy.glb"
+const TWIN_MODEL := "res://models/characters/dash_ai.glb"
 const UPRIGHT := ["idle", "walk", "run"]
 
 

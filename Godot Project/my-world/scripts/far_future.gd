@@ -59,7 +59,7 @@ const FOLK_FADE_MAX := 0.7                # ...and at most this, so they never v
 const FADED := 0.85                       # how faded the city is with no cores home (1 = all grey)
 const CORE_COLOURS := [Color(0.55, 1.0, 0.4), Color(1.0, 0.82, 0.35), Color(0.4, 1.0, 1.0)]
 const TRAFFIC := 16
-const ROOK_MODEL := "res://models/characters/rook.glb"
+const ROOK_MODEL := "res://models/characters/rook_ai.glb"
 const START_FLAG := "swap_try_start"     # the quest "Stop His Clock" (quests/stop_his_clock.json) starts with this
 const SWAP_FLAG := "swap_tried"           # Rex's shot at his body's been had: the Agent of Chaos's fight opens
 const SWAP_FLASH := 2.4                   # seconds into the try: the flash, and they're swapped back
@@ -120,8 +120,8 @@ func setup() -> void:
 		_add_lift(i)
 	_add_swap_o_tron()
 	_add_lever()
-	_add_friend("Rex", "res://models/characters/wolf.glb", "talk to Rex", _talk_rex)
-	_add_friend("Dash", "res://models/characters/bike_boy.glb", "talk to Dash", _talk_dash)
+	_add_friend("Rex", "res://models/characters/rex_ai.glb", "talk to Rex", _talk_rex)
+	_add_friend("Dash", "res://models/characters/dash_ai.glb", "talk to Dash", _talk_dash)
 	for i in FOLK.size():
 		_add_folk(i)
 	for i in 3:

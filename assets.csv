@@ -1,10 +1,10 @@
 name,file,type,kind,place,how_made,built_by,baked_detail,in_game,triangles
 Astronaut,Godot Project/my-world/models/characters/astronaut.glb,Characters,Townsfolk & NPCs,The Void town,Blender script (char_kit),build_astronaut.py,Not baked,In game,37040
-Dash,Godot Project/my-world/models/characters/bike_boy.glb,Characters,Main cast (friends),Everywhere (friends),Blender script (char_kit),build_bike_boy.py,Baked,In game,58578
-Bruno,Godot Project/my-world/models/characters/bruno.glb,Characters,Main cast (friends),Everywhere (friends),Blender script (char_kit),build_bruno.py,Baked,In game,76444
+Dash,Godot Project/my-world/models/characters/bike_boy.glb,Characters,Main cast (friends),Everywhere (friends),Blender script (char_kit),build_bike_boy.py,Baked,Creator body only (replaced by dash_ai),58578
+Bruno,Godot Project/my-world/models/characters/bruno.glb,Characters,Main cast (friends),Everywhere (friends),Blender script (char_kit),build_bruno.py,Baked,Not in game (replaced by bruno_ai),76444
 Hero body: bunny (old),Godot Project/my-world/models/characters/bunny.glb,Characters,Hero bodies (creator),Player,Blender script (char_kit),build_hero_bodies.py,Not baked,In game,44464
 Hero body: cat (old),Godot Project/my-world/models/characters/cat.glb,Characters,Hero bodies (creator),Player,Blender script (char_kit),build_hero_bodies.py,Not baked,In game,38652
-Heather,Godot Project/my-world/models/characters/cattle_girl.glb,Characters,Main cast (friends),Everywhere (friends),Blender script (char_kit),build_cattle_girl.py,Baked,In game,104504
+Heather,Godot Project/my-world/models/characters/cattle_girl.glb,Characters,Main cast (friends),Everywhere (friends),Blender script (char_kit),build_cattle_girl.py,Baked,Creator body only (replaced by heather_ai),104504
 Agent of Chaos,Godot Project/my-world/models/characters/chaos_giant.glb,Bosses,Bosses,The Void town,Blender script (char_kit),build_chaos_giant.py,Baked,In game,77620
 Cyber gorilla,Godot Project/my-world/models/characters/cyber_gorilla.glb,Enemies,Enemies,Far Future,Blender script (char_kit),build_cyber_gorilla.py,Baked,In game,65796
 Hero body: dino (old),Godot Project/my-world/models/characters/dino.glb,Characters,Hero bodies (creator),Player,Blender script (char_kit),build_hero_bodies.py,Not baked,In game,43784
@@ -28,17 +28,25 @@ Little alien pink,Godot Project/my-world/models/characters/little_alien_pink.glb
 Little alien purple,Godot Project/my-world/models/characters/little_alien_purple.glb,Characters,Little aliens (crowd),Star Arena; The Void town,Blender script (char_kit),build_little_aliens.py,Not baked,In game,15848
 Little alien red,Godot Project/my-world/models/characters/little_alien_red.glb,Characters,Little aliens (crowd),Star Arena; The Void town,Blender script (char_kit),build_little_aliens.py,Not baked,In game,15528
 Little alien yellow,Godot Project/my-world/models/characters/little_alien_yellow.glb,Characters,Little aliens (crowd),Star Arena; The Void town,Blender script (char_kit),build_little_aliens.py,Not baked,In game,15716
-Melody,Godot Project/my-world/models/characters/melody.glb,Characters,Main cast (friends),Everywhere (friends),Blender script (char_kit),build_melody.py,Baked,In game,61328
-Pip,Godot Project/my-world/models/characters/moth_kid.glb,Characters,Main cast (friends),Everywhere (friends),Blender script (char_kit),build_moth_kid.py,Baked,In game,98440
+Melody,Godot Project/my-world/models/characters/melody.glb,Characters,Main cast (friends),Everywhere (friends),Blender script (char_kit),build_melody.py,Baked,Not in game (replaced by melody_ai),61328
+Pip,Godot Project/my-world/models/characters/moth_kid.glb,Characters,Main cast (friends),Everywhere (friends),Blender script (char_kit),build_moth_kid.py,Baked,Creator body only (replaced by pip_ai),98440
 Mr. Palmer (Earth),Godot Project/my-world/models/characters/mr_palmer.glb,Characters,Townsfolk & NPCs,Stars Hollow (Earth),Blender script (char_kit),build_mr_palmer.py,Not baked,In game,56964
 Mr. Palmer (Void),Godot Project/my-world/models/characters/mr_palmer_alien.glb,Characters,Townsfolk & NPCs,The Void town,Blender script (char_kit),build_mr_palmer_alien.py,Not baked,In game,60104
 Nina,Godot Project/my-world/models/characters/nina.glb,Characters,Main cast (friends),Everywhere (friends),Blender script (char_kit),build_nina.py,Baked,In game,57856
 Nina (the Void),Godot Project/my-world/models/characters/nina_ai.glb,Characters,Main cast (friends),The Void town,AI shape (Qwen-Image-Edit + Pixal3D) remeshed + our rig,source_art/characters/nina_ai.blend,Baked,In game,57755
-Sprout,Godot Project/my-world/models/characters/plant_girl.glb,Characters,Main cast (friends),Everywhere (friends),Blender script (char_kit),build_plant_girl.py,Baked,In game,45142
+Bruno (the Void),Godot Project/my-world/models/characters/bruno_ai.glb,Characters,Main cast (friends),Everywhere (friends),AI shape (Qwen-Image-Edit + Pixal3D) remeshed + our rig,source_art/characters/bruno_ai.blend,Baked,In game,67991
+Dash,Godot Project/my-world/models/characters/dash_ai.glb,Characters,Main cast (friends),Everywhere (friends),AI shape (Qwen-Image-Edit + Pixal3D) remeshed + our rig,source_art/characters/dash_ai.blend,Baked,In game,73898
+Rex,Godot Project/my-world/models/characters/rex_ai.glb,Characters,Main cast (friends),Everywhere (friends),AI shape (Qwen-Image-Edit + Pixal3D) remeshed + our rig,source_art/characters/rex_ai.blend,Baked,In game,70297
+Pip,Godot Project/my-world/models/characters/pip_ai.glb,Characters,Main cast (friends),Everywhere (friends),AI shape (Qwen-Image-Edit + Pixal3D) remeshed + our rig,source_art/characters/pip_ai.blend,Baked,In game,68040
+Melody,Godot Project/my-world/models/characters/melody_ai.glb,Characters,Main cast (friends),Everywhere (friends),AI shape (Qwen-Image-Edit + Pixal3D) remeshed + our rig,source_art/characters/melody_ai.blend,Baked,In game,65861
+Heather,Godot Project/my-world/models/characters/heather_ai.glb,Characters,Main cast (friends),Everywhere (friends),AI shape (Qwen-Image-Edit + Pixal3D) remeshed + our rig,source_art/characters/heather_ai.blend,Baked,In game,67067
+Bramble,Godot Project/my-world/models/characters/bramble_ai.glb,Characters,Main cast (friends),Everywhere (friends),AI shape (Qwen-Image-Edit + Pixal3D) remeshed + our rig,source_art/characters/bramble_ai.blend,Baked,In game,70740
+Rook,Godot Project/my-world/models/characters/rook_ai.glb,Characters,Main cast (friends),Everywhere (friends),AI shape (Qwen-Image-Edit + Pixal3D) remeshed + our rig,source_art/characters/rook_ai.blend,Baked,In game,72027
+Sprout,Godot Project/my-world/models/characters/plant_girl.glb,Characters,Main cast (friends),Everywhere (friends),Blender script (char_kit),build_plant_girl.py,Baked,Not in game (replaced by bramble_ai),45142
 Rolo,Godot Project/my-world/models/characters/rolo.glb,Characters,Townsfolk & NPCs,The Void town,AI shape (Hunyuan3D-2.1) + our paint & rig,build_rolo.py,Baked,In game,47359
-Rook,Godot Project/my-world/models/characters/rook.glb,Characters,Main cast (friends),Everywhere (friends),Blender script (char_kit),build_rook.py,Not baked,In game,55932
+Rook,Godot Project/my-world/models/characters/rook.glb,Characters,Main cast (friends),Everywhere (friends),Blender script (char_kit),build_rook.py,Not baked,Creator body only (replaced by rook_ai),55932
 Sir Squiggle,Godot Project/my-world/models/characters/top_hat_worm.glb,Characters,Townsfolk & NPCs,Rootmind,Blender script (char_kit),build_top_hat_worm.py,Not baked,In game,48828
-Rex,Godot Project/my-world/models/characters/wolf.glb,Characters,Main cast (friends),Everywhere (friends),Blender script (char_kit),build_wolf.py,Baked,In game,48584
+Rex,Godot Project/my-world/models/characters/wolf.glb,Characters,Main cast (friends),Everywhere (friends),Blender script (char_kit),build_wolf.py,Baked,Not in game (replaced by rex_ai),48584
 Granny Purl,Godot Project/my-world/models/characters/yarn_granny.glb,Characters,Townsfolk & NPCs,School palace,Blender script (char_kit),build_yarn_granny.py,Not baked,In game,76986
 Crate,Godot Project/my-world/models/props/shared/Crate.glb,Props & scenery,Gameplay items,Everywhere,"Blender script, baked high→low (bake_kit)",build_prop_void_more.py,Baked,In game,44
 Ammo crate,Godot Project/my-world/models/props/shared/ammo_crate.glb,Props & scenery,Gameplay items,Everywhere,"Blender script, baked high→low (bake_kit)",build_prop_void_more.py,Baked,In game,60

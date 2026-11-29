@@ -1,0 +1,47 @@
+{
+ "name": "pip_qwen",
+ "about": "Pip (they/them) in Nina's style (Nov 28 2026, Hayden: bug-shaped wings, eyes purple all over): Qwen front from Bruno's front plus Pip from Sofi's cast picture, side (and its mirror) and back by Qwen, Pixal3D multi-view, colours projected back. The box is wide because the wings are in it; wings.py adds the wing bones after.",
+ "reference": "source_art/reference/world/town - cast in front of the castle.webp",
+ "height": 1.2,
+ "weight_rules": false,
+ "secondary": true,
+ "front": "previews/rebuild_all/trellis/pip_qwen/front.png",
+ "rig": {
+  "box": [35, 30, 990, 985],
+  "torso_edge": [415, 610],
+  "shoulder_inner": [430, 595],
+  "armpit": 600,
+  "joints": {
+   "hips": [512, 725],
+   "spine": [512, 650],
+   "chest": [512, 560],
+   "neck": [512, 470],
+   "head_top": [512, 120],
+   "shoulder.R": [420, 510],
+   "elbow.R": [310, 600],
+   "wrist.R": [240, 662],
+   "fingers.R": [205, 688],
+   "shoulder.L": [605, 510],
+   "elbow.L": [715, 600],
+   "wrist.L": [785, 662],
+   "fingers.L": [820, 688],
+   "hip.R": [465, 760],
+   "knee.R": [445, 840],
+   "ankle.R": [430, 920],
+   "hip.L": [570, 760],
+   "knee.L": [585, 840],
+   "ankle.L": [600, 920]
+  }
+ },
+ "parts": [
+  {"name": "Skin", "rgb": [[80, 200, 205], [60, 175, 185], [110, 215, 220], [50, 150, 160]]},
+  {"name": "Suit", "rgb": [[25, 35, 90], [235, 205, 40], [210, 40, 40], [40, 110, 190], [235, 130, 40]], "z": [0.22, 0.56], "absx": [0, 0.14]},
+  {"name": "Strap", "rgb": [[30, 90, 60], [20, 70, 45]], "z": [0.3, 0.58], "absx": [0, 0.2]},
+  {"name": "Wings", "rgb": [[230, 70, 160], [200, 40, 140], [240, 215, 50], [250, 120, 190], [160, 40, 120]], "z": [0.08, 0.92]},
+  {"name": "Mane", "rgb": [[235, 125, 40], [130, 50, 170], [100, 40, 150], [20, 130, 130], [250, 160, 60]], "z": [0.5, 0.92], "absx": [0, 0.3]},
+  {"name": "Antenna", "rgb": [[40, 170, 180], [150, 40, 190], [120, 30, 160]], "z": [0.85, 1.01]},
+  {"name": "Face", "rgb": [[120, 40, 190], [60, 20, 110], [250, 250, 250], [150, 50, 60]], "z": [0.55, 0.76], "absx": [0, 0.13]}
+ ],
+ "voxel_weights": true,
+ "limb_blend": 0.06
+}

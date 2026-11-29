@@ -921,7 +921,7 @@ func _add_heather() -> void:
 	var m := get_node_or_null("Heather") as Node3D
 	if m == null:
 		return
-	var packed := load("res://models/characters/cattle_girl.glb") as PackedScene
+	var packed := load("res://models/characters/heather_ai.glb") as PackedScene
 	if packed:
 		var p := packed.instantiate() as Node3D
 		p.name = "Model"
