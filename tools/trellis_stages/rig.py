@@ -475,6 +475,59 @@ if TE:
     print("LIMBS points handed back to the body:", n_arm)
 
 
+# Arms only move what's on the arm (Melody, Nov 29 2026, Hayden: "Melody's dress seems attached to her arms in her
+# animation"). Her full skirt flares out past her body's side edge, right beside her hanging hands, so the rule above
+# left it on the arm bones and it lifted with them when she waved and danced. Each arm bone's own thickness is
+# measured from the points that are nearly all its own; a point further from the bone than that (plus a little) gives
+# its arm weight to the nearest body bone. Hair is left alone (Heather's hair over her arms is kept on them above).
+if CFG.get("arm_reach", True):
+    gname = {g.index: g.name for g in ob.vertex_groups}
+    arm_bones = [b for b in B if b.startswith(("upper_arm.", "forearm.", "hand."))]
+    body_bones = [b for b in ("hips", "spine", "chest") if b in B]
+    keep_hair = hair_v if SEC else set()
+    reach, core = {}, {}
+    for b in arm_bones:
+        h_, t_ = Vector(B[b][0]), Vector(B[b][1])
+        ds = sorted(seg_dist(v.co, h_, t_) for v in me.vertices
+                    if any(gname[g.group] == b and g.weight > 0.8 for g in v.groups))
+        if ds:
+            reach[b] = ds[int(0.97 * (len(ds) - 1))] * 1.3 + 0.02          # puffy sleeves are thick
+            core[b] = 0.7 * reach[b]
+    n_off = 0
+    for v in me.vertices:
+        if v.index in keep_hair:
+            continue
+        ws = {gname[g.group]: g.weight for g in v.groups}
+        moved = 0.0
+        for b in arm_bones:
+            w = ws.get(b, 0.0)
+            if w <= 0 or b not in reach:
+                continue
+            h_, t_ = Vector(B[b][0]), Vector(B[b][1])
+            d = seg_dist(v.co, h_, t_)
+            k_ = min(1.0, max(0.0, (reach[b] + 0.02 - d) / 0.02))
+            # and nothing between the arm and the body (her jacket's hem under her arm): a point nearer the middle
+            # than the bone by more than the arm's core is the body's
+            s_ = min(1.0, max(0.0, (v.co - h_).dot(t_ - h_) / max(1e-6, (t_ - h_).length_squared)))
+            inner = abs((h_ + (t_ - h_) * s_).x) - abs(v.co.x)
+            k_ = min(k_, min(1.0, max(0.0, (core[b] + 0.02 - inner) / 0.02)))
+            if k_ < 1.0:
+                moved += w * (1 - k_)
+                ws[b] = w * k_
+        if moved > 1e-4:
+            n_off += 1
+            best = min(body_bones, key=lambda b: seg_dist(v.co, Vector(B[b][0]), Vector(B[b][1])))
+            ws[best] = ws.get(best, 0.0) + moved
+            for b, w in ws.items():
+                grp = ob.vertex_groups.get(b) or ob.vertex_groups.new(name=b)
+                if w > 1e-4:
+                    grp.add([v.index], w, "REPLACE")
+                else:
+                    grp.remove([v.index])
+            gname = {g.index: g.name for g in ob.vertex_groups}
+    print("ARMS reach", {b: round(r, 3) for b, r in reach.items()}, "points taken off the arms:", n_off)
+
+
 # A soft neck: points round the neck (not the arms, hair or bow) go from the chest to the head bone smoothly over a
 # band about 20 cm tall, so turning or straightening the head spreads the twist instead of smearing a thin line.
 if CFG.get("soft_neck", True):

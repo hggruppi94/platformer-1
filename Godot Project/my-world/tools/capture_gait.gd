@@ -6,6 +6,8 @@ extends SceneTree
 # animation), so paws that are planted properly stand still on a stripe. Opens a window (not --headless):
 #
 #   godot --path "Godot Project/my-world" --script res://tools/capture_gait.gd -- <output folder> <model> <animation> [<paw bone>] [sheet=<n>]
+# <animation> can be a list, "walk,trot,run": each plays 1.6 s, cross-fading 0.3 s into the next as the game would,
+# the body speeding up with them (to check the change from one gait to the next looks smooth).
 # sheet=<n>: instead, n still poses evenly through one loop (sheet_0.png ...), standing still and seen from his left
 # so he faces right, to set beside a row of Muybridge's photographs.
 #
@@ -75,6 +77,10 @@ func _run() -> void:
 		for n in body.find_children("*", "Skeleton3D", true, false):
 			skel = n
 			break
+	if "," in anim_name:
+		await _chain(world, body, player, skel, anim_name.split(","))
+		quit()
+		return
 	if not player.has_animation(anim_name):
 		print("GAIT no animation ", anim_name, " in ", model, ": ", player.get_animation_list())
 		quit()
@@ -103,6 +109,39 @@ func _run() -> void:
 		cam.look_at_from_position(Vector3(2.6, 0.55, body.position.z), Vector3(0, 0.35, body.position.z))
 		await _shot("frame_%02d" % f)
 	quit()
+
+
+func _chain(world: Node3D, body: Node3D, player: AnimationPlayer, skel: Skeleton3D, names: PackedStringArray) -> void:
+	var speeds := {}
+	for n in names:
+		player.play(n)
+		speeds[n] = _measure(player, skel, player.current_animation_length)
+	print("GAIT chain speeds ", speeds)
+	var cam := Camera3D.new()
+	cam.fov = 35
+	world.add_child(cam)
+	cam.current = true
+	player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+	player.play(names[0])
+	player.seek(0.0, true)
+	var dt := 1.0 / 15.0
+	var each := 1.6
+	var fade := 0.3
+	var v: float = speeds[names[0]]
+	var f := 0
+	for i in names.size():
+		if i > 0:
+			player.play(names[i], fade)
+		var from := v
+		var steps := int(round(each / dt))
+		for s in steps:
+			var k := minf(1.0, s * dt / fade) if i > 0 else 1.0
+			v = lerpf(from, speeds[names[i]], k)
+			player.advance(dt)
+			body.position.z += v * dt
+			cam.look_at_from_position(Vector3(2.6, 0.55, body.position.z), Vector3(0, 0.35, body.position.z))
+			await _shot("frame_%03d" % f)
+			f += 1
 
 
 func _measure(player: AnimationPlayer, skel: Skeleton3D, length: float) -> float:

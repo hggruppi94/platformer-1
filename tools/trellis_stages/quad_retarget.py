@@ -8,13 +8,15 @@
 #     neck, head and tail the same way;
 #   - the husky's bob up and down, scaled the same way, moves Rex's root.
 # Replaces the rig's "walk", "run" and "idle"; the rest (skate, jump, fall, growl) are left as they are.
-#   blender -b <rigged.blend> --python quad_retarget.py -- <husky.glb> <out.blend>
+#   blender -b <rigged.blend> --python quad_retarget.py -- <husky.glb> <out.blend> [walk,run,idle]
+# The last argument picks which to copy (Hayden chose the husky's walk and idle with quad_gait.py's trot and run).
 import bpy, sys, math
 from pathlib import Path
 from mathutils import Vector, Matrix
 
 a = sys.argv[sys.argv.index("--") + 1:]
 SRC, OUT = a[0], a[1]
+ONLY = a[2].split(",") if len(a) > 2 else ["walk", "run", "idle"]
 sys.path.insert(0, str(Path("C:/Users/hggru/Game_dev/Platformer 1/tools")))
 import char_kit as CK                      # noqa: E402
 from char_kit import Pose                  # noqa: E402
@@ -126,6 +128,8 @@ def retarget(frames):
 
 
 for name, src_name in (("walk", "Walk"), ("run", "Gallop"), ("idle", "Idle")):
+    if name not in ONLY:
+        continue
     frames = sample(act(src_name))
     n = round((len(frames) - 1) * 30.0 / SRC_FPS)           # same real time at the game's 30 frames a second
     if name in bpy.data.actions:
