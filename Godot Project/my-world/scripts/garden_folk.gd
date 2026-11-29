@@ -25,6 +25,10 @@ const WALKER := preload("res://scripts/garden_folk_walker.gd")
 const SPOT := preload("res://scripts/quest_spot.gd")
 const MODEL := "res://models/characters/garden_folk_%s.glb"
 const PROP := "res://models/props/garden_folk/%s.glb"
+# Test branch (Nov 29 2026): the Tuftlings remade with the friends' AI build, starting with Fennick. Those models are
+# built 1.2 m tall (with the feather), the code-built ones about 0.62 m, so they're shown smaller to match.
+const AI_FOLK := ["fennick"]
+const AI_SCALE := 0.57
 const SCALE := 1.15                         # the models are about 0.62 m; shown a touch bigger, like the little aliens
 const VILLAGE := GROVES.GREAT_TREE          # Tuftling Hollow is the Great Tree's glade
 const HOME_R := Vector2(11.0, 19.0)         # how far from the tree's middle the burrows may sit
@@ -215,9 +219,11 @@ func _walker(model_id: String, nm: String, char_id: String, at: Vector3, radius:
 	w.name = nm
 	w.set("garden", self)
 	w.set("wander_radius", radius)
-	var m := (load(MODEL % model_id) as PackedScene).instantiate() as Node3D
+	var ai := "res://models/characters/%s_ai.glb" % model_id
+	var use_ai := AI_FOLK.has(model_id) and ResourceLoader.exists(ai)
+	var m := (load(ai if use_ai else MODEL % model_id) as PackedScene).instantiate() as Node3D
 	m.name = "Model"
-	m.scale = Vector3.ONE * SCALE
+	m.scale = Vector3.ONE * SCALE * (AI_SCALE if use_ai else 1.0)
 	w.add_child(m)
 	var cs := CollisionShape3D.new()
 	cs.name = "Body Shape"
