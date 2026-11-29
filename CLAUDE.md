@@ -106,6 +106,25 @@ For the full skill list, invoke `godot-prompter:using-godot-prompter`.
 
 ## Log (newest first)
 
+- 2026-11-28: **Baked detail that came out worse is toned down** (Hayden asked for a before/after check of every
+  bake, "Check everything", then "Go" on fixing what it found). Pictures of every baked place, character, boss, enemy
+  and ride with baking off and on: 34 of 54 better, 17 mixed, 2 worse (the page: claude.ai/artifact/97RxwXBqyUt11mw7yECwRz).
+  Made on Hayden's PC (save put aside and back by each picture tool, one Godot window at a time).
+  - **New `tools/soften_bake.py <png> ao|tint|orm|color|normal --keep K [--floor F]`** pulls a baked texture's strength
+    down without baking again; `tools/softened_bakes.txt` lists every file softened and with what numbers (soften each
+    file once; a re-bake starts strong again).
+  - Fixed: the race grandstands' grime and grey (softer occlusion, brighter colour), the dark smudges round Dash's,
+    Bruno's, the boy hero's and Rex's jaws, Melody's and Heather's blotchy fur and Melody's shimmering dress, the black
+    inside of the covered bridge, the Seraph's orange blotchy gold (soft yellow gold now), Grumblefin's knitted look,
+    Bubblebeard's blotches, Shard Isle's striped rock, the canyon walls a little, Stars Hollow's busy autumn trees.
+  - In code: the Void's crystals glow whole again (`detail_props.gd _crystals`), the Void's tree canopies show 0.4 of
+    their baked detail (`trees.gd detail_strength`), so the orb trees keep their smooth glow.
+  - Not fixed: the Undergardens' roots still look like stacked bricks. The soccer field's pink in the "after" picture
+    is its own colour-cycling shader, not the bake.
+  - Tests: detail_all, trees, boss_detail, friend_detail, detail_props and garden_caves pass. Pictures:
+    `previews/bake_review/` (before, baked, fixed).
+  - **From now on a new model gets a "before" picture for Hayden's OK before it's baked.**
+
 - 2026-11-28: **The Void's Nina is the AI-made Nina now** (Hayden, after playing her on the test branch: "she looks
   great", "put her in main"). Made on Hayden's PC with the AI pipeline on branch `claude/ai-rebuild` (worktree
   `pf1-ai-rebuild`, `tools/trellis_stages`: Qwen-Image-Edit turnaround, Pixal3D build, colours projected back, rig).

@@ -3155,7 +3155,16 @@ static func _crystals(scene: Node, model: PackedScene) -> int:
 			mat.albedo_color = tint
 			mat.emission_enabled = true
 			mat.emission = tint
-			mat.emission_energy_multiplier = old.emission_energy_multiplier
+			# The baked emission map only lights the few cracks, so with it the shards lost the soft glow they had
+			# before baking (the before/after check, 28 Nov 2026). The whole shard glows again, the cracks a bit more
+			# through the rim light.
+			mat.emission_texture = null
+			mat.emission_operator = BaseMaterial3D.EMISSION_OP_ADD
+			mat.ao_enabled = false
+			mat.emission_energy_multiplier = maxf(old.emission_energy_multiplier, 0.5) * 1.3
+			mat.rim_enabled = true
+			mat.rim = 0.6
+			mat.rim_tint = 0.8
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
 		mm.mesh = mesh
