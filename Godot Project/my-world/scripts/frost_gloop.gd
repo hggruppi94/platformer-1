@@ -33,6 +33,50 @@ func _ready() -> void:
 		(d.mesh as Node).queue_free()
 	_drops.clear()
 	_walrus(body)
+	_ai_look(body)
+
+
+# Since Nov 29 2026 (Hayden, after fighting him in the test game: "Go ahead and merge him to main"): the AI-made
+# Tuskwinter (models/characters/tusk_ai.glb, the same build as the friends: tools/trellis_stages) stands in the
+# code-built one's place, at its size, playing its own idle and walk, and its belly-flop wind-up while the fight warns
+# of a flop. The code-built walrus is still made (hidden): its size places the new one, and without the model it shows.
+const AI_MODEL := "res://models/characters/tusk_ai.glb"
+var _ai_anim: AnimationPlayer
+var _ai_move := ""
+
+
+func _ai_look(body: Node3D) -> void:
+	if not ResourceLoader.exists(AI_MODEL):
+		return
+	var look := body.get_node_or_null("Walrus") as Node3D
+	if look == null:
+		return
+	# the code-built walrus's height and middle, so the new one stands just as big where it stood
+	var box := AABB()
+	var first := true
+	for m in look.find_children("*", "MeshInstance3D", true, false):
+		var mi := m as MeshInstance3D
+		var bb := look.global_transform.affine_inverse() * mi.global_transform * mi.get_aabb()
+		box = bb if first else box.merge(bb)
+		first = false
+	var model: Node3D = (load(AI_MODEL) as PackedScene).instantiate()
+	model.name = "AI Walrus"
+	body.add_child(model)
+	model.transform = look.transform
+	var tall := box.size.y if box.size.y > 0.01 else 1.4
+	var s := tall / 2.4                                          # tusk_ai.glb is built 2.4 m tall
+	model.scale = Vector3.ONE * s
+	model.position = look.position + Vector3(box.get_center().x, box.position.y, box.get_center().z)
+	look.visible = false
+	_flippers.clear()
+	_ai_anim = model.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	_ai_play("idle")
+
+
+func _ai_play(move: String) -> void:
+	if _ai_anim and _ai_move != move and _ai_anim.has_animation(move):
+		_ai_move = move
+		_ai_anim.play(move, 0.25)
 
 
 func _frost_puddle() -> void:
@@ -107,6 +151,11 @@ func _physics_process(delta: float) -> void:
 		_flippers[i].rotation.x = (sin(_t * 7.0 + i) * 0.5 if moving else sin(_t * 1.5 + i) * 0.08) * s
 	if _watch_hand:
 		_watch_hand.rotation.z = sin(_t * 20.0) * 0.06 if hits > 0 else 0.0
+	if _ai_anim:
+		if TELL.showing(self):
+			_ai_play("windup")
+		else:
+			_ai_play("walk" if moving else "idle")
 
 
 func _call_court(count: int) -> void:

@@ -106,6 +106,19 @@ For the full skill list, invoke `godot-prompter:using-godot-prompter`.
 
 ## Log (newest first)
 
+- 2026-11-29: **Tuskwinter is AI-made too, the first boss built like the friends** (Hayden: "I would like a trial boss
+  image of before and after", then after fighting him in the test game: "Go ahead and merge him to main"). Qwen
+  pictures in Nina's style from the code-built walrus, Pixal3D, colours projected back, `rig_quad.py` (his flippers
+  as paws; a json `"yaw"` turns a shape built from a three-quarter front to face -Y) and `boss_walrus.py` for his
+  `idle` and his belly-flop `windup`; colour texture sharpened a little. Source `source_art/characters/tusk_ai.blend`
+  -> `models/characters/tusk_ai.glb`, 61k triangles. `frost_gloop.gd _ai_look()` puts it where the code-built walrus
+  stood, at its size (that walrus is still made, hidden), playing idle, walk, and windup while the fight's flop
+  warning shows; the fight is unchanged.
+  - Speed check (`tools/perf_characters.gd`, a crowd of models timed in a window): on Hayden's RTX 4070 SUPER 27 of
+    the new friends cost the CPU 0.66 ms a frame against 1.45 ms for the old ones (far fewer materials); the Void's
+    Market measured the same with either. Every new character is 61k to 74k triangles (the old 45k to 104k).
+  - Still rough: his skin is a bit lumpy close up; his tusks and chain stretch a little when he rears up.
+
 - 2026-11-29: **The eight friends are AI-made like Nina: Bruno, Dash, Rex, Pip, Melody, Heather, Bramble and Rook**
   (Hayden, after each one's pictures and 3D on the page: "They look great ... merge them into the main game"). Made on
   Hayden's PC on branch `claude/ai-rebuild` (worktree `pf1-ai-rebuild`), the same way as Nina: a Qwen-Image-Edit front
