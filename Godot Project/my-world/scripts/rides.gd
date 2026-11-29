@@ -87,7 +87,7 @@ const RIDERS := {
 		# Nina's little brother and the Skate Park's coach (scripts/skate_lesson.gd). A street skater: his board is
 		# lighter and snappier than Nina's, with quick flips and steady grinds, but less glide. His trick names are his
 		# own, and his special's a little Godfather parody (our own words): he makes the ramp an offer.
-		"rider": "Bruno", "name": "SK8 Deck", "model": "res://models/characters/bruno.glb", "kit": "sk8",
+		"rider": "Bruno", "name": "SK8 Deck", "model": "res://models/characters/bruno_ai.glb", "kit": "sk8",
 		"stance": -PI / 2, "deck": 0.115, "anim": "skate", "push_anim": "push", "special_sound": "level_up",
 		"push_speed": 9.5, "max_speed": 19.5, "push_accel": 8.0, "coast": 0.5, "carve": 2.9,
 		"ollie_min": 4.4, "ollie_max": 6.4, "charge_time": 0.4, "spin_speed": 8.0,
@@ -111,7 +111,7 @@ const RIDERS := {
 		},
 	},
 	"dash": {
-		"rider": "Dash", "name": "BMX", "model": "res://models/characters/bike_boy.glb", "kit": "bmx",
+		"rider": "Dash", "name": "BMX", "model": "res://models/characters/dash_ai.glb", "kit": "bmx",
 		"stance": 0.0, "deck": 0.0, "anim": "ride",
 		# Heavier and faster than a board, with big bunny hops, slower spins and a wobblier wheelie
 		"push_speed": 11.0, "max_speed": 21.0, "push_accel": 7.0, "coast": 0.5, "carve": 2.2,
@@ -136,7 +136,7 @@ const RIDERS := {
 		},
 	},
 	"rex": {
-		"rider": "Rex", "name": "Paw Skates", "model": "res://models/characters/wolf.glb", "kit": "paw_skates",
+		"rider": "Rex", "name": "Paw Skates", "model": "res://models/characters/rex_ai.glb", "kit": "paw_skates",
 		"stance": 0.0, "deck": 0.07, "anim": "skate", "popper": false,   # every paw's on a skate: no hand free
 		# Four paws on four skates: quick and grippy, spins fast, steady on rails
 		"push_speed": 9.5, "push_accel": 8.0, "carve": 3.6, "coast": 0.8,
@@ -161,7 +161,7 @@ const RIDERS := {
 	},
 	"rook": {
 		# Four-paw roller skates: Rook rolls along on all fours, a skate on each hand and foot
-		"rider": "Rook", "name": "Four-Paw Skates", "model": "res://models/characters/rook.glb", "kit": "paw_skates",
+		"rider": "Rook", "name": "Four-Paw Skates", "model": "res://models/characters/rook_ai.glb", "kit": "paw_skates",
 		"stance": 0.0, "deck": 0.07, "anim": "run", "push_anim": "run", "special_sound": "bark",
 		"popper": false,            # every paw's on a skate: no hand free
 		"push_speed": 8.5, "push_accel": 7.5, "carve": 3.4, "coast": 0.8,
@@ -185,7 +185,7 @@ const RIDERS := {
 		},
 	},
 	"pip": {
-		"rider": "Pip", "name": "Hover Wings", "model": "res://models/characters/moth_kid.glb", "kit": "hover",
+		"rider": "Pip", "name": "Hover Wings", "model": "res://models/characters/pip_ai.glb", "kit": "hover",
 		"stance": 0.0, "deck": 0.25, "anim": "fly", "popper": false,    # flying with arms and wings: no hand free
 		# Floaty: big slow airs, glides while Jump is held on the way down, a little slower on the ground
 		"push_speed": 8.0, "max_speed": 16.0, "coast": 0.4, "carve": 2.8,
@@ -209,7 +209,7 @@ const RIDERS := {
 		},
 	},
 	"clover": {
-		"rider": "Heather", "name": "Scooter", "model": "res://models/characters/cattle_girl.glb", "kit": "scooter",
+		"rider": "Heather", "name": "Scooter", "model": "res://models/characters/heather_ai.glb", "kit": "scooter",
 		"stance": 0.0, "deck": 0.12, "anim": "idle",
 		"push_speed": 9.0, "carve": 3.0, "ollie_min": 4.3, "ollie_max": 6.3, "spin_speed": 7.5,
 		"tricks": {

@@ -1,0 +1,47 @@
+{
+ "name": "melody_qwen",
+ "about": "Melody (the capybara girl) in Nina's style (Nov 29 2026): Qwen front from Bruno's front plus her reference picture (source_art/reference/Melody - capybara girl.jpg), side (and its mirror) and back by Qwen, Pixal3D multi-view, colours projected back.",
+ "reference": "source_art/reference/Melody - capybara girl.jpg",
+ "height": 1.1,
+ "weight_rules": false,
+ "secondary": true,
+ "front": "previews/rebuild_all/trellis/melody_qwen/front.png",
+ "rig": {
+  "box": [178, 47, 846, 988],
+  "torso_edge": [372, 652],
+  "shoulder_inner": [392, 632],
+  "armpit": 580,
+  "joints": {
+   "hips": [512, 735],
+   "spine": [512, 650],
+   "chest": [512, 560],
+   "neck": [512, 450],
+   "head_top": [512, 47],
+   "shoulder.R": [380, 530],
+   "elbow.R": [305, 592],
+   "wrist.R": [250, 645],
+   "fingers.R": [200, 685],
+   "shoulder.L": [645, 530],
+   "elbow.L": [720, 592],
+   "wrist.L": [775, 645],
+   "fingers.L": [830, 685],
+   "hip.R": [462, 775],
+   "knee.R": [448, 850],
+   "ankle.R": [440, 905],
+   "hip.L": [562, 775],
+   "knee.L": [578, 850],
+   "ankle.L": [592, 905]
+  }
+ },
+ "parts": [
+  {"name": "Fur", "rgb": [[195, 140, 85], [170, 120, 70], [215, 165, 105], [140, 100, 65], [120, 85, 60]]},
+  {"name": "Hair", "rgb": [[165, 85, 35], [140, 65, 25], [190, 110, 55], [115, 55, 25]], "z": [0.6, 1.01]},
+  {"name": "Dress", "rgb": [[150, 110, 200], [130, 90, 180], [170, 135, 215], [110, 75, 160]], "z": [0.17, 0.66]},
+  {"name": "Scrunchie", "rgb": [[150, 110, 200], [130, 90, 180], [170, 135, 215]], "z": [0.8, 1.01]},
+  {"name": "Socks", "rgb": [[240, 240, 238], [215, 215, 212]], "z": [0.04, 0.15]},
+  {"name": "Shoes", "rgb": [[20, 20, 22], [45, 45, 48], [70, 70, 72]], "z": [0, 0.1]},
+  {"name": "Face", "rgb": [[40, 110, 190], [20, 20, 25], [245, 245, 245], [180, 60, 70]], "z": [0.55, 0.87], "absx": [0, 0.15]}
+ ],
+ "voxel_weights": true,
+ "limb_blend": 0.06
+}

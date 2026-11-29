@@ -23,7 +23,7 @@ const USE_SPOT := preload("res://scripts/use_spot.gd")
 const TOWN := "res://scenes/town/town.tscn"
 const QUEST := "brambles_harvest"
 const PER_VEIN := 3                     # Remnants a vein gives when it's harvested
-const BRAMBLE_MODEL := "res://models/characters/plant_girl.glb"
+const BRAMBLE_MODEL := "res://models/characters/bramble_ai.glb"
 
 # The veins: where they are in the Void ([x, z]; the ground's height is found at play time) and what to call them.
 # (The lake shore's sat right on the Lake Loop's racing line at (-40, 14), so racers ran into its crystals; since the

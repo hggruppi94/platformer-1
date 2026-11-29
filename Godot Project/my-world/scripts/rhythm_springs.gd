@@ -606,7 +606,7 @@ func _add_melody() -> void:
 	var m := get_node_or_null("Melody") as Node3D
 	if m == null:
 		return
-	var packed := load("res://models/characters/melody.glb") as PackedScene
+	var packed := load("res://models/characters/melody_ai.glb") as PackedScene
 	if packed:
 		var p := packed.instantiate() as Node3D
 		p.name = "Model"

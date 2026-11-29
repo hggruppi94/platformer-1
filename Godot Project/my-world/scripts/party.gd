@@ -32,16 +32,16 @@ signal changed
 
 const FRIENDS := {
 	"nina_bruno": {"name": "Nina and Bruno", "move": "make", "verb": "Make", "flag": "make_taught", "earth": true,
-		"models": ["res://models/characters/nina_ai.glb", "res://models/characters/bruno.glb"], "town": ["nina", "bruno_alien"],
+		"models": ["res://models/characters/nina_ai.glb", "res://models/characters/bruno_ai.glb"], "town": ["nina", "bruno_alien"],
 		"colour": Color(1.0, 0.45, 0.75)},
 	"bramble": {"name": "Bramble", "move": "burrow", "verb": "Burrow", "world": "rootmind",
-		"models": ["res://models/characters/plant_girl.glb"], "town": ["bramble"], "colour": Color(0.45, 0.85, 0.4)},
+		"models": ["res://models/characters/bramble_ai.glb"], "town": ["bramble"], "colour": Color(0.45, 0.85, 0.4)},
 	"flurry": {"name": "Flurry", "move": "frost_breath", "verb": "Frost breath", "world": "frozen_moment",
 		"models": ["res://scripts/frozen_moment.gd:flurry_model"], "town": [], "colour": Color(0.6, 0.85, 1.0)},
 	"heather": {"name": "Heather", "move": "showers", "verb": "April Showers", "world": "glenmoor",
-		"models": ["res://models/characters/cattle_girl.glb"], "town": ["clover"], "colour": Color(1.0, 0.75, 0.35)},
+		"models": ["res://models/characters/heather_ai.glb"], "town": ["clover"], "colour": Color(1.0, 0.75, 0.35)},
 	"melody": {"name": "Melody", "move": "groove", "verb": "Groove", "world": "rhythm_springs",
-		"models": ["res://models/characters/melody.glb"], "town": ["melody"], "colour": Color(0.75, 0.5, 1.0)},
+		"models": ["res://models/characters/melody_ai.glb"], "town": ["melody"], "colour": Color(0.75, 0.5, 1.0)},
 }
 const ORDER := ["nina_bruno", "bramble", "flurry", "heather", "melody"]       # the order Switch friend goes round
 # The final fight's sections (scripts/chaos_trials.gd SECTIONS) that need a friend's move

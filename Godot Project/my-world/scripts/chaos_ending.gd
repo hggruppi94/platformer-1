@@ -43,15 +43,15 @@ const FRIEND_FADE_FAR := 30.0                    # the friends go once you're th
 const WATCH_FLAG := "chaos_watch_found"
 const FRIENDS := [
 	# [name, model (a .glb, or "script:method" for one made in code), line said in the friends' beat or ""]
-	["Dash", "res://models/characters/bike_boy.glb"],
-	["Rex", "res://models/characters/wolf.glb"],
-	["Rook", "res://models/characters/rook.glb"],
-	["Bramble", "res://models/characters/plant_girl.glb"],
+	["Dash", "res://models/characters/dash_ai.glb"],
+	["Rex", "res://models/characters/rex_ai.glb"],
+	["Rook", "res://models/characters/rook_ai.glb"],
+	["Bramble", "res://models/characters/bramble_ai.glb"],
 	["Flurry", "res://scripts/frozen_moment.gd:flurry_model"],
-	["Pip", "res://models/characters/moth_kid.glb"],
-	["Melody", "res://models/characters/melody.glb"],
+	["Pip", "res://models/characters/pip_ai.glb"],
+	["Melody", "res://models/characters/melody_ai.glb"],
 	["Otto", "res://scripts/tide_reef.gd:otto_model"],
-	["Heather", "res://models/characters/cattle_girl.glb"],
+	["Heather", "res://models/characters/heather_ai.glb"],
 ]
 # What the figure of light says, freed (first drafts)
 const FIGURE_LINES := [

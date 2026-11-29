@@ -1,0 +1,236 @@
+{
+ "name": "rex_qwen",
+ "about": "Rex in Nina's style (Nov 28 2026, Hayden chose to keep him on all four paws, as Sofi drew him): Qwen front from Nina's front plus Rex from Sofi's cast picture, side (and its mirror) and back by Qwen, Pixal3D multi-view, colours projected back, then the old Rex's four-legged skeleton fitted by rig_quad.py.",
+ "reference": "source_art/reference/world/town - cast in front of the castle.webp",
+ "front": "previews/rebuild_all/trellis/rex_qwen/front.png",
+ "four_legged": true,
+ "parts": [
+  {
+   "name": "Fur",
+   "rgb": [
+    [
+     95,
+     95,
+     100
+    ],
+    [
+     120,
+     120,
+     125
+    ],
+    [
+     75,
+     75,
+     80
+    ]
+   ]
+  },
+  {
+   "name": "Fur Dark",
+   "rgb": [
+    [
+     45,
+     45,
+     50
+    ],
+    [
+     60,
+     60,
+     65
+    ],
+    [
+     30,
+     30,
+     35
+    ]
+   ],
+   "z": [
+    0.25,
+    1.01
+   ]
+  },
+  {
+   "name": "Fur White",
+   "rgb": [
+    [
+     235,
+     235,
+     238
+    ],
+    [
+     210,
+     210,
+     215
+    ],
+    [
+     190,
+     190,
+     195
+    ]
+   ],
+   "z": [
+    0.12,
+    1.01
+   ]
+  },
+  {
+   "name": "Vest",
+   "rgb": [
+    [
+     200,
+     75,
+     45
+    ],
+    [
+     170,
+     55,
+     35
+    ],
+    [
+     225,
+     105,
+     70
+    ],
+    [
+     140,
+     45,
+     30
+    ]
+   ],
+   "z": [
+    0.3,
+    0.75
+   ]
+  },
+  {
+   "name": "Ear Inner",
+   "rgb": [
+    [
+     230,
+     150,
+     160
+    ],
+    [
+     210,
+     120,
+     135
+    ]
+   ],
+   "z": [
+    0.75,
+    1.01
+   ]
+  },
+  {
+   "name": "Face",
+   "rgb": [
+    [
+     15,
+     15,
+     18
+    ],
+    [
+     40,
+     110,
+     170
+    ],
+    [
+     90,
+     170,
+     220
+    ]
+   ],
+   "z": [
+    0.6,
+    0.9
+   ]
+  },
+  {
+   "name": "Skate",
+   "rgb": [
+    [
+     40,
+     90,
+     190
+    ],
+    [
+     30,
+     70,
+     150
+    ],
+    [
+     70,
+     120,
+     210
+    ],
+    [
+     20,
+     45,
+     110
+    ]
+   ],
+   "z": [
+    0,
+    0.3
+   ]
+  },
+  {
+   "name": "Wheel",
+   "rgb": [
+    [
+     210,
+     50,
+     30
+    ],
+    [
+     180,
+     35,
+     20
+    ],
+    [
+     235,
+     80,
+     50
+    ]
+   ],
+   "z": [
+    0,
+    0.1
+   ]
+  },
+  {
+   "name": "Skate Trim",
+   "rgb": [
+    [
+     235,
+     235,
+     238
+    ],
+    [
+     20,
+     20,
+     22
+    ],
+    [
+     150,
+     150,
+     155
+    ]
+   ],
+   "z": [
+    0,
+    0.2
+   ]
+  }
+ ],
+ "below": [
+  {
+   "name": "Wheel",
+   "z": 0.06
+  },
+  {
+   "name": "Skate",
+   "z": 0.15
+  }
+ ]
+}
