@@ -151,7 +151,10 @@ func _physics_process(delta: float) -> void:
 		var body := visual.get_node("Body") as Node3D
 		if _squash <= 0.0:
 			body.scale = Vector3(1.0 + 0.06 * sin(_t * 14.0), 1.0 - 0.05 * sin(_t * 14.0), 1.0 - 0.06 * sin(_t * 14.0))
-		_bar.visible = true
+		hud_near = true
+		hud_fill = 1.0 - float(hits) / stomps_to_defeat
+		var hud := get_node_or_null("/root/BossHud")
+		_bar.visible = not (hud != null and hud.call("owns", self))
 		var cam := get_viewport().get_camera_3d()
 		if cam:
 			_bar.global_basis = cam.global_basis

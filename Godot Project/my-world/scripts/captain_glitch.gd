@@ -430,3 +430,8 @@ static func model() -> Node3D:
 		_mesh(ring, bx.call(Vector3.ONE * s), _m(cols[k % 3], 1.6), Vector3(cos(a) * 1.9, 1.2 + (k % 4) * 0.8, sin(a) * 1.9),
 			Vector3.ONE, Vector3(k, k * 0.7, 0))
 	return g
+
+
+func boss_fighting() -> bool:
+	# Off his dais (its intro waits till then: scripts/boss_hud.gd)
+	return state != State.STATUE

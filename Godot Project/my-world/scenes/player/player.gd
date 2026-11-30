@@ -410,6 +410,8 @@ func is_invulnerable() -> bool:
 		return true
 	if Dialogue.is_active():
 		return true
+	if is_inside_tree() and not get_tree().get_nodes_in_group("cutscene_playing").is_empty():
+		return true                                    # (a boss's intro, a crack opening: she can't move then either)
 	return _invulnerable_timer > 0.0 or (_roll_timer > 0.0 and roll_time - _roll_timer < roll_iframes)
 
 

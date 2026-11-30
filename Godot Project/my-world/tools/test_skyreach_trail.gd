@@ -184,7 +184,8 @@ func _run() -> void:
 	await _physics(8)
 	check(lair.get("awake") and int(boss.get("state")) != HORN.State.SLEEP, "on the summit it wakes up")
 	var bar := boss.get("_bar") as Node
-	check(bar != null and bar.visible, "...with its meter")
+	check(bar != null and (bar.visible or root.get_node("BossHud").call("owns", boss)),
+		"...with its meter (or its big bar along the bottom: scripts/boss_hud.gd)")
 
 	# --- Phases: one-way, never skipped, a roar to start each ---
 	check(boss.phase_for(0) == 0 and boss.phase_for(6) == 1 and boss.phase_for(12) == 2, "18 pops in three phases")

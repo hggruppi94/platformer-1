@@ -838,3 +838,8 @@ func _dress_skin(skin: Material) -> void:
 	var dp := (load("res://scripts/detail_props.gd") as GDScript)
 	dp.call("dress_surfaces", self, [[skin, "boss_crust"]])
 	dp.call("dress_patches", self, [[skin, "rock"]])
+
+
+func boss_fighting() -> bool:
+	# Awake and up for it (its intro waits till then: scripts/boss_hud.gd)
+	return state != State.SLEEP and state != State.CALMED

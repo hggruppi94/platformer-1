@@ -644,3 +644,8 @@ func _look_kite_hill(v: Node3D) -> void:
 func _dress_skin(parts: Array) -> void:
 	# Glimmerwing's fluff and Old Bubblebeard's toad skin get baked detail (Ribbontail is paper, so it stays plain)
 	(load("res://scripts/detail_props.gd") as GDScript).call("dress_surfaces", self, parts)
+
+
+func boss_fighting() -> bool:
+	# Awake and up for it (its intro waits till then: scripts/boss_hud.gd)
+	return state != State.SLEEP and state != State.CALMED

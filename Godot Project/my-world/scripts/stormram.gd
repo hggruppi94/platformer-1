@@ -271,3 +271,8 @@ func _defeated() -> void:
 
 func _dress_skins(parts: Array) -> void:
 	(load("res://scripts/detail_props.gd") as GDScript).call("dress_surfaces", self, parts)
+
+
+func boss_fighting() -> bool:
+	# Awake (its intro waits till then: scripts/boss_hud.gd)
+	return not asleep
