@@ -133,7 +133,8 @@ func _process(delta: float) -> void:
 	if not is_instance_valid(cam):
 		stop()
 		return
-	_t += delta
+	# A hitch (a place still loading its shaders) counts as a tenth of a second at most, so it never skips a shot
+	_t += minf(delta, 0.1)
 	for a in SKIP_ACTIONS:
 		if InputMap.has_action(a) and Input.is_action_just_pressed(a) and (_t > SKIP_AFTER or _i > 0):
 			stop()

@@ -1032,3 +1032,8 @@ func _look(v: Node3D) -> void:
 	z.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	z.position = Vector3(1.5, 5.0, 2.0)
 	v.add_child(z)
+
+
+func boss_fighting() -> bool:
+	# Awake and up for it (its intro waits till then: scripts/boss_hud.gd)
+	return state != State.SLEEP and state != State.CALMED

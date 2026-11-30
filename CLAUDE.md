@@ -106,6 +106,37 @@ For the full skill list, invoke `godot-prompter:using-godot-prompter`.
 
 ## Log (newest first)
 
+- 2026-11-30: **Every boss has its own big health bar along the bottom of the screen, edge to edge, and a short intro
+  the first time its fight starts** (Hayden: "each boss has a cutscene and a personal stylized health bar that goes to
+  the edge of the screen like dark souls"; the layout idea only, nothing copied). Built and tested in the cloud (own
+  Godot user folders, no save touched).
+  - First we compared open-source approaches (Hayden's rule): the "lost HP catches up late" gauge (uhiyama-lab's Godot
+    notes), Astridson/godot-segmented-bar (phase marks), filloax/boss-hp-bars (a style per boss from a table), and
+    ramokz/phantom-camera and nezvers/Godot_cutscene_system for cutscenes. We already had a shot-list cutscene player
+    (`place_intro.gd`), so the intros reuse it instead of an addon.
+  - **`scripts/boss_hud.gd`** (autoload `BossHud`): `BossBar.make()` and the Gloop King's goo meter (and his cousins)
+    call `track()`, so every boss with a meter joined at once. A tracked thing has `hud_near` (when its old floating
+    meter would show) and `hud_fill`; the floating meter hides while the big bar shows it (`owns()`). The bar is drawn
+    in code (`_draw_bar`, `_unit`): a dark band the width of the screen, the health with slanted sliding stripes, a pale
+    "just lost" chip that waits `CHIP_WAIT` then slides down, phase marks (the Agent of Chaos), and the boss's own
+    pattern along it and as an emblem by its name on a tab (`THEMES`: goo drips, icicles, bubbles, cogs, feathers,
+    rocks, lightning, moth wings, ribbons, rays of light, flames, centipede legs, glitch cubes, cracks, honeycomb,
+    music notes, wisps, moons; 20 bosses, 18 patterns). It slides up when the fight starts and fills up (`SWEEP`), and
+    slides off when you walk away or the boss pops. The HUD's messages, the minimap and the gadget readout sit over it
+    (`TownMap.boss_room()`).
+  - **The intro** (once per boss, flag `boss_intro_<id>`; id is the boss's script name, guardians `guardian_<place>`):
+    a glide round to the boss's face, closer for its name and a few words (`THEMES.words`, 5 words at most, no
+    spoilers) with a roar (a shake: fine, the player can't move), then back to the player's camera, about 5 s. Jump,
+    Interact or Accept skips it. Every enemy and boss is frozen while it plays and the player can't be hurt
+    (`player.gd is_invulnerable()`: any "cutscene_playing"). A boss with `boss_fighting()` (guardians, the Seraph, Old
+    Ember, the Stormram, Captain Glitch) waits till it's really up. Not headless unless `BossHud.force`.
+  - `place_intro.gd` counts a hitch as 0.1 s at most, so a slow frame no longer skips a whole shot (crack cutscenes too).
+  - No new models (it's all drawn in code), so nothing to bake.
+  - Tests: new `tools/test_boss_hud.gd`; skyreach_trail and far_future accept the big bar in place of the floating
+    meter; gloop_kingdom, boss_tells, guardians, chaos_fight, tide_reef, kid_ui and map pass. Pictures:
+    `tools/capture_boss_hud.gd -- <folder> [intro] [ids...]` (project files, world/previews/boss_hud).
+  - My choices Hayden may change: every pattern, colour and set of words, the bar's thickness, the intro's length.
+
 - 2026-11-29: **The eight named Tuftlings are AI-made too: Fennick, Moss, Bluebell, Tumble, Rosehip, Clem, Bracken
   and Thistle** (Hayden, from the little archer picture: "make them unique", "I actually prefer the befores on clem
   bracken and thistle", "make tumble shorter", then "can you merge what you have so far though"). Made on Hayden's PC

@@ -182,7 +182,7 @@ func _draw_readout(font: Font, s: float) -> void:
 	var w := 250.0 * s
 	var h := 64.0 * s
 	# (left of the minimap, which shares the bottom-right corner)
-	var at := Vector2(size.x - w - 24.0 - TownMap.minimap_width(), size.y - h - 24.0)
+	var at := Vector2(size.x - w - 24.0 - TownMap.minimap_width(), size.y - h - 24.0 - TownMap.boss_room())
 	draw_rect(Rect2(at, Vector2(w, h)), Color(0.12, 0.07, 0.2, 0.7))
 	draw_circle(at + Vector2(h / 2.0, h / 2.0), h * 0.32, Arsenal.colour(id))
 	_icon(id, at + Vector2(h / 2.0, h / 2.0), h * 0.26)

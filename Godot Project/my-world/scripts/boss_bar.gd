@@ -19,6 +19,9 @@ var _fill: MeshInstance3D
 var _boss: Node3D
 var _colour := Color.WHITE
 var _seen_up := false
+var hud_near := false                      # the fight's on and the player's close (scripts/boss_hud.gd reads it)
+var hud_fill: float:
+	get: return fill
 
 
 static func make(boss: Node3D, title: String, col: Color, height: float, width := 1.6) -> BossBar:
@@ -28,6 +31,11 @@ static func make(boss: Node3D, title: String, col: Color, height: float, width :
 	boss.add_child(bar)
 	bar.position = Vector3(0, height, 0)
 	bar._build(title, col, width)
+	# The big bar along the bottom of the screen (scripts/boss_hud.gd) shows this boss while its fight is on. Looked up
+	# by path, so tools that load this script before the autoloads exist still compile.
+	var hud := boss.get_node_or_null("/root/BossHud")
+	if hud:
+		hud.call("track", boss, bar, title, height)
 	return bar
 
 
@@ -79,7 +87,10 @@ func _process(_delta: float) -> void:
 		_seen_up = true                                # (a boss already beaten when the place loads gets no flourish)
 		if fill > 0.001:
 			finished = false                           # back up for another go (Tock winds himself up again)
-	visible = not down and p != null and p.global_position.distance_to(_boss.global_position) < show_within
+	hud_near = not down and p != null and p.global_position.distance_to(_boss.global_position) < show_within
+	# While the big bar at the bottom of the screen shows this boss, the little one over its head steps aside
+	var hud := get_node_or_null("/root/BossHud")
+	visible = hud_near and not (hud != null and hud.call("owns", _boss))
 	if not visible:
 		return
 	var cam := get_viewport().get_camera_3d()
