@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/quarter_level.gd" id="1_juqlx"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_ybosd"]
+[ext_resource type="Script" path="res://scenes/player/player.gd" id="3_c0l23"]
+
+[node name="DawnQuarter" type="Node3D" unique_id=1583244709]
+script = ExtResource("1_juqlx")
+quarter_id = "dawn"
+
+[node name="Entrance" type="Marker3D" parent="." unique_id=425519484]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 78)
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=1085194903 instance=ExtResource("2_ybosd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 78)
+script = ExtResource("3_c0l23")
