@@ -134,6 +134,38 @@ For the full skill list, invoke `godot-prompter:using-godot-prompter`.
     Garden's other building, Rhythm Springs' 4 MB scene. The quarters round the Void should stream in with the same
     one-at-a-time reading.
 
+- 2026-11-30: **The clock quarters, slice one: four rival quarters round the Void, each stuck at one hour, and
+  a count of where you spend your time** (Hayden: "making what we have built so far just 1/4 of the overarching map
+  that includes 3 other rival factions", "its in the middle with 4 around it", "charactrs choose to stay in time zones
+  based on personlity", "that feeds right into studying gameplay how long someone spends in certain areas"; the plan:
+  claude.ai/artifact/XV6kkaZd44f9odyMW4XtAE). Built and tested in the cloud (own Godot user folders, no save touched).
+  First we read open-source work (Hayden's rule): DigitallyTailored/Godot-Open-World-Database and SlashScreen/chunx
+  (MIT: streaming a big world in chunks; we went with one level per quarter instead, so only the place you're in is
+  loaded) and Onefixer/playtest-lens (MIT: sampling the player's spot on a beat and drawing a heatmap).
+  - **`scripts/quarters.gd`** (autoload `Quarters`): the Void is the Turning Quarter in the middle, where time still
+    turns. Round it: **Midnight** (north, the Moonwatch, stargazers), **Dawn** (east, the Daybreakers, early
+    risers), **Noon** (south-east, the Highsun Crew, sporty) and **Dusk** (west, the Lanternlight, storytellers).
+    Once The First Night's done a **Crossing** (`scripts/crossing.gd`: the race arch's baked towers and banner, a
+    shimmer of the quarter's sky, its crest and its hour) stands out at that side of the town (`QUARTERS[id].gate`,
+    checked flat, dry, clear of paths, trees, races, the soccer field and the Lily Pond). Interact to cross; the
+    Crossing Home inside puts you back in front of it. Every second in each quarter (and the middle) is counted per
+    save (`"quarters"` in the save); a faction warms to you the more time you spend there (`warmth()`: a new face,
+    friendly, good friends, best friends at 0, 2, 10, 30 minutes) and says hello warmer. Nothing is ever locked.
+  - **The quarters** (`scenes/quarters/<id>.tscn` from `tools/build_quarters.gd`, everything built at load by
+    `scripts/quarter_level.gd`, like the Star Arena): each its own frozen sky and light (`HOURS`), a dream sky
+    (`world_sky.gd` themes `q_<id>`), a ring of hills, a path in, faction flags, a **faction board** ("Who knows you
+    best", ranked by minutes) and a base made of baked props from other places (no new models): the Moonwatch Tower
+    and Falling Star Fields, the Sunrise Hall and Dew Meadows, the Highsun Stadium with a start arch, the Story Circle
+    with lantern huts. Paths and floors wear baked patches (`dress_place`).
+  - **`scripts/play_map.gd`** (autoload `PlayMap`): once a second while playing it adds one to the 4 m square she's
+    standing on in the place she's in. Kept only on this computer (`user://play_map.json`, one per slot), never sent
+    anywhere, cleared by a new game. Tests and tools never record.
+  - Not yet: the faction leaders and kids (Hush, Aurora, Blaze, Ember: they need pictures first, for the character
+    recipe), faction quests and contests, a heatmap picture tool.
+  - Tests: new `tools/test_quarters.gd`. Pictures: `tools/capture_quarters.gd -- <folder>` (project files,
+    world/previews/clock_quarters).
+  - My choices Hayden may change: every name, colour and hour, where each Crossing is, the warmth minutes, what's in
+    each base.
 - 2026-11-30: **Every boss's first-time intro is its own little film now** (Hayden: "Im talking aboit AAAA gaming
   cinematic"; the layout and camera ideas only, nothing copied). Built and tested in the cloud (own Godot user folders,
   no save touched). First we read open-source cinematic tools (Hayden's rule): devkine/Epic-Camera-X (MIT: lens pass,
