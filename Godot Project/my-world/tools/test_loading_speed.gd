@@ -74,7 +74,7 @@ func _run() -> void:
 	check(DETAIL.load_usec == 0, "...and no baked model is read again (%.0f ms)" % (DETAIL.load_usec / 1000.0))
 
 	# Reading ahead: the Void and its models get read in the background while you're on Earth
-	loading._here_since = -100000
+	loading._here_since = 1
 	var t0 := Time.get_ticks_msec()
 	while loading.reading_ahead() and Time.get_ticks_msec() - t0 < 120000:
 		await process_frame
@@ -83,7 +83,7 @@ func _run() -> void:
 
 	# A trip while a read ahead is lined up still works (it waits for the one under way)
 	loading._queue = ["res://models/props/surfaces/stone.glb"]
-	loading._here_since = -100000
+	loading._here_since = 1
 	await process_frame
 	await _trip(loading, ARENA)
 	check(current_scene and current_scene.scene_file_path == ARENA and not loading.busy, "a trip with a read ahead under way still gets there")

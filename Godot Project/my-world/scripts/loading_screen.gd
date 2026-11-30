@@ -89,7 +89,11 @@ var _rng := RandomNumberGenerator.new()
 const HUBS := ["res://scenes/earth/earth.tscn", "res://scenes/town/town.tscn"]
 const HINTS := "user://load_hints.json"
 const KEEP_RECENT := 2                       # places besides the hubs whose baked models stay read
-const READ_AHEAD_AFTER := 8.0                # seconds in a place before reading ahead starts
+const READ_AHEAD_AFTER := 8.0                # seconds after a place is fully dressed before reading ahead starts
+# Measured on Hayden's PC (RTX 4070 SUPER, 12 GB): keeping everything held 7 to 9 GB of video memory, and with the
+# card that full, merging a place's still pieces (static_batch.gd reads every mesh back off the card) went from about
+# 2 s to as much as 2 minutes. So past VIDEO_BUDGET only the hubs are kept and nothing more is read ahead.
+const VIDEO_BUDGET := 4.5 * 1024 * 1024 * 1024
 const DETAIL := preload("res://scripts/detail_props.gd")
 var read_ahead := true                       # tests can switch it off
 var keep := true                             # false: keep nothing between trips (the old way; profile_loading.gd --no-keep)
@@ -99,6 +103,7 @@ var _reading := ""                           # the one path being read ahead now
 var _hints := {}                             # place -> the baked models it used (saved in HINTS)
 var _recent: Array = []                      # the last places visited, newest last
 var _here_since := 0
+var _here_path := ""                         # the place _here_since is for: reading ahead waits till it's settled
 
 
 func _ready() -> void:
@@ -276,9 +281,11 @@ func _arrived(scene_path: String, packed: PackedScene) -> void:
 	if not keep:
 		_packed.clear()
 		places = []
+	elif over_budget():
+		places = HUBS.duplicate()
 	DETAIL.keep_only(places)
 	_queue.clear()
-	if read_ahead and keep:
+	if read_ahead and keep and not over_budget():
 		for hub in HUBS:
 			if hub == scene_path:
 				continue
@@ -288,7 +295,21 @@ func _arrived(scene_path: String, packed: PackedScene) -> void:
 				_queue.append(str(m))
 		for m in _hints.get(scene_path, []):
 			_queue.append(str(m))              # (anything this place reads later on, already noted, is ready)
-	_here_since = Time.get_ticks_msec()
+	_here_since = -1                         # set once WorldDetail has finished with the place (_pump)
+	_here_path = scene_path
+
+
+func over_budget() -> bool:
+	return Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) > VIDEO_BUDGET
+
+
+func _settled() -> bool:
+	# Reading ahead uploads to the card while WorldDetail is still merging and dressing (which reads meshes back off
+	# it): wait till the place is settled (or the detail pipeline is off)
+	var scene := get_tree().current_scene
+	if scene == null or scene.scene_file_path != _here_path:
+		return false
+	return not WorldDetail.enabled or WorldDetail.settled_for == scene
 
 
 func _note_models(scene_path: String) -> void:
@@ -323,7 +344,14 @@ func _pump() -> void:
 		return
 	if DisplayServer.get_name() == "headless" and not force_threaded:
 		return
+	if _here_since < 0:
+		if not _settled():
+			return
+		_here_since = Time.get_ticks_msec()
 	if Time.get_ticks_msec() - _here_since < READ_AHEAD_AFTER * 1000:
+		return
+	if over_budget():
+		_queue.clear()
 		return
 	while not _queue.is_empty():
 		var p := str(_queue.pop_front())
