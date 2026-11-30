@@ -100,6 +100,11 @@ except Exception as e:                                              # noqa: BLE0
     print("FACING eye search failed:", e)
 if yaw is None and meta:
     yaw = meta.get("yaw", -90 if "local" in meta.get("backend", "") else 0)
+# a json "yaw_add" (degrees) corrects the eye search when something else up top is whiter than the eyes (Tumble,
+# Nov 30 2026: the white spots on his mushroom cap turned him sideways)
+if CFG.get("yaw_add"):
+    yaw = (yaw or 0) + CFG["yaw_add"]
+    HEAD_TWIST = 0.0
 if yaw:
     ob.matrix_world = Matrix.Rotation(math.radians(yaw), 4, "Z") @ ob.matrix_world   # noqa: E501
 bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)

@@ -1,0 +1,231 @@
+{
+ "name": "rosehip_qwen",
+ "about": "Rosehip, one of the Tuftlings (Nov 30 2026), made by changing Fennick's front picture into them (so they stay the same species), side and back by Qwen, Pixal3D multi-view, colours projected back. Design: ai3d/tuftlings/designs.json.",
+ "reference": "source_art/reference/Tuftling - archer (Hayden).jpg",
+ "height": 1.2,
+ "weight_rules": false,
+ "secondary": false,
+ "front": "previews/rebuild_all/trellis/rosehip_qwen/front.png",
+ "rig": {
+  "box": [
+   289,
+   43,
+   783,
+   976
+  ],
+  "torso_edge": [
+   380,
+   620
+  ],
+  "shoulder_inner": [
+   395,
+   605
+  ],
+  "armpit": 520,
+  "joints": {
+   "hips": [
+    512,
+    669
+   ],
+   "spine": [
+    512,
+    576
+   ],
+   "chest": [
+    512,
+    483
+   ],
+   "neck": [
+    512,
+    416
+   ],
+   "head_top": [
+    512,
+    60
+   ],
+   "shoulder.R": [
+    356,
+    456
+   ],
+   "elbow.R": [
+    309,
+    576
+   ],
+   "wrist.R": [
+    316,
+    629
+   ],
+   "fingers.R": [
+    323,
+    656
+   ],
+   "shoulder.L": [
+    649,
+    456
+   ],
+   "elbow.L": [
+    689,
+    549
+   ],
+   "wrist.L": [
+    716,
+    496
+   ],
+   "fingers.L": [
+    736,
+    509
+   ],
+   "hip.R": [
+    456,
+    709
+   ],
+   "knee.R": [
+    443,
+    843
+   ],
+   "ankle.R": [
+    429,
+    923
+   ],
+   "hip.L": [
+    549,
+    709
+   ],
+   "knee.L": [
+    563,
+    843
+   ],
+   "ankle.L": [
+    576,
+    923
+   ]
+  }
+ },
+ "parts": [
+  {
+   "name": "Fur",
+   "rgb": [
+    [
+     210,
+     140,
+     130
+    ],
+    [
+     190,
+     120,
+     110
+    ],
+    [
+     230,
+     165,
+     150
+    ]
+   ]
+  },
+  {
+   "name": "Robe",
+   "rgb": [
+    [
+     175,
+     140,
+     210
+    ],
+    [
+     155,
+     120,
+     195
+    ],
+    [
+     195,
+     165,
+     225
+    ],
+    [
+     140,
+     105,
+     180
+    ]
+   ]
+  },
+  {
+   "name": "White",
+   "rgb": [
+    [
+     245,
+     245,
+     245
+    ],
+    [
+     225,
+     225,
+     228
+    ]
+   ]
+  },
+  {
+   "name": "Wood",
+   "rgb": [
+    [
+     110,
+     65,
+     35
+    ],
+    [
+     90,
+     50,
+     25
+    ],
+    [
+     130,
+     80,
+     45
+    ]
+   ]
+  },
+  {
+   "name": "Glow",
+   "rgb": [
+    [
+     250,
+     220,
+     120
+    ],
+    [
+     240,
+     150,
+     40
+    ],
+    [
+     220,
+     110,
+     30
+    ]
+   ]
+  },
+  {
+   "name": "Face",
+   "rgb": [
+    [
+     40,
+     25,
+     20
+    ],
+    [
+     120,
+     80,
+     60
+    ]
+   ],
+   "z": [
+    0.62,
+    0.8
+   ],
+   "absx": [
+    0,
+    0.12
+   ]
+  }
+ ],
+ "voxel_weights": true,
+ "limb_blend": 0.03
+}
