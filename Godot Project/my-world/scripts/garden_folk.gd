@@ -25,6 +25,13 @@ const WALKER := preload("res://scripts/garden_folk_walker.gd")
 const SPOT := preload("res://scripts/quest_spot.gd")
 const MODEL := "res://models/characters/garden_folk_%s.glb"
 const PROP := "res://models/props/garden_folk/%s.glb"
+# The eight named Tuftlings are AI-made like the friends (Nov 29 2026: Hayden, "merge what you have"), and the crowd wears
+# them recoloured. The AI ones are built 1.2 m tall (with Fennick's feather), the code-built ones about
+# 0.62 m, so they're shown smaller to match. The code-built eight stay as a fallback.
+const AI_FOLK := ["fennick", "moss", "bluebell", "tumble", "rosehip", "clem", "bracken", "thistle"]
+# a little more or less than their own size (Hayden, Nov 30 2026: "make tumble shorter")
+const AI_EXTRA := {"tumble": 0.82}
+const AI_SCALE := 0.57
 const SCALE := 1.15                         # the models are about 0.62 m; shown a touch bigger, like the little aliens
 const VILLAGE := GROVES.GREAT_TREE          # Tuftling Hollow is the Great Tree's glade
 const HOME_R := Vector2(11.0, 19.0)         # how far from the tree's middle the burrows may sit
@@ -215,9 +222,11 @@ func _walker(model_id: String, nm: String, char_id: String, at: Vector3, radius:
 	w.name = nm
 	w.set("garden", self)
 	w.set("wander_radius", radius)
-	var m := (load(MODEL % model_id) as PackedScene).instantiate() as Node3D
+	var ai := "res://models/characters/%s_ai.glb" % model_id
+	var use_ai := AI_FOLK.has(model_id) and ResourceLoader.exists(ai)
+	var m := (load(ai if use_ai else MODEL % model_id) as PackedScene).instantiate() as Node3D
 	m.name = "Model"
-	m.scale = Vector3.ONE * SCALE
+	m.scale = Vector3.ONE * SCALE * (AI_SCALE * size * float(AI_EXTRA.get(model_id, 1.0)) if use_ai else 1.0)
 	w.add_child(m)
 	var cs := CollisionShape3D.new()
 	cs.name = "Body Shape"
@@ -361,8 +370,10 @@ func _firefly() -> Node3D:
 
 func _hiding_tumble() -> Node3D:
 	var n := Node3D.new()
-	var m := (load(MODEL % "tumble") as PackedScene).instantiate() as Node3D
-	m.scale = Vector3.ONE * SCALE
+	var ai := "res://models/characters/tumble_ai.glb"
+	var use_ai := ResourceLoader.exists(ai)
+	var m := (load(ai if use_ai else MODEL % "tumble") as PackedScene).instantiate() as Node3D
+	m.scale = Vector3.ONE * SCALE * (AI_SCALE * 0.8 * float(AI_EXTRA["tumble"]) if use_ai else 1.0)
 	n.add_child(m)
 	var ap := m.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	if ap and ap.has_animation("wave"):

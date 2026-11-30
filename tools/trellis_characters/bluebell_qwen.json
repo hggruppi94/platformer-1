@@ -1,0 +1,230 @@
+{
+ "name": "bluebell_qwen",
+ "about": "Bluebell, one of the Tuftlings (Nov 29 2026), made by changing Fennick's front picture into them (so they stay the same species), side and back by Qwen, Pixal3D multi-view, colours projected back. Design: ai3d/tuftlings/designs.json.",
+ "reference": "source_art/reference/Tuftling - archer (Hayden).jpg",
+ "height": 1.2,
+ "weight_rules": false,
+ "secondary": false,
+ "front": "previews/rebuild_all/trellis/bluebell_qwen/front.png",
+ "rig": {
+  "box": [
+   323,
+   120,
+   749,
+   973
+  ],
+  "torso_edge": [
+   440,
+   600
+  ],
+  "shoulder_inner": [
+   450,
+   590
+  ],
+  "armpit": 500,
+  "joints": {
+   "hips": [
+    512,
+    720
+   ],
+   "spine": [
+    512,
+    600
+   ],
+   "chest": [
+    512,
+    480
+   ],
+   "neck": [
+    512,
+    400
+   ],
+   "head_top": [
+    512,
+    127
+   ],
+   "shoulder.R": [
+    409,
+    460
+   ],
+   "elbow.R": [
+    376,
+    560
+   ],
+   "wrist.R": [
+    429,
+    533
+   ],
+   "fingers.R": [
+    456,
+    513
+   ],
+   "shoulder.L": [
+    609,
+    460
+   ],
+   "elbow.L": [
+    629,
+    560
+   ],
+   "wrist.L": [
+    503,
+    513
+   ],
+   "fingers.L": [
+    469,
+    493
+   ],
+   "hip.R": [
+    469,
+    773
+   ],
+   "knee.R": [
+    476,
+    853
+   ],
+   "ankle.R": [
+    476,
+    920
+   ],
+   "hip.L": [
+    563,
+    773
+   ],
+   "knee.L": [
+    556,
+    853
+   ],
+   "ankle.L": [
+    556,
+    920
+   ]
+  }
+ },
+ "parts": [
+  {
+   "name": "Fur",
+   "rgb": [
+    [
+     240,
+     240,
+     245
+    ],
+    [
+     220,
+     222,
+     230
+    ],
+    [
+     250,
+     250,
+     252
+    ],
+    [
+     200,
+     200,
+     210
+    ]
+   ]
+  },
+  {
+   "name": "Dress",
+   "rgb": [
+    [
+     70,
+     100,
+     210
+    ],
+    [
+     50,
+     80,
+     190
+    ],
+    [
+     90,
+     120,
+     225
+    ],
+    [
+     190,
+     140,
+     220
+    ],
+    [
+     160,
+     110,
+     200
+    ]
+   ]
+  },
+  {
+   "name": "Wrap",
+   "rgb": [
+    [
+     100,
+     130,
+     220
+    ],
+    [
+     80,
+     110,
+     200
+    ]
+   ],
+   "z": [
+    0.75,
+    1.01
+   ]
+  },
+  {
+   "name": "Leather",
+   "rgb": [
+    [
+     170,
+     120,
+     70
+    ],
+    [
+     140,
+     95,
+     55
+    ],
+    [
+     230,
+     215,
+     190
+    ]
+   ]
+  },
+  {
+   "name": "Face",
+   "rgb": [
+    [
+     40,
+     30,
+     50
+    ],
+    [
+     120,
+     90,
+     160
+    ],
+    [
+     240,
+     150,
+     160
+    ]
+   ],
+   "z": [
+    0.6,
+    0.82
+   ],
+   "absx": [
+    0,
+    0.12
+   ]
+  }
+ ],
+ "voxel_weights": true,
+ "limb_blend": 0.03
+}
