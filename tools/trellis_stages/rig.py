@@ -28,6 +28,17 @@ for o in ms:
 if len(ms) > 1:
     bpy.ops.object.join()
 ob = bpy.context.view_layer.objects.active
+# Only the colour texture comes along: a generator's own metal/roughness map (Pixal3D's, used as it comes when the
+# colours aren't projected, Thistle Nov 30 2026) is laid out on its own UVs, so after the remesh it lands scrambled.
+for m in ob.data.materials:
+    if m and m.use_nodes:
+        for n in m.node_tree.nodes:
+            if n.type == "BSDF_PRINCIPLED":
+                for k in ("Metallic", "Roughness"):
+                    for ln in list(n.inputs[k].links):
+                        m.node_tree.links.remove(ln)
+                n.inputs["Metallic"].default_value = 0.0
+                n.inputs["Roughness"].default_value = 0.5         # as the projected ones come out
 for o in [o for o in bpy.context.scene.objects if o.type != "MESH"]:
     bpy.data.objects.remove(o)
 # Turned to face the camera (-Y): the generator says how much in trellis.json ("yaw"); older runs without it are
