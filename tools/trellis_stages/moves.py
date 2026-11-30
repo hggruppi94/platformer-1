@@ -62,7 +62,41 @@ def sass(t):
     return p
 
 
-FN = {"dance": (40, dance), "sass": (60, sass)}
+def cheer(t):
+    # both arms thrown up, bouncing on the toes (the Tuftlings' "cheer", like build_garden_folk.py's)
+    b = abs(math.sin(2 * math.pi * t))
+    p = Pose(B)
+    p.rel("upper_arm.L", (Y, -1.6 - 0.15 * b))
+    p.rel("upper_arm.R", (Y, 1.6 + 0.15 * b))
+    p.rel("forearm.L", (Y, -0.25))
+    p.rel("forearm.R", (Y, 0.25))
+    p.rel("head", (X, -0.12))
+    for sd in ("L", "R"):
+        p.rel(f"thigh.{sd}", (X, -0.1 * (1 - b)))
+        p.rel(f"shin.{sd}", (X, 0.2 * (1 - b)))
+    p.offset = Vector((0, 0, 0.05 * b))
+    return p
+
+
+THIGH = (Vector(B["thigh.L"][1]) - Vector(B["thigh.L"][0])).length if "thigh.L" in B else 0.2
+
+
+def sit(t):
+    # sitting on the ground, knees up, hands on the knees, breathing (the Tuftlings' "sit")
+    s = math.sin(2 * math.pi * t)
+    p = Pose(B)
+    for sd, sx in (("L", 1), ("R", -1)):
+        p.rel(f"thigh.{sd}", (X, -1.45), (Y, 0.15 * sx))
+        p.rel(f"shin.{sd}", (X, 1.5))
+        p.rel(f"upper_arm.{sd}", (Y, 0.5 * sx), (X, -0.5))
+        p.rel(f"forearm.{sd}", (X, -0.4))
+    p.rel("spine", (X, 0.08 + 0.015 * s))
+    p.rel("head", (X, -0.08))
+    p.offset = Vector((0, 0, -0.95 * THIGH))
+    return p
+
+
+FN = {"dance": (40, dance), "sass": (60, sass), "cheer": (30, cheer), "sit": (90, sit)}
 for m in MOVES:
     if m in bpy.data.actions:
         bpy.data.actions.remove(bpy.data.actions[m])

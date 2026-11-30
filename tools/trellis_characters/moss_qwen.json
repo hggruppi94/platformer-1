@@ -1,0 +1,226 @@
+{
+ "name": "moss_qwen",
+ "about": "Moss, one of the Tuftlings (Nov 29 2026), made by changing Fennick's front picture into them (so they stay the same species), side and back by Qwen, Pixal3D multi-view, colours projected back. Design: ai3d/tuftlings/designs.json.",
+ "reference": "source_art/reference/Tuftling - archer (Hayden).jpg",
+ "height": 1.2,
+ "weight_rules": false,
+ "secondary": false,
+ "front": "previews/rebuild_all/trellis/moss_qwen/front.png",
+ "rig": {
+  "box": [
+   227,
+   33,
+   800,
+   973
+  ],
+  "torso_edge": [
+   320,
+   700
+  ],
+  "shoulder_inner": [
+   340,
+   680
+  ],
+  "armpit": 560,
+  "joints": {
+   "hips": [
+    512,
+    727
+   ],
+   "spine": [
+    512,
+    640
+   ],
+   "chest": [
+    512,
+    533
+   ],
+   "neck": [
+    512,
+    420
+   ],
+   "head_top": [
+    512,
+    60
+   ],
+   "shoulder.R": [
+    333,
+    493
+   ],
+   "elbow.R": [
+    267,
+    600
+   ],
+   "wrist.R": [
+    280,
+    693
+   ],
+   "fingers.R": [
+    287,
+    727
+   ],
+   "shoulder.L": [
+    680,
+    493
+   ],
+   "elbow.L": [
+    733,
+    600
+   ],
+   "wrist.L": [
+    733,
+    693
+   ],
+   "fingers.L": [
+    727,
+    733
+   ],
+   "hip.R": [
+    427,
+    773
+   ],
+   "knee.R": [
+    413,
+    853
+   ],
+   "ankle.R": [
+    407,
+    920
+   ],
+   "hip.L": [
+    573,
+    773
+   ],
+   "knee.L": [
+    600,
+    853
+   ],
+   "ankle.L": [
+    620,
+    920
+   ]
+  }
+ },
+ "parts": [
+  {
+   "name": "Fur",
+   "rgb": [
+    [
+     120,
+     135,
+     110
+    ],
+    [
+     100,
+     115,
+     95
+    ],
+    [
+     140,
+     155,
+     130
+    ],
+    [
+     85,
+     95,
+     80
+    ]
+   ]
+  },
+  {
+   "name": "Leaf",
+   "rgb": [
+    [
+     110,
+     150,
+     60
+    ],
+    [
+     90,
+     130,
+     45
+    ],
+    [
+     130,
+     170,
+     75
+    ],
+    [
+     70,
+     110,
+     40
+    ]
+   ]
+  },
+  {
+   "name": "Scarf",
+   "rgb": [
+    [
+     150,
+     95,
+     55
+    ],
+    [
+     125,
+     75,
+     40
+    ],
+    [
+     175,
+     120,
+     75
+    ]
+   ]
+  },
+  {
+   "name": "Leather",
+   "rgb": [
+    [
+     160,
+     100,
+     50
+    ],
+    [
+     130,
+     80,
+     40
+    ],
+    [
+     100,
+     60,
+     30
+    ]
+   ]
+  },
+  {
+   "name": "Face",
+   "rgb": [
+    [
+     40,
+     25,
+     20
+    ],
+    [
+     200,
+     90,
+     90
+    ],
+    [
+     240,
+     220,
+     210
+    ]
+   ],
+   "z": [
+    0.62,
+    0.85
+   ],
+   "absx": [
+    0,
+    0.12
+   ]
+  }
+ ],
+ "voxel_weights": true,
+ "limb_blend": 0.03
+}

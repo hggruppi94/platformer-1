@@ -106,6 +106,27 @@ For the full skill list, invoke `godot-prompter:using-godot-prompter`.
 
 ## Log (newest first)
 
+- 2026-11-29: **The eight named Tuftlings are AI-made too: Fennick, Moss, Bluebell, Tumble, Rosehip, Clem, Bracken
+  and Thistle** (Hayden, from the little archer picture: "make them unique", "I actually prefer the befores on clem
+  bracken and thistle", "make tumble shorter", then "can you merge what you have so far though"). Made on Hayden's PC
+  on branch `claude/ai-rebuild` like the friends: Fennick from Hayden's picture
+  (`source_art/reference/Tuftling - archer (Hayden).jpg`), the other seven by having Qwen change Fennick's front
+  picture into each (so they stay one species; designs in each one's json), Pixal3D, rig, `cheer` and `sit`
+  (`moves.py`), remesh. Sources `source_art/characters/<name>_ai.blend` -> `models/characters/<name>_ai.glb`; jsons in
+  `tools/trellis_characters/<name>_qwen.json`. 64k to 82k triangles each.
+  - `garden_folk.gd` shows them (`AI_FOLK`) at `AI_SCALE` 0.57 of their built 1.2 m, times their own size; Tumble
+    is 0.82 of that again (`AI_EXTRA`), and the hiding Tumble too. The crowd wears them recoloured. The code-built
+    `garden_folk_<name>.glb` stay as a fallback.
+  - Fennick's bow is strapped to his back (`strap.py`: carried parts weighted to the chest and spine) and his pendant
+    only shows on the front. `rig.py` takes a json `"yaw_add"` when something white up top fools the eye search
+    (Tumble's spotted cap). `remesh.py` takes `"~Part"`: only orange-brown blotches in that part are evened (Moss).
+  - **Thistle** (Hayden: "she is going to be important") is built from her front, side and back pictures together
+    (`side_persp.png`, `back_persp.png` beside front.png: the others, and the friends, were made from the front alone,
+    which turned her long hair and petal dress into shards), with Pixal3D's own colours (projecting the pictures back
+    blotched her petals). `rig.py` now drops a generator's metal/roughness map, which landed scrambled after the
+    remesh. Her TLC carries on in the test game.
+  - Tests: the whole suite (its own user folder, save untouched; see the PR).
+
 - 2026-11-29: **Tuskwinter is AI-made too, the first boss built like the friends** (Hayden: "I would like a trial boss
   image of before and after", then after fighting him in the test game: "Go ahead and merge him to main"). Qwen
   pictures in Nina's style from the code-built walrus, Pixal3D, colours projected back, `rig_quad.py` (his flippers

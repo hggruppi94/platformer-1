@@ -149,7 +149,8 @@ func _run() -> void:
 			print("  %s is %.2f m tall" % [w.name, aabb])
 		if not _has_detail(m):
 			detailed = false
-		if not _has_mat(m, "Claw"):
+		# the AI-made ones (Nov 29 2026) have their fangs and claws in their own shape and paint, not a "Claw" part
+		if not m.scene_file_path.ends_with("_ai.glb") and not _has_mat(m, "Claw"):
 			fangs = false
 	check(on_feet == all.size(), "they're all on their feet (%d of %d)" % [on_feet, all.size()])
 	check(small, "they're small, like the little aliens (0.5 to 0.95 m)")
@@ -232,7 +233,8 @@ func _run() -> void:
 		await _talk(t)
 		check(not quests.current_step(id).is_empty(), "%s gives you a quest" % t.name)
 		if id == "folk_tumble":
-			await _frames(40)
+			# the garden looks every half second whether Tumble should be hiding
+			await create_timer(0.7).timeout
 			check(not t.visible, "...and Tumble runs off to hide")
 		if id == "folk_bluebell":
 			await _talk(named.fennick)
