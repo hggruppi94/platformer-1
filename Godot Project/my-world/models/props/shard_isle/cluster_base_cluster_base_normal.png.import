@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://3fs3lo0jmoe4"
-path="res://.godot/imported/cluster_base_cluster_base_normal.png-658d40e85b24188c4624795329b830de.ctex"
+path.bptc="res://.godot/imported/cluster_base_cluster_base_normal.png-658d40e85b24188c4624795329b830de.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "3899700383a9526e091e612121234e9c"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/shard_isle/cluster_base_cluster_base_normal.png"
-dest_files=["res://.godot/imported/cluster_base_cluster_base_normal.png-658d40e85b24188c4624795329b830de.ctex"]
+dest_files=["res://.godot/imported/cluster_base_cluster_base_normal.png-658d40e85b24188c4624795329b830de.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d0lqc2l8d5myo"
-path="res://.godot/imported/bark_trunk_bark_trunk_color.png-7e45bf90655d6d62ae5bae9fbb5e5312.ctex"
+path.s3tc="res://.godot/imported/bark_trunk_bark_trunk_color.png-7e45bf90655d6d62ae5bae9fbb5e5312.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "1ccf71eed1e7bdb5e87f7e58e70bf8b8"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/nature/bark_trunk_bark_trunk_color.png"
-dest_files=["res://.godot/imported/bark_trunk_bark_trunk_color.png-7e45bf90655d6d62ae5bae9fbb5e5312.ctex"]
+dest_files=["res://.godot/imported/bark_trunk_bark_trunk_color.png-7e45bf90655d6d62ae5bae9fbb5e5312.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

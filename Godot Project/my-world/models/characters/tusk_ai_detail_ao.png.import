@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://7oopebadumr"
-path="res://.godot/imported/tusk_ai_detail_ao.png-0778cba0b59cd3f06019bbb4622024dc.ctex"
+path.bptc="res://.godot/imported/tusk_ai_detail_ao.png-0778cba0b59cd3f06019bbb4622024dc.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "e5c1cf81dd1a32341388688e7ec478fb"
@@ -14,12 +15,12 @@ generator_parameters={
 [deps]
 
 source_file="res://models/characters/tusk_ai_detail_ao.png"
-dest_files=["res://.godot/imported/tusk_ai_detail_ao.png-0778cba0b59cd3f06019bbb4622024dc.ctex"]
+dest_files=["res://.godot/imported/tusk_ai_detail_ao.png-0778cba0b59cd3f06019bbb4622024dc.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

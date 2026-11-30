@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bmhn08ig43d5y"
-path="res://.godot/imported/coral_dome_coral_dome_orm.png-43d14b0847313290e6417d270f58e063.ctex"
+path.s3tc="res://.godot/imported/coral_dome_coral_dome_orm.png-43d14b0847313290e6417d270f58e063.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "2464ac5806d49362fb0764d65392a588"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/tide_reef/coral_dome_coral_dome_orm.png"
-dest_files=["res://.godot/imported/coral_dome_coral_dome_orm.png-43d14b0847313290e6417d270f58e063.ctex"]
+dest_files=["res://.godot/imported/coral_dome_coral_dome_orm.png-43d14b0847313290e6417d270f58e063.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

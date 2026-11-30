@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cu1klr07r5vp2"
-path="res://.godot/imported/melody_ai_melody_ai_tex.png-3f00667fe13f24d9318c1d6bc73dc909.ctex"
+path.bptc="res://.godot/imported/melody_ai_melody_ai_tex.png-3f00667fe13f24d9318c1d6bc73dc909.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "2accefd8754d4b6c0c594d21c714f7b3"
@@ -14,12 +15,12 @@ generator_parameters={
 [deps]
 
 source_file="res://models/characters/melody_ai_melody_ai_tex.png"
-dest_files=["res://.godot/imported/melody_ai_melody_ai_tex.png-3f00667fe13f24d9318c1d6bc73dc909.ctex"]
+dest_files=["res://.godot/imported/melody_ai_melody_ai_tex.png-3f00667fe13f24d9318c1d6bc73dc909.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

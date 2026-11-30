@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b8jcpneqxdb5j"
-path="res://.godot/imported/kerb_stone_kerb_stone_orm.png-74674a17cd426d419df5f30bd8413297.ctex"
+path.s3tc="res://.godot/imported/kerb_stone_kerb_stone_orm.png-74674a17cd426d419df5f30bd8413297.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "589e46b9b14313f15bcaacd37de5c9bc"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/skyreach/kerb_stone_kerb_stone_orm.png"
-dest_files=["res://.godot/imported/kerb_stone_kerb_stone_orm.png-74674a17cd426d419df5f30bd8413297.ctex"]
+dest_files=["res://.godot/imported/kerb_stone_kerb_stone_orm.png-74674a17cd426d419df5f30bd8413297.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

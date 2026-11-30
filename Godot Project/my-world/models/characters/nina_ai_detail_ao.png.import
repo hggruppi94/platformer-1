@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dyj4yo5re5hi0"
-path="res://.godot/imported/nina_ai_detail_ao.png-e68b191f6bfb0ca12bdfd46b6f0646f0.ctex"
+path.bptc="res://.godot/imported/nina_ai_detail_ao.png-e68b191f6bfb0ca12bdfd46b6f0646f0.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "5b3330ea4af1fc9bcbe71460c9407111"
@@ -14,12 +15,12 @@ generator_parameters={
 [deps]
 
 source_file="res://models/characters/nina_ai_detail_ao.png"
-dest_files=["res://.godot/imported/nina_ai_detail_ao.png-e68b191f6bfb0ca12bdfd46b6f0646f0.ctex"]
+dest_files=["res://.godot/imported/nina_ai_detail_ao.png-e68b191f6bfb0ca12bdfd46b6f0646f0.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

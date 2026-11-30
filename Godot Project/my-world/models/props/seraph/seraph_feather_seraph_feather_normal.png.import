@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c2t6efbjdpt78"
-path="res://.godot/imported/seraph_feather_seraph_feather_normal.png-4a18edafd985f9d046a6ac8baaca267b.ctex"
+path.bptc="res://.godot/imported/seraph_feather_seraph_feather_normal.png-4a18edafd985f9d046a6ac8baaca267b.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "4d42fdb1c04284fdbc501aa158c687b0"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/seraph/seraph_feather_seraph_feather_normal.png"
-dest_files=["res://.godot/imported/seraph_feather_seraph_feather_normal.png-4a18edafd985f9d046a6ac8baaca267b.ctex"]
+dest_files=["res://.godot/imported/seraph_feather_seraph_feather_normal.png-4a18edafd985f9d046a6ac8baaca267b.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c2iwscqsgp3lv"
-path="res://.godot/imported/coral_trim_coral_trim_color.png-66bafb93446990784a2c3b8b386703c5.ctex"
+path.s3tc="res://.godot/imported/coral_trim_coral_trim_color.png-66bafb93446990784a2c3b8b386703c5.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "41f67671a19d372ca748acd2af7736b9"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/tide_reef/coral_trim_coral_trim_color.png"
-dest_files=["res://.godot/imported/coral_trim_coral_trim_color.png-66bafb93446990784a2c3b8b386703c5.ctex"]
+dest_files=["res://.godot/imported/coral_trim_coral_trim_color.png-66bafb93446990784a2c3b8b386703c5.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

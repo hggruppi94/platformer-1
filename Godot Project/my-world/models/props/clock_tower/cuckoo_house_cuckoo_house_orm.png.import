@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://vf4wwnjbstxq"
-path="res://.godot/imported/cuckoo_house_cuckoo_house_orm.png-11572afb26cc686fafaf2606a3dd8566.ctex"
+path.s3tc="res://.godot/imported/cuckoo_house_cuckoo_house_orm.png-11572afb26cc686fafaf2606a3dd8566.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "6066589dae6f162fd5768850f790d108"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/clock_tower/cuckoo_house_cuckoo_house_orm.png"
-dest_files=["res://.godot/imported/cuckoo_house_cuckoo_house_orm.png-11572afb26cc686fafaf2606a3dd8566.ctex"]
+dest_files=["res://.godot/imported/cuckoo_house_cuckoo_house_orm.png-11572afb26cc686fafaf2606a3dd8566.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

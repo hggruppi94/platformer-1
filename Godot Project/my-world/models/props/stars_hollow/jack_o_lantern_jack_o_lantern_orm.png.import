@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cj7jv0g8utdjq"
-path="res://.godot/imported/jack_o_lantern_jack_o_lantern_orm.png-94355627c7fc14a2951e3290e487b3a4.ctex"
+path.s3tc="res://.godot/imported/jack_o_lantern_jack_o_lantern_orm.png-94355627c7fc14a2951e3290e487b3a4.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "d255e6a5bc7484297de81ac6808b8f54"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/stars_hollow/jack_o_lantern_jack_o_lantern_orm.png"
-dest_files=["res://.godot/imported/jack_o_lantern_jack_o_lantern_orm.png-94355627c7fc14a2951e3290e487b3a4.ctex"]
+dest_files=["res://.godot/imported/jack_o_lantern_jack_o_lantern_orm.png-94355627c7fc14a2951e3290e487b3a4.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

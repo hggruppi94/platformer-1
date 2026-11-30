@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dls0gm4gx1y47"
-path="res://.godot/imported/goblin_skin_goblin_skin_color.png-7d7dca86255d426d04bcbbb1de94d9bf.ctex"
+path.s3tc="res://.godot/imported/goblin_skin_goblin_skin_color.png-7d7dca86255d426d04bcbbb1de94d9bf.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "e9cd371709a2782d0cc32a6c17cbc931"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/surfaces/goblin_skin_goblin_skin_color.png"
-dest_files=["res://.godot/imported/goblin_skin_goblin_skin_color.png-7d7dca86255d426d04bcbbb1de94d9bf.ctex"]
+dest_files=["res://.godot/imported/goblin_skin_goblin_skin_color.png-7d7dca86255d426d04bcbbb1de94d9bf.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

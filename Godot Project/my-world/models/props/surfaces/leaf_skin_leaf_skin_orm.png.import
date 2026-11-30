@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b50q0p25g4iqx"
-path="res://.godot/imported/leaf_skin_leaf_skin_orm.png-ea0a27ef645badda0e78d954a76d5602.ctex"
+path.s3tc="res://.godot/imported/leaf_skin_leaf_skin_orm.png-ea0a27ef645badda0e78d954a76d5602.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "ee41154634d903e8fd5f83fd3889df92"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/surfaces/leaf_skin_leaf_skin_orm.png"
-dest_files=["res://.godot/imported/leaf_skin_leaf_skin_orm.png-ea0a27ef645badda0e78d954a76d5602.ctex"]
+dest_files=["res://.godot/imported/leaf_skin_leaf_skin_orm.png-ea0a27ef645badda0e78d954a76d5602.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

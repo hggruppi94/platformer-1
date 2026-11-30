@@ -77,6 +77,9 @@ var fullscreen := false
 var fov := 75.0
 var lighting := "nice"                 # "simple" (the old look), "nice" (soft shadows where things meet, a haze the sun
                                       # and lamps light up) or "best" (plus bounced light and softer sun shadows): scripts/world_light.gd
+var render_scale := "full"            # how many pixels the 3D world is drawn at before it's stretched to the screen:
+                                      # "full" (every pixel, as before), or "quality", "balanced", "fast" (FSR 2 draws
+                                      # fewer pixels and rebuilds the rest, which also smooths jagged edges). RENDER_SCALES
 var minimap := true                   # the round map in the bottom-right corner (scripts/map_screen.gd); on by default since Nov 2026
 var map_hide := []                   # what's switched off on the maps (the big map's "Show on the map" list): kinds
                                       # ("people", "races"...) and followed quests' stars ("quest:<id or job key>")
@@ -129,7 +132,7 @@ func _ready() -> void:
 
 func _props() -> Array[String]:
 	return ["master_volume", "music_volume", "sfx_volume", "voice_volume", "mouse_sensitivity", "stick_sensitivity",
-		"invert_y", "invert_x", "fullscreen", "fov", "lighting", "minimap", "map_hide", "clock_style", "text_scale", "hud_size", "talk_speed", "talk_caps", "objectives", "high_contrast", "reduce_flashing",
+		"invert_y", "invert_x", "fullscreen", "fov", "lighting", "render_scale", "minimap", "map_hide", "clock_style", "text_scale", "hud_size", "talk_speed", "talk_caps", "objectives", "high_contrast", "reduce_flashing",
 		"reduce_motion", "captions", "game_speed", "no_damage", "infinite_mp", "infinite_sp", "control_style", "tips",
 		"skate_assist", "screen_shake", "rumble", "rumble_strength", "bumps", "boss_warn_early", "camera_follow", "playtest", "race_intros", "practice_trips"]
 
@@ -156,11 +159,35 @@ func apply() -> void:
 		if DisplayServer.window_get_mode() != want and \
 				not (not fullscreen and DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_MAXIMIZED):
 			DisplayServer.window_set_mode(want)
+	_apply_render_scale()
 	for action in bindings:
 		_bind(action, bindings[action])
 	for action in pad_bindings:
 		_bind_pad(action, pad_bindings[action])
 	changed.emit()
+
+
+# How much of the screen the 3D world is drawn at, per Render scale setting (30 Nov 2026: Hayden asked how big games
+# keep the graphics card's load down; drawing fewer pixels and upscaling is the biggest single saving they use).
+# FSR 2 (Godot's built-in upscaler, Forward+ only) needs a lower scale than plain stretching for the same speed, but
+# it rebuilds detail and smooths edges, and the game had no anti-aliasing at all before, so it also looks smoother.
+# The sizes follow AMD's own Quality / Balanced / Performance presets. Only the main window's 3D is scaled: the HUD,
+# menus and text are always drawn at full size, and SubViewports (the map picture, the wardrobe) are left alone.
+const RENDER_SCALES := {
+	"full": [Viewport.SCALING_3D_MODE_BILINEAR, 1.0],
+	"quality": [Viewport.SCALING_3D_MODE_FSR2, 1.0 / 1.5],
+	"balanced": [Viewport.SCALING_3D_MODE_FSR2, 1.0 / 1.7],
+	"fast": [Viewport.SCALING_3D_MODE_FSR2, 0.5],
+}
+
+
+func _apply_render_scale() -> void:
+	if not is_inside_tree():
+		return
+	var pick: Array = RENDER_SCALES.get(render_scale, RENDER_SCALES["full"])
+	var root := get_tree().root
+	root.scaling_3d_mode = pick[0]
+	root.scaling_3d_scale = pick[1]
 
 
 func reset_to_defaults() -> void:

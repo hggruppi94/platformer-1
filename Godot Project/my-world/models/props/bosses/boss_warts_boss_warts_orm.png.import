@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://0j7ixn7k8abr"
-path="res://.godot/imported/boss_warts_boss_warts_orm.png-797676e2b6e885d7b6f893592ed8cacb.ctex"
+path.s3tc="res://.godot/imported/boss_warts_boss_warts_orm.png-797676e2b6e885d7b6f893592ed8cacb.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "7956926d8da898e7a3b8cd857bc0af64"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/bosses/boss_warts_boss_warts_orm.png"
-dest_files=["res://.godot/imported/boss_warts_boss_warts_orm.png-797676e2b6e885d7b6f893592ed8cacb.ctex"]
+dest_files=["res://.godot/imported/boss_warts_boss_warts_orm.png-797676e2b6e885d7b6f893592ed8cacb.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://hkmqqvqve74b"
-path="res://.godot/imported/swamp_tree_dusk_swamp_tree_moss_normal.png-a4135fb2010c9c3b13bf5fff4a5256ac.ctex"
+path.bptc="res://.godot/imported/swamp_tree_dusk_swamp_tree_moss_normal.png-a4135fb2010c9c3b13bf5fff4a5256ac.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "7837dbb93dd32d048593b5eb982c7d81"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/swamp/swamp_tree_dusk_swamp_tree_moss_normal.png"
-dest_files=["res://.godot/imported/swamp_tree_dusk_swamp_tree_moss_normal.png-a4135fb2010c9c3b13bf5fff4a5256ac.ctex"]
+dest_files=["res://.godot/imported/swamp_tree_dusk_swamp_tree_moss_normal.png-a4135fb2010c9c3b13bf5fff4a5256ac.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

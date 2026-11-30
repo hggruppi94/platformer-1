@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bwrjxl1jr0o1"
-path="res://.godot/imported/echo_stand_echo_stand_emit.png-c7a2a4a0b8e18d0f16c6689b86ff8f29.ctex"
+path.s3tc="res://.godot/imported/echo_stand_echo_stand_emit.png-c7a2a4a0b8e18d0f16c6689b86ff8f29.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "ef795431ddacf7973e44274b98b4ee6f"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/shard_isle/echo_stand_echo_stand_emit.png"
-dest_files=["res://.godot/imported/echo_stand_echo_stand_emit.png-c7a2a4a0b8e18d0f16c6689b86ff8f29.ctex"]
+dest_files=["res://.godot/imported/echo_stand_echo_stand_emit.png-c7a2a4a0b8e18d0f16c6689b86ff8f29.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

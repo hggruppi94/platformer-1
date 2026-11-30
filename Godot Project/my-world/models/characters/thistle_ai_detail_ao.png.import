@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ctwyep5pnr4st"
-path="res://.godot/imported/thistle_ai_detail_ao.png-aee8f4b1496740400a437771b09ca110.ctex"
+path.bptc="res://.godot/imported/thistle_ai_detail_ao.png-aee8f4b1496740400a437771b09ca110.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "1e2fe846642df0521f6a890009206421"
@@ -14,12 +15,12 @@ generator_parameters={
 [deps]
 
 source_file="res://models/characters/thistle_ai_detail_ao.png"
-dest_files=["res://.godot/imported/thistle_ai_detail_ao.png-aee8f4b1496740400a437771b09ca110.ctex"]
+dest_files=["res://.godot/imported/thistle_ai_detail_ao.png-aee8f4b1496740400a437771b09ca110.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c1pltw6183q4n"
-path="res://.godot/imported/seraph_wheel_seraph_wheel_emit.png-ef961cbc82e658f43793f3412b1b16db.ctex"
+path.s3tc="res://.godot/imported/seraph_wheel_seraph_wheel_emit.png-ef961cbc82e658f43793f3412b1b16db.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "596af418e263da833c20c20303b8aa2b"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/seraph/seraph_wheel_seraph_wheel_emit.png"
-dest_files=["res://.godot/imported/seraph_wheel_seraph_wheel_emit.png-ef961cbc82e658f43793f3412b1b16db.ctex"]
+dest_files=["res://.godot/imported/seraph_wheel_seraph_wheel_emit.png-ef961cbc82e658f43793f3412b1b16db.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

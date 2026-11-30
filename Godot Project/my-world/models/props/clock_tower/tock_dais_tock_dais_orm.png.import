@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bl7j2ojilva1q"
-path="res://.godot/imported/tock_dais_tock_dais_orm.png-fc08ded7111a8739d6ef55757a664c41.ctex"
+path.s3tc="res://.godot/imported/tock_dais_tock_dais_orm.png-fc08ded7111a8739d6ef55757a664c41.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "0c949c1dc9fba018024f2813d340de0a"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/clock_tower/tock_dais_tock_dais_orm.png"
-dest_files=["res://.godot/imported/tock_dais_tock_dais_orm.png-fc08ded7111a8739d6ef55757a664c41.ctex"]
+dest_files=["res://.godot/imported/tock_dais_tock_dais_orm.png-fc08ded7111a8739d6ef55757a664c41.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

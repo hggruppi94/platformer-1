@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cnl80ogh8e65x"
-path="res://.godot/imported/heather_ai_heather_ai_tex.png-57a747cc265ea674c066c8fcaa2546ff.ctex"
+path.bptc="res://.godot/imported/heather_ai_heather_ai_tex.png-57a747cc265ea674c066c8fcaa2546ff.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "88b091c45124756a7b1253327b3457ce"
@@ -14,12 +15,12 @@ generator_parameters={
 [deps]
 
 source_file="res://models/characters/heather_ai_heather_ai_tex.png"
-dest_files=["res://.godot/imported/heather_ai_heather_ai_tex.png-57a747cc265ea674c066c8fcaa2546ff.ctex"]
+dest_files=["res://.godot/imported/heather_ai_heather_ai_tex.png-57a747cc265ea674c066c8fcaa2546ff.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://6q4fj8udi1cs"
-path="res://.godot/imported/boss_fuzz_boss_fuzz_orm.png-91c71c955abd6e8144ee6855b70fd989.ctex"
+path.s3tc="res://.godot/imported/boss_fuzz_boss_fuzz_orm.png-91c71c955abd6e8144ee6855b70fd989.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "7a78c5f516aeb7de32a4a428c09aa011"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/bosses/boss_fuzz_boss_fuzz_orm.png"
-dest_files=["res://.godot/imported/boss_fuzz_boss_fuzz_orm.png-91c71c955abd6e8144ee6855b70fd989.ctex"]
+dest_files=["res://.godot/imported/boss_fuzz_boss_fuzz_orm.png-91c71c955abd6e8144ee6855b70fd989.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

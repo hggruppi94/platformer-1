@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://4wlpj5t7t6bi"
-path="res://.godot/imported/antique_car_antique_car_emit.png-888b473a9533e798d4c7cb7fb95cd061.ctex"
+path.s3tc="res://.godot/imported/antique_car_antique_car_emit.png-888b473a9533e798d4c7cb7fb95cd061.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "174f0fab8878a9abd703b9aba36c1df7"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/void_town/antique_car_antique_car_emit.png"
-dest_files=["res://.godot/imported/antique_car_antique_car_emit.png-888b473a9533e798d4c7cb7fb95cd061.ctex"]
+dest_files=["res://.godot/imported/antique_car_antique_car_emit.png-888b473a9533e798d4c7cb7fb95cd061.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

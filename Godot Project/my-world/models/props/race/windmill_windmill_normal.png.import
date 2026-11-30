@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://kijk621co3tq"
-path="res://.godot/imported/windmill_windmill_normal.png-26f8cac981d4aeff644abf39c0cf6b7d.ctex"
+path.bptc="res://.godot/imported/windmill_windmill_normal.png-26f8cac981d4aeff644abf39c0cf6b7d.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "3460cccfade96d87037cdf6285815983"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/race/windmill_windmill_normal.png"
-dest_files=["res://.godot/imported/windmill_windmill_normal.png-26f8cac981d4aeff644abf39c0cf6b7d.ctex"]
+dest_files=["res://.godot/imported/windmill_windmill_normal.png-26f8cac981d4aeff644abf39c0cf6b7d.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

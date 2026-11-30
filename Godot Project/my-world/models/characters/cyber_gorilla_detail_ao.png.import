@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://n35ab8q6bqum"
-path="res://.godot/imported/cyber_gorilla_detail_ao.png-e5254261aa0dbee16988fe19efda1f65.ctex"
+path.bptc="res://.godot/imported/cyber_gorilla_detail_ao.png-e5254261aa0dbee16988fe19efda1f65.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "3315972acdf0b07dae7cecc593fdba95"
@@ -14,12 +15,12 @@ generator_parameters={
 [deps]
 
 source_file="res://models/characters/cyber_gorilla_detail_ao.png"
-dest_files=["res://.godot/imported/cyber_gorilla_detail_ao.png-e5254261aa0dbee16988fe19efda1f65.ctex"]
+dest_files=["res://.godot/imported/cyber_gorilla_detail_ao.png-e5254261aa0dbee16988fe19efda1f65.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

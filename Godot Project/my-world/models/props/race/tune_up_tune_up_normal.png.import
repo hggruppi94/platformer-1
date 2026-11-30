@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c7fxo4goj83s0"
-path="res://.godot/imported/tune_up_tune_up_normal.png-e6a92fdf2393250189d7780b35ba48cb.ctex"
+path.bptc="res://.godot/imported/tune_up_tune_up_normal.png-e6a92fdf2393250189d7780b35ba48cb.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "898a4bdac1ac8d1e5cc73ceb0a5ff4e8"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/race/tune_up_tune_up_normal.png"
-dest_files=["res://.godot/imported/tune_up_tune_up_normal.png-e6a92fdf2393250189d7780b35ba48cb.ctex"]
+dest_files=["res://.godot/imported/tune_up_tune_up_normal.png-e6a92fdf2393250189d7780b35ba48cb.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

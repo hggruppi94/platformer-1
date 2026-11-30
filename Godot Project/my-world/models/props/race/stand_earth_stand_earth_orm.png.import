@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ctoss8q531mwv"
-path="res://.godot/imported/stand_earth_stand_earth_orm.png-bd64152a72d4b8fa7a7c5126d4b04cf0.ctex"
+path.s3tc="res://.godot/imported/stand_earth_stand_earth_orm.png-bd64152a72d4b8fa7a7c5126d4b04cf0.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "8180f18a58328904e86ca65c19d3997a"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/race/stand_earth_stand_earth_orm.png"
-dest_files=["res://.godot/imported/stand_earth_stand_earth_orm.png-bd64152a72d4b8fa7a7c5126d4b04cf0.ctex"]
+dest_files=["res://.godot/imported/stand_earth_stand_earth_orm.png-bd64152a72d4b8fa7a7c5126d4b04cf0.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

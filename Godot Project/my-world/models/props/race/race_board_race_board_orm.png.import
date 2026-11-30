@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bf1kjmivx8lef"
-path="res://.godot/imported/race_board_race_board_orm.png-1e43e9cd4fe498712352ad8bd6cf2e46.ctex"
+path.s3tc="res://.godot/imported/race_board_race_board_orm.png-1e43e9cd4fe498712352ad8bd6cf2e46.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "59efafdef0c5ee3900cc24c98b8a1f19"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/race/race_board_race_board_orm.png"
-dest_files=["res://.godot/imported/race_board_race_board_orm.png-1e43e9cd4fe498712352ad8bd6cf2e46.ctex"]
+dest_files=["res://.godot/imported/race_board_race_board_orm.png-1e43e9cd4fe498712352ad8bd6cf2e46.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bl0h0q31xh3md"
-path="res://.godot/imported/acorn_acorn_emit.png-fc09eb1a2f4695c6cea3ea4e55125067.ctex"
+path.s3tc="res://.godot/imported/acorn_acorn_emit.png-fc09eb1a2f4695c6cea3ea4e55125067.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "ef2e0d18474b2151ef5876b1e89c2f1d"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/garden_folk/acorn_acorn_emit.png"
-dest_files=["res://.godot/imported/acorn_acorn_emit.png-fc09eb1a2f4695c6cea3ea4e55125067.ctex"]
+dest_files=["res://.godot/imported/acorn_acorn_emit.png-fc09eb1a2f4695c6cea3ea4e55125067.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

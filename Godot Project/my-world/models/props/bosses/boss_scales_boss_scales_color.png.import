@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bom38kegf6c3v"
-path="res://.godot/imported/boss_scales_boss_scales_color.png-0e6dac26f1d536dbee09cb964be8ead4.ctex"
+path.s3tc="res://.godot/imported/boss_scales_boss_scales_color.png-0e6dac26f1d536dbee09cb964be8ead4.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "0f72712a1ac7a8cf5037e645bf3a0c02"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/bosses/boss_scales_boss_scales_color.png"
-dest_files=["res://.godot/imported/boss_scales_boss_scales_color.png-0e6dac26f1d536dbee09cb964be8ead4.ctex"]
+dest_files=["res://.godot/imported/boss_scales_boss_scales_color.png-0e6dac26f1d536dbee09cb964be8ead4.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

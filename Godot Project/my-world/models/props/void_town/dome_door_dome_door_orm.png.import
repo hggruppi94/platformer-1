@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bupvy13wjtt7l"
-path="res://.godot/imported/dome_door_dome_door_orm.png-f6d31bbb2376c2e33812cb89b42d2be5.ctex"
+path.s3tc="res://.godot/imported/dome_door_dome_door_orm.png-f6d31bbb2376c2e33812cb89b42d2be5.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "42c386d28315157e260204eecf40d3d3"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/void_town/dome_door_dome_door_orm.png"
-dest_files=["res://.godot/imported/dome_door_dome_door_orm.png-f6d31bbb2376c2e33812cb89b42d2be5.ctex"]
+dest_files=["res://.godot/imported/dome_door_dome_door_orm.png-f6d31bbb2376c2e33812cb89b42d2be5.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

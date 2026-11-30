@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://duytlwyy7vwni"
-path="res://.godot/imported/brushed_metal_brushed_metal_normal.png-e4ce76b893825a19cff37ed7eff5e9a9.ctex"
+path.bptc="res://.godot/imported/brushed_metal_brushed_metal_normal.png-e4ce76b893825a19cff37ed7eff5e9a9.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "2b5b90301d6e05714266045f3a61cbbf"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/surfaces/brushed_metal_brushed_metal_normal.png"
-dest_files=["res://.godot/imported/brushed_metal_brushed_metal_normal.png-e4ce76b893825a19cff37ed7eff5e9a9.ctex"]
+dest_files=["res://.godot/imported/brushed_metal_brushed_metal_normal.png-e4ce76b893825a19cff37ed7eff5e9a9.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

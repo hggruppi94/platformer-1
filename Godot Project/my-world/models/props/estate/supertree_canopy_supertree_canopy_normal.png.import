@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://gu7yww44qw4f"
-path="res://.godot/imported/supertree_canopy_supertree_canopy_normal.png-af29e2ae870721177f3ea06daf5d2d78.ctex"
+path.bptc="res://.godot/imported/supertree_canopy_supertree_canopy_normal.png-af29e2ae870721177f3ea06daf5d2d78.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "ad5a18528558bd311fa3ae07e9d32294"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/estate/supertree_canopy_supertree_canopy_normal.png"
-dest_files=["res://.godot/imported/supertree_canopy_supertree_canopy_normal.png-af29e2ae870721177f3ea06daf5d2d78.ctex"]
+dest_files=["res://.godot/imported/supertree_canopy_supertree_canopy_normal.png-af29e2ae870721177f3ea06daf5d2d78.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

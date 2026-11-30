@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bp43txoadwbb5"
-path="res://.godot/imported/gazebo_gazebo_color.png-37ce34f781c2ae42a5dad88b72ec060c.ctex"
+path.s3tc="res://.godot/imported/gazebo_gazebo_color.png-37ce34f781c2ae42a5dad88b72ec060c.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "f232b00d0e99800200c13572b4ff341c"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/stars_hollow/gazebo_gazebo_color.png"
-dest_files=["res://.godot/imported/gazebo_gazebo_color.png-37ce34f781c2ae42a5dad88b72ec060c.ctex"]
+dest_files=["res://.godot/imported/gazebo_gazebo_color.png-37ce34f781c2ae42a5dad88b72ec060c.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

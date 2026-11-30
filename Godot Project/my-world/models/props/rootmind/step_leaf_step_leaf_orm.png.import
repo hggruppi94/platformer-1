@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bkuvjg3dpbe6g"
-path="res://.godot/imported/step_leaf_step_leaf_orm.png-1a7826ac327425db1764f9e445123f77.ctex"
+path.s3tc="res://.godot/imported/step_leaf_step_leaf_orm.png-1a7826ac327425db1764f9e445123f77.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "8496b189d5f7b10941ce653937089375"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/rootmind/step_leaf_step_leaf_orm.png"
-dest_files=["res://.godot/imported/step_leaf_step_leaf_orm.png-1a7826ac327425db1764f9e445123f77.ctex"]
+dest_files=["res://.godot/imported/step_leaf_step_leaf_orm.png-1a7826ac327425db1764f9e445123f77.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

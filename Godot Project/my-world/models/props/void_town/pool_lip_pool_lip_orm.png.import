@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ca7ijrg3xd23w"
-path="res://.godot/imported/pool_lip_pool_lip_orm.png-d8ac883519253e38e883d88b7c1a262d.ctex"
+path.s3tc="res://.godot/imported/pool_lip_pool_lip_orm.png-d8ac883519253e38e883d88b7c1a262d.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "1b558443d5a43ffc34886186bb18fd8e"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/void_town/pool_lip_pool_lip_orm.png"
-dest_files=["res://.godot/imported/pool_lip_pool_lip_orm.png-d8ac883519253e38e883d88b7c1a262d.ctex"]
+dest_files=["res://.godot/imported/pool_lip_pool_lip_orm.png-d8ac883519253e38e883d88b7c1a262d.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

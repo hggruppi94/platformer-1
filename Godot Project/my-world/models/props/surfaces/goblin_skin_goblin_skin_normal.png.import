@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dbb6v04a5ptkf"
-path="res://.godot/imported/goblin_skin_goblin_skin_normal.png-dc215a76f1154d0ac3e873f5ffd4a4ac.ctex"
+path.bptc="res://.godot/imported/goblin_skin_goblin_skin_normal.png-dc215a76f1154d0ac3e873f5ffd4a4ac.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "07b04dc9dd9e320c53806a7ae8641761"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/surfaces/goblin_skin_goblin_skin_normal.png"
-dest_files=["res://.godot/imported/goblin_skin_goblin_skin_normal.png-dc215a76f1154d0ac3e873f5ffd4a4ac.ctex"]
+dest_files=["res://.godot/imported/goblin_skin_goblin_skin_normal.png-dc215a76f1154d0ac3e873f5ffd4a4ac.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

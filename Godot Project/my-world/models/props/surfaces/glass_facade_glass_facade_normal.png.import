@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dy8do13pmmtt3"
-path="res://.godot/imported/glass_facade_glass_facade_normal.png-542c53014e3b4bf74dc12c65542c2617.ctex"
+path.bptc="res://.godot/imported/glass_facade_glass_facade_normal.png-542c53014e3b4bf74dc12c65542c2617.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "78f6f8bfa7f1ebcb55d7aececdb8135e"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/surfaces/glass_facade_glass_facade_normal.png"
-dest_files=["res://.godot/imported/glass_facade_glass_facade_normal.png-542c53014e3b4bf74dc12c65542c2617.ctex"]
+dest_files=["res://.godot/imported/glass_facade_glass_facade_normal.png-542c53014e3b4bf74dc12c65542c2617.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

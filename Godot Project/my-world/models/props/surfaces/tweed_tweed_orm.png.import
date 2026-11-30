@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d2lpw436k8baj"
-path="res://.godot/imported/tweed_tweed_orm.png-22c620219591d2a296db6e4e2a58df18.ctex"
+path.s3tc="res://.godot/imported/tweed_tweed_orm.png-22c620219591d2a296db6e4e2a58df18.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "d600c8c70fb0ee763bf2d87c3a5522a1"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/surfaces/tweed_tweed_orm.png"
-dest_files=["res://.godot/imported/tweed_tweed_orm.png-22c620219591d2a296db6e4e2a58df18.ctex"]
+dest_files=["res://.godot/imported/tweed_tweed_orm.png-22c620219591d2a296db6e4e2a58df18.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cv8v0a0w3s8r8"
-path="res://.godot/imported/boulder_boulder_orm.png-e5f39fc48370365e4e53c05f55f6f07e.ctex"
+path.s3tc="res://.godot/imported/boulder_boulder_orm.png-e5f39fc48370365e4e53c05f55f6f07e.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "ec841b3f54bc37ad134e9615ffdbdb9b"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/shared/boulder_boulder_orm.png"
-dest_files=["res://.godot/imported/boulder_boulder_orm.png-e5f39fc48370365e4e53c05f55f6f07e.ctex"]
+dest_files=["res://.godot/imported/boulder_boulder_orm.png-e5f39fc48370365e4e53c05f55f6f07e.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

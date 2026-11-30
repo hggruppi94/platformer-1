@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://pvu4rsymgy7s"
-path="res://.godot/imported/burrow_burrow_emit.png-c8c8b0d6614b4c21a66e1591b84d0243.ctex"
+path.s3tc="res://.godot/imported/burrow_burrow_emit.png-c8c8b0d6614b4c21a66e1591b84d0243.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "65e407617420644e96768bdf51e44c45"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/garden_folk/burrow_burrow_emit.png"
-dest_files=["res://.godot/imported/burrow_burrow_emit.png-c8c8b0d6614b4c21a66e1591b84d0243.ctex"]
+dest_files=["res://.godot/imported/burrow_burrow_emit.png-c8c8b0d6614b4c21a66e1591b84d0243.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

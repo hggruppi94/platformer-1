@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c7ny3p8cb216f"
-path="res://.godot/imported/lantern_post_lantern_post_normal.png-a5c0367dfb8abc7c2a11ec07ce2253b1.ctex"
+path.bptc="res://.godot/imported/lantern_post_lantern_post_normal.png-a5c0367dfb8abc7c2a11ec07ce2253b1.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "b38cf944b545a9d21c0d7cc278804445"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/void_town/lantern_post_lantern_post_normal.png"
-dest_files=["res://.godot/imported/lantern_post_lantern_post_normal.png-a5c0367dfb8abc7c2a11ec07ce2253b1.ctex"]
+dest_files=["res://.godot/imported/lantern_post_lantern_post_normal.png-a5c0367dfb8abc7c2a11ec07ce2253b1.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://xv7i0hs3x40i"
-path="res://.godot/imported/spring_cave_spring_cave_orm.png-ffe6548b5e6eb596469ae50b2fc91219.ctex"
+path.s3tc="res://.godot/imported/spring_cave_spring_cave_orm.png-ffe6548b5e6eb596469ae50b2fc91219.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "40263af22a9ce299fd17c59e5c192aab"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/void_town/spring_cave_spring_cave_orm.png"
-dest_files=["res://.godot/imported/spring_cave_spring_cave_orm.png-ffe6548b5e6eb596469ae50b2fc91219.ctex"]
+dest_files=["res://.godot/imported/spring_cave_spring_cave_orm.png-ffe6548b5e6eb596469ae50b2fc91219.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

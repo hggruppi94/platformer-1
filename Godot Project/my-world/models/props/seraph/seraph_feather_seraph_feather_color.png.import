@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cbptqqet0r1n1"
-path="res://.godot/imported/seraph_feather_seraph_feather_color.png-245e91b1e2d77ff02529199127aae771.ctex"
+path.s3tc="res://.godot/imported/seraph_feather_seraph_feather_color.png-245e91b1e2d77ff02529199127aae771.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "d44d58f0b83e58bcdd79c8436d2c7745"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/seraph/seraph_feather_seraph_feather_color.png"
-dest_files=["res://.godot/imported/seraph_feather_seraph_feather_color.png-245e91b1e2d77ff02529199127aae771.ctex"]
+dest_files=["res://.godot/imported/seraph_feather_seraph_feather_color.png-245e91b1e2d77ff02529199127aae771.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

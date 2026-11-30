@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bub3d5hujboqh"
-path="res://.godot/imported/tower_door_tower_door_color.png-e38fad860d646522224d6583c044d471.ctex"
+path.s3tc="res://.godot/imported/tower_door_tower_door_color.png-e38fad860d646522224d6583c044d471.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "b1118f3220902085d447ef8a42689db8"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/clock_tower/tower_door_tower_door_color.png"
-dest_files=["res://.godot/imported/tower_door_tower_door_color.png-e38fad860d646522224d6583c044d471.ctex"]
+dest_files=["res://.godot/imported/tower_door_tower_door_color.png-e38fad860d646522224d6583c044d471.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

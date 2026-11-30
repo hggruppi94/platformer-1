@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c7320pfdtsg1w"
-path="res://.godot/imported/gate_arch_gate_arch_color.png-e8c90bff084b5f93f22c78a66de5a26e.ctex"
+path.s3tc="res://.godot/imported/gate_arch_gate_arch_color.png-e8c90bff084b5f93f22c78a66de5a26e.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "a669abfd0fa0fc2e9acfcda71719b7a7"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/gloop_kingdom/gate_arch_gate_arch_color.png"
-dest_files=["res://.godot/imported/gate_arch_gate_arch_color.png-e8c90bff084b5f93f22c78a66de5a26e.ctex"]
+dest_files=["res://.godot/imported/gate_arch_gate_arch_color.png-e8c90bff084b5f93f22c78a66de5a26e.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

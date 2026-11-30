@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d23ise13tu445"
-path="res://.godot/imported/seraph_eye_seraph_eye_emit.png-09e49ff73d4d3ff4caeb49d5b7c9001c.ctex"
+path.s3tc="res://.godot/imported/seraph_eye_seraph_eye_emit.png-09e49ff73d4d3ff4caeb49d5b7c9001c.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "b467436e46cbcb73eb7200d32e300c90"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/seraph/seraph_eye_seraph_eye_emit.png"
-dest_files=["res://.godot/imported/seraph_eye_seraph_eye_emit.png-09e49ff73d4d3ff4caeb49d5b7c9001c.ctex"]
+dest_files=["res://.godot/imported/seraph_eye_seraph_eye_emit.png-09e49ff73d4d3ff4caeb49d5b7c9001c.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

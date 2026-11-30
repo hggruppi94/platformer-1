@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cr6i076pchop6"
-path="res://.godot/imported/street_lamp_street_lamp_color.png-0563e502777d99cc4998ba0f111b5a43.ctex"
+path.s3tc="res://.godot/imported/street_lamp_street_lamp_color.png-0563e502777d99cc4998ba0f111b5a43.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "fa5e5f62274f4007f1003ac5533fe11c"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/stars_hollow/street_lamp_street_lamp_color.png"
-dest_files=["res://.godot/imported/street_lamp_street_lamp_color.png-0563e502777d99cc4998ba0f111b5a43.ctex"]
+dest_files=["res://.godot/imported/street_lamp_street_lamp_color.png-0563e502777d99cc4998ba0f111b5a43.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

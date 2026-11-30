@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://deq0j76e2gl50"
-path="res://.godot/imported/lantern_tree_Leaves_normal.png-3339573e2307604a0e587fc40460cb71.ctex"
+path.bptc="res://.godot/imported/lantern_tree_Leaves_normal.png-3339573e2307604a0e587fc40460cb71.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "64e5738a2ffd792f748da34f314969c4"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/lanternmoor/lantern_tree_Leaves_normal.png"
-dest_files=["res://.godot/imported/lantern_tree_Leaves_normal.png-3339573e2307604a0e587fc40460cb71.ctex"]
+dest_files=["res://.godot/imported/lantern_tree_Leaves_normal.png-3339573e2307604a0e587fc40460cb71.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

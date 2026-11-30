@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cvim63xdkdej8"
-path="res://.godot/imported/garden_folk_fennick_detail_ao.png-ca5c27073d1114e03e42505286e4b198.ctex"
+path.bptc="res://.godot/imported/garden_folk_fennick_detail_ao.png-ca5c27073d1114e03e42505286e4b198.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "05ad991d20d23181bf8e507e70011613"
@@ -14,12 +15,12 @@ generator_parameters={
 [deps]
 
 source_file="res://models/characters/garden_folk_fennick_detail_ao.png"
-dest_files=["res://.godot/imported/garden_folk_fennick_detail_ao.png-ca5c27073d1114e03e42505286e4b198.ctex"]
+dest_files=["res://.godot/imported/garden_folk_fennick_detail_ao.png-ca5c27073d1114e03e42505286e4b198.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

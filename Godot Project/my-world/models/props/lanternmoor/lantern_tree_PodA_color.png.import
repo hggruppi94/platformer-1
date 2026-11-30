@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bstnfh65p52bn"
-path="res://.godot/imported/lantern_tree_PodA_color.png-20508048ae371df42218b9a9cfe15dbb.ctex"
+path.s3tc="res://.godot/imported/lantern_tree_PodA_color.png-20508048ae371df42218b9a9cfe15dbb.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "30f1b02e09b2c26154b7edc0ffa80079"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/lanternmoor/lantern_tree_PodA_color.png"
-dest_files=["res://.godot/imported/lantern_tree_PodA_color.png-20508048ae371df42218b9a9cfe15dbb.ctex"]
+dest_files=["res://.godot/imported/lantern_tree_PodA_color.png-20508048ae371df42218b9a9cfe15dbb.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

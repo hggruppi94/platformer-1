@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://uw1ui11j63ld"
-path="res://.godot/imported/stone_dusk_stone_orm.png-560018ac22f9ea95820601cca07854ab.ctex"
+path.s3tc="res://.godot/imported/stone_dusk_stone_orm.png-560018ac22f9ea95820601cca07854ab.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "99230468ab93d8999e6e083bf742b6b4"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/swamp/stone_dusk_stone_orm.png"
-dest_files=["res://.godot/imported/stone_dusk_stone_orm.png-560018ac22f9ea95820601cca07854ab.ctex"]
+dest_files=["res://.godot/imported/stone_dusk_stone_orm.png-560018ac22f9ea95820601cca07854ab.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

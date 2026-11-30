@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bfg14u6vs8cbm"
-path="res://.godot/imported/garden_folk_thistle_detail_tint.png-8ceb84c7899acd4fac5d67f474aa6b6e.ctex"
+path.bptc="res://.godot/imported/garden_folk_thistle_detail_tint.png-8ceb84c7899acd4fac5d67f474aa6b6e.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "1928c8d356a21611820731ebfb08a4bb"
@@ -14,12 +15,12 @@ generator_parameters={
 [deps]
 
 source_file="res://models/characters/garden_folk_thistle_detail_tint.png"
-dest_files=["res://.godot/imported/garden_folk_thistle_detail_tint.png-8ceb84c7899acd4fac5d67f474aa6b6e.ctex"]
+dest_files=["res://.godot/imported/garden_folk_thistle_detail_tint.png-8ceb84c7899acd4fac5d67f474aa6b6e.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

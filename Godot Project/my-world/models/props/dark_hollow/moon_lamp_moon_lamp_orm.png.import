@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ba4a5t4jlq5ot"
-path="res://.godot/imported/moon_lamp_moon_lamp_orm.png-bf32c3654b60aaf77dffec02cb76c1e9.ctex"
+path.s3tc="res://.godot/imported/moon_lamp_moon_lamp_orm.png-bf32c3654b60aaf77dffec02cb76c1e9.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "a26e70a9a65638b86df026bb9233c23a"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/dark_hollow/moon_lamp_moon_lamp_orm.png"
-dest_files=["res://.godot/imported/moon_lamp_moon_lamp_orm.png-bf32c3654b60aaf77dffec02cb76c1e9.ctex"]
+dest_files=["res://.godot/imported/moon_lamp_moon_lamp_orm.png-bf32c3654b60aaf77dffec02cb76c1e9.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

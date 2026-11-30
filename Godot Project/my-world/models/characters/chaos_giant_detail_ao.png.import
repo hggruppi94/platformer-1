@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://s4fuuu1qhqtv"
-path="res://.godot/imported/chaos_giant_detail_ao.png-980b886228f329287ab9fd94e4e31a47.ctex"
+path.bptc="res://.godot/imported/chaos_giant_detail_ao.png-980b886228f329287ab9fd94e4e31a47.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "06d4258a9d18f6b734d70a5c29291d6c"
@@ -14,12 +15,12 @@ generator_parameters={
 [deps]
 
 source_file="res://models/characters/chaos_giant_detail_ao.png"
-dest_files=["res://.godot/imported/chaos_giant_detail_ao.png-980b886228f329287ab9fd94e4e31a47.ctex"]
+dest_files=["res://.godot/imported/chaos_giant_detail_ao.png-980b886228f329287ab9fd94e4e31a47.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

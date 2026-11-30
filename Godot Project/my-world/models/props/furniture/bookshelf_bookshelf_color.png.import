@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bans546jsp48"
-path="res://.godot/imported/bookshelf_bookshelf_color.png-e421052528b0c9928c2fbf5e58372b55.ctex"
+path.s3tc="res://.godot/imported/bookshelf_bookshelf_color.png-e421052528b0c9928c2fbf5e58372b55.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "86ea7e3c4c47a88d3025cab584047e55"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/furniture/bookshelf_bookshelf_color.png"
-dest_files=["res://.godot/imported/bookshelf_bookshelf_color.png-e421052528b0c9928c2fbf5e58372b55.ctex"]
+dest_files=["res://.godot/imported/bookshelf_bookshelf_color.png-e421052528b0c9928c2fbf5e58372b55.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

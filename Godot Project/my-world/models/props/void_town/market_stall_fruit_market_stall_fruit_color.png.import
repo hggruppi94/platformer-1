@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dwpoqbsrwac8o"
-path="res://.godot/imported/market_stall_fruit_market_stall_fruit_color.png-3da7fc1523c5aebbc219ee87a1f37bf4.ctex"
+path.s3tc="res://.godot/imported/market_stall_fruit_market_stall_fruit_color.png-3da7fc1523c5aebbc219ee87a1f37bf4.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "134869d32fd9d86e220db10e9b6fb2ea"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/void_town/market_stall_fruit_market_stall_fruit_color.png"
-dest_files=["res://.godot/imported/market_stall_fruit_market_stall_fruit_color.png-3da7fc1523c5aebbc219ee87a1f37bf4.ctex"]
+dest_files=["res://.godot/imported/market_stall_fruit_market_stall_fruit_color.png-3da7fc1523c5aebbc219ee87a1f37bf4.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bly48e5vxpykw"
-path="res://.godot/imported/sinker_dusk_sinker_color.png-f4bb7af9a18332e3390085b77163e234.ctex"
+path.s3tc="res://.godot/imported/sinker_dusk_sinker_color.png-f4bb7af9a18332e3390085b77163e234.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "23c14bc26499c71a317ca2bd4e340484"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/swamp/sinker_dusk_sinker_color.png"
-dest_files=["res://.godot/imported/sinker_dusk_sinker_color.png-f4bb7af9a18332e3390085b77163e234.ctex"]
+dest_files=["res://.godot/imported/sinker_dusk_sinker_color.png-f4bb7af9a18332e3390085b77163e234.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

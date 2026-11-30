@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://boipt8ke24u3l"
-path="res://.godot/imported/garden_folk_tumble_detail_tint.png-0b160cb74ee5f52d8ccab07c15cfc9ee.ctex"
+path.bptc="res://.godot/imported/garden_folk_tumble_detail_tint.png-0b160cb74ee5f52d8ccab07c15cfc9ee.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "a39db53a49c1bc95f8300879c5cafb32"
@@ -14,12 +15,12 @@ generator_parameters={
 [deps]
 
 source_file="res://models/characters/garden_folk_tumble_detail_tint.png"
-dest_files=["res://.godot/imported/garden_folk_tumble_detail_tint.png-0b160cb74ee5f52d8ccab07c15cfc9ee.ctex"]
+dest_files=["res://.godot/imported/garden_folk_tumble_detail_tint.png-0b160cb74ee5f52d8ccab07c15cfc9ee.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

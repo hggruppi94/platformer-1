@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cypfkhnctmj8p"
-path="res://.godot/imported/supertree_canopy_supertree_canopy_orm.png-bca0569270b166486df7412a09063e58.ctex"
+path.s3tc="res://.godot/imported/supertree_canopy_supertree_canopy_orm.png-bca0569270b166486df7412a09063e58.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "2995127b1a1e9e4e164f52cb62be1e10"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/estate/supertree_canopy_supertree_canopy_orm.png"
-dest_files=["res://.godot/imported/supertree_canopy_supertree_canopy_orm.png-bca0569270b166486df7412a09063e58.ctex"]
+dest_files=["res://.godot/imported/supertree_canopy_supertree_canopy_orm.png-bca0569270b166486df7412a09063e58.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

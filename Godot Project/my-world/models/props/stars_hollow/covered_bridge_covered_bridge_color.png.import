@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bmbulkct0og3s"
-path="res://.godot/imported/covered_bridge_covered_bridge_color.png-129062d9e2fbf1af5abd76870070a9ea.ctex"
+path.s3tc="res://.godot/imported/covered_bridge_covered_bridge_color.png-129062d9e2fbf1af5abd76870070a9ea.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "195a9e1664322d702e859f1f102fec14"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/stars_hollow/covered_bridge_covered_bridge_color.png"
-dest_files=["res://.godot/imported/covered_bridge_covered_bridge_color.png-129062d9e2fbf1af5abd76870070a9ea.ctex"]
+dest_files=["res://.godot/imported/covered_bridge_covered_bridge_color.png-129062d9e2fbf1af5abd76870070a9ea.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

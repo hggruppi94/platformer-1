@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cu1kperb1jm4l"
-path="res://.godot/imported/plant_girl_detail_normal.png-1d6782ddfe2063f93189881fb88ee401.ctex"
+path.bptc="res://.godot/imported/plant_girl_detail_normal.png-1d6782ddfe2063f93189881fb88ee401.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "0f7e16b3f4ea4f2241d57abe89baf66e"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/characters/plant_girl_detail_normal.png"
-dest_files=["res://.godot/imported/plant_girl_detail_normal.png-1d6782ddfe2063f93189881fb88ee401.ctex"]
+dest_files=["res://.godot/imported/plant_girl_detail_normal.png-1d6782ddfe2063f93189881fb88ee401.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

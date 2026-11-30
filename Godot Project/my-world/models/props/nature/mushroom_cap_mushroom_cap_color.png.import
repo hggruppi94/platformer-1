@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bw5ydd3yyvxh6"
-path="res://.godot/imported/mushroom_cap_mushroom_cap_color.png-680e6e6b9c3e8eb2bc434d43fcda1032.ctex"
+path.s3tc="res://.godot/imported/mushroom_cap_mushroom_cap_color.png-680e6e6b9c3e8eb2bc434d43fcda1032.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "6de0c84f4749f67c033d1becb1f0d4a2"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/nature/mushroom_cap_mushroom_cap_color.png"
-dest_files=["res://.godot/imported/mushroom_cap_mushroom_cap_color.png-680e6e6b9c3e8eb2bc434d43fcda1032.ctex"]
+dest_files=["res://.godot/imported/mushroom_cap_mushroom_cap_color.png-680e6e6b9c3e8eb2bc434d43fcda1032.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

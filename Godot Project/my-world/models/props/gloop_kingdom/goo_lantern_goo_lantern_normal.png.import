@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://blwfscmil231b"
-path="res://.godot/imported/goo_lantern_goo_lantern_normal.png-24aa2cdeb3afa615177181b986906e6a.ctex"
+path.bptc="res://.godot/imported/goo_lantern_goo_lantern_normal.png-24aa2cdeb3afa615177181b986906e6a.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "2a4fd5e894520beda489e9f09fa28d0e"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/gloop_kingdom/goo_lantern_goo_lantern_normal.png"
-dest_files=["res://.godot/imported/goo_lantern_goo_lantern_normal.png-24aa2cdeb3afa615177181b986906e6a.ctex"]
+dest_files=["res://.godot/imported/goo_lantern_goo_lantern_normal.png-24aa2cdeb3afa615177181b986906e6a.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

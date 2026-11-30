@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cm42r6xfxmtig"
-path="res://.godot/imported/palm_palm_color.png-0d4ea6512eb261a155730bc143fe00f9.ctex"
+path.s3tc="res://.godot/imported/palm_palm_color.png-0d4ea6512eb261a155730bc143fe00f9.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "9f7c7f9ca591a1dbeb956774871b0982"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/rhythm_springs/palm_palm_color.png"
-dest_files=["res://.godot/imported/palm_palm_color.png-0d4ea6512eb261a155730bc143fe00f9.ctex"]
+dest_files=["res://.godot/imported/palm_palm_color.png-0d4ea6512eb261a155730bc143fe00f9.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

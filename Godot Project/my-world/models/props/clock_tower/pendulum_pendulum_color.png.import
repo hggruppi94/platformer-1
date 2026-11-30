@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dxupsj7gma8gl"
-path="res://.godot/imported/pendulum_pendulum_color.png-fd7ad6a39d0f7634366e259cee20139f.ctex"
+path.s3tc="res://.godot/imported/pendulum_pendulum_color.png-fd7ad6a39d0f7634366e259cee20139f.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "4bee46e422ece33ab9ae5eb3e330353a"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/clock_tower/pendulum_pendulum_color.png"
-dest_files=["res://.godot/imported/pendulum_pendulum_color.png-fd7ad6a39d0f7634366e259cee20139f.ctex"]
+dest_files=["res://.godot/imported/pendulum_pendulum_color.png-fd7ad6a39d0f7634366e259cee20139f.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://weev3g75kx50"
-path="res://.godot/imported/hollow_log_hollow_log_color.png-7856e7067ec02a01dba7701f844e1594.ctex"
+path.s3tc="res://.godot/imported/hollow_log_hollow_log_color.png-7856e7067ec02a01dba7701f844e1594.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "3f69facdaf7839c732d0d209bbfb4577"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/dark_hollow/hollow_log_hollow_log_color.png"
-dest_files=["res://.godot/imported/hollow_log_hollow_log_color.png-7856e7067ec02a01dba7701f844e1594.ctex"]
+dest_files=["res://.godot/imported/hollow_log_hollow_log_color.png-7856e7067ec02a01dba7701f844e1594.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

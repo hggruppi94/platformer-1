@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://j4o6yjaua7oq"
-path="res://.godot/imported/round_board_round_board_normal.png-2583cc7d78c06f358457351d10a5677c.ctex"
+path.bptc="res://.godot/imported/round_board_round_board_normal.png-2583cc7d78c06f358457351d10a5677c.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "bd160ad67e4c97c24d14e35a7ccc0095"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/star_arena/round_board_round_board_normal.png"
-dest_files=["res://.godot/imported/round_board_round_board_normal.png-2583cc7d78c06f358457351d10a5677c.ctex"]
+dest_files=["res://.godot/imported/round_board_round_board_normal.png-2583cc7d78c06f358457351d10a5677c.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

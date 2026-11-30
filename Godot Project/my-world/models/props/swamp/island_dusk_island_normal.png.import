@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://37xwmetiy5yv"
-path="res://.godot/imported/island_dusk_island_normal.png-fc03d7db55fc820c3477a24b99d15a74.ctex"
+path.bptc="res://.godot/imported/island_dusk_island_normal.png-fc03d7db55fc820c3477a24b99d15a74.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "4986d7a807f95cd8e2cd55874236f75b"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/swamp/island_dusk_island_normal.png"
-dest_files=["res://.godot/imported/island_dusk_island_normal.png-fc03d7db55fc820c3477a24b99d15a74.ctex"]
+dest_files=["res://.godot/imported/island_dusk_island_normal.png-fc03d7db55fc820c3477a24b99d15a74.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

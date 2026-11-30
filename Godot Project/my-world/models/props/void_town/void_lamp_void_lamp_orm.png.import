@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bxm77khr431om"
-path="res://.godot/imported/void_lamp_void_lamp_orm.png-1827d7d130767565d284468f0617e582.ctex"
+path.s3tc="res://.godot/imported/void_lamp_void_lamp_orm.png-1827d7d130767565d284468f0617e582.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "7d50ff3049e7adcb366cdf81fa25ef30"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/void_town/void_lamp_void_lamp_orm.png"
-dest_files=["res://.godot/imported/void_lamp_void_lamp_orm.png-1827d7d130767565d284468f0617e582.ctex"]
+dest_files=["res://.godot/imported/void_lamp_void_lamp_orm.png-1827d7d130767565d284468f0617e582.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

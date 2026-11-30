@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bikss4t7e80kx"
-path="res://.godot/imported/chest_lid_chest_lid_color.png-e9d646607d1f7c16d94383f8a926ab7c.ctex"
+path.s3tc="res://.godot/imported/chest_lid_chest_lid_color.png-e9d646607d1f7c16d94383f8a926ab7c.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "e790ec99ed2db0c815659b611ccfb8e5"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/gloop_kingdom/chest_lid_chest_lid_color.png"
-dest_files=["res://.godot/imported/chest_lid_chest_lid_color.png-e9d646607d1f7c16d94383f8a926ab7c.ctex"]
+dest_files=["res://.godot/imported/chest_lid_chest_lid_color.png-e9d646607d1f7c16d94383f8a926ab7c.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c0iq508ccidgo"
-path="res://.godot/imported/snow_snow_orm.png-1e10f96f84f7cca5b82c01cb06ad01aa.ctex"
+path.s3tc="res://.godot/imported/snow_snow_orm.png-1e10f96f84f7cca5b82c01cb06ad01aa.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "ba546f4974b2aa1cd6cc51be87502c51"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/surfaces/snow_snow_orm.png"
-dest_files=["res://.godot/imported/snow_snow_orm.png-1e10f96f84f7cca5b82c01cb06ad01aa.ctex"]
+dest_files=["res://.godot/imported/snow_snow_orm.png-1e10f96f84f7cca5b82c01cb06ad01aa.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

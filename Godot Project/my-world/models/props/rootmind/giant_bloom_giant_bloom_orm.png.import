@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://0qnfth5s58mh"
-path="res://.godot/imported/giant_bloom_giant_bloom_orm.png-28d6a85c2477fc79eacdbc5a3846e318.ctex"
+path.s3tc="res://.godot/imported/giant_bloom_giant_bloom_orm.png-28d6a85c2477fc79eacdbc5a3846e318.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "12d05118852bd9485a4166264a7f14fb"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/rootmind/giant_bloom_giant_bloom_orm.png"
-dest_files=["res://.godot/imported/giant_bloom_giant_bloom_orm.png-28d6a85c2477fc79eacdbc5a3846e318.ctex"]
+dest_files=["res://.godot/imported/giant_bloom_giant_bloom_orm.png-28d6a85c2477fc79eacdbc5a3846e318.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

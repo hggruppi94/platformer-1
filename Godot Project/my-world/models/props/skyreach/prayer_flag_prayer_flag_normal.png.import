@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cogqer88apuae"
-path="res://.godot/imported/prayer_flag_prayer_flag_normal.png-f5fa38b6f2ee512d962c5706a469157e.ctex"
+path.bptc="res://.godot/imported/prayer_flag_prayer_flag_normal.png-f5fa38b6f2ee512d962c5706a469157e.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "03a948c1424731c44e97923797156a23"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/skyreach/prayer_flag_prayer_flag_normal.png"
-dest_files=["res://.godot/imported/prayer_flag_prayer_flag_normal.png-f5fa38b6f2ee512d962c5706a469157e.ctex"]
+dest_files=["res://.godot/imported/prayer_flag_prayer_flag_normal.png-f5fa38b6f2ee512d962c5706a469157e.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

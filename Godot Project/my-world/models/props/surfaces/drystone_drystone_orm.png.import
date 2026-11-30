@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://btagcnsflo7a3"
-path="res://.godot/imported/drystone_drystone_orm.png-bf4c1d5ca933ddfb2aa5fc4b390025de.ctex"
+path.s3tc="res://.godot/imported/drystone_drystone_orm.png-bf4c1d5ca933ddfb2aa5fc4b390025de.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "d1b593bd8af539d20810b06422dc19f4"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/surfaces/drystone_drystone_orm.png"
-dest_files=["res://.godot/imported/drystone_drystone_orm.png-bf4c1d5ca933ddfb2aa5fc4b390025de.ctex"]
+dest_files=["res://.godot/imported/drystone_drystone_orm.png-bf4c1d5ca933ddfb2aa5fc4b390025de.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

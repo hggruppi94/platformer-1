@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://jmhvafcq83uk"
-path="res://.godot/imported/heart_plinth_heart_plinth_color.png-4fce3e955b9e4b291f47784f19ac4a97.ctex"
+path.s3tc="res://.godot/imported/heart_plinth_heart_plinth_color.png-4fce3e955b9e4b291f47784f19ac4a97.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "eb15df74816b2b0fcbf126d0415608dd"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/shard_isle/heart_plinth_heart_plinth_color.png"
-dest_files=["res://.godot/imported/heart_plinth_heart_plinth_color.png-4fce3e955b9e4b291f47784f19ac4a97.ctex"]
+dest_files=["res://.godot/imported/heart_plinth_heart_plinth_color.png-4fce3e955b9e4b291f47784f19ac4a97.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

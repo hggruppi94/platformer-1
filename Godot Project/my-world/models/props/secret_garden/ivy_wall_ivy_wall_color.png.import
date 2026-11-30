@@ -3,19 +3,20 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bbx6o4mjotpxm"
-path="res://.godot/imported/ivy_wall_ivy_wall_color.png-d297b0dfdee0242e68a4d387ebde8935.ctex"
+path.s3tc="res://.godot/imported/ivy_wall_ivy_wall_color.png-d297b0dfdee0242e68a4d387ebde8935.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://models/props/secret_garden/ivy_wall_ivy_wall_color.png"
-dest_files=["res://.godot/imported/ivy_wall_ivy_wall_color.png-d297b0dfdee0242e68a4d387ebde8935.ctex"]
+dest_files=["res://.godot/imported/ivy_wall_ivy_wall_color.png-d297b0dfdee0242e68a4d387ebde8935.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -23,7 +24,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://j7sp8eqman5w"
-path="res://.godot/imported/silo_silo_normal.png-8bf5f690704a73df425ea3c845c78483.ctex"
+path.bptc="res://.godot/imported/silo_silo_normal.png-8bf5f690704a73df425ea3c845c78483.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "14d7734bfb6db775f03aa6dd86d0c7ee"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/race/silo_silo_normal.png"
-dest_files=["res://.godot/imported/silo_silo_normal.png-8bf5f690704a73df425ea3c845c78483.ctex"]
+dest_files=["res://.godot/imported/silo_silo_normal.png-8bf5f690704a73df425ea3c845c78483.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

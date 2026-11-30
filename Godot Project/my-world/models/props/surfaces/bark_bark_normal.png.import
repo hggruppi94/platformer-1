@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dm5iljuyv2arf"
-path="res://.godot/imported/bark_bark_normal.png-b342bb7a4e615b7c706fde0daabd591e.ctex"
+path.bptc="res://.godot/imported/bark_bark_normal.png-b342bb7a4e615b7c706fde0daabd591e.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "9e9450b124bfec6eab83e2fd1150505b"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/surfaces/bark_bark_normal.png"
-dest_files=["res://.godot/imported/bark_bark_normal.png-b342bb7a4e615b7c706fde0daabd591e.ctex"]
+dest_files=["res://.godot/imported/bark_bark_normal.png-b342bb7a4e615b7c706fde0daabd591e.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

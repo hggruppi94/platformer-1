@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c6lxrki0gmjr3"
-path="res://.godot/imported/boardwalk_boardwalk_normal.png-3fee73614f6fb345618305c38579deef.ctex"
+path.bptc="res://.godot/imported/boardwalk_boardwalk_normal.png-3fee73614f6fb345618305c38579deef.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "2ab988d37192ad55915807446dc9add4"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/void_town/boardwalk_boardwalk_normal.png"
-dest_files=["res://.godot/imported/boardwalk_boardwalk_normal.png-3fee73614f6fb345618305c38579deef.ctex"]
+dest_files=["res://.godot/imported/boardwalk_boardwalk_normal.png-3fee73614f6fb345618305c38579deef.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
