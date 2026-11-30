@@ -155,7 +155,9 @@ For the full skill list, invoke `godot-prompter:using-godot-prompter`.
     (`side_persp.png`, `back_persp.png` beside front.png: the others, and the friends, were made from the front alone,
     which turned her long hair and petal dress into shards), with Pixal3D's own colours (projecting the pictures back
     blotched her petals). `rig.py` now drops a generator's metal/roughness map, which landed scrambled after the
-    remesh. Her TLC carries on in the test game.
+    remesh. The white-grey smudges on the back of her skirt (Nov 30: found by where they are, since some had been
+    called fur) take the pink of the petals round them, light and shade kept; the fixed picture is packed into
+    her source blend too.
   - Tests: the whole suite (its own user folder, save untouched; see the PR).
 
 - 2026-11-29: **Tuskwinter is AI-made too, the first boss built like the friends** (Hayden: "I would like a trial boss
