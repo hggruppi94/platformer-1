@@ -1,0 +1,230 @@
+{
+    "name":  "tumble_qwen",
+    "about":  "Tumble, one of the Tuftlings (Nov 29 2026), made by changing Fennick\u0027s front picture into them (so they stay the same species), side and back by Qwen, Pixal3D multi-view, colours projected back. Design: ai3d/tuftlings/designs.json.",
+    "reference":  "source_art/reference/Tuftling - archer (Hayden).jpg",
+    "height":  1.2,
+    "weight_rules":  false,
+    "secondary":  false,
+    "front":  "previews/rebuild_all/trellis/tumble_qwen/front.png",
+    "rig":  {
+                "box":  [
+                            220,
+                            56,
+                            807,
+                            976
+                        ],
+                "torso_edge":  [
+                                   360,
+                                   670
+                               ],
+                "shoulder_inner":  [
+                                       370,
+                                       660
+                                   ],
+                "armpit":  620,
+                "joints":  {
+                               "hips":  [
+                                            512,
+                                            749
+                                        ],
+                               "spine":  [
+                                             512,
+                                             696
+                                         ],
+                               "chest":  [
+                                             512,
+                                             629
+                                         ],
+                               "neck":  [
+                                            512,
+                                            569
+                                        ],
+                               "head_top":  [
+                                                512,
+                                                69
+                                            ],
+                               "shoulder.R":  [
+                                                  353,
+                                                  596
+                                              ],
+                               "elbow.R":  [
+                                               327,
+                                               669
+                                           ],
+                               "wrist.R":  [
+                                               333,
+                                               736
+                                           ],
+                               "fingers.R":  [
+                                                 340,
+                                                 763
+                                             ],
+                               "shoulder.L":  [
+                                                  680,
+                                                  596
+                                              ],
+                               "elbow.L":  [
+                                               707,
+                                               669
+                                           ],
+                               "wrist.L":  [
+                                               693,
+                                               736
+                                           ],
+                               "fingers.L":  [
+                                                 687,
+                                                 763
+                                             ],
+                               "hip.R":  [
+                                             447,
+                                             789
+                                         ],
+                               "knee.R":  [
+                                              440,
+                                              856
+                                          ],
+                               "ankle.R":  [
+                                               427,
+                                               916
+                                           ],
+                               "hip.L":  [
+                                             587,
+                                             789
+                                         ],
+                               "knee.L":  [
+                                              593,
+                                              856
+                                          ],
+                               "ankle.L":  [
+                                               607,
+                                               916
+                                           ]
+                           }
+            },
+    "parts":  [
+                  {
+                      "name":  "Fur",
+                      "rgb":  [
+                                  [
+                                      220,
+                                      160,
+                                      70
+                                  ],
+                                  [
+                                      200,
+                                      140,
+                                      55
+                                  ],
+                                  [
+                                      235,
+                                      180,
+                                      95
+                                  ],
+                                  [
+                                      180,
+                                      120,
+                                      50
+                                  ]
+                              ]
+                  },
+                  {
+                      "name":  "Cap",
+                      "rgb":  [
+                                  [
+                                      200,
+                                      40,
+                                      35
+                                  ],
+                                  [
+                                      170,
+                                      25,
+                                      25
+                                  ],
+                                  [
+                                      230,
+                                      70,
+                                      60
+                                  ],
+                                  [
+                                      245,
+                                      240,
+                                      230
+                                  ]
+                              ],
+                      "z":  [
+                                0.65,
+                                1.01
+                            ]
+                  },
+                  {
+                      "name":  "Grass",
+                      "rgb":  [
+                                  [
+                                      110,
+                                      170,
+                                      50
+                                  ],
+                                  [
+                                      85,
+                                      145,
+                                      35
+                                  ],
+                                  [
+                                      135,
+                                      195,
+                                      70
+                                  ]
+                              ],
+                      "z":  [
+                                0.1,
+                                0.45
+                            ]
+                  },
+                  {
+                      "name":  "Gold",
+                      "rgb":  [
+                                  [
+                                      240,
+                                      210,
+                                      40
+                                  ],
+                                  [
+                                      215,
+                                      180,
+                                      30
+                                  ]
+                              ]
+                  },
+                  {
+                      "name":  "Face",
+                      "rgb":  [
+                                  [
+                                      40,
+                                      25,
+                                      20
+                                  ],
+                                  [
+                                      250,
+                                      245,
+                                      240
+                                  ],
+                                  [
+                                      200,
+                                      90,
+                                      90
+                                  ]
+                              ],
+                      "z":  [
+                                0.45,
+                                0.65
+                            ],
+                      "absx":  [
+                                   0,
+                                   0.15
+                               ]
+                  }
+              ],
+    "voxel_weights":  true,
+    "limb_blend":  0.03,
+    "yaw_add":  -90
+}

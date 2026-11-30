@@ -208,6 +208,21 @@ def solid(names):
     px = read_px()
     rgb = px[..., :3]
     for n in names:
+        if n.startswith("~"):
+            # "~Part": only the orange-brown blotches in it take its own colour, light and shade kept (Moss, Nov 30
+            # 2026: his green fur had rusty patches from his bag and scarf; painting all of it one colour also
+            # painted over his eyes and mouth, which the parts had counted as fur)
+            mask = part_mask({n[1:]})
+            if not mask.any():
+                continue
+            r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+            lum = rgb.mean(2)
+            med = np.median(rgb[mask], 0)
+            off = mask & (r > g * 1.12) & (r > b * 1.3) & (g >= b) & (lum > 0.12) & (lum < 0.42)   # not the pinks of a mouth or eyelids
+            k = (lum[off] / max(float(med.mean()), 1e-4))[:, None]
+            rgb[off] = np.clip(med[None, :] * k, 0, 1)
+            print("EVENED", n[1:], int(off.sum()), "texels")
+            continue
         mask = part_mask({n})
         if mask.any():
             med = np.median(rgb[mask], 0)

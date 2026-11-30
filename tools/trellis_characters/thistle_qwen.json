@@ -1,0 +1,230 @@
+{
+ "name": "thistle_qwen",
+ "about": "Thistle, one of the Tuftlings (Nov 29 2026; Hayden picked her/his first picture over the redo tries), made by changing Fennick's front picture, side and back by Qwen, Pixal3D multi-view, colours projected back. Design: ai3d/tuftlings/designs.json.",
+ "reference": "source_art/reference/Tuftling - archer (Hayden).jpg",
+ "height": 1.2,
+ "weight_rules": false,
+ "secondary": false,
+ "front": "previews/rebuild_all/trellis/thistle_qwen/front.png",
+ "rig": {
+  "box": [
+   295,
+   46,
+   733,
+   968
+  ],
+  "torso_edge": [
+   410,
+   594
+  ],
+  "shoulder_inner": [
+   425,
+   585
+  ],
+  "armpit": 470,
+  "joints": {
+   "hips": [
+    512,
+    645
+   ],
+   "spine": [
+    512,
+    553
+   ],
+   "chest": [
+    512,
+    461
+   ],
+   "neck": [
+    512,
+    369
+   ],
+   "head_top": [
+    512,
+    54
+   ],
+   "shoulder.R": [
+    395,
+    430
+   ],
+   "elbow.R": [
+    356,
+    538
+   ],
+   "wrist.R": [
+    341,
+    630
+   ],
+   "fingers.R": [
+    333,
+    660
+   ],
+   "shoulder.L": [
+    610,
+    430
+   ],
+   "elbow.L": [
+    664,
+    522
+   ],
+   "wrist.L": [
+    702,
+    614
+   ],
+   "fingers.L": [
+    717,
+    660
+   ],
+   "hip.R": [
+    448,
+    707
+   ],
+   "knee.R": [
+    433,
+    822
+   ],
+   "ankle.R": [
+    433,
+    914
+   ],
+   "hip.L": [
+    564,
+    707
+   ],
+   "knee.L": [
+    571,
+    822
+   ],
+   "ankle.L": [
+    571,
+    914
+   ]
+  }
+ },
+ "parts": [
+  {
+   "name": "Fur",
+   "rgb": [
+    [
+     240,
+     230,
+     205
+    ],
+    [
+     225,
+     210,
+     180
+    ],
+    [
+     250,
+     245,
+     230
+    ]
+   ]
+  },
+  {
+   "name": "Hair",
+   "rgb": [
+    [
+     235,
+     200,
+     130
+    ],
+    [
+     215,
+     180,
+     110
+    ],
+    [
+     245,
+     220,
+     160
+    ]
+   ],
+   "z": [
+    0.55,
+    1.01
+   ]
+  },
+  {
+   "name": "Petals",
+   "rgb": [
+    [
+     240,
+     160,
+     190
+    ],
+    [
+     225,
+     130,
+     170
+    ],
+    [
+     250,
+     200,
+     215
+    ]
+   ]
+  },
+  {
+   "name": "Basket",
+   "rgb": [
+    [
+     190,
+     140,
+     80
+    ],
+    [
+     165,
+     115,
+     60
+    ]
+   ]
+  },
+  {
+   "name": "Green",
+   "rgb": [
+    [
+     90,
+     150,
+     60
+    ],
+    [
+     70,
+     125,
+     45
+    ]
+   ]
+  },
+  {
+   "name": "Face",
+   "rgb": [
+    [
+     40,
+     80,
+     40
+    ],
+    [
+     15,
+     10,
+     10
+    ],
+    [
+     240,
+     140,
+     150
+    ]
+   ],
+   "z": [
+    0.6,
+    0.82
+   ],
+   "absx": [
+    0,
+    0.12
+   ]
+  }
+ ],
+ "voxel_weights": true,
+ "limb_blend": 0.03
+}
