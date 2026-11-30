@@ -106,6 +106,34 @@ For the full skill list, invoke `godot-prompter:using-godot-prompter`.
 
 ## Log (newest first)
 
+- 2026-11-30: **Trips load much quicker: what a place reads stays read, Earth and the Void are read ahead while you
+  play, and the Secret Garden keeps its hill** (Hayden: "i do want to optimize the loading", with the map maybe growing
+  4x round the Void). Built and measured in the cloud (own Godot user folders, no save touched).
+  - **Measured first:** new `tools/profile_loading.gd [-- <only paths with this>] [--twice] [--no-keep]` goes to every
+    place the real way (`Loading.travel()`, cover up) and prints each trip's parts (`Loading.last_timings`: cover,
+    load, enter, dress, hold, total), the dressing's steps (`WorldDetail.last_dress_ms`), how long reading baked models
+    took, the worst frame after, and memory. Most of a trip was reading: the Void's scene (~7 s in the cloud) and the
+    baked models `detail_props.gd` reads while dressing (Void ~6 s, Earth ~3 s), all read again on every visit.
+  - We compared open-source loaders first (Hayden's rule): Maaack/Godot-Scene-Loader, jocamar/Godot-Common-Game-Framework
+    (async loading and a scene cache), ImmersiveRPG/GodotAsyncLoader, DigitallyTailored/Godot-Open-World-Database
+    (chunk streaming). All read on a thread and keep what's likely to be needed again.
+  - **Kept:** `detail_props.gd _scene()` keeps every model it reads and notes which place used it; `Loading` also notes
+    every instanced .glb/.tscn in a place once it's in (characters, creatures). After each trip `Loading._arrived()`
+    keeps those for Earth, the Void and the last `KEEP_RECENT` places (`DETAIL.keep_only()`), so memory stays flat, and
+    keeps Earth's and the Void's scenes themselves (`HUBS`, `_packed`).
+  - **Read ahead:** `READ_AHEAD_AFTER` 8 s into a place, the hub you're not in and the models it used last time
+    (remembered between games in `user://load_hints.json`) are read in the background, one thing at a time with
+    `load_threaded_request(..., false)` (never sub-threads: the 28 Nov crash), never during a trip; a trip waits for the
+    one read under way to finish first. `Loading.read_ahead` / `keep` switch them off.
+  - **Secret Garden:** its hill (`secret_garden_land.gd`) is kept once made, in memory and in
+    `user://land_cache/secret_garden_land.res` (labelled with a hash of the file's code, so changing the land makes it
+    again); `_solidify()` adds its ~480 bodies a few ms a frame instead of all at once.
+  - Cloud numbers (headless, the PC is about 3x quicker): back to the Void 22 s -> 7 s, Earth 9.4 s -> 3.5 s, the
+    Secret Garden 21 s -> 15 s first time and 9 s after, most portal worlds 3-5 s -> 1.5-3 s.
+  - Still slow, for later: the Void's dressing places its baked props (~2.5 s cloud even with them read), the Secret
+    Garden's other building, Rhythm Springs' 4 MB scene. The quarters round the Void should stream in with the same
+    one-at-a-time reading.
+
 - 2026-11-30: **Every boss has its own big health bar along the bottom of the screen, edge to edge, and a short intro
   the first time its fight starts** (Hayden: "each boss has a cutscene and a personal stylized health bar that goes to
   the edge of the screen like dark souls"; the layout idea only, nothing copied). Built and tested in the cloud (own

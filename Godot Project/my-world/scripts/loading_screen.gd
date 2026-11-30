@@ -61,6 +61,10 @@ var tip := ""
 var showing := false
 var busy := false                            # a trip's under way: Game.go() ignores another until it's done
 var force_threaded := false                  # tests: travel() the real way even headless
+# How long each part of the last trip took, in ms (tools/profile_loading.gd reads it): "cover" (the cover reaching
+# the screen), "load" (reading the scene off disk on the loader thread), "enter" (making the scene and its _ready()s,
+# on the main thread), "dress" (waiting for WorldDetail), "hold" (MIN_TIME's wait) and "total".
+var last_timings := {}
 var _fade: ColorRect                         # the quick cover for doors
 var _panel: Control
 var _tip_label: Label
@@ -71,6 +75,31 @@ var _stars: Array = []                       # [position 0..1, size, twinkle spe
 var _shown_at := 0
 var _rng := RandomNumberGenerator.new()
 
+# Reading ahead (30 Nov 2026, Hayden: "i do want to optimize the loading"). Measured with tools/profile_loading.gd,
+# most of a trip was reading things off disk: the Void's own scene (~7 s in the cloud) and every baked model its
+# dressing uses (~6 s), all read again on every visit, even straight back from a portal world or a shop. So:
+# - Earth's and the Void's scenes are kept once read (HUBS, _packed): going back to either reads nothing.
+# - The baked models are kept by detail_props.gd (_scene(), keep_only()) for the hubs and the last few places.
+# - While you play, the hub you're not in, and the baked models it used last time (remembered in HINTS between
+#   games), are read ahead in the background, one thing at a time on one loader thread with no sub-threads (the
+#   28 Nov crash, see travel()), and never while a trip's on. So the first trip of a game is quick too.
+# The open-source loaders we compared (Maaack/Godot-Scene-Loader, jocamar/Godot-Common-Game-Framework's scene
+# cache, ImmersiveRPG/GodotAsyncLoader, DigitallyTailored/Godot-Open-World-Database's chunks) all read on a thread
+# and keep what's likely to be needed again; the quarters coming round the Void will stream the same way.
+const HUBS := ["res://scenes/earth/earth.tscn", "res://scenes/town/town.tscn"]
+const HINTS := "user://load_hints.json"
+const KEEP_RECENT := 2                       # places besides the hubs whose baked models stay read
+const READ_AHEAD_AFTER := 8.0                # seconds in a place before reading ahead starts
+const DETAIL := preload("res://scripts/detail_props.gd")
+var read_ahead := true                       # tests can switch it off
+var keep := true                             # false: keep nothing between trips (the old way; profile_loading.gd --no-keep)
+var _packed := {}                            # hub scene path -> PackedScene
+var _queue: Array = []                       # paths still to read ahead
+var _reading := ""                           # the one path being read ahead now
+var _hints := {}                             # place -> the baked models it used (saved in HINTS)
+var _recent: Array = []                      # the last places visited, newest last
+var _here_since := 0
+
 
 func _ready() -> void:
 	layer = 90
@@ -78,6 +107,7 @@ func _ready() -> void:
 	_rng.randomize()
 	_build()
 	get_tree().scene_changed.connect(_on_scene_changed)
+	_load_hints()
 
 
 func is_world_trip(scene_path: String) -> bool:
@@ -145,6 +175,9 @@ func travel(scene_path: String) -> void:
 	busy = true
 	var world_trip := is_world_trip(scene_path)
 	var tree := get_tree()
+	last_timings = {"scene": scene_path}
+	var t0 := Time.get_ticks_usec()
+	var t := t0
 	if world_trip:
 		_show_panel(scene_path)
 	else:
@@ -161,29 +194,16 @@ func travel(scene_path: String) -> void:
 	var old := tree.current_scene
 	if old:
 		old.process_mode = Node.PROCESS_MODE_DISABLED
-	var packed: PackedScene
-	# One loader thread, no sub-threads (the last argument). With sub-threads on, Godot hands every model, texture and
-	# sub-scene to its own worker, and those workers share locks; on Hayden's PC two loads into the Void (28 Nov 2026,
-	# with the bigger AI-made Nina) crashed on a worker locking a lock another had already freed (both crash dumps:
-	# WorkerThread, ntdll RtlEnterCriticalSection, deep in nested sub-resource loads). One thread is a little slower
-	# but never races itself, and the cover keeps animating either way.
-	if ResourceLoader.load_threaded_request(scene_path, "PackedScene", false) == OK:
-		while true:
-			var st := ResourceLoader.load_threaded_get_status(scene_path)
-			if st == ResourceLoader.THREAD_LOAD_LOADED:
-				packed = ResourceLoader.load_threaded_get(scene_path) as PackedScene
-				break
-			if st != ResourceLoader.THREAD_LOAD_IN_PROGRESS:
-				break
-			await tree.process_frame
-	if packed == null:
-		packed = load(scene_path) as PackedScene
+	t = _lap("cover", t)
+	var packed := await _read(scene_path)
+	t = _lap("load", t)
 	if packed == null or tree.change_scene_to_packed(packed) != OK:
 		if is_instance_valid(old):
 			old.process_mode = Node.PROCESS_MODE_INHERIT
 		_uncover(world_trip)
 		return
 	await tree.scene_changed
+	t = _lap("enter", t)
 	# Wait for the new place to be dressed (and, between worlds, its first later merge), then two frames drawn
 	var waited := 0.0
 	while waited < DRESS_WAIT:
@@ -195,11 +215,167 @@ func travel(scene_path: String) -> void:
 		waited += get_process_delta_time()
 	await tree.process_frame
 	await tree.process_frame
+	t = _lap("dress", t)
 	if world_trip:
 		var left := MIN_TIME - (Time.get_ticks_msec() - _shown_at) / 1000.0
 		if left > 0.0:
 			await tree.create_timer(left, true, false, true).timeout
+	t = _lap("hold", t)
+	last_timings["total"] = (t - t0) / 1000.0
+	_arrived(scene_path, packed)
 	_uncover(world_trip)
+
+
+func _read(scene_path: String) -> PackedScene:
+	# The scene, from what's kept if we have it, else read on the loader thread while the cover animates.
+	# One loader thread, no sub-threads (the last argument). With sub-threads on, Godot hands every model, texture and
+	# sub-scene to its own worker, and those workers share locks; on Hayden's PC two loads into the Void (28 Nov 2026,
+	# with the bigger AI-made Nina) crashed on a worker locking a lock another had already freed (both crash dumps:
+	# WorkerThread, ntdll RtlEnterCriticalSection, deep in nested sub-resource loads). One thread is a little slower
+	# but never races itself, and the cover keeps animating either way. So a read ahead that's under way finishes
+	# first (it's the same path, or one model: short), and only then is the scene asked for.
+	var tree := get_tree()
+	while _reading != "":
+		_pump()
+		if _reading != "":
+			await tree.process_frame
+	if _packed.has(scene_path):
+		return _packed[scene_path]
+	var packed: PackedScene
+	if ResourceLoader.load_threaded_request(scene_path, "PackedScene", false) == OK:
+		while true:
+			var st := ResourceLoader.load_threaded_get_status(scene_path)
+			if st == ResourceLoader.THREAD_LOAD_LOADED:
+				packed = ResourceLoader.load_threaded_get(scene_path) as PackedScene
+				break
+			if st != ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+				break
+			await tree.process_frame
+	if packed == null:
+		packed = load(scene_path) as PackedScene
+	return packed
+
+
+func _arrived(scene_path: String, packed: PackedScene) -> void:
+	# Keep what's worth keeping, remember what this place read, and line up the next things to read ahead
+	if scene_path in HUBS and packed and keep:
+		_packed[scene_path] = packed
+	_recent.erase(scene_path)
+	_recent.append(scene_path)
+	while _recent.size() > KEEP_RECENT + 1:
+		_recent.pop_front()
+	_note_models(scene_path)
+	var models: Array = DETAIL.models_for(scene_path)
+	if not models.is_empty() and models != _hints.get(scene_path, []):
+		_hints[scene_path] = models
+		_save_hints()
+	var places: Array = HUBS.duplicate()
+	for p in _recent:
+		if not p in places:
+			places.append(p)
+	if not keep:
+		_packed.clear()
+		places = []
+	DETAIL.keep_only(places)
+	_queue.clear()
+	if read_ahead and keep:
+		for hub in HUBS:
+			if hub == scene_path:
+				continue
+			if not _packed.has(hub):
+				_queue.append(hub)
+			for m in _hints.get(hub, []):
+				_queue.append(str(m))
+		for m in _hints.get(scene_path, []):
+			_queue.append(str(m))              # (anything this place reads later on, already noted, is ready)
+	_here_since = Time.get_ticks_msec()
+
+
+func _note_models(scene_path: String) -> void:
+	# Every model the place was made from (characters, creatures, rides...: any node that's an instanced .glb or
+	# .tscn), so it's kept and read ahead like the baked ones. They're all read already, so load() is instant here.
+	var scene := get_tree().current_scene
+	if scene == null or scene.scene_file_path != scene_path:
+		return
+	var seen := {}
+	for n in scene.find_children("*", "", true, false):
+		var p := n.scene_file_path
+		if p != "" and not seen.has(p) and (p.ends_with(".glb") or p.ends_with(".tscn")):
+			seen[p] = true
+	for p in seen:
+		DETAIL.note_used(scene_path, p, load(p) as PackedScene)
+
+
+func _pump() -> void:
+	# Reads ahead one thing at a time (see the top). Called every frame, and by _read() to finish one off.
+	if _reading != "":
+		var st := ResourceLoader.load_threaded_get_status(_reading)
+		if st == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			return
+		if st == ResourceLoader.THREAD_LOAD_LOADED:
+			var res := ResourceLoader.load_threaded_get(_reading)
+			if _reading in HUBS:
+				_packed[_reading] = res
+			else:
+				DETAIL.keep(_reading, res as PackedScene)
+		_reading = ""
+	if busy or _queue.is_empty() or not read_ahead:
+		return
+	if DisplayServer.get_name() == "headless" and not force_threaded:
+		return
+	if Time.get_ticks_msec() - _here_since < READ_AHEAD_AFTER * 1000:
+		return
+	while not _queue.is_empty():
+		var p := str(_queue.pop_front())
+		if _packed.has(p) or DETAIL.is_kept(p) or not ResourceLoader.exists(p):
+			continue
+		if ResourceLoader.load_threaded_request(p, "", false) == OK:
+			_reading = p
+		break
+
+
+func _arrive_quick() -> void:
+	# As _arrived(), once WorldDetail has dressed the place (so what it read is known)
+	var tree := get_tree()
+	var scene := tree.current_scene
+	var waited := 0
+	while is_instance_valid(scene) and scene == tree.current_scene and WorldDetail.enabled \
+			and WorldDetail.dressed_for != scene and waited < 600:
+		await tree.process_frame
+		waited += 1
+	if is_instance_valid(scene) and scene == tree.current_scene and not busy:
+		_arrived(scene.scene_file_path, null)
+
+
+func reading_ahead() -> bool:
+	return _reading != "" or not _queue.is_empty()
+
+
+func forget_kept() -> void:
+	# Tests: start with nothing kept
+	_packed.clear()
+	_queue.clear()
+	DETAIL.keep_only([])
+
+
+func _load_hints() -> void:
+	if not FileAccess.file_exists(HINTS):
+		return
+	var data = JSON.parse_string(FileAccess.get_file_as_string(HINTS))
+	if data is Dictionary:
+		_hints = data
+
+
+func _save_hints() -> void:
+	var f := FileAccess.open(HINTS, FileAccess.WRITE)
+	if f:
+		f.store_string(JSON.stringify(_hints))
+
+
+func _lap(part: String, since: int) -> int:
+	var now := Time.get_ticks_usec()
+	last_timings[part] = (now - since) / 1000.0
+	return now
 
 
 func _uncover(world_trip: bool) -> void:
@@ -216,6 +392,8 @@ func _uncover(world_trip: bool) -> void:
 
 
 func _on_scene_changed() -> void:
+	if not busy:
+		_arrive_quick.call_deferred()            # a change that didn't go through travel() (tests, headless)
 	if not showing or busy:
 		return
 	var left := MIN_TIME - (Time.get_ticks_msec() - _shown_at) / 1000.0
@@ -229,6 +407,7 @@ func _on_scene_changed() -> void:
 
 
 func _process(_delta: float) -> void:
+	_pump()
 	if showing:
 		_alien.queue_redraw()
 		_sky.queue_redraw()

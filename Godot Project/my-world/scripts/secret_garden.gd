@@ -145,6 +145,7 @@ const SOLID_SKIP_NAMES := ["Step", "Stair", "Bridge Deck", "Bridge Spandrel", "R
 const SOLID_SKIP_UNDER := ["Sleeping Seeds", "Wildflowers", "Sails", "Rowboat", "Koi", "Player", "Petals"]
 var flower_counts: Array = []                  # how many little flowers of each FLOWER_COLOURS colour, for tests
 var solidified := -1                           # how many bodies _solidify() added (-1: not yet)
+const SOLIDIFY_SLICE_MS := 4
 
 
 func _solidify() -> void:
@@ -154,7 +155,19 @@ func _solidify() -> void:
 		return
 	var space := get_world_3d().direct_space_state
 	var added := 0
+	# Done a little each frame (SOLIDIFY_SLICE_MS), not all at once: the 480 or so hulls took 4.5 s in the cloud and
+	# held the loading screen up (30 Nov 2026). You come in at the door, far from most of them, and they're all in
+	# within a second or two on Hayden's PC. Tests wait for `solidified` as before.
+	var slice_from := Time.get_ticks_msec()
 	for c in find_children("*", "MeshInstance3D", true, false):
+		if Time.get_ticks_msec() - slice_from > SOLIDIFY_SLICE_MS:
+			await get_tree().physics_frame
+			if not is_inside_tree():
+				return
+			space = get_world_3d().direct_space_state
+			slice_from = Time.get_ticks_msec()
+		if not is_instance_valid(c):
+			continue
 		var mi := c as MeshInstance3D
 		if not _wants_body(mi):
 			continue
