@@ -137,12 +137,29 @@ func _run() -> void:
 		"...and so does everyone else")
 	check(p.call("is_invulnerable"), "...and nothing can hurt you")
 	var shots: Array = hud.cut.shots
-	check(shots.size() == 3 and str(shots[1].title) == "Gloop King" and str(shots[1].caption) != "",
-		"...it shows his name and a few words")
+	var named := {}
+	for s in shots:
+		if str(s.get("title", "")) != "":
+			named = s
+	check(shots.size() >= 4 and str(named.get("title", "")) == "Gloop King" and str(named.get("caption", "")) != ""
+		and named.has("plate"), "...it shows his name and a few words on a name plate (%d shots)" % shots.size())
 	var cam_total := 0.0
 	for s in shots:
 		cam_total += float(s.time)
-	check(cam_total < 7.0, "...and it's short (%.1f s)" % cam_total)
+	check(cam_total < 9.0, "...and it's short (%.1f s)" % cam_total)
+	check(hud.cut._film != null and hud.cut._film.visible, "...through the film lens")
+	# Every boss has an intro of its own: no two share the same camera moves and name shot.
+	var combos := {}
+	var all_planned := true
+	for id in BOSS_IDS:
+		if not hud.INTROS.has(id):
+			all_planned = false
+			print("   no intro for ", id)
+			continue
+		var plan: Dictionary = hud.INTROS[id]
+		combos[str(plan.moves) + "|" + str(plan.name) + "|" + str(plan.ring)] = true
+	check(all_planned, "every boss has an intro of its own")
+	check(combos.size() == BOSS_IDS.size(), "...and no two are the same (%d kinds)" % combos.size())
 	await _frames(80)
 	hud.cut.stop()                                   # (the same as pressing Jump)
 	await _frames(3)
