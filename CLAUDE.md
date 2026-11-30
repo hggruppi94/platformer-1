@@ -130,6 +130,13 @@ For the full skill list, invoke `godot-prompter:using-godot-prompter`.
     again); `_solidify()` adds its ~480 bodies a few ms a frame instead of all at once.
   - Cloud numbers (headless, the PC is about 3x quicker): back to the Void 22 s -> 7 s, Earth 9.4 s -> 3.5 s, the
     Secret Garden 21 s -> 15 s first time and 9 s after, most portal worlds 3-5 s -> 1.5-3 s.
+  - **On the PC** (same day, PR #261) first visits were much slower at first (Rhythm Springs 10 s -> 150 s): reading
+    ahead while a place was still being dressed, with the graphics card nearly full, made `static_batch` merging stall.
+    Now the read-ahead only starts once the place is settled (`Loading._settled()`), and nothing past the hubs is kept
+    when video memory is over `VIDEO_BUDGET` (4.5 GB; `over_budget()`). PC after: first visits as quick or quicker than
+    before (Far Future 9.9 -> 4.9 s, Rhythm Springs 10.3 -> 7.6 s; the Void still ~40 s), second visits the Void
+    28.9 -> 9.6 s, Earth 11.8 -> 5.1 s, merging at most ~2 s. Video memory still sits at 6.5-8.8 GB on the 12 GB card:
+    worth looking at (the hubs alone may be that much). `profile_loading.gd` takes `--no-read-ahead`.
   - Still slow, for later: the Void's dressing places its baked props (~2.5 s cloud even with them read), the Secret
     Garden's other building, Rhythm Springs' 4 MB scene. The quarters round the Void should stream in with the same
     one-at-a-time reading.
