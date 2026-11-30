@@ -77,6 +77,53 @@ const THEMES := {
 }
 const PLAIN := {"style": "stars", "colour": Color(1.0, 0.5, 0.6), "trim": Color(1.0, 0.85, 0.4), "words": ""}
 
+
+# Each boss's own film: the camera moves before its name (see _move), the name shot, its ring style (scripts/
+# shock_ring.gd), what it does as its name comes up (_beat), sounds, and the lens's grade (tint, exposure).
+const INTROS := {
+	"gloop_king": {"moves": ["crane_down", "rise_up"], "name": "low_hero", "ring": "goo", "beat": "squash",
+		"sound": "gloop_giggle", "tint": Color(0.7, 0.9, 0.3)},
+	"frost_gloop": {"moves": ["ground_rush", "orbit"], "name": "snap", "ring": "frost", "beat": "slam",
+		"tint": Color(0.7, 0.85, 1.0), "exposure": 0.75, "shake": 0.6},
+	"riptide_gloop": {"moves": ["top_down", "orbit"], "name": "dutch", "ring": "tide", "beat": "grow",
+		"sound": "bubbles", "tint": Color(0.4, 0.75, 1.0)},
+	"glorp_mother": {"moves": ["rise_up", "dolly_zoom"], "name": "low_hero", "ring": "goo", "beat": "grow",
+		"sound": "gloop_giggle", "tint": Color(0.8, 0.5, 1.0)},
+	"time_goblin_boss": {"moves": ["orbit", "push_in"], "name": "snap", "ring": "chime", "beat": "spin",
+		"blip": "tick", "tint": Color(1.0, 0.75, 0.4)},
+	"dawn_snatcher": {"moves": ["high_wide", "ground_rush"], "name": "dutch", "ring": "dawn", "beat": "rise",
+		"blip": "whoosh", "tint": Color(1.0, 0.8, 0.5)},
+	"crocodillo_boss": {"moves": ["ground_rush", "push_in"], "name": "low_hero", "ring": "rubble", "beat": "slam",
+		"tint": Color(1.0, 0.7, 0.5), "shake": 0.75},
+	"stormram": {"moves": ["high_wide", "dolly_zoom"], "name": "snap", "ring": "gust", "beat": "shiver",
+		"blip": "buzz", "tint": Color(0.65, 0.75, 1.0), "shake": 0.6},
+	"guardian_star_well": {"moves": ["top_down", "rise_up"], "name": "low_hero", "ring": "moth", "beat": "rise",
+		"blip": "sparkle", "tint": Color(0.6, 0.65, 1.0)},
+	"guardian_bubble_spring": {"moves": ["orbit", "rise_up"], "name": "snap", "ring": "bubble", "beat": "grow",
+		"sound": "bubbles", "tint": Color(0.5, 0.95, 0.8)},
+	"guardian_kite_hill": {"moves": ["high_wide", "orbit"], "name": "dutch", "ring": "ribbon", "beat": "spin",
+		"blip": "whoosh", "tint": Color(1.0, 0.6, 0.5)},
+	"starhorn": {"moves": ["crane_down", "dolly_zoom"], "name": "low_hero", "ring": "star", "beat": "rise",
+		"blip": "chime", "tint": Color(1.0, 0.9, 0.6), "exposure": 0.85},
+	"old_ember": {"moves": ["ground_rush", "rise_up"], "name": "dutch", "ring": "lava", "beat": "slam",
+		"sound": "steam", "tint": Color(1.0, 0.55, 0.3), "exposure": 0.9, "shake": 0.7},
+	"centipede_boss": {"moves": ["over_shoulder", "orbit"], "name": "snap", "ring": "rubble", "beat": "shiver",
+		"sound": "centipede_skitter", "tint": Color(0.8, 0.55, 1.0)},
+	"captain_glitch": {"moves": ["orbit", "push_in", "top_down"], "name": "dutch", "ring": "glitch", "beat": "flicker",
+		"blip": "buzz", "tint": Color(1.0, 0.45, 0.9)},
+	"chaos_giant": {"moves": ["over_shoulder", "rise_up"], "name": "low_hero", "ring": "chaos", "beat": "grow",
+		"tint": Color(0.95, 0.4, 0.6), "shake": 0.8},
+	"big_buzz": {"moves": ["top_down", "orbit"], "name": "snap", "ring": "static", "beat": "shiver",
+		"blip": "buzz", "tint": Color(0.5, 0.95, 1.0)},
+	"off_beat": {"moves": ["orbit", "dolly_zoom"], "name": "dutch", "ring": "beat", "beat": "sway",
+		"blip": "tick", "tint": Color(1.0, 0.65, 0.4)},
+	"the_hush": {"moves": ["over_shoulder", "dolly_zoom"], "name": "close", "ring": "hush", "beat": "flicker",
+		"tint": Color(0.7, 0.65, 0.95), "exposure": 0.9, "flash": false, "shake": 0.25},
+	"the_gloam": {"moves": ["high_wide", "rise_up"], "name": "dutch", "ring": "gloom", "beat": "flicker",
+		"tint": Color(0.9, 0.7, 0.6)},
+}
+const INTRO_PLAIN := {"moves": ["high_wide"], "name": "snap", "ring": "plain", "beat": "squash"}
+
 const CHIP_WAIT := 0.55          # the pale "just lost" bit waits this long, then slides down
 const CHIP_SPEED := 0.45         # bar widths a second
 const SLIDE := 0.35              # seconds to slide on or off the screen
@@ -96,6 +143,7 @@ var _chip_wait := 0.0
 var _sweep := 1.0                # 0..1 while it fills up at the start of a fight
 var _t := 0.0
 var _intro_boss: Node3D
+var _lights: Array = []          # the intro's key and rim lights
 var _frozen: Array = []          # [node, its old process mode] while an intro plays
 
 
@@ -263,41 +311,178 @@ func _play_intro(e: Dictionary) -> void:
 	_shown = 0.0
 	visible = false
 	_freeze(true)
-	cut.play(intro_shots(e))
+	_light(e.boss, theme_of(e.id).colour, float(e.height))
+	cut.play(intro_shots(e), intro_look(e.id))
 
 
 func intro_shots(e: Dictionary) -> Array:
-	# Round to the boss's face (it looks your way in a fight), in closer for its name and a roar, then back to you
+	# The boss's own film (INTROS): its camera moves, a riser, then its name shot with a boom, a flash, a shake, its
+	# own ring rolling out and its own beat, and back to the player's camera
 	var boss := e.boss as Node3D
-	var h := float(e.height)
-	var at := boss.global_position
-	var p := get_tree().get_first_node_in_group("player") as Node3D
-	var to_p := (p.global_position - at) if p else Vector3.FORWARD
-	to_p.y = 0.0
-	if to_p.length() < 0.1:
-		to_p = Vector3.FORWARD
-	to_p = to_p.normalized()
-	var side := to_p.cross(Vector3.UP).normalized()
-	var face := at + Vector3.UP * h * 0.6
-	var dist := clampf(h * 2.3, 6.0, 34.0)
-	var wide := _clear(boss, face, at + to_p * dist * 1.15 + side * dist * 0.55 + Vector3.UP * h * 0.9)
-	var close := _clear(boss, face, at + to_p * dist * 0.55 - side * dist * 0.12 + Vector3.UP * h * 0.45)
+	var plan := intro_of(e.id)
+	var c := _frame(e)
 	var theme := theme_of(e.id)
+	var list: Array = []
+	for m in plan.moves:
+		var shot := _move(str(m), c)
+		if shot.has("start"):
+			shot["start"] = _clear(boss, c.face, shot.start)
+		list.append(shot)
+	if not list.is_empty() and not list[0].has("start"):
+		list[0]["start"] = list[0]["from"].lerp(c.face, 0.08) + Vector3.UP * 0.4   # a cut, then a slow drift
+		list[0]["start_look"] = list[0]["look"]
+		list[-1]["call"] = func() -> void: Audio.play("intro_riser", -6.0, 0.0)
+	var named := _move(str(plan.name), c)
+	named["title"] = str(e.title)
+	named["caption"] = str(theme.get("words", ""))
+	named["plate"] = {"colour": theme.colour, "trim": theme.trim}
+	named["shake"] = float(plan.get("shake", 0.45))
+	named["flash"] = Color(theme.trim.r, theme.trim.g, theme.trim.b) if plan.get("flash", true) else null
+	named["call"] = _roar.bind(boss, theme, plan, c.h)
+	if named["flash"] == null:
+		named.erase("flash")
+	list.append(named)
 	var old := get_viewport().get_camera_3d()
-	var back_from := old.global_position if old else wide
-	var back_look := (old.global_position - old.global_basis.z * 10.0) if old else face
-	return [
-		{"from": wide, "look": face, "time": 1.8},
-		{"from": close, "look": face + Vector3.UP * h * 0.05, "time": 2.4, "title": str(e.title),
-			"caption": str(theme.get("words", "")), "shake": 0.45, "call": _roar.bind(boss, theme)},
-		{"from": back_from, "look": back_look, "time": 1.0},
-	]
+	list.append({"from": old.global_position if old else c.face + c.f * c.d, "time": 1.0, "fov": old.fov if old else 60.0,
+		"look": (old.global_position - old.global_basis.z * 10.0) if old else c.face, "roll": 0.0, "ease": "in"})
+	return list
+
+
+static func intro_of(id: String) -> Dictionary:
+	return INTROS.get(id, INTRO_PLAIN)
+
+
+func intro_look(id: String) -> Dictionary:
+	# The lens pass over the whole intro, graded towards the boss's own colour (a bright snowy place a bit darker)
+	var plan := intro_of(id)
+	var look := {"film": true, "tint": plan.get("tint", theme_of(id).colour)}
+	if plan.has("exposure"):
+		look["exposure"] = float(plan.exposure)
+	return look
+
+
+func _frame(e: Dictionary) -> Dictionary:
+	# Where everything is, in the boss's own frame: f towards the player (flat), s to the side, its real size (from
+	# what's drawn: the height a boss passes for its meter can be far off) and a distance that fits it in
+	var boss := e.boss as Node3D
+	var box := _drawn_box(boss)
+	var h := maxf(float(e.height), box.size.y) if box.size != Vector3.ZERO else float(e.height)
+	var r := maxf(box.size.x, box.size.z) * 0.5 if box.size != Vector3.ZERO else h * 0.5
+	var at := boss.global_position
+	if box.size != Vector3.ZERO:
+		at = Vector3(box.get_center().x, box.position.y, box.get_center().z)
+	var p := get_tree().get_first_node_in_group("player") as Node3D
+	var f := (p.global_position - at) if p else Vector3.FORWARD
+	f.y = 0.0
+	if f.length() < 0.1:
+		f = Vector3.FORWARD
+	f = f.normalized()
+	return {"boss": boss, "at": at, "h": h, "r": r, "f": f, "s": f.cross(Vector3.UP).normalized(),
+		"face": at + Vector3.UP * h * 0.6, "d": clampf(maxf(h * 2.3, r * 3.2), 6.0, 40.0),
+		"p": p.global_position if p else at + f * 8.0}
+
+
+func _drawn_box(boss: Node3D) -> AABB:
+	# Everything drawn for the boss, in the world, leaving out anything huge (an arena or a sky it carries round)
+	var box := AABB()
+	var any := false
+	for n in boss.find_children("*", "GeometryInstance3D", true, false):
+		var g := n as GeometryInstance3D
+		if not g.is_visible_in_tree() or g.get("transparency") == 1.0:
+			continue
+		var b := g.global_transform * g.get_aabb()
+		if b.size.length() > 60.0 or b.size.length() < 0.01:
+			continue
+		box = b if not any else box.merge(b)
+		any = true
+	return box if any else AABB()
+
+
+func _move(kind: String, c: Dictionary) -> Dictionary:
+	# One camera move, by name (INTROS). Every spot is pulled in front of walls (_clear).
+	var at: Vector3 = c.at
+	var h: float = c.h
+	var f: Vector3 = c.f
+	var s: Vector3 = c.s
+	var face: Vector3 = c.face
+	var d: float = c.d
+	var up := Vector3.UP
+	var b: Node3D = c.boss
+	match kind:
+		"high_wide":      # the establishing shot: high and wide, a long lens drifting in
+			return {"from": _clear(b, face, at + f * d * 1.5 + s * d * 0.7 + up * h * 2.2), "look": at + up * h * 0.3,
+				"time": 1.6, "fov": 48.0, "handheld": 0.2}
+		"crane_down":     # from right up over it down to its level
+			var top := _clear(b, face, at + f * d * 0.4 + up * h * 3.5)
+			return {"start": top, "start_look": at, "from": _clear(b, face, at + f * d * 0.9 - s * d * 0.25 + up * h * 0.5),
+				"look": face, "time": 1.8, "fov": 55.0, "ease": "out"}
+		"ground_rush":    # skimming low over the ground at it
+			return {"start": _clear(b, face, at + f * d * 2.0 + s * d * 0.15 + up * 0.5), "start_look": face,
+				"from": _clear(b, face, at + f * d * 0.75 + up * 0.6), "look": face, "time": 1.4, "fov": 72.0,
+				"ease": "in", "handheld": 0.5}
+		"orbit":          # a half circle round it
+			return {"from": _clear(b, face, at - s * d * 0.9 + up * h * 0.7), "look": face, "time": 1.9, "orbit": 150.0,
+				"fov": 58.0, "handheld": 0.15}
+		"rise_up":        # from its feet up to its face
+			var low := _clear(b, face, at + f * d * 0.55 + s * d * 0.2 + up * 0.35)
+			return {"start": low, "start_look": at + up * 0.2, "from": low + up * h * 0.25, "look": face,
+				"time": 1.7, "fov": 50.0, "ease": "smooth"}
+		"dolly_zoom":     # the lens widens as the camera pushes in, so the world stretches behind it
+			return {"start": _clear(b, face, at + f * d * 1.6 + up * h * 0.6), "start_look": face, "fov": 74.0,
+				"from": _clear(b, face, at + f * d * 0.55 + up * h * 0.6), "look": face, "time": 1.8, "dof": true}
+		"top_down":       # looking straight down on it, turning
+			return {"start": at + up * maxf(h * 4.0, 12.0) + f * 0.6, "start_look": at,
+				"from": _clear(b, face, at + up * maxf(h * 3.0, 9.0) + f * d * 0.4 + s * d * 0.2), "look": at,
+				"time": 1.6, "fov": 52.0, "roll": 8.0}
+		"over_shoulder":  # from behind the player, it looming past them
+			var pp: Vector3 = c.p
+			return {"start": pp - f * 3.2 + s * 1.1 + up * 1.4, "start_look": face,
+				"from": pp - f * 2.2 + s * 0.8 + up * 1.7, "look": face, "time": 1.8, "fov": 46.0, "dof": true,
+				"handheld": 0.4}
+		"push_in":        # a slow push straight in at its face
+			return {"start": _clear(b, face, at + f * d * 1.3 - s * d * 0.3 + up * h * 0.7), "start_look": face,
+				"from": _clear(b, face, at + f * d * 0.8 - s * d * 0.15 + up * h * 0.6), "look": face, "time": 1.6,
+				"fov": 52.0, "handheld": 0.25}
+		# The name shots (aimed a little below the face, so the face sits up out of the way of the name plate)
+		"low_hero":       # down low looking up: it towers
+			return {"from": _clear(b, face, at + f * d * 0.5 + s * d * 0.18 + up * 0.3), "look": face + up * h * 0.25,
+				"time": 2.5, "fov": 44.0, "ease": "snap", "dof": true}
+		"snap":           # a sudden punch in at its face on a long lens
+			return {"from": _clear(b, face, at + f * d * 0.6 - s * d * 0.1 + up * h * 0.5), "look": face - up * h * 0.3,
+				"time": 2.4, "fov": 38.0, "ease": "snap", "handheld": 0.35, "dof": true}
+		"dutch":          # tilted and close, hand held: something's wrong
+			return {"from": _clear(b, face, at + f * d * 0.62 + s * d * 0.22 + up * h * 0.4), "look": face - up * h * 0.3,
+				"time": 2.5, "fov": 40.0, "roll": -14.0, "ease": "snap", "handheld": 0.7}
+		"close":          # still and quiet, straight on
+			return {"from": _clear(b, face, at + f * d * 0.6 + up * h * 0.55), "look": face - up * h * 0.3, "time": 2.6,
+				"fov": 42.0, "ease": "out", "dof": true}
+	return {"from": _clear(b, face, at + f * d * 0.55 + up * h * 0.45), "look": face, "time": 2.4}
 
 
 func _clear(boss: Node3D, look: Vector3, spot: Vector3) -> Vector3:
-	# Not inside a wall or behind a tree: pull the camera in to whatever's in the way
+	# Not inside a wall, the boss's throne or behind a tree. If the way from the boss's face to the spot is blocked,
+	# try it higher up and swung round either side, and take the first that's clear; failing that, the one that gets
+	# furthest before something's in the way, pulled in front of it.
+	var want := look.distance_to(spot)
+	var best := spot
+	var best_room := -1.0
+	var off := spot - look
+	for k in [[0.0, 0.0], [0.0, 0.5], [35.0, 0.2], [-35.0, 0.2], [0.0, 1.0], [70.0, 0.4], [-70.0, 0.4], [120.0, 0.6],
+			[-120.0, 0.6], [180.0, 0.6]]:
+		var o: Vector3 = off.rotated(Vector3.UP, deg_to_rad(float(k[0]))) + Vector3.UP * want * float(k[1])
+		var room := _room(boss, look, look + o)
+		if room >= o.length() - 0.01:
+			return look + o
+		if room > best_room:
+			best_room = room
+			best = look + o.normalized() * maxf(room - 0.6, 1.0)
+	return best
+
+
+func _room(boss: Node3D, from: Vector3, to: Vector3) -> float:
+	# How far from the boss's face towards a spot before something solid's in the way (the boss and player don't count)
 	var space := boss.get_world_3d().direct_space_state
-	var q := PhysicsRayQueryParameters3D.create(look, spot)
+	var q := PhysicsRayQueryParameters3D.create(from, to)
 	q.collide_with_areas = false
 	var skip: Array[RID] = []
 	for n in [boss, get_tree().get_first_node_in_group("player")]:
@@ -305,26 +490,94 @@ func _clear(boss: Node3D, look: Vector3, spot: Vector3) -> Vector3:
 			skip.append((n as CollisionObject3D).get_rid())
 	q.exclude = skip
 	var hit := space.intersect_ray(q)
-	if hit:
-		var back: Vector3 = hit.position + (look - spot).normalized() * 0.6
-		return back if back.distance_to(look) > 2.5 else spot
-	return spot
+	return from.distance_to(hit.position) if hit else from.distance_to(to)
 
 
-func _roar(boss: Node3D, theme: Dictionary) -> void:
-	# A puff up and a burst of its colour (made by this node, so it runs while the boss is frozen)
+func _roar(boss: Node3D, theme: Dictionary, plan := {}, h := 2.0) -> void:
+	# The name moment: a deep boom, the boss's own ring rolling out (it hurts nobody), a burst of its colour, a key
+	# light in its colour, and its own beat (all made by this node, so they run while the boss is frozen)
 	if not is_instance_valid(boss):
 		return
-	var v := boss.get_node_or_null("Visual") as Node3D
+	var scene := get_tree().current_scene
+	Audio.play("intro_boom", 0.0, 0.0)
 	Audio.play_at("stomp", boss.global_position, 4.0, -0.5)
-	Juice.blip("whoosh", 0.55, -4.0)
-	Juice.burst(get_tree().current_scene, boss.global_position + Vector3.UP * 1.2, theme.colour, 30, 0.14, 6.0, 1.0)
-	if v:
-		var s := v.scale
-		var tw := create_tween()
-		tw.tween_property(v, "scale", s * Vector3(1.12, 1.18, 1.12), 0.25).set_trans(Tween.TRANS_BACK) \
-			.set_ease(Tween.EASE_OUT)
-		tw.tween_property(v, "scale", s, 0.5).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+	if str(plan.get("sound", "")) != "":
+		Audio.play_at(str(plan.sound), boss.global_position, 2.0, 0.0)
+	if str(plan.get("blip", "")) != "":
+		Juice.blip(str(plan.blip), 0.6, -3.0)
+	ShockRing.spawn(scene, boss.global_position, maxf(h * 2.6, 6.0), theme.colour, 0, 1.3, str(plan.get("ring", "plain")))
+	Juice.burst(scene, boss.global_position + Vector3.UP * h * 0.6, theme.colour, 40, 0.16, 7.0, 1.1)
+	Juice.burst(scene, boss.global_position + Vector3.UP * h * 0.6, theme.trim, 18, 0.1, 4.0, 1.4)
+	_beat(boss, str(plan.get("beat", "squash")), h)
+
+
+func _light(boss: Node3D, colour: Color, h: float) -> void:
+	# A key light in the boss's colour from the player's side and a pale rim light behind it, for the intro only
+	_unlight()
+	var scene := get_tree().current_scene
+	var p := get_tree().get_first_node_in_group("player") as Node3D
+	var f := (p.global_position - boss.global_position) if p else Vector3.FORWARD
+	f.y = 0.0
+	f = f.normalized() if f.length() > 0.1 else Vector3.FORWARD
+	for spec in [[f * h * 1.1 + Vector3.UP * h * 1.2, colour.lerp(Color.WHITE, 0.4), 2.2],
+			[-f * h * 1.0 + Vector3.UP * h * 1.4, Color(0.85, 0.9, 1.0), 3.0]]:
+		var l := OmniLight3D.new()
+		l.name = "Boss Intro Light"
+		l.light_color = spec[1]
+		l.light_energy = spec[2]
+		l.omni_range = maxf(h * 3.5, 8.0)
+		l.shadow_enabled = false
+		scene.add_child(l)
+		l.global_position = boss.global_position + spec[0]
+		_lights.append(l)
+
+
+func _unlight() -> void:
+	for l in _lights:
+		if is_instance_valid(l):
+			l.queue_free()
+	_lights.clear()
+
+
+func _beat(boss: Node3D, beat: String, h: float) -> void:
+	# What the boss does as its name comes up. Each tween ends exactly where the boss's own look was.
+	var v := boss.get_node_or_null("Visual") as Node3D
+	if v == null:
+		v = boss
+	var s := v.scale
+	var pos := v.position
+	var rot := v.rotation
+	var tw := create_tween()
+	match beat:
+		"rise":       # lifts up and settles
+			tw.tween_property(v, "position:y", pos.y + h * 0.18, 0.4).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+			tw.tween_property(v, "position:y", pos.y, 0.7).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+		"slam":       # crouches, then pounds down
+			tw.tween_property(v, "scale", s * Vector3(1.15, 0.8, 1.15), 0.18)
+			tw.tween_property(v, "scale", s * Vector3(0.92, 1.15, 0.92), 0.14).set_trans(Tween.TRANS_BACK)
+			tw.tween_property(v, "scale", s, 0.5).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+		"spin":       # a whole turn
+			tw.tween_property(v, "rotation:y", rot.y + TAU, 0.8).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+			tw.tween_callback(func() -> void: v.rotation = rot)
+		"grow":       # puffs up big
+			tw.tween_property(v, "scale", s * 1.25, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+			tw.tween_property(v, "scale", s, 0.6).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+		"shiver":     # a fast shake on the spot
+			for i in 8:
+				tw.tween_property(v, "position", pos + Vector3((0.06 if i % 2 == 0 else -0.06) * h, 0, 0), 0.04)
+			tw.tween_property(v, "position", pos, 0.05)
+		"flicker":    # blinks out and in
+			for i in 6:
+				tw.tween_property(v, "visible", i % 2 == 1, 0.0).set_delay(0.07)
+			tw.tween_callback(func() -> void: v.visible = true)
+		"sway":       # tick, tock
+			for a in [0.22, -0.22, 0.12, 0.0]:
+				tw.tween_property(v, "rotation:z", rot.z + a, 0.2).set_trans(Tween.TRANS_SINE)
+			tw.tween_callback(func() -> void: v.rotation = rot)
+		_:            # squash and stretch
+			tw.tween_property(v, "scale", s * Vector3(1.12, 1.18, 1.12), 0.25).set_trans(Tween.TRANS_BACK) \
+				.set_ease(Tween.EASE_OUT)
+			tw.tween_property(v, "scale", s, 0.5).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
 
 
 func _freeze(on: bool) -> void:
@@ -347,6 +600,7 @@ func _freeze(on: bool) -> void:
 
 
 func _intro_done() -> void:
+	_unlight()
 	_freeze(false)
 	_intro_boss = null
 	_sweep = 0.0                                   # the bar fills up as the fight starts

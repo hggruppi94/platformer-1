@@ -134,6 +134,34 @@ For the full skill list, invoke `godot-prompter:using-godot-prompter`.
     Garden's other building, Rhythm Springs' 4 MB scene. The quarters round the Void should stream in with the same
     one-at-a-time reading.
 
+- 2026-11-30: **Every boss's first-time intro is its own little film now** (Hayden: "Im talking aboit AAAA gaming
+  cinematic"; the layout and camera ideas only, nothing copied). Built and tested in the cloud (own Godot user folders,
+  no save touched). First we read open-source cinematic tools (Hayden's rule): devkine/Epic-Camera-X (MIT: lens pass,
+  grain, grading, depth of field), anna-claudette/godot-cinematic-camera (MIT: lens profiles, rail moves, hand-held
+  trauma), ramokz/phantom-camera (MIT: framing and eases) and TheAenema/The-Run-Cinematic-Project (CC BY 4.0: a
+  hand-held camera on top of an animated one). Ideas only: it's all built on our own `place_intro.gd`, no addon.
+  - **`scripts/place_intro.gd`** shots can now say `fov` (eased between shots: a dolly zoom is fov against distance),
+    `roll` (a dutch tilt), `ease` ("snap" punches in, "out" settles), `orbit` (degrees round the look point),
+    `handheld` (Camera Shakify-like drift, only ever in a cutscene), `dof` (soft background), `flash` and `plate` (a
+    name plate in the lower third). A **film lens** (`_film`, a screen shader: grain, vignette, a touch of colour
+    grade and chromatic edge) and widescreen bars play over every cutscene. Reduce motion takes out the hand-held
+    drift and the shake; Reduce flashing softens the flash.
+  - **`scripts/boss_hud.gd INTROS`**: each of the 20 bosses has its own plan (no two alike, the test checks): two or
+    three camera moves (`high_wide`, `crane_down`, `ground_rush`, `orbit`, `rise_up`, `dolly_zoom`, `top_down`,
+    `over_shoulder`, `push_in`), a name shot (`low_hero`, `snap`, `dutch`, `close`), its own ring, a "beat" its body
+    does on the name (squash, slam, grow, spin, rise, shiver, flicker, sway), its own sound, a colour key light and rim
+    light, its tint and exposure, how hard the shake and flash are. A rising swell (`intro_riser`) under the moves and
+    a deep boom (`intro_boom`) on the name, both made in code (`gadget_sfx.gd`). About 6 to 8 s, still skippable.
+  - **Framing:** the boss's size is measured from what's drawn (`_drawn_box`), and every camera spot is checked with a
+    ray from the boss's face (`_clear`): blocked, it tries higher and swung round either side, so the camera never ends
+    up inside a throne, a wall or the boss.
+  - Tests: `test_boss_hud` (every boss has a plan, all different, a name plate, under 9 s, the film lens on);
+    crack_opening, opening, gloop_kingdom, boss_tells and guardians pass (the other cutscenes use the same player).
+    `test_cracks` fails "they pop up out of the crack" the same on main without this change. Pictures:
+    `tools/capture_boss_intros.gd -- <folder> [frames] [ids...]` (project files,
+    world/previews/boss_hud/cinematic_intros).
+  - My choices Hayden may change: every boss's moves, name shot, sound and colours, the grain and bars, the length.
+
 - 2026-11-30: **Every boss has its own big health bar along the bottom of the screen, edge to edge, and a short intro
   the first time its fight starts** (Hayden: "each boss has a cutscene and a personal stylized health bar that goes to
   the edge of the screen like dark souls"; the layout idea only, nothing copied). Built and tested in the cloud (own
@@ -183,7 +211,9 @@ For the full skill list, invoke `godot-prompter:using-godot-prompter`.
     (`side_persp.png`, `back_persp.png` beside front.png: the others, and the friends, were made from the front alone,
     which turned her long hair and petal dress into shards), with Pixal3D's own colours (projecting the pictures back
     blotched her petals). `rig.py` now drops a generator's metal/roughness map, which landed scrambled after the
-    remesh. Her TLC carries on in the test game.
+    remesh. The white-grey smudges on the back of her skirt (Nov 30: found by where they are, since some had been
+    called fur) take the pink of the petals round them, light and shade kept; the fixed picture is packed into
+    her source blend too.
   - Tests: the whole suite (its own user folder, save untouched; see the PR).
 
 - 2026-11-29: **Tuskwinter is AI-made too, the first boss built like the friends** (Hayden: "I would like a trial boss
