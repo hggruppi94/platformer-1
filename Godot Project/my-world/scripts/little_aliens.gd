@@ -21,6 +21,13 @@ const ROOF_CHANCE := 0.35                # ...and how many on a roof or the top 
 const SMOOTH_DISTANCE := 15.0
 const SLOW_EVERY := 3
 const FLYER_SHOW := 140.0
+# Test branch (Nov 30 2026): the AI-made aliens (Qwen pictures from the code-built ones, Pixal3D, rig.py with a
+# "snout" bone from tools/trellis_stages/snout.py) are built 1.1 m tall to fit the rig tools; here they're shown as
+# tall as the old ones (0.55 m, the yellow one 0.66 m). The walker script sets its root's scale every frame, so
+# the shrink goes on the model's children.
+const AI_BUILT := 1.1
+const AI_HEIGHT := {"yellow": 0.66}
+var _ai: Array[bool] = []
 
 @export var walkers := 30
 @export var saucers := 7
@@ -76,7 +83,22 @@ static func walkable(hit: Dictionary) -> bool:
 
 func _ready() -> void:
 	for c in COLOURS:
-		_models.append(load("res://models/characters/little_alien_%s.glb" % c))
+		var ai := "res://models/characters/little_alien_%s_ai.glb" % c
+		_ai.append(ResourceLoader.exists(ai))
+		_models.append(load(ai if _ai[-1] else "res://models/characters/little_alien_%s.glb" % c))
+
+
+# A model from _models, shrunk to the old aliens' size if it's an AI-made one.
+func _make(i: int) -> Node3D:
+	var k := i % _models.size()
+	var m: Node3D = _models[k].instantiate()
+	if _ai[k]:
+		var s: float = AI_HEIGHT.get(COLOURS[k], 0.55) / AI_BUILT
+		for c in m.get_children():
+			if c is Node3D:
+				(c as Node3D).scale *= s
+				(c as Node3D).position *= s
+	return m
 
 
 func _physics_process(delta: float) -> void:
@@ -136,7 +158,7 @@ func _spawn_all() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.randomize()
 	for i in walkers:
-		var w: Node3D = _models[i % _models.size()].instantiate()
+		var w: Node3D = _make(i)
 		w.name = "LittleAlien%d" % i
 		w.set_script(load("res://scripts/little_alien.gd"))
 		w.set("climbs", rng.randf() < 0.7)
@@ -152,7 +174,7 @@ func _spawn_all() -> void:
 		f.set("jetpack", i >= saucers)
 		f.set("area", Rect2(area.position + Vector2(10, 10), area.size - Vector2(20, 20)))
 		f.set("exclude", _exclude)
-		f.set("pilot", _models[(i * 3 + 1) % _models.size()].instantiate())
+		f.set("pilot", _make(i * 3 + 1))
 		var at := _anywhere()
 		f.position = at + Vector3(0, randf_range(8.0, 25.0), 0)
 		f.scale = Vector3.ONE * 1.2

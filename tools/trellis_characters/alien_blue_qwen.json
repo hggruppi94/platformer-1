@@ -1,0 +1,172 @@
+{
+ "name": "alien_blue_qwen",
+ "about": "The blue little alien in Nina's style (Nov 30 2026, test branch): Qwen front from Bruno's pose picture and the code-built alien, side and back by Qwen, Pixal3D multi-view (front, side and back). Built 1.1 m tall; the game shows it at half that.",
+ "height": 1.1,
+ "weight_rules": false,
+ "secondary": true,
+ "front": "previews/rebuild_all/trellis/alien_blue_qwen/front.png",
+ "rig": {
+  "box": [
+   185,
+   45,
+   840,
+   980
+  ],
+  "torso_edge": [
+   400,
+   630
+  ],
+  "shoulder_inner": [
+   415,
+   600
+  ],
+  "armpit": 600,
+  "joints": {
+   "hips": [
+    512,
+    780
+   ],
+   "spine": [
+    512,
+    650
+   ],
+   "chest": [
+    512,
+    560
+   ],
+   "neck": [
+    512,
+    490
+   ],
+   "head_top": [
+    512,
+    45
+   ],
+   "shoulder.R": [
+    420,
+    540
+   ],
+   "shoulder.L": [
+    604,
+    540
+   ],
+   "elbow.R": [
+    340,
+    620
+   ],
+   "elbow.L": [
+    684,
+    620
+   ],
+   "wrist.R": [
+    270,
+    690
+   ],
+   "wrist.L": [
+    754,
+    690
+   ],
+   "fingers.R": [
+    215,
+    730
+   ],
+   "fingers.L": [
+    809,
+    730
+   ],
+   "hip.R": [
+    455,
+    805
+   ],
+   "hip.L": [
+    569,
+    805
+   ],
+   "knee.R": [
+    440,
+    860
+   ],
+   "knee.L": [
+    584,
+    860
+   ],
+   "ankle.R": [
+    430,
+    925
+   ],
+   "ankle.L": [
+    594,
+    925
+   ]
+  }
+ },
+ "parts": [
+  {
+   "name": "Suit",
+   "rgb": [
+    [
+     40,
+     90,
+     220
+    ],
+    [
+     30,
+     70,
+     190
+    ],
+    [
+     60,
+     120,
+     240
+    ],
+    [
+     20,
+     50,
+     150
+    ]
+   ]
+  },
+  {
+   "name": "Trim",
+   "rgb": [
+    [
+     245,
+     245,
+     245
+    ],
+    [
+     225,
+     225,
+     225
+    ],
+    [
+     255,
+     255,
+     255
+    ]
+   ]
+  },
+  {
+   "name": "Eyes",
+   "rgb": [
+    [
+     10,
+     10,
+     10
+    ],
+    [
+     30,
+     30,
+     30
+    ],
+    [
+     50,
+     50,
+     55
+    ]
+   ]
+  }
+ ],
+ "voxel_weights": true,
+ "limb_blend": 0.06
+}

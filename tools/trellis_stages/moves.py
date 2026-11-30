@@ -96,7 +96,23 @@ def sit(t):
     return p
 
 
-FN = {"dance": (40, dance), "sass": (60, sass), "cheer": (30, cheer), "sit": (90, sit)}
+def float_(t):
+    # hanging in the air on a jetpack (the little aliens' "float", like build_little_aliens.py's): legs dangling and
+    # kicking slowly, arms out a little for balance, a gentle bob
+    s = math.sin(2 * math.pi * t)
+    p = Pose(B)
+    for sd, sx in (("L", 1), ("R", -1)):
+        k = s * sx
+        p.rel(f"thigh.{sd}", (X, -0.25 + 0.12 * k))
+        p.rel(f"shin.{sd}", (X, 0.45 - 0.1 * k))
+        p.rel(f"upper_arm.{sd}", (Y, -0.35 * sx), (X, -0.15))
+        p.rel(f"forearm.{sd}", (X, -0.3))
+    p.rel("head", (X, 0.06 + 0.03 * s))
+    p.offset = Vector((0, 0, 0.03 * s))
+    return p
+
+
+FN = {"dance": (40, dance), "sass": (60, sass), "cheer": (30, cheer), "sit": (90, sit), "float": (60, float_)}
 for m in MOVES:
     if m in bpy.data.actions:
         bpy.data.actions.remove(bpy.data.actions[m])
