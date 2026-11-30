@@ -296,9 +296,45 @@ func _ready() -> void:
 		build()
 
 
+# Working the hill out is about 140,000 points of height() and color_at(): 6.5 of the garden's 23 s to load in the
+# cloud (30 Nov 2026, tools/profile_loading.gd). It comes out the same every time, so once made the mesh is kept, in
+# memory for the next visit and in CACHE for the next game, labelled with a hash of this file's code so a change to
+# the land makes it again. (An exported game has no source to hash, so it only keeps it in memory.)
+const CACHE := "user://land_cache/secret_garden_land.res"
+static var _kept: ArrayMesh
+
+
+func _source_key() -> String:
+	var code := (get_script() as Script).source_code
+	return "" if code == "" else "%s-%s" % [code.hash(), Engine.get_version_info().string]
+
+
+func _cached_mesh() -> ArrayMesh:
+	var key := _source_key()
+	if _kept and (key == "" or str(_kept.get_meta("source", "")) == key):
+		return _kept
+	if key != "" and FileAccess.file_exists(CACHE):
+		var m := ResourceLoader.load(CACHE, "ArrayMesh", ResourceLoader.CACHE_MODE_IGNORE) as ArrayMesh
+		if m and str(m.get_meta("source", "")) == key and m.has_meta("heights"):
+			_kept = m
+			return m
+	return null
+
+
 func build() -> void:
 	var wx := GRID_X.y - GRID_X.x + 1
 	var wz := GRID_Z.y - GRID_Z.x + 1
+	var mesh := _cached_mesh()
+	var heights: PackedFloat32Array
+	if mesh:
+		heights = mesh.get_meta("heights")
+	else:
+		mesh = _make_mesh(wx, wz)
+		heights = mesh.get_meta("heights")
+	_place(mesh, heights, wx, wz)
+
+
+func _make_mesh(wx: int, wz: int) -> ArrayMesh:
 	var heights := PackedFloat32Array()
 	heights.resize(wx * wz)
 	for j in wz:
@@ -344,6 +380,17 @@ func build() -> void:
 	arrays[Mesh.ARRAY_INDEX] = idx
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	mesh.set_meta("heights", heights)
+	var key := _source_key()
+	mesh.set_meta("source", key)
+	_kept = mesh
+	if key != "":
+		DirAccess.make_dir_recursive_absolute(CACHE.get_base_dir())
+		ResourceSaver.save(mesh, CACHE)
+	return mesh
+
+
+func _place(mesh: ArrayMesh, heights: PackedFloat32Array, wx: int, wz: int) -> void:
 	var m := StandardMaterial3D.new()
 	m.resource_name = "Garden Land"
 	m.vertex_color_use_as_albedo = true
