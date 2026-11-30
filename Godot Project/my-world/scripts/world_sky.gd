@@ -100,6 +100,40 @@ const THEMES := {
 			["ship", 10, 150.0, 280.0, 50.0, 120.0, [Color(0.3, 1.0, 1.0), Color(1.0, 0.45, 0.85),
 				Color(1.0, 0.85, 0.4)]]],
 	},
+	# The clock quarters round the Void (scripts/quarter_level.gd), each stuck at its hour
+	"q_midnight": {
+		"sky": {"deepen": 0.1, "nebula": 0.55, "nebula_day": 0.2, "nebula_hue": 0.62, "nebula_spread": 0.4,
+			"nebula_tint": Vector3(0.8, 0.85, 1.2), "stars": 1.0, "star_day": 0.0, "aurora": 0.3, "aurora_hue": 0.6,
+			"aurora_spread": 0.1, "moon": 1.0, "moon_size": 0.11, "moon_colour": Color(0.92, 0.95, 1.0),
+			"moon_dir": Vector3(-0.3, 0.75, -0.6)},
+		"haze": 0.14,
+		"far": [["stone", 7, 240.0, 320.0, 30.0, 80.0, [Color(0.55, 0.7, 1.0), Color(0.8, 0.85, 1.0)]],
+			["wisp", 10, 120.0, 210.0, 15.0, 70.0, [Color(0.6, 0.75, 1.0)]]],
+	},
+	"q_dawn": {
+		"sky": {"deepen": 0.05, "nebula": 0.25, "nebula_day": 0.25, "nebula_hue": 0.08, "nebula_spread": 0.5,
+			"nebula_tint": Vector3(1.2, 0.95, 0.85), "stars": 0.35, "star_day": 0.15, "aurora": 0.25, "aurora_hue": 0.1,
+			"aurora_spread": 0.2},
+		"haze": 0.12,
+		"far": [["cloud", 12, 190.0, 300.0, 40.0, 95.0, [Color(1, 1, 1)]],
+			["stone", 5, 250.0, 320.0, 25.0, 70.0, [Color(1.0, 0.8, 0.45)]]],
+	},
+	"q_noon": {
+		"sky": {"deepen": 0.0, "nebula": 0.15, "nebula_day": 0.15, "nebula_hue": 0.55, "nebula_spread": 0.6,
+			"stars": 0.0, "star_day": 0.0, "aurora": 0.0, "planet": 1.0, "ring": 1.0, "planet_size": 0.08,
+			"planet_a": Color(1.0, 0.95, 0.75), "planet_b": Color(0.7, 0.85, 1.0), "planet_dir": Vector3(0.6, 0.35, -0.7)},
+		"haze": 0.08,
+		"far": [["cloud", 14, 190.0, 300.0, 50.0, 110.0, [Color(1, 1, 1)]]],
+	},
+	"q_dusk": {
+		"sky": {"deepen": 0.05, "nebula": 0.45, "nebula_day": 0.3, "nebula_hue": 0.88, "nebula_spread": 0.45,
+			"nebula_tint": Vector3(1.15, 0.8, 1.05), "stars": 0.7, "star_day": 0.25, "aurora": 0.3, "aurora_hue": 0.05,
+			"aurora_spread": 0.15},
+		"haze": 0.16,
+		"far": [["lantern", 40, 90.0, 260.0, -10.0, 160.0, [Color(1.0, 0.62, 0.3), Color(1.0, 0.78, 0.4),
+				Color(1.0, 0.55, 0.55)]],
+			["moth", 4, 140.0, 220.0, 40.0, 90.0, [Color(1.0, 0.7, 0.5), Color(0.9, 0.6, 1.0)]]],
+	},
 }
 
 # How much bigger each kind is drawn than it's built (they're far off, so they need to be big to read)

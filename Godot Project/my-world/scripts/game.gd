@@ -406,6 +406,7 @@ func save_game() -> void:
 		"arena": Arena.save_data(),
 		"party": Party.save_data(),
 		"paint": Paint.save_data(),
+		"quarters": Quarters.save_data(),
 	}
 	# Where Nina is, so she reappears there next time
 	var player := get_tree().get_first_node_in_group("player") as Node3D
@@ -515,6 +516,8 @@ func load_game() -> void:
 	var arena = data.get("arena", {})                          # saves from before the Star Arena have none
 	Arena.load_data(arena if arena is Dictionary else {})
 	Party.load_data(data.get("party", null))                 # saves from before the party system: null (everyone joins)
+	var quarters = data.get("quarters", {})                  # saves from before the clock quarters have none
+	Quarters.load_data(quarters if quarters is Dictionary else {})
 	Clock.skip_locked_seasons()
 	# Saves from before the outfit wheel have no saved outfits
 	saved_outfits = SavedOutfits.clean(data.get("saved_outfits", []))
@@ -694,17 +697,21 @@ func use_slot(n: int) -> void:
 	n = clampi(n, 1, SLOTS)
 	if n == slot:
 		return
+	PlayMap.write()
 	slot = n
 	_remember_slot()
 	_reset_state()
 	load_game()
+	PlayMap.load_for_slot()
 
 
 func delete_slot(n: int) -> void:
 	DirAccess.remove_absolute(slot_path(n))
+	DirAccess.remove_absolute(PlayMap.path_for(n))     # (its play map goes with it)
 	if n == slot:
 		_reset_state()
 		load_game()
+		PlayMap.load_for_slot()
 
 
 func new_game_in(n: int) -> void:
@@ -717,6 +724,7 @@ func new_game_in(n: int) -> void:
 func new_game() -> void:
 	DirAccess.remove_absolute(save_path())
 	_reset_state()
+	PlayMap.clear()                                  # where you've spent your time starts again too (scripts/play_map.gd)
 	hero = Hero.blank()
 	Clock.seasons_open = ["autumn"]                  # the other seasons wait in portal worlds (plan item 20)
 	needs_creator = true
@@ -766,6 +774,7 @@ func _reset_state() -> void:
 	Arena.reset()
 	Party.reset()
 	Paint.reset()
+	Quarters.reset()
 	next_spawn = ""
 	_resume = {}
 	_last_place = {}
