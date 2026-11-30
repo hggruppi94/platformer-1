@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dedx5b6qrnuf"
-path="res://.godot/imported/seraph_wheel_seraph_wheel_normal.png-42bb7f74e49a6563cec198998bf9a973.ctex"
+path.bptc="res://.godot/imported/seraph_wheel_seraph_wheel_normal.png-42bb7f74e49a6563cec198998bf9a973.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "6562f456edaba2ad0c0964c7225eee1b"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/seraph/seraph_wheel_seraph_wheel_normal.png"
-dest_files=["res://.godot/imported/seraph_wheel_seraph_wheel_normal.png-42bb7f74e49a6563cec198998bf9a973.ctex"]
+dest_files=["res://.godot/imported/seraph_wheel_seraph_wheel_normal.png-42bb7f74e49a6563cec198998bf9a973.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

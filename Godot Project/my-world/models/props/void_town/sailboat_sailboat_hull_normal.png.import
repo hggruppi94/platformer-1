@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b0ur7oaqdwsg1"
-path="res://.godot/imported/sailboat_sailboat_hull_normal.png-5ae7910f4de582a281581e4ff9e5dceb.ctex"
+path.bptc="res://.godot/imported/sailboat_sailboat_hull_normal.png-5ae7910f4de582a281581e4ff9e5dceb.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "79b0a237ba23abaf9f579fa798d22356"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/void_town/sailboat_sailboat_hull_normal.png"
-dest_files=["res://.godot/imported/sailboat_sailboat_hull_normal.png-5ae7910f4de582a281581e4ff9e5dceb.ctex"]
+dest_files=["res://.godot/imported/sailboat_sailboat_hull_normal.png-5ae7910f4de582a281581e4ff9e5dceb.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

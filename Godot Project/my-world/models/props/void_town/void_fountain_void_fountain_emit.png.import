@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://diu6cjhcq7iwo"
-path="res://.godot/imported/void_fountain_void_fountain_emit.png-0b8c79f423695f3cd5052f4d019e0e4c.ctex"
+path.s3tc="res://.godot/imported/void_fountain_void_fountain_emit.png-0b8c79f423695f3cd5052f4d019e0e4c.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "1df1691d1a2c81604a29739921fe202c"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/void_town/void_fountain_void_fountain_emit.png"
-dest_files=["res://.godot/imported/void_fountain_void_fountain_emit.png-0b8c79f423695f3cd5052f4d019e0e4c.ctex"]
+dest_files=["res://.godot/imported/void_fountain_void_fountain_emit.png-0b8c79f423695f3cd5052f4d019e0e4c.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

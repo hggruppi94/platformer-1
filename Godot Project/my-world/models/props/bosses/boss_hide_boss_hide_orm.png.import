@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b0ajk31aj1pb8"
-path="res://.godot/imported/boss_hide_boss_hide_orm.png-05116feaa5a9d8fd83d30c9ae2d11772.ctex"
+path.s3tc="res://.godot/imported/boss_hide_boss_hide_orm.png-05116feaa5a9d8fd83d30c9ae2d11772.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "62461b26708d85596f987c13954c37c6"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/bosses/boss_hide_boss_hide_orm.png"
-dest_files=["res://.godot/imported/boss_hide_boss_hide_orm.png-05116feaa5a9d8fd83d30c9ae2d11772.ctex"]
+dest_files=["res://.godot/imported/boss_hide_boss_hide_orm.png-05116feaa5a9d8fd83d30c9ae2d11772.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

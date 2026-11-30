@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c6v4l5ecahqe5"
-path="res://.godot/imported/diner_stool_diner_stool_orm.png-419748a28a5add057bf2d3342698e12c.ctex"
+path.s3tc="res://.godot/imported/diner_stool_diner_stool_orm.png-419748a28a5add057bf2d3342698e12c.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "b1210ec872bec8f72f0177558a7fdeba"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/furniture/diner_stool_diner_stool_orm.png"
-dest_files=["res://.godot/imported/diner_stool_diner_stool_orm.png-419748a28a5add057bf2d3342698e12c.ctex"]
+dest_files=["res://.godot/imported/diner_stool_diner_stool_orm.png-419748a28a5add057bf2d3342698e12c.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

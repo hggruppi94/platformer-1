@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bskeb41ohjrct"
-path="res://.godot/imported/mum_planter_mum_planter_color.png-3dc48c1282916299b38f7f81f3ae1978.ctex"
+path.s3tc="res://.godot/imported/mum_planter_mum_planter_color.png-3dc48c1282916299b38f7f81f3ae1978.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "6eb8e330284f466a6e2a520b6a9f218a"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/stars_hollow/mum_planter_mum_planter_color.png"
-dest_files=["res://.godot/imported/mum_planter_mum_planter_color.png-3dc48c1282916299b38f7f81f3ae1978.ctex"]
+dest_files=["res://.godot/imported/mum_planter_mum_planter_color.png-3dc48c1282916299b38f7f81f3ae1978.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

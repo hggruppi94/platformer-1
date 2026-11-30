@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://1pr7qr4n333j"
-path="res://.godot/imported/barn_barn_color.png-7ef4c5be06bd891a2adbc7f27831b4ad.ctex"
+path.s3tc="res://.godot/imported/barn_barn_color.png-7ef4c5be06bd891a2adbc7f27831b4ad.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "81f1672d102975d37f8b45d884be5313"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/glenmoor/barn_barn_color.png"
-dest_files=["res://.godot/imported/barn_barn_color.png-7ef4c5be06bd891a2adbc7f27831b4ad.ctex"]
+dest_files=["res://.godot/imported/barn_barn_color.png-7ef4c5be06bd891a2adbc7f27831b4ad.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

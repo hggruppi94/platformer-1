@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://5xogk1wr8dnl"
-path="res://.godot/imported/clock_hood_clock_hood_normal.png-5bc05c0b19b500ae8ae476b92802b4a6.ctex"
+path.bptc="res://.godot/imported/clock_hood_clock_hood_normal.png-5bc05c0b19b500ae8ae476b92802b4a6.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "b020a071ab67a0bff28d58d7306794a4"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/shared/clock_hood_clock_hood_normal.png"
-dest_files=["res://.godot/imported/clock_hood_clock_hood_normal.png-5bc05c0b19b500ae8ae476b92802b4a6.ctex"]
+dest_files=["res://.godot/imported/clock_hood_clock_hood_normal.png-5bc05c0b19b500ae8ae476b92802b4a6.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

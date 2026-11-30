@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b2k5q5jbtqrdb"
-path="res://.godot/imported/slide_tower_slide_tower_color.png-ab53f2e12e14021d0c55b704eb5737d3.ctex"
+path.s3tc="res://.godot/imported/slide_tower_slide_tower_color.png-ab53f2e12e14021d0c55b704eb5737d3.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "8d7a9334a2ec91dab5c256be30620f01"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/stars_hollow/slide_tower_slide_tower_color.png"
-dest_files=["res://.godot/imported/slide_tower_slide_tower_color.png-ab53f2e12e14021d0c55b704eb5737d3.ctex"]
+dest_files=["res://.godot/imported/slide_tower_slide_tower_color.png-ab53f2e12e14021d0c55b704eb5737d3.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

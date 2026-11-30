@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d4mkrxlm26c3l"
-path="res://.godot/imported/footbridge_footbridge_normal.png-9c0dd48448e9d2597a331edbe0277b5f.ctex"
+path.bptc="res://.godot/imported/footbridge_footbridge_normal.png-9c0dd48448e9d2597a331edbe0277b5f.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "bf6d24d2c197be9b7691368237324ff4"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/stars_hollow/footbridge_footbridge_normal.png"
-dest_files=["res://.godot/imported/footbridge_footbridge_normal.png-9c0dd48448e9d2597a331edbe0277b5f.ctex"]
+dest_files=["res://.godot/imported/footbridge_footbridge_normal.png-9c0dd48448e9d2597a331edbe0277b5f.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

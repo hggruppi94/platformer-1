@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d4mb15kj8b37h"
-path="res://.godot/imported/observatory_observatory_normal.png-80e2a639d00402a01e1fd6b3c55a597d.ctex"
+path.bptc="res://.godot/imported/observatory_observatory_normal.png-80e2a639d00402a01e1fd6b3c55a597d.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "8e72768000af8f24b1a132164a29c755"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/race/observatory_observatory_normal.png"
-dest_files=["res://.godot/imported/observatory_observatory_normal.png-80e2a639d00402a01e1fd6b3c55a597d.ctex"]
+dest_files=["res://.godot/imported/observatory_observatory_normal.png-80e2a639d00402a01e1fd6b3c55a597d.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

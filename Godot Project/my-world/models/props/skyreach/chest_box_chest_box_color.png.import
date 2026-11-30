@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bwmimurid7lv1"
-path="res://.godot/imported/chest_box_chest_box_color.png-d97beb452851e39b81952b73cd049066.ctex"
+path.s3tc="res://.godot/imported/chest_box_chest_box_color.png-d97beb452851e39b81952b73cd049066.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "981b85c10d3c8b45ed9dd005c471ae1c"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/skyreach/chest_box_chest_box_color.png"
-dest_files=["res://.godot/imported/chest_box_chest_box_color.png-d97beb452851e39b81952b73cd049066.ctex"]
+dest_files=["res://.godot/imported/chest_box_chest_box_color.png-d97beb452851e39b81952b73cd049066.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

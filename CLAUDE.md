@@ -106,6 +106,30 @@ For the full skill list, invoke `godot-prompter:using-godot-prompter`.
 
 ## Log (newest first)
 
+- 2026-11-30: **Textures squeezed for the graphics card: the Void holds 4.6 GB of video memory, not 7.8, and a
+  Render quality setting** (Hayden: "How do massive AAA games with crazy graphics get their gpu usage down?", then
+  "Both and check github for any guidance"). Measured on Hayden's PC (RTX 4070 SUPER, temp copy of the save, hash
+  unchanged). Guidance read first: Godot's docs on importing images and resolution scaling, godotengine/tps-demo
+  (MIT: graphics presets with FSR 2 steps), Calinou's anti-aliasing comparison demo.
+  - **What it was** (`tools/audit_textures.py`: every picture, its size, import mode and rough cost on the card):
+    all 974 pictures under `models/` were imported Lossless with no mipmaps, so they went to the card as plain RGBA,
+    a 4096 character texture 64 MB. Godot's "Detect 3D" never switched them, since the bake scripts import headless.
+  - **Now** (`tools/compress_textures.py`, then `--import`, about 12 minutes): VRAM compressed with mipmaps: characters
+    and normal maps BC7 (normal maps keep three channels, since trees.gd and foliage.gd read `.rgb`), other props and
+    surfaces BC1/BC3. Pictures outside `models/` (HUD, map, pixel effects) unchanged. **A new texture added under
+    models/ is imported Lossless again: run compress_textures.py after a bake.**
+  - **Numbers** (`tools/profile_gpu.gd -- --textures --shots <folder>`, needs a window): video memory Earth 5.0 ->
+    3.2 GB, the Void 7.8 -> 4.6, the school 7.3 -> 4.0, the Secret Garden 8.8 -> 4.5, Rhythm Springs 7.4 -> 4.4, the
+    Far Future 7.1 -> 4.0; the Void's own textures 2.4 GB -> 0.65 GB. Frame times the same. In pictures the
+    compressed textures look the same.
+  - **Render quality** (Settings > Display, `Settings.render_quality`, `RENDER_SCALES`: Native (default, the old
+    look), Ultra, Quality, Balanced, Performance): FSR 2 draws the world with fewer pixels and rebuilds it. On the PC it
+    saves nothing yet: the card only spends 1.5 to 5 ms a frame, the slow part (the Void at ~70 fps) is the processor.
+    It's for weaker cards; Performance looks softer on the ground.
+  - `profile_gpu.gd` lists textures from the place's materials (RenderingServer.texture_debug_usage() isn't open to
+    scripts). Tests: ui_style, player_menu, world_light, trees, friend_detail, detail_props, title pass.
+  - My choices Hayden may change: BC7 vs BC1 per folder, Native as the default.
+
 - 2026-11-30: **Trips load much quicker: what a place reads stays read, Earth and the Void are read ahead while you
   play, and the Secret Garden keeps its hill** (Hayden: "i do want to optimize the loading", with the map maybe growing
   4x round the Void). Built and measured in the cloud (own Godot user folders, no save touched).

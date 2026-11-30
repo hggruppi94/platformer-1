@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b4t7rrkcqmf8i"
-path="res://.godot/imported/metal_panel_metal_panel_color.png-ef577ac7f5591bf214afc155e5d27603.ctex"
+path.s3tc="res://.godot/imported/metal_panel_metal_panel_color.png-ef577ac7f5591bf214afc155e5d27603.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "c451ccad2e4cbe50c7ce17e070ed7068"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/surfaces/metal_panel_metal_panel_color.png"
-dest_files=["res://.godot/imported/metal_panel_metal_panel_color.png-ef577ac7f5591bf214afc155e5d27603.ctex"]
+dest_files=["res://.godot/imported/metal_panel_metal_panel_color.png-ef577ac7f5591bf214afc155e5d27603.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

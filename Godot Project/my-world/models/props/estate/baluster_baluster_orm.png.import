@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cvxqqg2qtpa8g"
-path="res://.godot/imported/baluster_baluster_orm.png-824af5a670ff8898d5b33e0749f0f228.ctex"
+path.s3tc="res://.godot/imported/baluster_baluster_orm.png-824af5a670ff8898d5b33e0749f0f228.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "1ce32be7b79b372c54e6e71ba3dfd48c"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/estate/baluster_baluster_orm.png"
-dest_files=["res://.godot/imported/baluster_baluster_orm.png-824af5a670ff8898d5b33e0749f0f228.ctex"]
+dest_files=["res://.godot/imported/baluster_baluster_orm.png-824af5a670ff8898d5b33e0749f0f228.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

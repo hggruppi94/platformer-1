@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bbofj1ra8kvj1"
-path="res://.godot/imported/picnic_basket_picnic_basket_normal.png-9cd5f1a3ef980b25e165cd33aa655fb4.ctex"
+path.bptc="res://.godot/imported/picnic_basket_picnic_basket_normal.png-9cd5f1a3ef980b25e165cd33aa655fb4.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "8f86c771acd4c35e6afe1615f62aa6ec"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/void_town/picnic_basket_picnic_basket_normal.png"
-dest_files=["res://.godot/imported/picnic_basket_picnic_basket_normal.png-9cd5f1a3ef980b25e165cd33aa655fb4.ctex"]
+dest_files=["res://.godot/imported/picnic_basket_picnic_basket_normal.png-9cd5f1a3ef980b25e165cd33aa655fb4.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

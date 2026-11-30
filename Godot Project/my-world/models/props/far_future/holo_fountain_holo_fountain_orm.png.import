@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://nkcgxh6df81d"
-path="res://.godot/imported/holo_fountain_holo_fountain_orm.png-faeeeadfc0de65418328a3f68b924053.ctex"
+path.s3tc="res://.godot/imported/holo_fountain_holo_fountain_orm.png-faeeeadfc0de65418328a3f68b924053.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "77c6a6ae4774184ee46e20b1b039931e"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/far_future/holo_fountain_holo_fountain_orm.png"
-dest_files=["res://.godot/imported/holo_fountain_holo_fountain_orm.png-faeeeadfc0de65418328a3f68b924053.ctex"]
+dest_files=["res://.godot/imported/holo_fountain_holo_fountain_orm.png-faeeeadfc0de65418328a3f68b924053.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

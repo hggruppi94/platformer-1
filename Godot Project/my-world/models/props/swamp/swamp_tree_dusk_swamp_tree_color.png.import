@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cafw626yub47g"
-path="res://.godot/imported/swamp_tree_dusk_swamp_tree_color.png-7337ab0be7c790a9e0243c27a4074de5.ctex"
+path.s3tc="res://.godot/imported/swamp_tree_dusk_swamp_tree_color.png-7337ab0be7c790a9e0243c27a4074de5.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "d9c5b4f12a219f5c9659794318ad0df6"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/swamp/swamp_tree_dusk_swamp_tree_color.png"
-dest_files=["res://.godot/imported/swamp_tree_dusk_swamp_tree_color.png-7337ab0be7c790a9e0243c27a4074de5.ctex"]
+dest_files=["res://.godot/imported/swamp_tree_dusk_swamp_tree_color.png-7337ab0be7c790a9e0243c27a4074de5.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

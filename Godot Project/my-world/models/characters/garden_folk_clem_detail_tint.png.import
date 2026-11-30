@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cube7anonaq20"
-path="res://.godot/imported/garden_folk_clem_detail_tint.png-e1349e5374bac355af8ceadb98fda62a.ctex"
+path.bptc="res://.godot/imported/garden_folk_clem_detail_tint.png-e1349e5374bac355af8ceadb98fda62a.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "3149978c787e1c5f2cba520444775b06"
@@ -14,12 +15,12 @@ generator_parameters={
 [deps]
 
 source_file="res://models/characters/garden_folk_clem_detail_tint.png"
-dest_files=["res://.godot/imported/garden_folk_clem_detail_tint.png-e1349e5374bac355af8ceadb98fda62a.ctex"]
+dest_files=["res://.godot/imported/garden_folk_clem_detail_tint.png-e1349e5374bac355af8ceadb98fda62a.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c54w3aq27p527"
-path="res://.godot/imported/lookout_lanternmoor_lookout_color.png-357bc468bcf6f8834efe3dae09dafb9b.ctex"
+path.s3tc="res://.godot/imported/lookout_lanternmoor_lookout_color.png-357bc468bcf6f8834efe3dae09dafb9b.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "3bf096a9d47fe6269a83303105df6b3c"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/swamp/lookout_lanternmoor_lookout_color.png"
-dest_files=["res://.godot/imported/lookout_lanternmoor_lookout_color.png-357bc468bcf6f8834efe3dae09dafb9b.ctex"]
+dest_files=["res://.godot/imported/lookout_lanternmoor_lookout_color.png-357bc468bcf6f8834efe3dae09dafb9b.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

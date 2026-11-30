@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c5frct0jd2nsa"
-path="res://.godot/imported/maple_maple_color.png-33e82f932637e66aee44b4b4ab12916f.ctex"
+path.s3tc="res://.godot/imported/maple_maple_color.png-33e82f932637e66aee44b4b4ab12916f.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "0a76b18c72f9c8f40754822ce389f2d3"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/surfaces/maple_maple_color.png"
-dest_files=["res://.godot/imported/maple_maple_color.png-33e82f932637e66aee44b4b4ab12916f.ctex"]
+dest_files=["res://.godot/imported/maple_maple_color.png-33e82f932637e66aee44b4b4ab12916f.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

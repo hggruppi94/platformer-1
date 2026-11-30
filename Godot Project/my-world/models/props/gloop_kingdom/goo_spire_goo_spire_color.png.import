@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cwxljiwqhp2o3"
-path="res://.godot/imported/goo_spire_goo_spire_color.png-d7e68390bbcd6955a4801042eb39c80f.ctex"
+path.s3tc="res://.godot/imported/goo_spire_goo_spire_color.png-d7e68390bbcd6955a4801042eb39c80f.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "66d6bd044bb477f57ea20ba8b323a170"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/gloop_kingdom/goo_spire_goo_spire_color.png"
-dest_files=["res://.godot/imported/goo_spire_goo_spire_color.png-d7e68390bbcd6955a4801042eb39c80f.ctex"]
+dest_files=["res://.godot/imported/goo_spire_goo_spire_color.png-d7e68390bbcd6955a4801042eb39c80f.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

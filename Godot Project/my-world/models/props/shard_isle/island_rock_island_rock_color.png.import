@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c4o3uhmf44k4m"
-path="res://.godot/imported/island_rock_island_rock_color.png-cc88b2b38cfe6e7bbd4ca0a29d9bbe58.ctex"
+path.s3tc="res://.godot/imported/island_rock_island_rock_color.png-cc88b2b38cfe6e7bbd4ca0a29d9bbe58.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "6d9917fa8b79d3c819dbdd16d7cc6c24"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/shard_isle/island_rock_island_rock_color.png"
-dest_files=["res://.godot/imported/island_rock_island_rock_color.png-cc88b2b38cfe6e7bbd4ca0a29d9bbe58.ctex"]
+dest_files=["res://.godot/imported/island_rock_island_rock_color.png-cc88b2b38cfe6e7bbd4ca0a29d9bbe58.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

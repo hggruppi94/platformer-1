@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://1qlnf1bs0phn"
-path="res://.godot/imported/pumpkin_pumpkin_normal.png-95346224ef122f02b6d368f91e52378f.ctex"
+path.bptc="res://.godot/imported/pumpkin_pumpkin_normal.png-95346224ef122f02b6d368f91e52378f.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "1a2a2bc4d8cb78e3be355042a113f472"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/shared/pumpkin_pumpkin_normal.png"
-dest_files=["res://.godot/imported/pumpkin_pumpkin_normal.png-95346224ef122f02b6d368f91e52378f.ctex"]
+dest_files=["res://.godot/imported/pumpkin_pumpkin_normal.png-95346224ef122f02b6d368f91e52378f.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

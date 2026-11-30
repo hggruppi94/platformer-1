@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b6p6q1304n06n"
-path="res://.godot/imported/spotlight_tower_spotlight_tower_color.png-93afebfb107fef3242936dc358da20be.ctex"
+path.s3tc="res://.godot/imported/spotlight_tower_spotlight_tower_color.png-93afebfb107fef3242936dc358da20be.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "25dff57876638735ace21dba4eabfe9a"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/star_arena/spotlight_tower_spotlight_tower_color.png"
-dest_files=["res://.godot/imported/spotlight_tower_spotlight_tower_color.png-93afebfb107fef3242936dc358da20be.ctex"]
+dest_files=["res://.godot/imported/spotlight_tower_spotlight_tower_color.png-93afebfb107fef3242936dc358da20be.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

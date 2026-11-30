@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d1tm00oouskr5"
-path="res://.godot/imported/star_bloom_star_bloom_color.png-2d4aa0ab60b3568feccaee0b9a0fd5ad.ctex"
+path.s3tc="res://.godot/imported/star_bloom_star_bloom_color.png-2d4aa0ab60b3568feccaee0b9a0fd5ad.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "9d343adb79e076e85e7678874a607230"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/skyreach/star_bloom_star_bloom_color.png"
-dest_files=["res://.godot/imported/star_bloom_star_bloom_color.png-2d4aa0ab60b3568feccaee0b9a0fd5ad.ctex"]
+dest_files=["res://.godot/imported/star_bloom_star_bloom_color.png-2d4aa0ab60b3568feccaee0b9a0fd5ad.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

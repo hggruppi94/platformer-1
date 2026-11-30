@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cysm3llvyemmn"
-path="res://.godot/imported/pool_wall_pool_wall_normal.png-3b5e4b40e9f0c110a0df5c7db687e58d.ctex"
+path.bptc="res://.godot/imported/pool_wall_pool_wall_normal.png-3b5e4b40e9f0c110a0df5c7db687e58d.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "f67196a9d74d6a8ffb2d061b98d8fcc4"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/void_town/pool_wall_pool_wall_normal.png"
-dest_files=["res://.godot/imported/pool_wall_pool_wall_normal.png-3b5e4b40e9f0c110a0df5c7db687e58d.ctex"]
+dest_files=["res://.godot/imported/pool_wall_pool_wall_normal.png-3b5e4b40e9f0c110a0df5c7db687e58d.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

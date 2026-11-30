@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://citgf1w16mghs"
-path="res://.godot/imported/bruno_ai_bruno_ai_tex.png-c7c70c19690aac5e0e69dfac8a96aa17.ctex"
+path.bptc="res://.godot/imported/bruno_ai_bruno_ai_tex.png-c7c70c19690aac5e0e69dfac8a96aa17.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "959b3f6769b6d3db4a64a52ee89857e1"
@@ -14,12 +15,12 @@ generator_parameters={
 [deps]
 
 source_file="res://models/characters/bruno_ai_bruno_ai_tex.png"
-dest_files=["res://.godot/imported/bruno_ai_bruno_ai_tex.png-c7c70c19690aac5e0e69dfac8a96aa17.ctex"]
+dest_files=["res://.godot/imported/bruno_ai_bruno_ai_tex.png-c7c70c19690aac5e0e69dfac8a96aa17.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

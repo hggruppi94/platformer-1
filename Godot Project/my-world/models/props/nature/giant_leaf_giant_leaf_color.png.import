@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://7pxcp22foe07"
-path="res://.godot/imported/giant_leaf_giant_leaf_color.png-9910d92196aab17af75d45d263a684a1.ctex"
+path.s3tc="res://.godot/imported/giant_leaf_giant_leaf_color.png-9910d92196aab17af75d45d263a684a1.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "290e5a07c3ff39aea34fb6f127383bc3"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/nature/giant_leaf_giant_leaf_color.png"
-dest_files=["res://.godot/imported/giant_leaf_giant_leaf_color.png-9910d92196aab17af75d45d263a684a1.ctex"]
+dest_files=["res://.godot/imported/giant_leaf_giant_leaf_color.png-9910d92196aab17af75d45d263a684a1.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

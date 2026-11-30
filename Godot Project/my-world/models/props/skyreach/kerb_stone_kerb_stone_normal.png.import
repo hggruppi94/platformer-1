@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d3h60tmdm5k0s"
-path="res://.godot/imported/kerb_stone_kerb_stone_normal.png-e5e59b270d9632ba9e3dfda9da9040e5.ctex"
+path.bptc="res://.godot/imported/kerb_stone_kerb_stone_normal.png-e5e59b270d9632ba9e3dfda9da9040e5.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "1babc9ce5f31ca1baab9d8602d1b43f2"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/skyreach/kerb_stone_kerb_stone_normal.png"
-dest_files=["res://.godot/imported/kerb_stone_kerb_stone_normal.png-e5e59b270d9632ba9e3dfda9da9040e5.ctex"]
+dest_files=["res://.godot/imported/kerb_stone_kerb_stone_normal.png-e5e59b270d9632ba9e3dfda9da9040e5.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

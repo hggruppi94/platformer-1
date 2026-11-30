@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://w6i6kih087x5"
-path="res://.godot/imported/throne_dais_throne_dais_color.png-fce1edcc99c5a18f21dc540481347338.ctex"
+path.s3tc="res://.godot/imported/throne_dais_throne_dais_color.png-fce1edcc99c5a18f21dc540481347338.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "c25acf256bb0e3f69237ebb687ef8fd5"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/gloop_kingdom/throne_dais_throne_dais_color.png"
-dest_files=["res://.godot/imported/throne_dais_throne_dais_color.png-fce1edcc99c5a18f21dc540481347338.ctex"]
+dest_files=["res://.godot/imported/throne_dais_throne_dais_color.png-fce1edcc99c5a18f21dc540481347338.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

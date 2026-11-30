@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bhnnhn2gfx8gs"
-path="res://.godot/imported/lab_shed_lab_shed_normal.png-caed556eec840043524709e78d8b41db.ctex"
+path.bptc="res://.godot/imported/lab_shed_lab_shed_normal.png-caed556eec840043524709e78d8b41db.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "5cfe311808bb0c5093c0febe2666646f"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/void_town/lab_shed_lab_shed_normal.png"
-dest_files=["res://.godot/imported/lab_shed_lab_shed_normal.png-caed556eec840043524709e78d8b41db.ctex"]
+dest_files=["res://.godot/imported/lab_shed_lab_shed_normal.png-caed556eec840043524709e78d8b41db.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

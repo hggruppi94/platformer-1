@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dye8cjf8i3li4"
-path="res://.godot/imported/throne_throne_normal.png-1ce714102a67236d871d5f9353a1f147.ctex"
+path.bptc="res://.godot/imported/throne_throne_normal.png-1ce714102a67236d871d5f9353a1f147.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "7a21eb369f4c987924eb433288a9dce9"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/gloop_kingdom/throne_throne_normal.png"
-dest_files=["res://.godot/imported/throne_throne_normal.png-1ce714102a67236d871d5f9353a1f147.ctex"]
+dest_files=["res://.godot/imported/throne_throne_normal.png-1ce714102a67236d871d5f9353a1f147.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cmbkf2yg0fo8j"
-path="res://.godot/imported/gadget_stall_gadget_stall_emit.png-f9dbf68ca461e0eccccba70cb1c85295.ctex"
+path.s3tc="res://.godot/imported/gadget_stall_gadget_stall_emit.png-f9dbf68ca461e0eccccba70cb1c85295.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "60f09f604c58647efb843c4f4ffba562"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/void_town/gadget_stall_gadget_stall_emit.png"
-dest_files=["res://.godot/imported/gadget_stall_gadget_stall_emit.png-f9dbf68ca461e0eccccba70cb1c85295.ctex"]
+dest_files=["res://.godot/imported/gadget_stall_gadget_stall_emit.png-f9dbf68ca461e0eccccba70cb1c85295.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

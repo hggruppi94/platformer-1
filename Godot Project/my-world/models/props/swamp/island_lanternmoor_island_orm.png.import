@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dq543elhvtrxy"
-path="res://.godot/imported/island_lanternmoor_island_orm.png-2621805d871b482c351e32304e662256.ctex"
+path.s3tc="res://.godot/imported/island_lanternmoor_island_orm.png-2621805d871b482c351e32304e662256.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "b387d9afaf66f12acff58f9ed6bcaf27"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/swamp/island_lanternmoor_island_orm.png"
-dest_files=["res://.godot/imported/island_lanternmoor_island_orm.png-2621805d871b482c351e32304e662256.ctex"]
+dest_files=["res://.godot/imported/island_lanternmoor_island_orm.png-2621805d871b482c351e32304e662256.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

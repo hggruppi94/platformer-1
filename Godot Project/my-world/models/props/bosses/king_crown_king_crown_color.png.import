@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cxq0v8pt5ypeu"
-path="res://.godot/imported/king_crown_king_crown_color.png-957ecf7ebd8458d8e23829a2f2dd31b4.ctex"
+path.s3tc="res://.godot/imported/king_crown_king_crown_color.png-957ecf7ebd8458d8e23829a2f2dd31b4.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "29ce23efd24cf5ec7038349dc944f2c3"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/bosses/king_crown_king_crown_color.png"
-dest_files=["res://.godot/imported/king_crown_king_crown_color.png-957ecf7ebd8458d8e23829a2f2dd31b4.ctex"]
+dest_files=["res://.godot/imported/king_crown_king_crown_color.png-957ecf7ebd8458d8e23829a2f2dd31b4.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

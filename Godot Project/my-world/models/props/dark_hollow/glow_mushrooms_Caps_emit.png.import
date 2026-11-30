@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cs1dh1igstc7f"
-path="res://.godot/imported/glow_mushrooms_Caps_emit.png-001e3233302911671a5d7d0168998c4b.ctex"
+path.s3tc="res://.godot/imported/glow_mushrooms_Caps_emit.png-001e3233302911671a5d7d0168998c4b.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "6160868cdbb20569e63ef51132f3bf06"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/dark_hollow/glow_mushrooms_Caps_emit.png"
-dest_files=["res://.godot/imported/glow_mushrooms_Caps_emit.png-001e3233302911671a5d7d0168998c4b.ctex"]
+dest_files=["res://.godot/imported/glow_mushrooms_Caps_emit.png-001e3233302911671a5d7d0168998c4b.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

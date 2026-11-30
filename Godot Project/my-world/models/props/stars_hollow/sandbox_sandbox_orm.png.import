@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bk3pe17jx3kua"
-path="res://.godot/imported/sandbox_sandbox_orm.png-3baa6a9219ba8d93fea23dd2596cb974.ctex"
+path.s3tc="res://.godot/imported/sandbox_sandbox_orm.png-3baa6a9219ba8d93fea23dd2596cb974.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "8017cd0e00fbb10622aa586602815570"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/stars_hollow/sandbox_sandbox_orm.png"
-dest_files=["res://.godot/imported/sandbox_sandbox_orm.png-3baa6a9219ba8d93fea23dd2596cb974.ctex"]
+dest_files=["res://.godot/imported/sandbox_sandbox_orm.png-3baa6a9219ba8d93fea23dd2596cb974.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

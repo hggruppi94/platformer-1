@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cne7r56xk84w4"
-path="res://.godot/imported/basketball_hoop_basketball_hoop_orm.png-4340c0284c27334d73df754f68bd8552.ctex"
+path.s3tc="res://.godot/imported/basketball_hoop_basketball_hoop_orm.png-4340c0284c27334d73df754f68bd8552.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "d4038562a502e73993f61df6eaf7a3d8"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/void_town/basketball_hoop_basketball_hoop_orm.png"
-dest_files=["res://.godot/imported/basketball_hoop_basketball_hoop_orm.png-4340c0284c27334d73df754f68bd8552.ctex"]
+dest_files=["res://.godot/imported/basketball_hoop_basketball_hoop_orm.png-4340c0284c27334d73df754f68bd8552.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

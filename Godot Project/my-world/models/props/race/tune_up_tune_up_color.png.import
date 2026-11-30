@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dgv4gdqnl0h5d"
-path="res://.godot/imported/tune_up_tune_up_color.png-982b951c7efa7f31fcb52ef7fd4e382b.ctex"
+path.s3tc="res://.godot/imported/tune_up_tune_up_color.png-982b951c7efa7f31fcb52ef7fd4e382b.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "601a6bf7e72d22b9a03b198767b82f64"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/race/tune_up_tune_up_color.png"
-dest_files=["res://.godot/imported/tune_up_tune_up_color.png-982b951c7efa7f31fcb52ef7fd4e382b.ctex"]
+dest_files=["res://.godot/imported/tune_up_tune_up_color.png-982b951c7efa7f31fcb52ef7fd4e382b.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

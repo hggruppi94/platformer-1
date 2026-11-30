@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cpi3yhxpg1auq"
-path="res://.godot/imported/footbridge_footbridge_orm.png-9dfe4aaff8478a75f22087a2d1b068c7.ctex"
+path.s3tc="res://.godot/imported/footbridge_footbridge_orm.png-9dfe4aaff8478a75f22087a2d1b068c7.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "8fc4effd90ba75363280732944fc73d2"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/stars_hollow/footbridge_footbridge_orm.png"
-dest_files=["res://.godot/imported/footbridge_footbridge_orm.png-9dfe4aaff8478a75f22087a2d1b068c7.ctex"]
+dest_files=["res://.godot/imported/footbridge_footbridge_orm.png-9dfe4aaff8478a75f22087a2d1b068c7.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

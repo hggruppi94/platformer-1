@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://2g6gfd8tawtc"
-path="res://.godot/imported/park_bench_park_bench_color.png-df942784f27ef363d2612afd159e799c.ctex"
+path.s3tc="res://.godot/imported/park_bench_park_bench_color.png-df942784f27ef363d2612afd159e799c.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "39cd4886382f93e2088fc9ae654338bc"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/stars_hollow/park_bench_park_bench_color.png"
-dest_files=["res://.godot/imported/park_bench_park_bench_color.png-df942784f27ef363d2612afd159e799c.ctex"]
+dest_files=["res://.godot/imported/park_bench_park_bench_color.png-df942784f27ef363d2612afd159e799c.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

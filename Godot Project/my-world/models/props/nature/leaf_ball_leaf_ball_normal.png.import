@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c2aa12tpa72fr"
-path="res://.godot/imported/leaf_ball_leaf_ball_normal.png-309fb344b7844651c0ebc9d1e1c91236.ctex"
+path.bptc="res://.godot/imported/leaf_ball_leaf_ball_normal.png-309fb344b7844651c0ebc9d1e1c91236.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "85297044c08b48073ed880bcf37f956c"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/nature/leaf_ball_leaf_ball_normal.png"
-dest_files=["res://.godot/imported/leaf_ball_leaf_ball_normal.png-309fb344b7844651c0ebc9d1e1c91236.ctex"]
+dest_files=["res://.godot/imported/leaf_ball_leaf_ball_normal.png-309fb344b7844651c0ebc9d1e1c91236.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

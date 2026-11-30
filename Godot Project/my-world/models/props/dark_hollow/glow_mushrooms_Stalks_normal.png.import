@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bx6xo55bay3pq"
-path="res://.godot/imported/glow_mushrooms_Stalks_normal.png-cbc4fac9721622bf1b9c4d056b84e23c.ctex"
+path.bptc="res://.godot/imported/glow_mushrooms_Stalks_normal.png-cbc4fac9721622bf1b9c4d056b84e23c.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "416134cebd782355037da09ac4ba5e93"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/dark_hollow/glow_mushrooms_Stalks_normal.png"
-dest_files=["res://.godot/imported/glow_mushrooms_Stalks_normal.png-cbc4fac9721622bf1b9c4d056b84e23c.ctex"]
+dest_files=["res://.godot/imported/glow_mushrooms_Stalks_normal.png-cbc4fac9721622bf1b9c4d056b84e23c.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

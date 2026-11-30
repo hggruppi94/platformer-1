@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dgbwbsy44eii4"
-path="res://.godot/imported/spring_rim_spring_rim_normal.png-32f0a2cb1dc03e53e1e3a964ef4e939d.ctex"
+path.bptc="res://.godot/imported/spring_rim_spring_rim_normal.png-32f0a2cb1dc03e53e1e3a964ef4e939d.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "a215c419e8085bdc8f4f3b2492dcab88"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/void_town/spring_rim_spring_rim_normal.png"
-dest_files=["res://.godot/imported/spring_rim_spring_rim_normal.png-32f0a2cb1dc03e53e1e3a964ef4e939d.ctex"]
+dest_files=["res://.godot/imported/spring_rim_spring_rim_normal.png-32f0a2cb1dc03e53e1e3a964ef4e939d.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

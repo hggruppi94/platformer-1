@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://db05xemms5jkl"
-path="res://.godot/imported/seraph_crown_seraph_crown_color.png-b2a53fa5278d4b5df9d0683562d73270.ctex"
+path.s3tc="res://.godot/imported/seraph_crown_seraph_crown_color.png-b2a53fa5278d4b5df9d0683562d73270.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "f180e2eff4fde47712cce126d7935145"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/seraph/seraph_crown_seraph_crown_color.png"
-dest_files=["res://.godot/imported/seraph_crown_seraph_crown_color.png-b2a53fa5278d4b5df9d0683562d73270.ctex"]
+dest_files=["res://.godot/imported/seraph_crown_seraph_crown_color.png-b2a53fa5278d4b5df9d0683562d73270.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

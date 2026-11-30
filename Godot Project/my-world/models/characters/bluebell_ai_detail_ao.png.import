@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://yhw81mig0lls"
-path="res://.godot/imported/bluebell_ai_detail_ao.png-092a15e68e3c1674dd84f4a9781fdae1.ctex"
+path.bptc="res://.godot/imported/bluebell_ai_detail_ao.png-092a15e68e3c1674dd84f4a9781fdae1.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "b8a6ad723fe606b15c1456a2872a8893"
@@ -14,12 +15,12 @@ generator_parameters={
 [deps]
 
 source_file="res://models/characters/bluebell_ai_detail_ao.png"
-dest_files=["res://.godot/imported/bluebell_ai_detail_ao.png-092a15e68e3c1674dd84f4a9781fdae1.ctex"]
+dest_files=["res://.godot/imported/bluebell_ai_detail_ao.png-092a15e68e3c1674dd84f4a9781fdae1.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dut2mu76kty8f"
-path="res://.godot/imported/swing_set_swing_set_orm.png-5984e26701786cf56c53ac8745b42a38.ctex"
+path.s3tc="res://.godot/imported/swing_set_swing_set_orm.png-5984e26701786cf56c53ac8745b42a38.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "619463f604609a16abc941cd0d00fc03"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/stars_hollow/swing_set_swing_set_orm.png"
-dest_files=["res://.godot/imported/swing_set_swing_set_orm.png-5984e26701786cf56c53ac8745b42a38.ctex"]
+dest_files=["res://.godot/imported/swing_set_swing_set_orm.png-5984e26701786cf56c53ac8745b42a38.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

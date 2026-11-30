@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://csb3p4f2h2myb"
-path="res://.godot/imported/ammo_crate_ammo_crate_orm.png-7ae39b6e5bcdbc98545f88ff44183f1d.ctex"
+path.s3tc="res://.godot/imported/ammo_crate_ammo_crate_orm.png-7ae39b6e5bcdbc98545f88ff44183f1d.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "5e99075f10f2b39fe2bd1201ba490167"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/shared/ammo_crate_ammo_crate_orm.png"
-dest_files=["res://.godot/imported/ammo_crate_ammo_crate_orm.png-7ae39b6e5bcdbc98545f88ff44183f1d.ctex"]
+dest_files=["res://.godot/imported/ammo_crate_ammo_crate_orm.png-7ae39b6e5bcdbc98545f88ff44183f1d.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dgn6u0pjkg4l"
-path="res://.godot/imported/tumble_ai_detail_normal.png-3652e39fb3829a72a8558eda3ef2903c.ctex"
+path.bptc="res://.godot/imported/tumble_ai_detail_normal.png-3652e39fb3829a72a8558eda3ef2903c.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "dc3fd8cf2e5a35bdb4827e5e8e33d827"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/characters/tumble_ai_detail_normal.png"
-dest_files=["res://.godot/imported/tumble_ai_detail_normal.png-3652e39fb3829a72a8558eda3ef2903c.ctex"]
+dest_files=["res://.godot/imported/tumble_ai_detail_normal.png-3652e39fb3829a72a8558eda3ef2903c.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

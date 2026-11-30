@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bltqr08kvww3e"
-path="res://.godot/imported/chest_lid_chest_lid_normal.png-183fc319c25da4a720004aa24ed6120d.ctex"
+path.bptc="res://.godot/imported/chest_lid_chest_lid_normal.png-183fc319c25da4a720004aa24ed6120d.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "1c4b236f3ce1b661c20dc31413e77048"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/gloop_kingdom/chest_lid_chest_lid_normal.png"
-dest_files=["res://.godot/imported/chest_lid_chest_lid_normal.png-183fc319c25da4a720004aa24ed6120d.ctex"]
+dest_files=["res://.godot/imported/chest_lid_chest_lid_normal.png-183fc319c25da4a720004aa24ed6120d.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

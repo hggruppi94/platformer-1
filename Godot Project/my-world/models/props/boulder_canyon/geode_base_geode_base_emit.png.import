@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d1rrqmxlpwp15"
-path="res://.godot/imported/geode_base_geode_base_emit.png-649b927e73305c55ba2b05e834c56926.ctex"
+path.s3tc="res://.godot/imported/geode_base_geode_base_emit.png-649b927e73305c55ba2b05e834c56926.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "56f5e53d915a8574b33d742114e30db4"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/boulder_canyon/geode_base_geode_base_emit.png"
-dest_files=["res://.godot/imported/geode_base_geode_base_emit.png-649b927e73305c55ba2b05e834c56926.ctex"]
+dest_files=["res://.godot/imported/geode_base_geode_base_emit.png-649b927e73305c55ba2b05e834c56926.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

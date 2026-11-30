@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://deuwh1l0wnawk"
-path="res://.godot/imported/rosehip_ai_detail_normal.png-7341bd5bb495bfe9b6ccac5a94489b48.ctex"
+path.bptc="res://.godot/imported/rosehip_ai_detail_normal.png-7341bd5bb495bfe9b6ccac5a94489b48.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "0fbe490581402b001a1b5013691920c7"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/characters/rosehip_ai_detail_normal.png"
-dest_files=["res://.godot/imported/rosehip_ai_detail_normal.png-7341bd5bb495bfe9b6ccac5a94489b48.ctex"]
+dest_files=["res://.godot/imported/rosehip_ai_detail_normal.png-7341bd5bb495bfe9b6ccac5a94489b48.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

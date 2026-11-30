@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://btwrr7tahn31x"
-path="res://.godot/imported/blip_podium_blip_podium_orm.png-26b435b98c2efd5cba85cc1210e73a73.ctex"
+path.s3tc="res://.godot/imported/blip_podium_blip_podium_orm.png-26b435b98c2efd5cba85cc1210e73a73.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "3111c31daa17605b27b1a86a29ca625e"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/star_arena/blip_podium_blip_podium_orm.png"
-dest_files=["res://.godot/imported/blip_podium_blip_podium_orm.png-26b435b98c2efd5cba85cc1210e73a73.ctex"]
+dest_files=["res://.godot/imported/blip_podium_blip_podium_orm.png-26b435b98c2efd5cba85cc1210e73a73.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

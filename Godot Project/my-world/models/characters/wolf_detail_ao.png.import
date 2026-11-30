@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c5sssi0fiwafs"
-path="res://.godot/imported/wolf_detail_ao.png-2b5bc52f67cd8c1639289f02a0dbf8fc.ctex"
+path.bptc="res://.godot/imported/wolf_detail_ao.png-2b5bc52f67cd8c1639289f02a0dbf8fc.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "e1a3c6477f314b68c341ef22f6c81401"
@@ -14,12 +15,12 @@ generator_parameters={
 [deps]
 
 source_file="res://models/characters/wolf_detail_ao.png"
-dest_files=["res://.godot/imported/wolf_detail_ao.png-2b5bc52f67cd8c1639289f02a0dbf8fc.ctex"]
+dest_files=["res://.godot/imported/wolf_detail_ao.png-2b5bc52f67cd8c1639289f02a0dbf8fc.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

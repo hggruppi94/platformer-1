@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://nquka6fmhos7"
-path="res://.godot/imported/arena_tunnel_arena_tunnel_emit.png-5b9ea610d3806bf8a531a1cef2cfd812.ctex"
+path.s3tc="res://.godot/imported/arena_tunnel_arena_tunnel_emit.png-5b9ea610d3806bf8a531a1cef2cfd812.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "7ea98443d3bd427d9cb0cf3ab93a5321"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/star_arena/arena_tunnel_arena_tunnel_emit.png"
-dest_files=["res://.godot/imported/arena_tunnel_arena_tunnel_emit.png-5b9ea610d3806bf8a531a1cef2cfd812.ctex"]
+dest_files=["res://.godot/imported/arena_tunnel_arena_tunnel_emit.png-5b9ea610d3806bf8a531a1cef2cfd812.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

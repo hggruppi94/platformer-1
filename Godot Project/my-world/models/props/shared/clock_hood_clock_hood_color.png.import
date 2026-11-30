@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cgkyr0a2gj1nb"
-path="res://.godot/imported/clock_hood_clock_hood_color.png-cde1eb1d5bcdf1648259ce22a78105b4.ctex"
+path.s3tc="res://.godot/imported/clock_hood_clock_hood_color.png-cde1eb1d5bcdf1648259ce22a78105b4.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "18ec9a1a9083d2c279dd50119a66e5bb"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/shared/clock_hood_clock_hood_color.png"
-dest_files=["res://.godot/imported/clock_hood_clock_hood_color.png-cde1eb1d5bcdf1648259ce22a78105b4.ctex"]
+dest_files=["res://.godot/imported/clock_hood_clock_hood_color.png-cde1eb1d5bcdf1648259ce22a78105b4.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

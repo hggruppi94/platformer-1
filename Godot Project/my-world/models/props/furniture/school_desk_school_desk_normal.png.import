@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://m4x8g3pbm5fe"
-path="res://.godot/imported/school_desk_school_desk_normal.png-77a069aed1e9d0391a348b9286ae2988.ctex"
+path.bptc="res://.godot/imported/school_desk_school_desk_normal.png-77a069aed1e9d0391a348b9286ae2988.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "3ebf03e9d1a7418530af0f40064c12fc"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/furniture/school_desk_school_desk_normal.png"
-dest_files=["res://.godot/imported/school_desk_school_desk_normal.png-77a069aed1e9d0391a348b9286ae2988.ctex"]
+dest_files=["res://.godot/imported/school_desk_school_desk_normal.png-77a069aed1e9d0391a348b9286ae2988.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

@@ -3,27 +3,28 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c64tqh5r12c3r"
-path="res://.godot/imported/flower_head_flower_head_normal.png-8fb4a89845f35e5965c07c54bcbb594c.ctex"
+path.bptc="res://.godot/imported/flower_head_flower_head_normal.png-8fb4a89845f35e5965c07c54bcbb594c.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://models/props/secret_garden/flower_head_flower_head_normal.png"
-dest_files=["res://.godot/imported/flower_head_flower_head_normal.png-8fb4a89845f35e5965c07c54bcbb594c.ctex"]
+dest_files=["res://.godot/imported/flower_head_flower_head_normal.png-8fb4a89845f35e5965c07c54bcbb594c.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""

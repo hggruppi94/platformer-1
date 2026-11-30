@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dm8ymb2ercw7s"
-path="res://.godot/imported/sign_post_sign_post_emit.png-da69077d6599b7627a240beb5145eea7.ctex"
+path.s3tc="res://.godot/imported/sign_post_sign_post_emit.png-da69077d6599b7627a240beb5145eea7.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "bf56b5b8bdf4b72028bb49c68dede4a9"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/void_town/sign_post_sign_post_emit.png"
-dest_files=["res://.godot/imported/sign_post_sign_post_emit.png-da69077d6599b7627a240beb5145eea7.ctex"]
+dest_files=["res://.godot/imported/sign_post_sign_post_emit.png-da69077d6599b7627a240beb5145eea7.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

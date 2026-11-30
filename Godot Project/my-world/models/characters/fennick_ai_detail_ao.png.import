@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ondm15gewll"
-path="res://.godot/imported/fennick_ai_detail_ao.png-a3dd05469b85e76b836b051beacf0253.ctex"
+path.bptc="res://.godot/imported/fennick_ai_detail_ao.png-a3dd05469b85e76b836b051beacf0253.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "910685900d34034b8957063faba43900"
@@ -14,12 +15,12 @@ generator_parameters={
 [deps]
 
 source_file="res://models/characters/fennick_ai_detail_ao.png"
-dest_files=["res://.godot/imported/fennick_ai_detail_ao.png-a3dd05469b85e76b836b051beacf0253.ctex"]
+dest_files=["res://.godot/imported/fennick_ai_detail_ao.png-a3dd05469b85e76b836b051beacf0253.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

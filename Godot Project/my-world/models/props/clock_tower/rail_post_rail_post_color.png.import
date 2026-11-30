@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dj35m1pagv3hc"
-path="res://.godot/imported/rail_post_rail_post_color.png-4b31029745796c6a6ff274af9bbf7d75.ctex"
+path.s3tc="res://.godot/imported/rail_post_rail_post_color.png-4b31029745796c6a6ff274af9bbf7d75.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "47201f8cb2aff8558571a2c5e16a0b92"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/clock_tower/rail_post_rail_post_color.png"
-dest_files=["res://.godot/imported/rail_post_rail_post_color.png-4b31029745796c6a6ff274af9bbf7d75.ctex"]
+dest_files=["res://.godot/imported/rail_post_rail_post_color.png-4b31029745796c6a6ff274af9bbf7d75.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

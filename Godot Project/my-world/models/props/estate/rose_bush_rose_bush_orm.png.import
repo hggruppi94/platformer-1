@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dnfc4thb2ynxr"
-path="res://.godot/imported/rose_bush_rose_bush_orm.png-60f031c2e1565c44a149b6eabb0a6693.ctex"
+path.s3tc="res://.godot/imported/rose_bush_rose_bush_orm.png-60f031c2e1565c44a149b6eabb0a6693.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "03c5875df23ccef86d68976dec7eed84"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/estate/rose_bush_rose_bush_orm.png"
-dest_files=["res://.godot/imported/rose_bush_rose_bush_orm.png-60f031c2e1565c44a149b6eabb0a6693.ctex"]
+dest_files=["res://.godot/imported/rose_bush_rose_bush_orm.png-60f031c2e1565c44a149b6eabb0a6693.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

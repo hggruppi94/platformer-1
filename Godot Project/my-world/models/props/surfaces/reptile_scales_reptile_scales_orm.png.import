@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c80moy1klr8kd"
-path="res://.godot/imported/reptile_scales_reptile_scales_orm.png-65db8c1d313234d7edece71eb1d554e0.ctex"
+path.s3tc="res://.godot/imported/reptile_scales_reptile_scales_orm.png-65db8c1d313234d7edece71eb1d554e0.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "32fdd225a824a503cf301dd0a7f4cf12"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/surfaces/reptile_scales_reptile_scales_orm.png"
-dest_files=["res://.godot/imported/reptile_scales_reptile_scales_orm.png-65db8c1d313234d7edece71eb1d554e0.ctex"]
+dest_files=["res://.godot/imported/reptile_scales_reptile_scales_orm.png-65db8c1d313234d7edece71eb1d554e0.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

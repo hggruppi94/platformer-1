@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dskfy3rljgajf"
-path="res://.godot/imported/chest_box_dusk_chest_box_normal.png-dc58a820a4b671182ac1d28f9a87f9bb.ctex"
+path.bptc="res://.godot/imported/chest_box_dusk_chest_box_normal.png-dc58a820a4b671182ac1d28f9a87f9bb.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "ab0fc7d231a975676b6ff06c236654e8"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/swamp/chest_box_dusk_chest_box_normal.png"
-dest_files=["res://.godot/imported/chest_box_dusk_chest_box_normal.png-dc58a820a4b671182ac1d28f9a87f9bb.ctex"]
+dest_files=["res://.godot/imported/chest_box_dusk_chest_box_normal.png-dc58a820a4b671182ac1d28f9a87f9bb.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

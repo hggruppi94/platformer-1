@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://di1xx8n5y8v0i"
-path="res://.godot/imported/tiki_torch_tiki_torch_color.png-4df8c02e0c5dc62fd70b68f62e3336d2.ctex"
+path.s3tc="res://.godot/imported/tiki_torch_tiki_torch_color.png-4df8c02e0c5dc62fd70b68f62e3336d2.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "496547d60617fc551f31ad6c885cbcf2"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/rhythm_springs/tiki_torch_tiki_torch_color.png"
-dest_files=["res://.godot/imported/tiki_torch_tiki_torch_color.png-4df8c02e0c5dc62fd70b68f62e3336d2.ctex"]
+dest_files=["res://.godot/imported/tiki_torch_tiki_torch_color.png-4df8c02e0c5dc62fd70b68f62e3336d2.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

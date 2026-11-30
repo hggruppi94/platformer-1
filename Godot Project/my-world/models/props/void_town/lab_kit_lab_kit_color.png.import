@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bg1447p7el7op"
-path="res://.godot/imported/lab_kit_lab_kit_color.png-b6f06f74d81b8f2e4c041566a4759d7a.ctex"
+path.s3tc="res://.godot/imported/lab_kit_lab_kit_color.png-b6f06f74d81b8f2e4c041566a4759d7a.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "4e42e0acdde26d641ffb9d4fd4be2471"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/void_town/lab_kit_lab_kit_color.png"
-dest_files=["res://.godot/imported/lab_kit_lab_kit_color.png-b6f06f74d81b8f2e4c041566a4759d7a.ctex"]
+dest_files=["res://.godot/imported/lab_kit_lab_kit_color.png-b6f06f74d81b8f2e4c041566a4759d7a.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dl5h4qrqvkurs"
-path="res://.godot/imported/vein_crystals_vein_crystals_orm.png-869465740fa72bbff4c04246cf5f6842.ctex"
+path.s3tc="res://.godot/imported/vein_crystals_vein_crystals_orm.png-869465740fa72bbff4c04246cf5f6842.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "df538b016541f9835572f1a13496d606"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/shared/vein_crystals_vein_crystals_orm.png"
-dest_files=["res://.godot/imported/vein_crystals_vein_crystals_orm.png-869465740fa72bbff4c04246cf5f6842.ctex"]
+dest_files=["res://.godot/imported/vein_crystals_vein_crystals_orm.png-869465740fa72bbff4c04246cf5f6842.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

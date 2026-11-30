@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bcxikjde7yf0m"
-path="res://.godot/imported/chest_box_lanternmoor_chest_box_color.png-f6fb6a9da8c007ff6264c51d888b56e7.ctex"
+path.s3tc="res://.godot/imported/chest_box_lanternmoor_chest_box_color.png-f6fb6a9da8c007ff6264c51d888b56e7.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "caecf3b199ea636ad7f7ce4edddfc1f3"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/swamp/chest_box_lanternmoor_chest_box_color.png"
-dest_files=["res://.godot/imported/chest_box_lanternmoor_chest_box_color.png-f6fb6a9da8c007ff6264c51d888b56e7.ctex"]
+dest_files=["res://.godot/imported/chest_box_lanternmoor_chest_box_color.png-f6fb6a9da8c007ff6264c51d888b56e7.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

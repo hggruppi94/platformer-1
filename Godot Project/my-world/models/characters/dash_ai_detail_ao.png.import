@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://lf4tjoavklcg"
-path="res://.godot/imported/dash_ai_detail_ao.png-cc88ff29c46d096c3936e834a80c442c.ctex"
+path.bptc="res://.godot/imported/dash_ai_detail_ao.png-cc88ff29c46d096c3936e834a80c442c.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "5ad2594e5362fb07fe002228b0b27937"
@@ -14,12 +15,12 @@ generator_parameters={
 [deps]
 
 source_file="res://models/characters/dash_ai_detail_ao.png"
-dest_files=["res://.godot/imported/dash_ai_detail_ao.png-cc88ff29c46d096c3936e834a80c442c.ctex"]
+dest_files=["res://.godot/imported/dash_ai_detail_ao.png-cc88ff29c46d096c3936e834a80c442c.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

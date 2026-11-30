@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bp1d7o1s2vdd"
-path="res://.godot/imported/old_gate_old_gate_normal.png-5b98b535d1ae55f8d781be1e69d4ee6b.ctex"
+path.bptc="res://.godot/imported/old_gate_old_gate_normal.png-5b98b535d1ae55f8d781be1e69d4ee6b.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "d4cfdf5244fc4c7ba2251b06497ab57d"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/dusks_embrace/old_gate_old_gate_normal.png"
-dest_files=["res://.godot/imported/old_gate_old_gate_normal.png-5b98b535d1ae55f8d781be1e69d4ee6b.ctex"]
+dest_files=["res://.godot/imported/old_gate_old_gate_normal.png-5b98b535d1ae55f8d781be1e69d4ee6b.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

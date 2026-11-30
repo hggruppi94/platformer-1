@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ginp5lub02bp"
-path="res://.godot/imported/springs_gate_springs_gate_normal.png-166c4fc3f2d9983d9dd7abb175ceda23.ctex"
+path.bptc="res://.godot/imported/springs_gate_springs_gate_normal.png-166c4fc3f2d9983d9dd7abb175ceda23.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "13d9cb9d515b4a9032a381232f6f5d36"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/rhythm_springs/springs_gate_springs_gate_normal.png"
-dest_files=["res://.godot/imported/springs_gate_springs_gate_normal.png-166c4fc3f2d9983d9dd7abb175ceda23.ctex"]
+dest_files=["res://.godot/imported/springs_gate_springs_gate_normal.png-166c4fc3f2d9983d9dd7abb175ceda23.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

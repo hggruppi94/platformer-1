@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bghs345jw0p3c"
-path="res://.godot/imported/giant_bud_giant_bud_color.png-1a02699a81bd1b4db88147f35efcd5e0.ctex"
+path.s3tc="res://.godot/imported/giant_bud_giant_bud_color.png-1a02699a81bd1b4db88147f35efcd5e0.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "24569c59a3f9ea7110a89815e497f673"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/rootmind/giant_bud_giant_bud_color.png"
-dest_files=["res://.godot/imported/giant_bud_giant_bud_color.png-1a02699a81bd1b4db88147f35efcd5e0.ctex"]
+dest_files=["res://.godot/imported/giant_bud_giant_bud_color.png-1a02699a81bd1b4db88147f35efcd5e0.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

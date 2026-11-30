@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c3q73km536w7t"
-path="res://.godot/imported/rex_ai_detail_ao.png-e3bd636f1eca60f3d722fa03cc4dd677.ctex"
+path.bptc="res://.godot/imported/rex_ai_detail_ao.png-e3bd636f1eca60f3d722fa03cc4dd677.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "62196045102747d747400bd4813f3e62"
@@ -14,12 +15,12 @@ generator_parameters={
 [deps]
 
 source_file="res://models/characters/rex_ai_detail_ao.png"
-dest_files=["res://.godot/imported/rex_ai_detail_ao.png-e3bd636f1eca60f3d722fa03cc4dd677.ctex"]
+dest_files=["res://.godot/imported/rex_ai_detail_ao.png-e3bd636f1eca60f3d722fa03cc4dd677.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
