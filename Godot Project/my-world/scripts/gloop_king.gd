@@ -211,3 +211,47 @@ func _make_bar() -> void:
 
 func _dress_baked() -> void:
 	(load("res://scripts/detail_props.gd") as GDScript).call("dress_king_crown", self)
+	_ai_look()
+
+
+# Test branch (Nov 30 2026): the King AI-made like the friends (Qwen pictures from the code-built King, Pixal3D from
+# front, side and back, tools/trellis_stages/static_remesh.py). He has no bones: his squash, wobble and hops are the
+# Body and Visual moving, so the model rides inside Body and they still work. Only the King himself: his cousins
+# (Tuskwinter, Grumblefin, the Dawn Snatcher) build their own looks on his scene.
+const AI_MODEL := "res://models/characters/king_ai.glb"
+const AI_HEIGHT := 2.5                        # king_ai.glb is built 2.5 m tall, crown and all
+
+
+func _ai_look() -> void:
+	if not (get_script() as Script).resource_path.ends_with("gloop_king.gd") or not ResourceLoader.exists(AI_MODEL):
+		return
+	var body := visual.get_node_or_null("Body") as MeshInstance3D
+	if body == null or body.has_node("AI King"):
+		return
+	# the code-built King's size and middle (body, eyes, crown and feet, in Visual's own space), so the new one stands
+	# just as big where he stood; measured with his body at rest (it may be mid-squash right now)
+	var was := body.transform
+	body.transform = Transform3D(Basis.IDENTITY, Vector3(0, _body_y, 0))
+	var box := AABB()
+	var first := true
+	for m in visual.find_children("*", "MeshInstance3D", true, false):
+		var mi := m as MeshInstance3D
+		if not mi.is_visible_in_tree():
+			continue
+		var bb := visual.global_transform.affine_inverse() * mi.global_transform * mi.get_aabb()
+		box = bb if first else box.merge(bb)
+		first = false
+	var model: Node3D = (load(AI_MODEL) as PackedScene).instantiate()
+	model.name = "AI King"
+	var tall := box.size.y if box.size.y > 0.01 else AI_HEIGHT
+	var place := Transform3D(Basis.from_scale(Vector3.ONE * tall / AI_HEIGHT),
+		Vector3(box.get_center().x, box.position.y, box.get_center().z))
+	body.add_child(model)
+	model.transform = body.transform.affine_inverse() * place
+	body.transform = was
+	body.layers = 0                                # the old goo skin stops being drawn; its markers and drips stay
+	for n in ["EyeRimL", "EyeL", "EyeRimR", "EyeR", "Crown"]:
+		var c := body.get_node_or_null(n) as Node3D
+		if c:
+			c.visible = false
+	(visual.get_node("Feet") as Node3D).visible = false
