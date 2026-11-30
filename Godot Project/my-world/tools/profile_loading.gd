@@ -9,6 +9,7 @@ extends SceneTree
 #   the worst frame in the 4 s after the cover's gone (a hitch the player sees)
 # Run it with a window (the cloud: xvfb-run ... --rendering-driver opengl3):
 #   godot --path "Godot Project/my-world" --script res://tools/profile_loading.gd [-- <only paths with this>] [--twice]
+# [--no-keep] [--no-read-ahead]
 # --twice goes to every place a second time, to see what's left once things are cached.
 
 const SAVE := "user://save.json"
@@ -60,6 +61,7 @@ func _run() -> void:
 	var wd := root.get_node("WorldDetail")
 	loading.force_threaded = true
 	loading.keep = not "--no-keep" in OS.get_cmdline_user_args()
+	loading.read_ahead = not "--no-read-ahead" in OS.get_cmdline_user_args()
 	print("GPU: ", RenderingServer.get_video_adapter_name(), "  lighting: ", root.get_node("Settings").get("lighting"))
 	var passes := 2 if "--twice" in OS.get_cmdline_user_args() else 1
 	for p in passes:
