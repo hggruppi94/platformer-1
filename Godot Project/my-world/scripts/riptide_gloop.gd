@@ -52,6 +52,7 @@ func _ready() -> void:
 		(d.mesh as Node).queue_free()
 	_drops.clear()
 	_pufferfish(body)
+	_ai_swap.call_deferred(_fish, "res://models/characters/grumble_ai.glb")
 
 
 func _sea_puddle() -> void:
@@ -287,3 +288,8 @@ func _defeated() -> void:
 
 func _dress_skins(parts: Array) -> void:
 	(load("res://scripts/detail_props.gd") as GDScript).call("dress_surfaces", self, parts)
+
+
+# Test branch (Nov 30 2026): the AI-made look (scripts/ai_look.gd), if it's there
+func _ai_swap(root: Node3D, glb: String, skip: Array = []) -> void:
+	(load("res://scripts/ai_look.gd") as GDScript).call("swap", root, glb, 2.5, skip)

@@ -32,6 +32,7 @@ func _ready() -> void:
 	super()
 	PARTS.strip(visual)
 	_magpie()
+	_ai_swap.call_deferred(visual.get_node("Body"), "res://models/characters/snatcher_ai.glb")
 
 
 func _magpie() -> void:
@@ -140,3 +141,8 @@ func _defeated() -> void:
 
 func _dress_skins(parts: Array) -> void:
 	(load("res://scripts/detail_props.gd") as GDScript).call("dress_surfaces", self, parts)
+
+
+# Test branch (Nov 30 2026): the AI-made look (scripts/ai_look.gd), if it's there
+func _ai_swap(root: Node3D, glb: String, skip: Array = []) -> void:
+	(load("res://scripts/ai_look.gd") as GDScript).call("swap", root, glb, 2.5, skip)

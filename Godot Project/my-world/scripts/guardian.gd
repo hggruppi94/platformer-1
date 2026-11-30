@@ -170,6 +170,8 @@ func _ready() -> void:
 	visual.name = "Visual"
 	add_child(visual)
 	Callable(self, "_look_" + id).call(visual)
+	if id == "bubble_spring":
+		_ai_swap.call_deferred(visual, "res://models/characters/bubblebeard_ai.glb", [visual.get_node_or_null("Zzz")])
 	_bar = BossBar.make(self, title, colour, height + floats + 1.0, 2.0)
 	_bar.visible = false
 	_sleep_pose(true)
@@ -644,3 +646,8 @@ func _look_kite_hill(v: Node3D) -> void:
 func _dress_skin(parts: Array) -> void:
 	# Glimmerwing's fluff and Old Bubblebeard's toad skin get baked detail (Ribbontail is paper, so it stays plain)
 	(load("res://scripts/detail_props.gd") as GDScript).call("dress_surfaces", self, parts)
+
+
+# Test branch (Nov 30 2026): the AI-made look (scripts/ai_look.gd), if it's there
+func _ai_swap(root: Node3D, glb: String, skip: Array = []) -> void:
+	(load("res://scripts/ai_look.gd") as GDScript).call("swap", root, glb, 2.5, skip)
