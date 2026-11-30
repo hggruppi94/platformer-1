@@ -110,6 +110,7 @@ func _ready() -> void:
 	add_child(visual)
 	_look(visual)
 	KIT.in_the_dark(visual)
+	_ai_swap.call_deferred(visual, "res://models/characters/ember_ai.glb", [], "length")
 	_bar = BossBar.make(self, TITLE, COLOUR, HEIGHT + 1.6, 2.6)
 	_bar.visible = false
 	_sleep_pose(true)
@@ -838,3 +839,8 @@ func _dress_skin(skin: Material) -> void:
 	var dp := (load("res://scripts/detail_props.gd") as GDScript)
 	dp.call("dress_surfaces", self, [[skin, "boss_crust"]])
 	dp.call("dress_patches", self, [[skin, "rock"]])
+
+
+# Test branch (Nov 30 2026): the AI-made look (scripts/ai_look.gd), if it's there
+func _ai_swap(root: Node3D, glb: String, skip: Array = [], fit := "height") -> void:
+	(load("res://scripts/ai_look.gd") as GDScript).call("swap", root, glb, 2.5, skip, fit)

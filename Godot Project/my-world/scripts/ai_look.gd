@@ -7,7 +7,9 @@
 
 # root: the node the old look hangs under; glb: the new model; built: how tall the glb is built (metres);
 # skip: children of root to leave alone (a ball it rolls up into, a meter). Returns the new model, or null.
-static func swap(root: Node3D, glb: String, built: float, skip: Array = []) -> Node3D:
+# fit: "height" (as tall as the old look) or "length" (as long, front to back: a long low beast that sinks down
+# while it sleeps would come out tiny by height).
+static func swap(root: Node3D, glb: String, built: float, skip: Array = [], fit := "height") -> Node3D:
 	if root == null or not ResourceLoader.exists(glb) or root.has_node("AI Look"):
 		return null
 	# the old look's size and middle in root's own space, so the new one stands just as big where it stood
@@ -29,10 +31,21 @@ static func swap(root: Node3D, glb: String, built: float, skip: Array = []) -> N
 	var model: Node3D = (load(glb) as PackedScene).instantiate()
 	model.name = "AI Look"
 	root.add_child(model)
-	model.transform = Transform3D(Basis.from_scale(Vector3.ONE * box.size.y / built),
+	var k := box.size.y / built
+	if fit == "length":
+		var own := AABB()
+		var any := false
+		for m in model.find_children("*", "MeshInstance3D", true, false):
+			var mi := m as MeshInstance3D
+			var bb := model.global_transform.affine_inverse() * mi.global_transform * mi.get_aabb()
+			own = bb if not any else own.merge(bb)
+			any = true
+		if any and own.size.z > 0.01:
+			k = box.size.z / own.size.z
+	model.transform = Transform3D(Basis.from_scale(Vector3.ONE * k),
 		Vector3(box.get_center().x, box.position.y, box.get_center().z))
 	for c in root.get_children():
-		if c != model and c is Node3D and not skip.has(c):
+		if c != model and c is Node3D and not c is Label3D and not skip.has(c):     # (a sleepy "Zzz" stays)
 			(c as Node3D).visible = false
 	if root is VisualInstance3D:
 		(root as VisualInstance3D).layers = 0      # its own mesh stops being drawn; its children are the new look

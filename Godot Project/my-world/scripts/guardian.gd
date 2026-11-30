@@ -172,6 +172,8 @@ func _ready() -> void:
 	Callable(self, "_look_" + id).call(visual)
 	if id == "bubble_spring":
 		_ai_swap.call_deferred(visual, "res://models/characters/bubblebeard_ai.glb", [visual.get_node_or_null("Zzz")])
+	elif id == "star_well":
+		_ai_swap.call_deferred(visual, "res://models/characters/glimmer_ai.glb", [visual.get_node_or_null("Zzz")])
 	_bar = BossBar.make(self, title, colour, height + floats + 1.0, 2.0)
 	_bar.visible = false
 	_sleep_pose(true)

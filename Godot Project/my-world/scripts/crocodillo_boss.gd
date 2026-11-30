@@ -46,6 +46,8 @@ func _ready() -> void:
 	MOVES.add(self, {"moves": throw_moves, "every": 5.5, "look": throw_look, "colour": throw_colour, "size": 0.8,
 		"from": 1.6 * size, "can": func() -> bool: return _moves_ok()})
 	_boulders()
+	if (get_script() as Script).resource_path.ends_with("crocodillo_boss.gd"):     # the Boulderdillo, not the Stormram
+		_ai_swap.call_deferred(body, "res://models/characters/boulder_ai.glb", [ball])
 	# (crocodillo.gd's _ready already put _dress_baked off till its look is built, and after any cousin has taken
 	# it off: the baked scales, shell and boulders, scripts/detail_props.gd)
 
@@ -237,3 +239,8 @@ func _boulders() -> void:
 func _dress_baked() -> void:
 	super()
 	(load("res://scripts/detail_props.gd") as GDScript).call("dress_boulderdillo", self)
+
+
+# Test branch (Nov 30 2026): the AI-made look (scripts/ai_look.gd), if it's there
+func _ai_swap(root: Node3D, glb: String, skip: Array = []) -> void:
+	(load("res://scripts/ai_look.gd") as GDScript).call("swap", root, glb, 2.5, skip)

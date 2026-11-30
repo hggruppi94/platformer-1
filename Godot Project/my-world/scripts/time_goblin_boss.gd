@@ -54,6 +54,8 @@ func _ready() -> void:
 	_clock_hand = get_node_or_null("Visual/Head/Clock/Hand") as Node3D
 	_bar = BossBar.make(self, title, bar_colour, 2.0 * size + 0.5)
 	_base = [chase_speed, chime_every, blink_cooldown]
+	if (get_script() as Script).resource_path.ends_with("time_goblin_boss.gd"):     # Tock himself, not his cousins
+		_ai_swap.call_deferred(visual, "res://models/characters/tock_ai.glb")
 	MOVES.add(self, {"moves": throw_moves, "every": 5.5, "look": throw_look, "colour": bar_colour, "size": 0.6,
 		"from": 1.4 * size, "radius": 10.0,
 		"can": func() -> bool: return not defeated and state == State.CHASE and _chimes_left == 0})
@@ -188,3 +190,8 @@ func _defeated() -> void:
 	chase_speed = _base[0]
 	chime_every = _base[1]
 	blink_cooldown = _base[2]
+
+
+# Test branch (Nov 30 2026): the AI-made look (scripts/ai_look.gd), if it's there
+func _ai_swap(root: Node3D, glb: String, skip: Array = []) -> void:
+	(load("res://scripts/ai_look.gd") as GDScript).call("swap", root, glb, 2.5, skip)
