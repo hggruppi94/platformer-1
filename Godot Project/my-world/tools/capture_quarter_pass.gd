@@ -56,6 +56,8 @@ func _run() -> void:
 	root.get_node("Settings").no_damage = true
 	root.get_node("Quests").state["first_night"] = {"step": 99, "since_day": 1, "done": true}
 	quarters.counting = false
+	# No time quake (and its cutscene) mid-pictures
+	root.get_node("Portals").set_process(false)
 	clock.pulls_home = false
 	clock.on_earth = false
 	clock.set_time(3, 13 * 60.0, true)
