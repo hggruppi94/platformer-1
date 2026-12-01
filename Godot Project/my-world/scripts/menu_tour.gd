@@ -7,7 +7,7 @@ extends Control
 # on, Q / E (LB / RB) go back and on too, and closing the menu ends it.
 #
 # It starts by itself the first time the menu opens on a new game (with Settings > How-to tips on), and the pause
-# menu's "Show me the menu" and the Skate sheet's tips button start it again. Seen once, it's remembered as the
+# menu's "Menu tour" and the Skate sheet's tips button start it again. Seen once, it's remembered as the
 # Dialogue flag "tour_menu" (saved with the game).
 
 signal finished

@@ -347,6 +347,39 @@ static func card(c: Color, hc := false, scale := 1.0) -> StyleBoxFlat:
 	return b
 
 
+static func colour_button(b: Button, c: Color, scale := 1.0, hc := false) -> Button:
+	# A button in its own colour (the pause menu's picture tiles and its big Resume): a deep shade of the colour with
+	# a bright rim and lip of it, lighter when it's picked. In high contrast the usual black and white button stays.
+	if hc:
+		return b
+	var deep := Color(0.13, 0.08, 0.22).lerp(c, 0.42)
+	var normal := _button_box(deep, c.darkened(0.15), scale)
+	normal.set_corner_radius_all(roundi(20 * scale))
+	normal.border_width_bottom = roundi(8 * scale)
+	var hover := normal.duplicate() as StyleBoxFlat
+	hover.bg_color = deep.lerp(c, 0.35)
+	hover.border_color = c.lightened(0.25)
+	hover.shadow_size = roundi(10 * scale)
+	hover.shadow_color = Color(c, 0.45)                 # a soft glow of its colour round the picked one
+	hover.shadow_offset = Vector2.ZERO
+	var down := _sunk(hover, scale)
+	var focus := StyleBoxFlat.new()
+	focus.draw_center = false
+	focus.set_corner_radius_all(roundi(22 * scale))
+	focus.border_color = Color(1, 1, 1, 0.9)
+	focus.set_border_width_all(roundi(3 * scale))
+	focus.set_expand_margin_all(4)
+	focus.shadow_color = Color(c, 0.5)                  # the picked one glows, on a controller too
+	focus.shadow_size = roundi(12 * scale)
+	b.add_theme_stylebox_override("normal", normal)
+	b.add_theme_stylebox_override("hover", hover)
+	b.add_theme_stylebox_override("pressed", down)
+	b.add_theme_stylebox_override("hover_pressed", down)
+	b.add_theme_stylebox_override("focus", focus)
+	b.add_theme_color_override("font_focus_color", Color(1, 1, 1))
+	return b
+
+
 static func _button_box(c: Color, rim: Color, scale: float) -> StyleBoxFlat:
 	var b := box(c, 16, rim, 2)
 	b.border_width_bottom = roundi(6 * scale)       # the lip: a darker band along the bottom

@@ -1,6 +1,6 @@
 extends SceneTree
 
-# Checks practice trips (scripts/portals.gd practice_trip(), the pause menu's "Visit a portal world"): off by default;
+# Checks practice trips (scripts/portals.gd practice_trip(), the pause menu's "Portal worlds"): off by default;
 # with Settings > Assist > "Practice trips" on, the pause menu lists every built world; a trip goes straight in from
 # Earth, with no quake or story needed, plays the world from the start, has no time limit, and saves
 # nothing while there (even clearing the world); coming home (the world's portal, or the pause menu) loads the save
@@ -64,12 +64,12 @@ func _run() -> void:
 	check(settings.practice_trips == false, "practice trips are off by default")
 	pause.open()
 	await _frames(2)
-	check(not _menu_has("Visit a portal world"), "...so the pause menu doesn't offer them")
+	check(not _menu_has("Portal worlds"), "...so the pause menu doesn't offer them")
 	pause.close()
 	settings.practice_trips = true
 	pause.open()
 	await _frames(2)
-	check(_menu_has("Visit a portal world"), "turned on, the pause menu offers \"Visit a portal world\"")
+	check(_menu_has("Portal worlds"), "turned on, the pause menu offers \"Portal worlds\"")
 	pause._show_worlds()
 	await _frames(2)
 	var built := 0
@@ -135,8 +135,8 @@ func _run() -> void:
 
 
 func _menu_has(text: String) -> bool:
-	for c in pause.box.get_children():
-		if c is Button and (c as Button).text.begins_with(text):
+	for c in pause.box.find_children("*", "Button", true, false):
+		if (c as Button).text.begins_with(text):
 			return true
 	return false
 

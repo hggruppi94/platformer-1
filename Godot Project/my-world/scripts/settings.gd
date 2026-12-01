@@ -110,7 +110,7 @@ var no_damage := false
 var infinite_mp := false
 var infinite_sp := false
 var skate_assist := 1                 # 0 Relaxed, 1 Normal, 2 Pro (the strict first rules)
-var practice_trips := false           # Pause > "Visit a portal world": practice trips for playtesting (Portals.practice_trip())
+var practice_trips := false           # Pause > "Portal worlds": practice trips for playtesting (Portals.practice_trip())
 var race_intros := true               # the flyover of the track and the rivals before a race (scripts/race_intro.gd)
 
 var _defaults := {}
