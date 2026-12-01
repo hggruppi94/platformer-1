@@ -104,6 +104,7 @@ var _hints := {}                             # place -> the baked models it used
 var _recent: Array = []                      # the last places visited, newest last
 var _here_since := 0
 var _here_path := ""                         # the place _here_since is for: reading ahead waits till it's settled
+var _soon := 0                               # how many paths at the front were asked for by read_soon()
 
 
 func _ready() -> void:
@@ -344,17 +345,19 @@ func _pump() -> void:
 		return
 	if DisplayServer.get_name() == "headless" and not force_threaded:
 		return
-	if _here_since < 0:
-		if not _settled():
+	if _soon <= 0:
+		if _here_since < 0:
+			if not _settled():
+				return
+			_here_since = Time.get_ticks_msec()
+		if Time.get_ticks_msec() - _here_since < READ_AHEAD_AFTER * 1000:
 			return
-		_here_since = Time.get_ticks_msec()
-	if Time.get_ticks_msec() - _here_since < READ_AHEAD_AFTER * 1000:
-		return
-	if over_budget():
-		_queue.clear()
-		return
+		if over_budget():
+			_queue.clear()
+			return
 	while not _queue.is_empty():
 		var p := str(_queue.pop_front())
+		_soon = maxi(_soon - 1, 0)
 		if _packed.has(p) or DETAIL.is_kept(p) or not ResourceLoader.exists(p):
 			continue
 		if ResourceLoader.load_threaded_request(p, "", false) == OK:
@@ -373,6 +376,19 @@ func _arrive_quick() -> void:
 		waited += 1
 	if is_instance_valid(scene) and scene == tree.current_scene and not busy:
 		_arrived(scene.scene_file_path, null)
+
+
+func read_soon(paths: Array) -> void:
+	# Something you're walking up to (a quarter beyond the Void's edge: scripts/quarter_stream.gd) wants these read
+	# now: they go to the front of the queue and don't wait for the place to settle. Still one at a time, on a thread.
+	var fresh: Array = []
+	for p in paths:
+		if not DETAIL.is_kept(str(p)) and str(p) != _reading and not fresh.has(str(p)):
+			fresh.append(str(p))
+	for p in fresh:
+		_queue.erase(p)
+	_queue = fresh + _queue
+	_soon = fresh.size()
 
 
 func reading_ahead() -> bool:

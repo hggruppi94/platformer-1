@@ -67,7 +67,9 @@ func _run() -> void:
 	_new_cam()
 	for id in ids:
 		var q: Dictionary = quarters.info(id)
-		var c := town.get_node("Crossing %s" % str(q.hour)) as Node3D
+		var c := town.get_node_or_null("Crossing %s" % str(q.hour)) as Node3D
+		if c == null:
+			continue    # a quarter you walk to (Quarters.SEAMLESS) has no Crossing: tools/capture_moonpass.gd shows it
 		var face := Vector3(q.facing.x, 0, q.facing.y)
 		p.global_position = c.global_position + face * 14.0 + Vector3(0, 1, 0)
 		await _physics(10)
