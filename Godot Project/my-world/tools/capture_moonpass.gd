@@ -54,7 +54,7 @@ func _run() -> void:
 	var town := current_scene as Node3D
 	var p := town.find_child("Player", true, false) as CharacterBody3D
 	(p.get_node("HUD") as CanvasLayer).visible = false
-	var st := town.get_node("Quarter Stream")
+	var st := town.get_node("Quarter Stream Midnight")
 
 	# Frame times in town, nothing of the quarter there
 	p.global_position = Vector3(-20, 2, -60)

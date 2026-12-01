@@ -11,10 +11,13 @@ extends Node
 #   Dusk     (west)   the Lanternlight   cosy storytellers who light lanterns as the sun sets
 # Every name is a working name for Hayden to change (the plan: claude.ai/artifact/XV6kkaZd44f9odyMW4XtAE).
 #
-# Each quarter is a level of its own (scenes/quarters/<id>.tscn, built at load by scripts/quarter_level.gd), so only
-# the place you're in is ever loaded: you go in through a Crossing, an arch in the faction's colours put into the Void
-# at play time out at that side of the town (GATE), like the Arena Gate (scripts/arena.gd). Coming back out puts you
-# in front of it. The crossings appear once The First Night's done (nothing's said about them before: no spoilers).
+# Since 1 Dec 2026 all four are one seamless world with the Void (Hayden: "is there any way to make it one seamless
+# world with the cycles of time", then "Then we can get started on the other areas"): each lies past one side of the
+# town, through a gap in its wall up a pass, and is read and built as you walk up (scripts/quarter_stream.gd, one per
+# quarter) with its level (scripts/quarter_level.gd, embedded). The sky turns to the quarter's hour on the way in
+# (Clock.sky_pull, _pull_sky()). They open once The First Night's done (nothing's said about them before: no
+# spoilers). The old Crossings (an arch you go through to a level of its own, scenes/quarters/<id>.tscn) are still
+# here for any quarter left out of SEAMLESS.
 #
 # Where you spend your time: every second in a quarter (and in the Turning Quarter) is counted, per save, and a
 # faction warms to you the more time you spend in its quarter (warmth(): friendlier hellos and its board says how well
@@ -28,10 +31,15 @@ const ORDER := ["midnight", "dawn", "noon", "dusk"]
 const TURNING := "turning"                        # the middle: the Void we've built
 const STREAM := preload("res://scripts/quarter_stream.gd")
 # Quarters you walk into from the Void with no door (scripts/quarter_stream.gd); the rest still have a Crossing
-const SEAMLESS := ["midnight"]
-# Walking north out of town the sky turns to Midnight: none of it at SKY_FROM, all of it at SKY_TO (z, metres)
-const SKY_FROM := -226.0
-const SKY_TO := -286.0
+const SEAMLESS := ["midnight", "dawn", "noon", "dusk"]
+# The hour each quarter's sky is stuck at (what Clock.sky_pull turns the Void's sky to as you go in)
+const SKY_HOUR := {"midnight": 0.0, "dawn": 6.5, "noon": 12.0, "dusk": 19.0}
+# Walking up a pass the sky turns: none of it SKY_START metres before the town's wall, all of it SKY_END past it, and
+# it fades out again SKY_SIDE_FROM..SKY_SIDE_TO metres to the side of the pass, so walking along the wall leaves it be
+const SKY_START := -30.0
+const SKY_END := 30.0
+const SKY_SIDE_FROM := 25.0
+const SKY_SIDE_TO := 70.0
 
 # gate: x, z of the Crossing in the Void (checked flat, dry, clear and off the paths by tools/test_quarters.gd);
 # facing: the way its front looks, back in towards the town. The town's south edge is full (the Lily Pond, the Gaming
@@ -86,8 +94,10 @@ func here() -> String:
 		return ""
 	if s.scene_file_path == TOWN:
 		var p := get_tree().get_first_node_in_group("player") as Node3D
-		if p and s.get_node_or_null("Quarter Stream") and STREAM.in_quarter(p.global_position):
-			return "midnight"
+		if p:
+			for st in get_tree().get_nodes_in_group("quarter_stream"):
+				if STREAM.in_quarter(p.global_position, str(st.quarter)):
+					return str(st.quarter)
 		return TURNING
 	for id in ORDER:
 		if s.scene_file_path == scene_of(id):
@@ -114,16 +124,32 @@ func _process(delta: float) -> void:
 
 
 func _pull_sky() -> void:
-	# In the Void, the further north you are the nearer the sky is to Midnight's (Clock.sky_hours()), so it darkens all
-	# the way along the Moonpass and is midnight by the time you're in. Everywhere else the sky is left alone.
+	# In the Void, the nearer you are to a quarter up its pass the nearer the sky is to that quarter's hour
+	# (Clock.sky_hours()), so it turns all the way along the pass and is that hour by the time you're in. Everywhere
+	# else the sky is left alone.
 	var k := 0.0
+	var to := 0.0
 	var s := get_tree().current_scene
-	if s and s.scene_file_path == TOWN and s.get_node_or_null("Quarter Stream"):
+	if s and s.scene_file_path == TOWN:
 		var p := get_tree().get_first_node_in_group("player") as Node3D
 		if p:
-			k = smoothstep(0.0, 1.0, clampf((SKY_FROM - p.global_position.z) / (SKY_FROM - SKY_TO), 0.0, 1.0))
-	if absf(float(Clock.sky_pull.k) - k) > 0.0001:
-		Clock.sky_pull = {"k": k, "to": 0.0}
+			for st in get_tree().get_nodes_in_group("quarter_stream"):
+				var id := str(st.quarter)
+				var kk := sky_k(p.global_position, id)
+				if kk > k:
+					k = kk
+					to = float(SKY_HOUR[id])
+	if absf(float(Clock.sky_pull.k) - k) > 0.0001 or (k > 0.0 and float(Clock.sky_pull.to) != to):
+		Clock.sky_pull = {"k": k, "to": to}
+
+
+static func sky_k(at: Vector3, id: String) -> float:
+	# How much of a quarter's hour the sky has here, 0..1
+	if STREAM.in_quarter(at, id):
+		return 1.0
+	var a: Vector2 = STREAM.along(at, id)
+	var out := smoothstep(0.0, 1.0, clampf((a.x - SKY_START) / (SKY_END - SKY_START), 0.0, 1.0))
+	return out * (1.0 - smoothstep(SKY_SIDE_FROM, SKY_SIDE_TO, a.y))
 
 
 func minutes_in(id: String) -> float:
@@ -211,8 +237,11 @@ func _on_scene_changed() -> void:
 				continue
 			if scene.get_node_or_null("Crossing %s" % str(QUARTERS[id].hour)) == null:
 				_place_crossing(scene, id)
-		if scene.get_node_or_null("Quarter Stream") == null:
-			scene.add_child(STREAM.new())
+		for id in SEAMLESS:
+			if scene.get_node_or_null(STREAM.node_name(id)) == null:
+				var st = STREAM.new()
+				st.quarter = id
+				scene.add_child(st)
 	if coming_out != "":
 		var id := coming_out
 		coming_out = ""

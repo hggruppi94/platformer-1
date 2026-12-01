@@ -1,41 +1,73 @@
 extends Node3D
 
-# The Midnight Quarter joined on to the Void with no door (Hayden, 30 Nov 2026: "is there any way to make it one seamless
-# world with the cycles of time", then "Yes, go seamless", Midnight first). Quarters puts one of these in the town once
-# the quarters are open. It opens a gap in the town's unseen north wall, and past it the Moonpass winds out through the
-# mountains into the Midnight Quarter, built in the same world as the town (scripts/quarter_level.gd with embedded on)
-# rather than as a level of its own, so you just walk there and the sky turns to midnight on the way (Quarters sets
-# Clock.sky_pull from how far north you are).
+# The clock quarters joined on to the Void with no door (Hayden, 30 Nov 2026: "is there any way to make it one seamless
+# world with the cycles of time", then "Yes, go seamless", Midnight first, then 1 Dec "Then we can get started on the
+# other areas"). Quarters puts one of these in the town for each quarter once the quarters are open. Each opens a gap
+# in one of the town's unseen walls, and past it a pass winds out to its quarter, built in the same world as the town
+# (scripts/quarter_level.gd with embedded on) rather than as a level of its own, so you just walk there and the sky
+# turns to the quarter's hour on the way (Quarters sets Clock.sky_pull from how far out along the pass you are).
+#   Midnight  north       the Moonpass        Dawn  east              the Daybreak Pass
+#   Noon      south-east  the Sunway          Dusk  north-west        the Lantern Pass
 #
 # Only what's near is ever there, the way open-world games stream their regions (ideas from
-# DigitallyTailored/Godot-Open-World-Database and etodd/godot-scattershot, both MIT, nothing copied): heading north,
-# the quarter's models are read on a thread first (READ_AT), then it's built a piece a frame (BUILD_AT), and once you're
-# well away again it's freed (FREE_AT), so the town costs what it always did. Until it's built a gate holds the gap shut,
-# so nobody can walk out into nothing.
+# DigitallyTailored/Godot-Open-World-Database and etodd/godot-scattershot, both MIT, nothing copied): walking up to a
+# pass, its quarter's models are read on a thread first (READ_AT), then it's built a piece a frame (BUILD_AT), and once
+# you're well away again it's freed (FREE_AT), so the town costs what it always did. Until it's built a gate holds the
+# gap shut, so nobody can walk out into nothing.
 
 const LEVEL := preload("res://scripts/quarter_level.gd")
+const CROSSING := preload("res://scripts/crossing.gd")
 
-const QUARTER := "midnight"
-const ORIGIN := Vector2(-20, -356)             # the quarter's middle (x, z); its +Z faces the town
-const MOUTH := Vector2(-20, -256)              # where the Moonpass meets the town's north wall
-const GAP := Vector2(-30, -10)                 # the gap in the north wall, from x to x
 const READ_AT := 160.0                         # metres from the mouth: read the models ahead
 const BUILD_AT := 110.0                        # build it
 const FREE_AT := 220.0                         # free it again (further than BUILD_AT, so it never flickers)
-const PEAK_CLEAR := 140.0                      # mountains standing in the quarter are hidden
-const MODELS := [
-	"res://models/props/boulder_canyon/canyon_wall.glb", "res://models/props/boulder_canyon/rock_pillar.glb",
-	"res://models/props/boulder_canyon/arch_slab.glb", "res://models/props/boulder_canyon/canyon_boulder.glb",
-	"res://models/props/skyreach/kerb_stone.glb", "res://models/props/dark_hollow/moon_lamp.glb",
-	"res://models/props/dark_hollow/glow_mushrooms.glb", "res://models/props/race/observatory.glb",
-	"res://models/props/stars_hollow/telescope.glb", "res://models/props/skyreach/waystone.glb",
-	"res://models/props/dark_hollow/crooked_tree.glb", "res://models/props/shared/crystal.glb",
-	"res://models/props/shard_isle/echo_stand.glb", "res://models/props/skyreach/star_bloom.glb",
-	"res://models/props/skyreach/ring_rock.glb", "res://models/props/dark_hollow/hollow_log.glb",
-	"res://models/props/shared/boulder.glb", "res://models/props/skyreach/prayer_flag.glb",
-	"res://models/props/void_town/request_board.glb",
-]
+const PEAK_CLEAR := 140.0                      # mountains standing in a quarter are hidden
+const OUT := 100.0                             # a quarter's middle is this far out past its mouth
+const GAP_HALF := 10.0                         # half the gap in the wall
 
+# mouth: where the pass meets the town's wall (x, z); out: the way out of town through it
+const STREAMS := {
+	"midnight": {"mouth": Vector2(-20, -256), "out": Vector2(0, -1)},
+	"dawn": {"mouth": Vector2(146, 34), "out": Vector2(1, 0)},
+	"noon": {"mouth": Vector2(124, 106), "out": Vector2(0, 1)},
+	"dusk": {"mouth": Vector2(-146, -222), "out": Vector2(-1, 0)},
+}
+const PASS_MODELS := [
+	"res://models/props/boulder_canyon/canyon_wall.glb", "res://models/props/boulder_canyon/rock_pillar.glb",
+	"res://models/props/boulder_canyon/arch_slab.glb", "res://models/props/skyreach/kerb_stone.glb",
+	"res://models/props/void_town/request_board.glb", "res://models/props/skyreach/prayer_flag.glb",
+]
+const MODELS := {
+	"midnight": [
+		"res://models/props/dark_hollow/moon_lamp.glb", "res://models/props/dark_hollow/glow_mushrooms.glb",
+		"res://models/props/race/observatory.glb", "res://models/props/stars_hollow/telescope.glb",
+		"res://models/props/skyreach/waystone.glb", "res://models/props/dark_hollow/crooked_tree.glb",
+		"res://models/props/shared/crystal.glb", "res://models/props/shard_isle/echo_stand.glb",
+		"res://models/props/skyreach/star_bloom.glb", "res://models/props/skyreach/ring_rock.glb",
+		"res://models/props/dark_hollow/hollow_log.glb", "res://models/props/boulder_canyon/canyon_boulder.glb",
+		"res://models/props/shared/boulder.glb",
+	],
+	"dawn": [
+		"res://models/props/lanternmoor/lantern_post.glb", "res://models/props/skyreach/star_bloom.glb",
+		"res://models/props/glenmoor/croft.glb", "res://models/props/secret_garden/garden_bench.glb",
+		"res://models/props/secret_garden/flower_stem.glb", "res://models/props/secret_garden/flower_head.glb",
+		"res://models/props/secret_garden/rose_arch.glb", "res://models/props/glenmoor/standing_stone.glb",
+		"res://models/props/shared/hay_bale.glb", "res://models/props/lanternmoor/lantern_tree.glb",
+	],
+	"noon": [
+		"res://models/props/rhythm_springs/tiki_torch.glb", "res://models/props/skyreach/star_bloom.glb",
+		"res://models/props/race/stand_void.glb", "res://models/props/star_arena/spotlight_tower.glb",
+		"res://models/props/race/race_board.glb", "res://models/props/rhythm_springs/palm.glb",
+		CROSSING.TOWER, CROSSING.BANNER,
+	],
+	"dusk": [
+		"res://models/props/lanternmoor/lantern_post.glb", "res://models/props/dark_hollow/glow_mushrooms.glb",
+		"res://models/props/lanternmoor/beacon.glb", "res://models/props/secret_garden/garden_bench.glb",
+		"res://models/props/swamp/hut_lanternmoor.glb", "res://models/props/lanternmoor/lantern_tree.glb",
+	],
+}
+
+var quarter := "midnight"                      # which quarter this one streams (set before it's added)
 var level: Node3D                              # the quarter, while it's there
 var gate: CollisionShape3D                     # holds the gap shut until it's built
 var origin_y := 0.0
@@ -48,17 +80,51 @@ var _tick := 0.0
 
 
 func _ready() -> void:
-	name = "Quarter Stream"
+	name = node_name(quarter)
+	add_to_group("quarter_stream")
 	_split_wall.call_deferred()
 
 
-static func origin_3d(y := 0.0) -> Vector3:
-	return Vector3(ORIGIN.x, y, ORIGIN.y)
+static func node_name(id: String) -> String:
+	return "Quarter Stream %s" % id.capitalize()
 
 
-static func in_quarter(at: Vector3) -> bool:
-	# Standing inside the Midnight Quarter's ring (the Moonpass's far end counts, its mouth doesn't)
-	return Vector2(at.x, at.z).distance_to(ORIGIN) < LEVEL.WALL_R - 2.0
+static func mouth_of(id: String) -> Vector2:
+	return STREAMS[id].mouth
+
+
+static func out_of(id: String) -> Vector2:
+	return STREAMS[id].out
+
+
+static func origin_of(id: String) -> Vector2:
+	return mouth_of(id) + out_of(id) * OUT
+
+
+static func origin_3d(id: String, y := 0.0) -> Vector3:
+	var o := origin_of(id)
+	return Vector3(o.x, y, o.y)
+
+
+static func in_quarter(at: Vector3, id := "") -> bool:
+	# Standing inside a quarter's ring (the pass's far end counts, its mouth doesn't); "" for any of them
+	if id == "":
+		return quarter_at(at) != ""
+	return Vector2(at.x, at.z).distance_to(origin_of(id)) < LEVEL.WALL_R - 2.0
+
+
+static func quarter_at(at: Vector3) -> String:
+	for id in STREAMS:
+		if in_quarter(at, id):
+			return id
+	return ""
+
+
+static func along(at: Vector3, id: String) -> Vector2:
+	# Where she is from the mouth: x how far out through it (negative still in town), y how far to the side
+	var d := Vector2(at.x, at.z) - mouth_of(id)
+	var o := out_of(id)
+	return Vector2(d.dot(o), absf(d.dot(Vector2(-o.y, o.x))))
 
 
 func is_built() -> bool:
@@ -69,16 +135,20 @@ func is_built() -> bool:
 # The gap in the wall
 # -----------------------------------------------------------------------------
 func _split_wall() -> void:
-	# The town's unseen walls are four plain boxes (tools/build_town.gd). The north one is put away and two shorter ones
-	# go either side of the gap, with the gate in it.
+	# The town's unseen walls are four plain boxes (tools/build_town.gd). The one this pass goes through is put away
+	# and two shorter ones go either side of the gap, with the gate in it. North and south walls run along x, east and
+	# west along z.
 	var scene := get_parent()
 	var bounds := scene.get_node_or_null("WorldBounds")
+	var mouth := mouth_of(quarter)
+	var o := out_of(quarter)
+	var along_x := absf(o.y) > 0.5
 	var holder := StaticBody3D.new()
-	holder.name = "Pass Walls"
+	holder.name = "Pass Walls %s" % quarter.capitalize()
 	scene.add_child(holder)
 	var top := 25.0
-	var west := -150.0
-	var east := 150.0
+	var lo := -150.0 if along_x else -260.0
+	var hi := 150.0 if along_x else 110.0
 	if bounds:
 		for body in bounds.get_children():
 			var b := body as StaticBody3D
@@ -86,31 +156,41 @@ func _split_wall() -> void:
 				continue
 			var cs := b.get_child(0) as CollisionShape3D
 			var box := cs.shape as BoxShape3D if cs else null
-			if box == null or box.size.x < 100.0 or absf(b.global_position.z - MOUTH.y) > 6.0:
+			if box == null or cs.disabled:
+				continue
+			var p := b.global_position
+			if along_x and (box.size.x < 100.0 or absf(p.z - mouth.y) > 6.0):
+				continue
+			if not along_x and (box.size.z < 100.0 or absf(p.x - mouth.x) > 6.0):
 				continue
 			cs.disabled = true
 			b.set_meta("quarter_stream_split", true)
-			top = b.global_position.y
-			west = b.global_position.x - box.size.x / 2.0
-			east = b.global_position.x + box.size.x / 2.0
-	_wall_piece(holder, "Wall West", west, GAP.x, top)
-	_wall_piece(holder, "Wall East", GAP.y, east, top)
-	gate = _wall_piece(holder, "Pass Gate", GAP.x, GAP.y, top)
+			top = p.y
+			lo = (p.x - box.size.x / 2.0) if along_x else (p.z - box.size.z / 2.0)
+			hi = (p.x + box.size.x / 2.0) if along_x else (p.z + box.size.z / 2.0)
+	var mid := mouth.x if along_x else mouth.y
+	_wall_piece(holder, "Wall A", lo, mid - GAP_HALF, top, along_x)
+	_wall_piece(holder, "Wall B", mid + GAP_HALF, hi, top, along_x)
+	gate = _wall_piece(holder, "Pass Gate", mid - GAP_HALF, mid + GAP_HALF, top, along_x)
 	gate.disabled = is_built()
 	# The ground at the mouth, so the quarter's ground meets the town's without a lip
-	var hit := _ground_at(Vector3(MOUTH.x, 0, MOUTH.y + 6.0))
+	var inside := mouth - o * 6.0
+	var hit := _ground_at(Vector3(inside.x, 0, inside.y))
 	origin_y = hit.y if hit != Vector3.INF else 0.0
 	_wall_done = true
 
 
-func _wall_piece(holder: StaticBody3D, n: String, x0: float, x1: float, y: float) -> CollisionShape3D:
+func _wall_piece(holder: StaticBody3D, n: String, a0: float, a1: float, y: float, along_x: bool) -> CollisionShape3D:
+	var mouth := mouth_of(quarter)
 	var cs := CollisionShape3D.new()
 	cs.name = n
 	var box := BoxShape3D.new()
-	box.size = Vector3(absf(x1 - x0), 60.0, 2.0)
+	var length := absf(a1 - a0)
+	box.size = Vector3(length, 60.0, 2.0) if along_x else Vector3(2.0, 60.0, length)
 	cs.shape = box
 	holder.add_child(cs)
-	cs.global_position = Vector3((x0 + x1) / 2.0, y, MOUTH.y)
+	var m := (a0 + a1) / 2.0
+	cs.global_position = Vector3(m, y, mouth.y) if along_x else Vector3(mouth.x, y, m)
 	return cs
 
 
@@ -126,17 +206,18 @@ func _ground_at(at: Vector3) -> Vector3:
 # -----------------------------------------------------------------------------
 func _hide_peaks() -> void:
 	# The jagged mountains (scripts/alien_mountains.gd) are put in a moment after the town loads; the ones whose feet are
-	# in the quarter are hidden (only to look at: they have nothing solid). They come back if the quarter's freed.
+	# in this quarter are marked as its own and hidden while it's there (only to look at: they have nothing solid)
 	var holder := get_parent().find_child("Mountains", true, false) as Node3D
 	if holder == null or not holder.has_meta("alien_mountains"):
 		return
+	var o := origin_of(quarter)
 	for p in holder.get_children():
 		var n := p as Node3D
-		if n == null or not String(n.name).begins_with("Peak"):
+		if n == null or not String(n.name).begins_with("Peak") or n.has_meta("quarter_hidden"):
 			continue
 		var at := n.global_position
-		if Vector2(at.x, at.z).distance_to(ORIGIN) < PEAK_CLEAR:
-			n.set_meta("quarter_hidden", true)
+		if Vector2(at.x, at.z).distance_to(o) < PEAK_CLEAR:
+			n.set_meta("quarter_hidden", quarter)
 			hidden_peaks += 1
 	_peaks_done = true
 	_show_peaks(level == null)
@@ -147,7 +228,7 @@ func _show_peaks(show: bool) -> void:
 	if holder == null:
 		return
 	for p in holder.get_children():
-		if p is Node3D and p.has_meta("quarter_hidden"):
+		if p is Node3D and str(p.get_meta("quarter_hidden", "")) == quarter:
 			(p as Node3D).visible = show
 
 
@@ -164,11 +245,11 @@ func _process(delta: float) -> void:
 	var player := get_tree().get_first_node_in_group("player") as Node3D
 	if player == null:
 		return
-	var d := Vector2(player.global_position.x, player.global_position.z).distance_to(MOUTH)
+	var d := Vector2(player.global_position.x, player.global_position.z).distance_to(mouth_of(quarter))
 	if level == null:
 		if d < READ_AT and not _read:
 			_read = true
-			Loading.read_soon(MODELS)
+			Loading.read_soon(PASS_MODELS + MODELS[quarter])
 		if d < BUILD_AT:
 			build()
 	elif d > FREE_AT:
@@ -180,11 +261,19 @@ func _process(delta: float) -> void:
 func build() -> void:
 	if level != null:
 		return
+	var o := out_of(quarter)
 	var lv = LEVEL.new()
-	lv.quarter_id = QUARTER
+	lv.quarter_id = quarter
 	lv.embedded = true
-	lv.name = "Midnight Quarter"
-	lv.position = origin_3d(origin_y)
+	lv.name = "%s Quarter" % quarter.capitalize()
+	lv.position = origin_3d(quarter, origin_y)
+	lv.rotation.y = atan2(-o.x, -o.y)          # its +Z (the pass) faces back in at the town
+	lv.ground_index = STREAMS.keys().find(quarter)
+	var others: Array[Vector2] = []
+	for id in STREAMS:
+		if id != quarter:
+			others.append(origin_of(id))
+	lv.keep_clear = others
 	lv.built.connect(_on_built)
 	get_parent().add_child(lv)
 	level = lv

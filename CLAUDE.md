@@ -106,6 +106,28 @@ For the full skill list, invoke `godot-prompter:using-godot-prompter`.
 
 ## Log (newest first)
 
+- 2026-12-01: **Dawn, Noon and Dusk are seamless too: every quarter is walked into over its own pass** (Hayden: "Then
+  we can get started on the other areas"). Built and tested in the cloud (own Godot user folders, no save touched).
+  - `Quarters.SEAMLESS` is all four, so no Crossings are put up any more. `scripts/quarter_stream.gd` handles any
+    quarter (`quarter`; node "Quarter Stream <Id>", wall holder "Pass Walls <Id>"; `STREAMS`: mouth and the way out of
+    town for each; statics `mouth_of`, `out_of`, `origin_of`, `in_quarter(at, id)`, `quarter_at`, `along`). Mouths:
+    Midnight (-20, -256) north, Dawn (146, 34) east, Noon (124, 106) south-east, Dusk (-146, -222) west; each quarter's
+    middle is 100 m out past its mouth. Each reads ahead only its own models.
+  - **The passes** (`quarter_level.gd PASSES`, `_pass()`): the same winding gorge in each quarter's colours, with its
+    own lamps and bits: the Moonpass (moon lamps, blue mushrooms), the Daybreak Pass (lantern posts, pink blooms), the
+    Sunway (tiki torches, yellow blooms), the Lantern Pass (lantern posts, orange mushrooms). Placed kinds are now
+    "pass lamp" and "pass bits" (were "moon lamp").
+  - **Grounds don't clash:** each embedded quarter's far ground sits a little lower than the last (`ground_index`),
+    and hills aren't put where they'd reach another quarter's ring (`keep_clear`). Dawn and Noon's rings are 211 m
+    apart.
+  - **Sky** (`Quarters.sky_k(at, id)`, `SKY_HOUR`): from 30 m before a pass's mouth to 30 m past it the sky turns to
+    that quarter's hour (dawn 6:30, noon, dusk 7 PM, midnight), and only straight in front of the pass (fades out 25 to
+    70 m to the side), so walking along the town's wall never turns it.
+  - Tests: `test_quarters` walks into all four through their passes (built, gap opens, here(), the sky's hour, freed
+    when you leave); layout, map, walk_through, world_detail and trees pass. Pictures:
+    `tools/capture_quarter_pass.gd -- <folder> <id>`.
+  - My choices Hayden may change: where each pass is, the lamps and colours of each pass.
+
 - 2026-12-01: **The Midnight Quarter joins the Void with no door: walk north up the Moonpass and the sky turns to
   midnight on the way** (Hayden: "is there any way to make it one seamless world with the cycles of time", then "Yes,
   go seamless", Midnight first; "read some github posts about world building"). Built and tested in the cloud (own
