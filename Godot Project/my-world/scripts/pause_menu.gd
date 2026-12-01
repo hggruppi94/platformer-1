@@ -554,6 +554,7 @@ func _tab_display(tabs: TabContainer) -> void:
 		"How big the stats, clock, to-do list and minimap are while you play")
 	_check(g, "To-do list", "objectives", "A short list of what to do next for your quest, under your stats")
 	_check(g, "Corner minimap", "minimap", "A small map in the bottom-right corner (%s opens the big one)" % Settings.key_name("map"))
+	_check(g, "Minimap turns with you", "minimap_turns", "The corner map turns as you look round, so straight ahead is always up. Off: north stays up")
 	_choice(g, "Clock", "clock_style", [["Watch and words", "both"], ["Just the watch", "watch"], ["Just words", "words"]],
 		"Once you've got a watch, it's the clock at the top. %s holds it up to check it" % Settings.key_name("check_watch"))
 

@@ -226,7 +226,7 @@ func _earth_pic(tm: Node, off: bool) -> void:
 
 func _parts(tm: Node) -> void:
 	# Each part of the minimap switched off on its own (paired), to see which one the frame time goes on
-	var mini: Control = tm._mini_tex.get_parent()
+	var mini: Control = tm._mini
 	_keep = {"tex": tm._texture, "snap": tm._snap.get("tex")}
 	var settings := root.get_node("Settings")
 	var parts := {
