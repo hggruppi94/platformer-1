@@ -81,6 +81,8 @@ var render_quality := "native"         # how many pixels the 3D world is drawn a
                                       # with AMD FSR 2 (like big games do): "native" (every pixel, the old look), "ultra",
                                       # "quality", "balanced", "performance" (RENDER_SCALES). Fewer pixels, less work for the card
 var minimap := true                   # the round map in the bottom-right corner (scripts/map_screen.gd); on by default since Nov 2026
+var minimap_turns := true             # the corner map turns with the camera, so the way you're going is always up (Dec 2026);
+                                      # off: north stays up and only her arrow turns (the old way)
 var map_hide := []                   # what's switched off on the maps (the big map's "Show on the map" list): kinds
                                       # ("people", "races"...) and followed quests' stars ("quest:<id or job key>")
 var clock_style := "both"             # the HUD's clock once the hero has a watch: "both" (watch and words), "watch", "words"
@@ -132,7 +134,7 @@ func _ready() -> void:
 
 func _props() -> Array[String]:
 	return ["master_volume", "music_volume", "sfx_volume", "voice_volume", "mouse_sensitivity", "stick_sensitivity",
-		"invert_y", "invert_x", "fullscreen", "fov", "lighting", "render_quality", "minimap", "map_hide", "clock_style", "text_scale", "hud_size", "talk_speed", "talk_caps", "objectives", "high_contrast", "reduce_flashing",
+		"invert_y", "invert_x", "fullscreen", "fov", "lighting", "render_quality", "minimap", "minimap_turns", "map_hide", "clock_style", "text_scale", "hud_size", "talk_speed", "talk_caps", "objectives", "high_contrast", "reduce_flashing",
 		"reduce_motion", "captions", "game_speed", "no_damage", "infinite_mp", "infinite_sp", "control_style", "tips",
 		"skate_assist", "screen_shake", "rumble", "rumble_strength", "bumps", "boss_warn_early", "camera_follow", "playtest", "race_intros", "practice_trips"]
 

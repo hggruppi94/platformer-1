@@ -90,6 +90,30 @@ func _run() -> void:
 	check(map._mini_layer.visible, "the minimap shows in town")
 	check(map._mini.clip_children == CanvasItem.CLIP_CHILDREN_ONLY and map._mini_frame != null, "...round, with a compass ring round it")
 
+	# --- The minimap turns with the camera (Settings.minimap_turns, on by default) ---
+	check(settings.minimap_turns, "the minimap turns with the camera by default")
+	var arm := current_scene.find_child("SpringArm3D", true, false) as Node3D
+	check(arm != null, "...there's a camera in town to turn it by")
+	if arm:
+		var keep_yaw := arm.global_rotation.y
+		for want in [0.0, PI / 2.0, -PI / 2.0, 2.5]:
+			arm.global_rotation.y = want
+			await _frames(2)
+			var fwd := -root.get_viewport().get_camera_3d().global_basis.z
+			var up := Vector2(fwd.x, fwd.z).normalized().rotated(map._mini_spin.rotation)   # her view, on the turned map
+			check(up.distance_to(Vector2(0, -1)) < 0.05,
+				"...camera turned to %d°: the way it looks is straight up the minimap (%.2f, %.2f)" % [roundi(rad_to_deg(want)), up.x, up.y])
+		check(map._mini_tex.get_parent() == map._mini_spin and map._mini_overlay.get_parent() == map._mini_spin \
+			and map._mini_world.get_parent() == map._mini_spin, "...the picture, marks and her arrow all turn together")
+		check(absf(angle_difference(map._compass_turn, map._mini_spin.rotation)) < 0.01, "...and the compass letters go round the ring with it")
+		var seen: Rect2 = map._mini_seen()
+		check(seen.size.x >= map.MINI_SIZE * 1.41, "...with enough of the picture cut out to fill the circle turned any way")
+		settings.minimap_turns = false
+		await _frames(2)
+		check(is_zero_approx(map._mini_spin.rotation), "switched off, north stays up")
+		settings.minimap_turns = true
+		arm.global_rotation.y = keep_yaw
+
 	# --- Every menu, at two screen sizes ---
 	for size in [Vector2i(1280, 720), Vector2i(1920, 1080)]:
 		root.size = size

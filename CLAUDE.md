@@ -106,6 +106,23 @@ For the full skill list, invoke `godot-prompter:using-godot-prompter`.
 
 ## Log (newest first)
 
+- 2026-12-01: **The corner minimap turns with the camera, so the way you're looking is always up** (Hayden: "the
+  minimap reacting to players orientation"). Built and tested in the cloud (own Godot user folders, no save touched).
+  First we compared open-source minimaps (Hayden's rule): mujtaba-io/godot-3d-minimap (a second top-down camera in a
+  SubViewport that follows the player), gamespice-platform/hud (MIT: blips turned round the player by the viewer's yaw,
+  a "rotate" switch, pinned to the rim off the edge) and ProWille/Godot-Adventure-Game (a north-up picture made from
+  the terrain). We kept our picture and marks and turn them all at once, like gamespice's rotate switch.
+  - `map_screen.gd`: the picture, Earth's streets, the Map Marks layer and the stars/arrow overlay sit on one
+    "Turns" layer (`_mini_spin`) turned round its middle by `mini_turn()` (the camera's heading along the ground,
+    `atan2(-fwd.x, -fwd.z)`), so nothing is drawn again for it. The picture window is cut a little bigger
+    (`_mini_seen()`) so the turned circle is always full. The compass ring's N/E/S/W go round with it (drawn again
+    only when it turns). Her arrow still points the way she faces. The big map stays north-up.
+  - **Settings > Display > "Minimap turns with you"** (`Settings.minimap_turns`, on by default): off is the old
+    north-up map.
+  - Tests: `test_ui_style` (the way the camera looks is straight up the map at four headings, the compass follows,
+    off keeps north up). Pictures: `tools/capture_minimap_turn.gd -- <folder>` (frames for a GIF).
+  - My choices Hayden may change: on by default, camera heading (not her facing) as "up".
+
 - 2026-12-01: **Dawn, Noon and Dusk are seamless too: every quarter is walked into over its own pass** (Hayden: "Then
   we can get started on the other areas"). Built and tested in the cloud (own Godot user folders, no save touched).
   - `Quarters.SEAMLESS` is all four, so no Crossings are put up any more. `scripts/quarter_stream.gd` handles any
