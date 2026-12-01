@@ -13,7 +13,8 @@ const BACKUP := "user://save.quarter_pass_capture_backup.json"
 const SETTINGS := "user://settings.cfg"
 const SETTINGS_BACKUP := "user://settings.quarter_pass_capture_backup.cfg"
 const TOWN := "res://scenes/town/town.tscn"
-const STREAM := preload("res://scripts/quarter_stream.gd")
+# Loaded at run time: preloading it here compiles it before the autoloads it reads exist.
+var STREAM: GDScript
 
 var out_dir := "user://quarter_pass_shots"
 var id := "dawn"
@@ -27,6 +28,7 @@ func _initialize() -> void:
 	if args.size() > 1:
 		id = args[1]
 	DirAccess.make_dir_recursive_absolute(out_dir)
+	STREAM = load("res://scripts/quarter_stream.gd")
 	DisplayServer.window_set_size(Vector2i(1280, 800))
 	create_timer(600.0, true, false, true).timeout.connect(_finish)
 	_run.call_deferred()
@@ -34,7 +36,7 @@ func _initialize() -> void:
 
 # A spot in the pass in the level's own space: side metres across, d metres out through the mouth
 func _at(side: float, d: float, y: float) -> Vector3:
-	var out := STREAM.out_of(id)
+	var out: Vector2 = STREAM.out_of(id)
 	var b := Basis(Vector3.UP, atan2(-out.x, -out.y))
 	return STREAM.origin_3d(id, y) + b * Vector3(side, 0, STREAM.OUT - d)
 
@@ -62,7 +64,7 @@ func _run() -> void:
 	var town := current_scene as Node3D
 	var p := town.find_child("Player", true, false) as CharacterBody3D
 	(p.get_node("HUD") as CanvasLayer).visible = false
-	var st := town.get_node(STREAM.node_name(id))
+	var st := town.get_node(str(STREAM.node_name(id)))
 	p.global_position = _at(0, -60, 2)
 	var t0 := Time.get_ticks_msec()
 	while not st.is_built() and Time.get_ticks_msec() - t0 < 60000:
