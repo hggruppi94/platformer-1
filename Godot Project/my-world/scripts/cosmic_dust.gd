@@ -14,7 +14,7 @@ extends RefCounted
 const SHEET := preload("res://scenes/fx/cosmic_mote.png")
 const NAME := "Cosmic Dust"
 const BOX := 30.0               # the dust fills a box this wide round the camera
-const COUNT := 420
+const COUNT := 210
 const THEMES := {
 	"res://scenes/town/town.tscn": [Color(0.78, 0.68, 1.0), Color(0.45, 1.0, 0.9), 1.0],
 	"res://scenes/secret_garden/secret_garden.tscn": [Color(1.0, 0.88, 0.5), Color(0.75, 1.0, 0.6), 0.8],
