@@ -452,7 +452,7 @@ func go_home(why := "") -> void:
 
 # -----------------------------------------------------------------------------
 # Practice trips (playtesting, 9 Nov 2026: Hayden wanted to get into the worlds without waiting for the Shift, the
-# quakes or the story). Pause menu > "Visit a portal world", once Settings > Assist > "Practice trips" is on.
+# quakes or the story). Pause menu > "Portal worlds", once Settings > Assist > "Practice trips" is on.
 # Any built world, from anywhere, at any time, played from the start (as if nothing was found there yet). Nothing done on a practice trip is kept: the game is saved just before it, saving is held all the way
 # through (Game.hold_saves), and coming home loads that save again, back where they were. So a kid can try every
 # world on their real save and it's just the same afterwards.

@@ -106,6 +106,31 @@ For the full skill list, invoke `godot-prompter:using-godot-prompter`.
 
 ## Log (newest first)
 
+- 2026-12-01: **The pause menu is big picture tiles now, over the game blurred, and every button springs** (Hayden:
+  "improving the menu UI. Can you research some projects on github and work on it?"). Built and tested in the cloud (own
+  Godot user folders, no save touched). First we read open-source menu kits (Hayden's rule), all MIT, ideas only:
+  Maaack/Godot-Game-Template (its UI Sound Controller hooks every button as it joins the tree), paufau/
+  godot-interaction-feedback (grow on hover, squish on press, a springy ease), ViMayer/Godotwind-UI-Animator and
+  CiaNCI-Studio/UiJuicer (pop-in and stagger presets), seloc0des/godot-settings-menus (reduce motion turns it all off).
+  - **`scripts/ui_juice.gd`** (autoload `UiJuice`): every Button (not meta `no_juice`) grows to `HOVER_SCALE` when
+    focused or under the mouse and squishes when pressed; the mouse moving onto a button gives it the focus, so mouse
+    and controller share one highlight. `pop_in(panel)`, `stagger_in(controls)`, `bounce(control)`. Nothing moves with
+    Reduce motion, `UiJuice.enabled = false`, or headless (tests measure buttons where they are).
+  - **Pause menu** (`pause_menu.gd _show_main()`): "Paused" in gold, a big teal **Resume**, wide pink ways home (and the
+    race's buttons), then colour picture tiles in a centred flow (node "Tiles", `_tile()`, `TILE_COLOURS`): Settings,
+    Portal worlds, Skate lesson / Stop lesson, Menu tour, Tips, New game, Quit (renamed from "Visit a portal world",
+    "Show me the menu", "How-to tips again": two words at most). `UiStyle.colour_button(b, colour)` gives a button its
+    own colour, glow and lip (high contrast keeps the plain one). The page pops in and the buttons drop in one by one.
+  - **Backdrop** (`scripts/menu_backdrop.gdshader`): the game behind the pause menu and the player menu is blurred
+    (a mipmap of the screen), tinted purple and darker at the edges; a plain dark sheet in high contrast.
+  - **Settings tabs** have pictures (`UiIcons` new kinds sound, controls, display, access, assist, and worlds for the
+    portal tile); the Accessibility tab's title is "Access" so the five tabs fit. The player menu pops open and its tab
+    bounces when you change page.
+  - Tests: kid_ui (the tiles each have a picture and two words at most), practice_trips (finds buttons inside the
+    tiles), player_menu, ui_style, juice, title, home_calls, races, map, scary_world, skate_help. Pictures:
+    `tools/capture_menus.gd -- <folder>` (project files, world/previews/menu_ui: before, after, compare_*).
+  - My choices Hayden may change: the tile colours and words, the blur, how much buttons grow.
+
 - 2026-12-01: **Dawn, Noon and Dusk are seamless too: every quarter is walked into over its own pass** (Hayden: "Then
   we can get started on the other areas"). Built and tested in the cloud (own Godot user folders, no save touched).
   - `Quarters.SEAMLESS` is all four, so no Crossings are put up any more. `scripts/quarter_stream.gd` handles any

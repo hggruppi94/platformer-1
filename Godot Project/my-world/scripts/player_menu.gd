@@ -50,6 +50,7 @@ var _about: Label                       # the sentence about this sheet, under t
 var _hint_row: HBoxContainer            # the key "chips" along the bottom: [Q] [E] Change page  [Tab] Close
 var _close: Button                      # the round X in the corner
 var tour: MenuTour                      # the guided look round (scripts/menu_tour.gd)
+var _blur: ShaderMaterial              # the blurred game behind (scripts/menu_backdrop.gdshader)
 var auto_tour := true                   # the first open on a game starts the tour (not in headless test runs, which
                                         # drive the menu themselves: tools/test_kid_ui.gd checks the tour)
 
@@ -92,6 +93,7 @@ func open(at := "quests") -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	Audio.play("ui_accept", -4.0, 0.0)
 	show_sheet(at)
+	UiJuice.pop_in(root.get_node("Outer/Panel"), 0.92)    # pops open (scripts/ui_juice.gd)
 	# The first time it's opened with Tab (on Quests), the tour starts. Not in headless runs (the tests drive the menu
 	# themselves), nor when a key opened it straight on another sheet (M for the map).
 	if auto_tour and at == "quests" and DisplayServer.get_name() != "headless" and Settings.tips \
@@ -235,6 +237,8 @@ func show_sheet(which: String) -> void:
 	_fill()
 	if changed:
 		Audio.play("ui_move", -8.0, 0.0)
+		UiJuice.bounce(_tab_buttons[sheet], 0.1)
+		UiJuice.bounce(_about, 0.05)
 	sheet_changed.emit(sheet)
 
 
@@ -988,14 +992,20 @@ func _build() -> void:
 	root.visible = false
 	add_child(root)
 	var dim := ColorRect.new()
+	dim.name = "Backdrop"
 	dim.color = Color(0.05, 0.02, 0.1, 0.6)
 	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var blur := ShaderMaterial.new()                       # the game blurred behind, like the pause menu's
+	blur.shader = PauseMenu.BACKDROP
+	dim.material = blur
+	_blur = blur
 	root.add_child(dim)
 	var outer := MarginContainer.new()
 	outer.name = "Outer"
 	outer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root.add_child(outer)
 	var panel := PanelContainer.new()
+	panel.name = "Panel"
 	outer.add_child(panel)
 	var margin := MarginContainer.new()
 	for side in ["left", "right", "top", "bottom"]:
@@ -1082,6 +1092,7 @@ func _build() -> void:
 
 func _apply_look() -> void:
 	root.theme = PauseMenu.make_theme()
+	(root.get_node("Backdrop") as ColorRect).material = null if Settings.high_contrast else _blur
 	var outer := root.get_node("Outer") as MarginContainer
 	for side in ["left", "right"]:
 		outer.add_theme_constant_override("margin_" + side, _fs(24))

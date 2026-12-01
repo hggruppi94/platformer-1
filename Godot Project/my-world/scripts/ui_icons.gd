@@ -8,7 +8,8 @@ extends RefCounted
 #
 #   Player menu sheets: quests, goals, map, calendar, hero, bag, skate, settings, save
 #   Pause menu:         resume, home, tips, tour, new_game, quit, lesson, clock
-#   And:                close (the menus' round X button)
+#   Settings tabs:      sound, controls, display, access, assist
+#   And:                close (the menus' round X button), worlds (a portal swirl)
 
 const SIZE := 48                               # pixels; buttons draw them at this size, or smaller
 const INK := Color(0.07, 0.03, 0.12)
@@ -26,7 +27,8 @@ static func get_icon(kind: String, size := SIZE) -> Texture2D:
 
 static func kinds() -> Array[String]:
 	return ["quests", "goals", "map", "calendar", "hero", "bag", "skate", "settings", "save",
-		"resume", "home", "tips", "tour", "new_game", "quit", "lesson", "clock", "close"]
+		"resume", "home", "tips", "tour", "new_game", "quit", "lesson", "clock", "close",
+		"sound", "controls", "display", "access", "assist", "worlds"]
 
 
 # ----------------------------------------------------------------------------- the pictures
@@ -112,6 +114,34 @@ static func _shapes(kind: String) -> Array:
 		"close":                               # a round X
 			return [[_circle(0.5, 0.5, 0.4), MAGENTA],
 				[_seg(0.35, 0.35, 0.65, 0.65, 0.055), WHITE, false], [_seg(0.65, 0.35, 0.35, 0.65, 0.055), WHITE, false]]
+		"sound":                               # a speaker with sound waves
+			return [[_box(0.24, 0.5, 0.09, 0.13, 0.03), LAVENDER],
+				[_poly([Vector2(0.3, 0.37), Vector2(0.52, 0.18), Vector2(0.52, 0.82), Vector2(0.3, 0.63)]), LAVENDER],
+				[_arc(0.52, 0.5, 0.16, 0.045), TEAL], [_arc(0.52, 0.5, 0.31, 0.045), TEAL]]
+		"controls":                            # a game pad
+			return [[_box(0.5, 0.55, 0.4, 0.22, 0.2), LAVENDER],
+				[_box(0.3, 0.55, 0.11, 0.035, 0.01), INK, false], [_box(0.3, 0.55, 0.035, 0.11, 0.01), INK, false],
+				[_circle(0.66, 0.5, 0.05), MAGENTA, false], [_circle(0.76, 0.6, 0.05), TEAL, false]]
+		"display":                             # a screen with a little hill and sun
+			return [[_box(0.5, 0.86, 0.17, 0.04, 0.02), LAVENDER],
+				[_box(0.5, 0.45, 0.4, 0.3, 0.06), WHITE],
+				[_box(0.5, 0.45, 0.33, 0.23, 0.03), SKY, false],
+				[_circle(0.66, 0.35, 0.07), GOLD, false],
+				[_circle(0.38, 0.75, 0.25), LIME, false],
+				[_box(0.5, 0.82, 0.4, 0.07, 0.0), WHITE, false]]
+		"access":                              # an eye
+			return [[_eye(0.5, 0.5, 0.42, 0.25), WHITE],
+				[_circle(0.5, 0.5, 0.15), TEAL, false], [_circle(0.5, 0.5, 0.07), INK, false],
+				[_circle(0.45, 0.45, 0.03), WHITE, false]]
+		"assist":                              # a heart
+			return [[_circle(0.35, 0.4, 0.17), MAGENTA], [_circle(0.65, 0.4, 0.17), MAGENTA],
+				[_poly([Vector2(0.19, 0.47), Vector2(0.81, 0.47), Vector2(0.5, 0.86)]), MAGENTA],
+				[_circle(0.35, 0.4, 0.165), MAGENTA, false], [_circle(0.65, 0.4, 0.165), MAGENTA, false],
+				[_circle(0.32, 0.35, 0.05), Color(1, 0.8, 0.9), false]]
+		"worlds":                              # a portal: rings in rings
+			return [[_circle(0.5, 0.5, 0.4), Color(0.35, 0.2, 0.6)],
+				[_ring(0.5, 0.5, 0.31, 0.05), MAGENTA, false], [_ring(0.5, 0.5, 0.2, 0.05), TEAL, false],
+				[_circle(0.5, 0.5, 0.08), WHITE, false]]
 	return [[_circle(0.5, 0.5, 0.35), LAVENDER]]
 
 
@@ -185,6 +215,22 @@ static func _poly(v: Array) -> Callable:
 				s = -s
 			j = i
 		return s * sqrt(d)
+
+
+static func _arc(cx: float, cy: float, r: float, w: float) -> Callable:
+	# The right-hand half of a ring (a sound wave)
+	return func(p: Vector2) -> float:
+		var d := absf(p.distance_to(Vector2(cx, cy)) - r) - w * 0.5
+		return maxf(d, (cx + r * 0.35) - p.x)
+
+
+static func _eye(cx: float, cy: float, hx: float, hy: float) -> Callable:
+	# Two circle arcs meeting in points left and right: the shape of an eye
+	var rr := (hx * hx + hy * hy) / (2.0 * hy)
+	return func(p: Vector2) -> float:
+		var top := p.distance_to(Vector2(cx, cy + rr - hy)) - rr
+		var bottom := p.distance_to(Vector2(cx, cy - rr + hy)) - rr
+		return maxf(top, bottom)
 
 
 static func _star(cx: float, cy: float, r_out: float, r_in: float, points: int) -> Callable:
