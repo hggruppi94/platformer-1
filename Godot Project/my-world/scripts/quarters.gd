@@ -26,6 +26,12 @@ signal changed
 const TOWN := "res://scenes/town/town.tscn"
 const ORDER := ["midnight", "dawn", "noon", "dusk"]
 const TURNING := "turning"                        # the middle: the Void we've built
+const STREAM := preload("res://scripts/quarter_stream.gd")
+# Quarters you walk into from the Void with no door (scripts/quarter_stream.gd); the rest still have a Crossing
+const SEAMLESS := ["midnight"]
+# Walking north out of town the sky turns to Midnight: none of it at SKY_FROM, all of it at SKY_TO (z, metres)
+const SKY_FROM := -226.0
+const SKY_TO := -286.0
 
 # gate: x, z of the Crossing in the Void (checked flat, dry, clear and off the paths by tools/test_quarters.gd);
 # facing: the way its front looks, back in towards the town. The town's south edge is full (the Lily Pond, the Gaming
@@ -56,6 +62,7 @@ const WARMTH_NAMES := ["a new face", "friendly", "good friends", "best friends"]
 var seconds := {}                                 # quarter id (or TURNING) -> seconds spent there, this save
 var coming_out := ""                              # the quarter you're on your way back from ("" for none)
 var counting := true                              # (tests switch the counting off)
+var _was_here := ""
 
 
 func _ready() -> void:
@@ -78,6 +85,9 @@ func here() -> String:
 	if s == null:
 		return ""
 	if s.scene_file_path == TOWN:
+		var p := get_tree().get_first_node_in_group("player") as Node3D
+		if p and s.get_node_or_null("Quarter Stream") and STREAM.in_quarter(p.global_position):
+			return "midnight"
 		return TURNING
 	for id in ORDER:
 		if s.scene_file_path == scene_of(id):
@@ -89,12 +99,31 @@ func here() -> String:
 # Time spent, and warmth
 # -----------------------------------------------------------------------------
 func _process(delta: float) -> void:
+	_pull_sky()
 	if not counting or Loading.busy:
 		return
 	var id := here()
+	if id != _was_here:
+		# Walking in over the pass is the same as coming through a Crossing: they say hello
+		if _was_here == TURNING and id in SEAMLESS:
+			Game.message(hello(id))
+		_was_here = id
 	if id == "" or get_tree().get_first_node_in_group("player") == null:
 		return
 	seconds[id] = float(seconds.get(id, 0.0)) + delta
+
+
+func _pull_sky() -> void:
+	# In the Void, the further north you are the nearer the sky is to Midnight's (Clock.sky_hours()), so it darkens all
+	# the way along the Moonpass and is midnight by the time you're in. Everywhere else the sky is left alone.
+	var k := 0.0
+	var s := get_tree().current_scene
+	if s and s.scene_file_path == TOWN and s.get_node_or_null("Quarter Stream"):
+		var p := get_tree().get_first_node_in_group("player") as Node3D
+		if p:
+			k = smoothstep(0.0, 1.0, clampf((SKY_FROM - p.global_position.z) / (SKY_FROM - SKY_TO), 0.0, 1.0))
+	if absf(float(Clock.sky_pull.k) - k) > 0.0001:
+		Clock.sky_pull = {"k": k, "to": 0.0}
 
 
 func minutes_in(id: String) -> float:
@@ -178,8 +207,12 @@ func _on_scene_changed() -> void:
 		return
 	if open():
 		for id in ORDER:
+			if id in SEAMLESS:
+				continue
 			if scene.get_node_or_null("Crossing %s" % str(QUARTERS[id].hour)) == null:
 				_place_crossing(scene, id)
+		if scene.get_node_or_null("Quarter Stream") == null:
+			scene.add_child(STREAM.new())
 	if coming_out != "":
 		var id := coming_out
 		coming_out = ""

@@ -84,6 +84,9 @@ func _run() -> void:
 	var dirs := {"midnight": Vector2(0, -1), "dawn": Vector2(1, 0), "noon": Vector2(0, 1), "dusk": Vector2(-1, 0)}
 	for id in quarters.ORDER:
 		var q: Dictionary = quarters.info(id)
+		if id in quarters.SEAMLESS:
+			check(town.get_node_or_null("Crossing %s" % str(q.hour)) == null, "the %s quarter has no Crossing: you walk there" % q.hour)
+			continue
 		var c := town.get_node_or_null("Crossing %s" % str(q.hour)) as Node3D
 		check(c != null, "the %s Crossing stands in the Void" % q.hour)
 		if c == null:
@@ -174,10 +177,13 @@ func _run() -> void:
 		change_scene_to_file(TOWN)
 		await _frames(8)
 		await _physics(4)
-		var c := current_scene.get_node("Crossing %s" % str(q.hour))
-		var spot := c.get_node("Crossing Spot")
-		check(str(spot.offer.call()).contains(str(q.name)), "the %s Crossing offers the way in" % q.hour)
-		spot.act.call()
+		if id in quarters.SEAMLESS:
+			quarters.enter(id)
+		else:
+			var c := current_scene.get_node("Crossing %s" % str(q.hour))
+			var spot := c.get_node("Crossing Spot")
+			check(str(spot.offer.call()).contains(str(q.name)), "the %s Crossing offers the way in" % q.hour)
+			spot.act.call()
 		await _frames(12)
 		await _physics(6)
 		var lv := current_scene as Node3D
@@ -234,6 +240,8 @@ func _run() -> void:
 		await _frames(12)
 		await _physics(10)
 		check(current_scene.scene_file_path == TOWN, "...which takes you back to the Void")
+		if id in quarters.SEAMLESS:
+			continue
 		var tp := current_scene.find_child("Player", true, false) as Node3D
 		var out: Vector3 = quarters.gate_out(id).position
 		check(Vector2(tp.global_position.x, tp.global_position.z).distance_to(Vector2(out.x, out.z)) < 2.0,
@@ -242,6 +250,8 @@ func _run() -> void:
 		check(lights.midnight[0] < lights.dawn[0] and lights.midnight[0] < lights.noon[0], "Midnight is dark (moonlight only)")
 		check(lights.noon[1] > 60.0 and lights.noon[0] > lights.dusk[0], "Noon's sun is high and bright")
 		check(lights.dawn[1] < 20.0 and lights.dusk[1] < 20.0, "Dawn's and Dusk's suns are low")
+
+	await _moonpass()
 
 	# --- Time spent, warmth, saving ---
 	quarters.reset()
@@ -305,6 +315,96 @@ func _run() -> void:
 	check(pm.data.is_empty() and not JSON.parse_string(FileAccess.get_file_as_string(PLAY_MAP)).places.has(key), "a new game clears it")
 	pm.recording = false
 	_finish()
+
+
+# The Midnight Quarter is part of the town: walked to through the Moonpass, streamed in as you come near, freed as you
+# go, with the sky turning to midnight on the way.
+func _moonpass() -> void:
+	var stream_script := load("res://scripts/quarter_stream.gd")
+	change_scene_to_file(TOWN)
+	await _frames(8)
+	await _physics(4)
+	var town := current_scene as Node3D
+	var st := town.get_node_or_null("Quarter Stream")
+	check(st != null, "the Moonpass's streamer is in the town")
+	if st == null:
+		return
+	var p := town.find_child("Player", true, false) as CharacterBody3D
+	p.global_position = Vector3(0, 2, 40)
+	await _frames(30)
+	await _physics(10)
+	check(st.get("level") == null, "...nothing of the quarter is there while you're far off")
+	check(town.get_node_or_null("Pass Walls/Pass Gate") != null and not st.get("gate").disabled,
+		"...the gap in the town's north wall is held shut until it's built")
+	var split := false
+	var bounds := town.get_node_or_null("WorldBounds")
+	if bounds:
+		for b in bounds.get_children():
+			if b.has_meta("quarter_stream_split"):
+				split = true
+	check(split, "...and the old north wall is split round the gap")
+	check(int(st.get("hidden_peaks")) > 0, "...mountains standing where the quarter goes are marked to hide (%d)" % int(st.get("hidden_peaks")))
+	check(float(root.get_node("Clock").sky_pull.get("k", 0.0)) < 0.01, "...and the town's sky is its own")
+	var quarters2 := quarters
+	check(quarters2.here() == quarters2.TURNING, "...where you're in the Turning Quarter")
+	# Head north: it's read and built ahead of you
+	p.global_position = Vector3(-20, 2, -170)
+	var built := false
+	for i in 900:
+		await process_frame
+		if st.is_built():
+			built = true
+			break
+	check(built, "coming near the pass, the Midnight Quarter is built ahead of you")
+	await _physics(4)
+	check(st.get("gate").disabled, "...and the gap opens")
+	var lv := st.get("level") as Node3D
+	var placed: Dictionary = lv.get("placed") if lv else {}
+	var want := ["pass wall", "pass spur", "moon lamp", "outcrop", "fireflies", "moonwatch tower", "waystone"]
+	var missing := []
+	for k in want:
+		if int(placed.get(k, 0)) == 0:
+			missing.append(k)
+	check(missing.is_empty(), "...with the winding Moonpass and its places%s" % ("" if missing.is_empty() else " (missing %s)" % str(missing)))
+	check(lv != null and lv.get_node_or_null("Crossing Home") == null, "...and no door: it's the same world")
+	# Really walk through the pass
+	p.global_position = Vector3(-18, 1.5, -238)
+	await _physics(20)
+	var sky_town: float = float(root.get_node("Clock").sky_pull.get("k", 0.0))
+	var route := [Vector3(-18, 0, -262), Vector3(-17.5, 0, -280), Vector3(-19, 0, -300), Vector3(-20, 0, -330)]
+	var reached := 0
+	for goal in route:
+		for i in 700:
+			var to: Vector3 = goal - p.global_position
+			to.y = 0
+			if to.length() < 2.0:
+				reached += 1
+				break
+			_steer(p, to.normalized())
+			await physics_frame
+		_release()
+		if reached == 0:
+			break
+	check(reached == route.size(), "you can really walk from the town through the Moonpass into the quarter (%d of %d)" % [reached, route.size()])
+	await _frames(20)
+	check(quarters2.here() == "midnight", "...which knows you're in the Midnight Quarter")
+	var k_in: float = float(root.get_node("Clock").sky_pull.get("k", 0.0))
+	check(sky_town < 0.2 and k_in > 0.99, "...and the sky has turned to midnight on the way (%.2f -> %.2f)" % [sky_town, k_in])
+	check(root.get_node("Clock").daylight() < 0.3, "...dark under the stars (daylight %.2f)" % root.get_node("Clock").daylight())
+	# Go far away: it's freed
+	p.global_position = Vector3(0, 2, 40)
+	await _physics(4)
+	for i in 120:
+		await process_frame
+		if st.get("level") == null:
+			break
+	await _frames(4)
+	check(st.get("level") == null and not st.get("gate").disabled, "going well away frees it, and the gap's held shut again")
+	check(town.get_node_or_null("Midnight Quarter") == null, "...nothing of it left in the town")
+	check(float(root.get_node("Clock").sky_pull.get("k", 0.0)) < 0.01, "...and the sky is the town's again")
+	check(stream_script.in_quarter(Vector3(-20, 0, -356)) and not stream_script.in_quarter(Vector3(-20, 0, -250)),
+		"the quarter's ring starts past the pass's mouth")
+	root.get_node("Clock").sky_pull = {"k": 0.0, "to": 0.0}
 
 
 func _steer(p: CharacterBody3D, want: Vector3) -> void:

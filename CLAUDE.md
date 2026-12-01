@@ -106,6 +106,29 @@ For the full skill list, invoke `godot-prompter:using-godot-prompter`.
 
 ## Log (newest first)
 
+- 2026-12-01: **The Midnight Quarter joins the Void with no door: walk north up the Moonpass and the sky turns to
+  midnight on the way** (Hayden: "is there any way to make it one seamless world with the cycles of time", then "Yes,
+  go seamless", Midnight first; "read some github posts about world building"). Built and tested in the cloud (own
+  Godot user folders, no save touched). Ideas read first: DigitallyTailored/Godot-Open-World-Database and
+  etodd/godot-scattershot (MIT: stream regions by distance, read on a thread, build a piece a frame), ProtonScatter
+  and Terrain3D (scatter along paths), Fortnite-style region skies. Nothing copied.
+  - **`scripts/quarter_stream.gd`** ("Quarter Stream", put in the town by `Quarters` for ids in `Quarters.SEAMLESS`,
+    only "midnight" for now): splits the town's unseen north wall round a gap (x -30..-10) with a "Pass Gate" that
+    stays shut until the quarter's built; reads the quarter's models on a thread within `READ_AT` 160 m of the pass
+    mouth (-20, -256), builds it (`quarter_level.gd` with `embedded` on, in the same world at `ORIGIN` (-20, -356))
+    within `BUILD_AT` 110 m, frees it past `FREE_AT` 220 m. Mountains standing in the quarter are hidden while it's
+    there. No Crossing for a seamless quarter.
+  - **The Moonpass** (`quarter_level.gd`, embedded only): a winding gorge of canyon walls from the gap round a spur, so
+    the Moonwatch Tower only comes into view round the bend, moon lamps, outcrops, fireflies and a waystone.
+  - **Sky:** `Clock.sky_pull` (`{"k", "to"}`) blends the Void's sky towards the quarter's frozen hour; `Quarters`
+    sets it from how far north you are (`SKY_FROM` -226 to `SKY_TO` -286, smoothstep), and `here()` says "midnight"
+    once you're inside the ring (`QuarterStream.in_quarter()`).
+  - Tests: `test_quarters` really walks from the town up the pass into the quarter and back (sky, gate, freeing);
+    layout, map, walk_through, world_detail pass. Pictures: `tools/capture_moonpass.gd -- <folder>` (project files,
+    world/previews/clock_quarters/seamless, with frame times).
+  - My choices Hayden may change: where the gap is, the stream distances, how fast the sky turns. Next: more detail
+    in the pass and quarter, then Dawn, Noon and Dusk the same way.
+
 - 2026-11-30: **Textures squeezed for the graphics card: the Void holds 4.6 GB of video memory, not 7.8, and a
   Render quality setting** (Hayden: "How do massive AAA games with crazy graphics get their gpu usage down?", then
   "Both and check github for any guidance"). Measured on Hayden's PC (RTX 4070 SUPER, temp copy of the save, hash

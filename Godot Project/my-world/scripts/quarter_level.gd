@@ -48,6 +48,12 @@ const HOURS := {
 }
 
 @export var quarter_id := ""
+# Midnight lies round the Void now, one seamless world (scripts/quarter_stream.gd): it's built as a part of the town
+# when you walk up to its pass, with no sky, sun or Crossing of its own (the town's sky turns to midnight as you go
+# through: Clock.sky_pull), open on its town side, and a piece at a time so the walk never stutters.
+var embedded := false
+var is_built := false
+signal built
 
 var placed := {}                               # (for tests) what kind -> how many models went in
 var board_label: Label3D
@@ -67,6 +73,9 @@ func _enter_tree() -> void:
 
 func _ready() -> void:
 	_rng.seed = hash(quarter_id)
+	if embedded:
+		_build_streamed()
+		return
 	_environment()
 	_ground()
 	_crossing()
@@ -80,8 +89,34 @@ func _ready() -> void:
 			_noon()
 		"dusk":
 			_dusk()
+	_details()
 	_dress()
 	WORLD_SKY.place(self, "q_" + quarter_id)
+	is_built = true
+
+
+func _build_streamed() -> void:
+	# One piece a frame, the way ScatterShot (etodd/godot-scattershot, MIT) makes its chunks: a frame that builds the
+	# whole quarter at once would hitch right as you walk through the pass
+	for step in [_ground, _board, _place_quarter, _details, _dress]:
+		await get_tree().process_frame
+		if not is_inside_tree():
+			return
+		step.call()
+	is_built = true
+	built.emit()
+
+
+func _place_quarter() -> void:
+	match quarter_id:
+		"midnight":
+			_midnight()
+		"dawn":
+			_dawn()
+		"noon":
+			_noon()
+		"dusk":
+			_dusk()
 
 
 func info() -> Dictionary:
@@ -162,7 +197,9 @@ static func _local_to(root: Node3D, n: Node3D) -> Transform3D:
 func prop(path: String, kind: String, at: Vector3, yaw := 0.0, height := 0.0, solid := true, tint := Color(0, 0, 0, 0)) -> Node3D:
 	# One of our baked models, standing on the ground at `at`, turned `yaw`, made `height` tall (0: as built). Solid
 	# ones get a box of their size. A tint colours models baked pale to be tinted (flags, flower heads).
-	var ps := load(path) as PackedScene
+	# Embedded, a model's read through the detail pipeline's keep (read ahead by Loading.read_soon() as you come up
+	# to the pass, so it's ready and never read twice)
+	var ps := (DETAIL._scene(path) if embedded else load(path)) as PackedScene
 	if ps == null:
 		return null
 	var holder := Node3D.new()
@@ -306,15 +343,21 @@ func _ground() -> void:
 	var g := Node3D.new()
 	g.name = "Ground"
 	add_child(g)
-	_box(g, "Quarter Ground", Vector3(320, 1.0, 320), Vector3(0, -0.5, 0), _mat("Quarter Grass", h.grass, 0.95))
-	# The path in from the Crossing to the base
-	_box(g, "Quarter Path", Vector3(6.0, 0.06, IN_Z - 8.0), Vector3(0, 0.03, (IN_Z + 8.0) / 2.0),
+	# Embedded, the ground stops where the Void's begins (just past the town's wall) and the path runs on out to it
+	var near_edge := WALL_R + 4.0 if embedded else 160.0
+	_box(g, "Quarter Ground", Vector3(320, 1.0, 160.0 + near_edge), Vector3(0, -0.5, (near_edge - 160.0) / 2.0),
+		_mat("Quarter Grass", h.grass, 0.95))
+	# The path in from the Crossing (or the pass) to the base
+	var path_end := near_edge if embedded else IN_Z
+	_box(g, "Quarter Path", Vector3(6.0, 0.06, path_end - 8.0), Vector3(0, 0.03, (path_end + 8.0) / 2.0),
 		_mat("Quarter Path", h.path, 0.9), false)
 	# Low hills all round past the wall, so the quarter has a skyline (never reached)
 	var hill_m := _mat("Quarter Hills", h.grass.darkened(0.25), 1.0)
 	for k in 22:
 		var a := TAU * k / 22.0 + _rng.randf_range(-0.1, 0.1)
 		var r := _rng.randf_range(125.0, 150.0)
+		if embedded and cos(a) > 0.5:
+			continue                               # (that side's the Void now)
 		var hill := MeshInstance3D.new()
 		hill.name = "Hill"
 		var sm := SphereMesh.new()
@@ -336,6 +379,8 @@ func _ground() -> void:
 	g.add_child(walls)
 	var n := 36
 	for k in n:
+		if embedded and k == 0:
+			continue                               # the gap to the pass (scripts/quarter_stream.gd)
 		var a := TAU * k / n
 		var cs := CollisionShape3D.new()
 		var bs := BoxShape3D.new()
@@ -411,6 +456,178 @@ func _process(delta: float) -> void:
 	if _refresh >= 5.0:
 		_refresh = 0.0
 		_refresh_board()
+
+
+# -----------------------------------------------------------------------------
+# Detail, in layers (the idea from ProtonScatter, HungryProton/scatter, MIT: big anchors first, then smaller things
+# clustered round them, so it reads as places rather than an even sprinkle)
+# -----------------------------------------------------------------------------
+const MOONPASS_FROM := 72.0                    # the Moonpass gorge runs from here out to the town (local +Z)
+var anchors: Array[Vector3] = []               # (for tests) the outcrops the small things cluster round
+var fireflies: MultiMeshInstance3D
+
+
+func _details() -> void:
+	if quarter_id != "midnight":
+		return
+	_moonpass()
+	_outcrops()
+	_stargazing_ring()
+	_fireflies(Vector3(0, 0, 10), 70.0, 220)
+
+
+func _clear_of_places(p: Vector3, room := 0.0) -> bool:
+	# Off the path, the tower hill, the star field, the echo stands and the board
+	if absf(p.x) < 10.0 + room and p.z > -30.0:
+		return false
+	for c in [Vector3(0, 0, -12), Vector3(48, 0, -26), Vector3(-40, 0, -20), Vector3(-38, 0, 30), BOARD_AT]:
+		if Vector2(p.x - c.x, p.z - c.z).length() < 22.0 + room:
+			return false
+	return Vector2(p.x, p.z).length() < WALL_R - 8.0
+
+
+func _moonpass() -> void:
+	# The way in from the Void: a gorge of night-blue rock that bends round a spur, so the tower only shows once
+	# you're round the bend, with an arch of rock over its mouth. Walls stand either side of the path's line and the
+	# spur pushes the walk over to one side and back.
+	var night := Color(0.42, 0.48, 0.78)
+	var z := WALL_R + 2.0
+	var k := 0
+	while z > MOONPASS_FROM:
+		var bend := sin((z - MOONPASS_FROM) / (WALL_R - MOONPASS_FROM) * PI) * 2.0   # the gorge sways round the spur
+		for side in [-1.0, 1.0]:
+			var x: float = side * (7.5 + _rng.randf_range(0.0, 1.5)) + bend
+			prop("res://models/props/boulder_canyon/canyon_wall.glb", "pass wall", Vector3(x, 0, z),
+				_rng.randf_range(-0.08, 0.08), _rng.randf_range(11.0, 16.0), true, night)
+		z -= 4.0
+		k += 1
+	# The spur in the middle of the bend: a pillar you walk round (the path's wide enough either side)
+	prop("res://models/props/boulder_canyon/rock_pillar.glb", "pass spur", Vector3(-1.5, 0, 86.0), 0.4, 7.0, true, night)
+	# The arch over the mouth, and its name
+	var arch := prop("res://models/props/boulder_canyon/arch_slab.glb", "pass arch", Vector3(0, 9.0, 96.0), 0.0, 0.0,
+		false, night)
+	if arch:
+		var b := bounds_of(arch.get_node("Model"))
+		if b.size.x > 0.01:
+			arch.scale = Vector3.ONE * (20.0 / b.size.x)
+	var name_l := _label(self, "THE MOONPASS", Vector3(0, 8.0, 99.0), 64)
+	name_l.modulate = info().trim
+	# Kerb stones along the walk through, and moon lamps so it's never too dark to see the way
+	for zz in range(int(WALL_R), int(MOONPASS_FROM) - 1, -6):
+		var bend2 := sin((float(zz) - MOONPASS_FROM) / (WALL_R - MOONPASS_FROM) * PI) * 3.0
+		for side in [-1.0, 1.0]:
+			prop("res://models/props/skyreach/kerb_stone.glb", "kerb stone", Vector3(side * 3.6 + bend2 * 0.3, 0, zz),
+				_rng.randf_range(-0.2, 0.2), 0.5, false, night)
+	for zz in [94.0, 80.0]:
+		prop("res://models/props/dark_hollow/moon_lamp.glb", "moon lamp", Vector3(-5.0, 0, zz), 0.0, 3.4, true)
+		_lamp(Vector3(-5.0, 3.4, zz), info().glow, 1.8, 10.0)
+	# Glow mushrooms in the gorge's corners
+	for n in 10:
+		var zz := _rng.randf_range(MOONPASS_FROM + 2.0, WALL_R)
+		var side := -1.0 if n % 2 == 0 else 1.0
+		prop("res://models/props/dark_hollow/glow_mushrooms.glb", "glow mushrooms", Vector3(side * 5.6, 0, zz),
+			_rng.randf() * TAU, _rng.randf_range(0.5, 0.9), false, Color(0.6, 0.75, 1.0))
+
+
+func _outcrops() -> void:
+	# Big rocks first, spread out like blue noise (each at least 20 m from the last), then a cluster round each:
+	# glowing mushrooms in its lee, star blooms and little crystals at its foot, a smaller boulder leaning on it
+	var night := Color(0.45, 0.5, 0.8)
+	var tries := 0
+	while anchors.size() < 8 and tries < 400:
+		tries += 1
+		var a := _rng.randf() * TAU
+		var r := sqrt(_rng.randf_range(20.0 * 20.0, 86.0 * 86.0))
+		var p := Vector3(sin(a) * r, 0, cos(a) * r)
+		if p.z > MOONPASS_FROM - 6.0 or not _clear_of_places(p, 2.0):
+			continue
+		var far := true
+		for q in anchors:
+			if q.distance_to(p) < 20.0:
+				far = false
+		if not far:
+			continue
+		anchors.append(p)
+	for p in anchors:
+		prop("res://models/props/boulder_canyon/canyon_boulder.glb", "outcrop", p, _rng.randf() * TAU,
+			_rng.randf_range(3.5, 6.0), true, night)
+		if _rng.randf() < 0.4:
+			prop("res://models/props/boulder_canyon/rock_pillar.glb", "rock pillar", p + _off(3.0, 4.5),
+				_rng.randf() * TAU, _rng.randf_range(5.0, 9.0), true, night)
+		prop("res://models/props/shared/boulder.glb", "boulder", p + _off(3.0, 5.0), _rng.randf() * TAU,
+			_rng.randf_range(1.2, 2.2), true, night)
+		for n in 3:
+			prop("res://models/props/dark_hollow/glow_mushrooms.glb", "glow mushrooms", p + _off(3.0, 6.5),
+				_rng.randf() * TAU, _rng.randf_range(0.5, 1.0), false, Color(0.6, 0.75, 1.0))
+		for n in 4:
+			prop("res://models/props/skyreach/star_bloom.glb", "star bloom", p + _off(2.5, 7.0), _rng.randf() * TAU,
+				_rng.randf_range(0.4, 0.7), false, Color(0.75, 0.85, 1.0))
+		for n in 2:
+			prop("res://models/props/shared/crystal.glb", "crystal", p + _off(2.5, 5.0), _rng.randf() * TAU,
+				_rng.randf_range(0.6, 1.4), false, Color(0.7, 0.8, 1.0))
+		_lamp(p + Vector3(0, 2.0, 0), Color(0.55, 0.7, 1.0), 0.8, 7.0)
+
+
+func _off(r_min: float, r_max: float) -> Vector3:
+	var a := _rng.randf() * TAU
+	var r := _rng.randf_range(r_min, r_max)
+	return Vector3(sin(a) * r, 0, cos(a) * r)
+
+
+func _stargazing_ring() -> void:
+	# The Moonwatch's stargazing spot: a ring of standing rocks with a log to lie back on, west of the path
+	var at := Vector3(-38, 0, 30)
+	ring("res://models/props/skyreach/ring_rock.glb", "ring rock", at, 7.0, 9, 2.0, true, Color(0.55, 0.6, 0.9))
+	prop("res://models/props/dark_hollow/hollow_log.glb", "stargazing log", at, 0.6, 1.1, true)
+	_label(self, "STARGAZERS' RING", at + Vector3(0, 4.5, 0), 48)
+	_lamp(at + Vector3(0, 1.5, 0), info().glow, 1.2, 9.0)
+
+
+func _fireflies(centre: Vector3, r: float, count: int) -> void:
+	# One MultiMesh of glowing dots that drift and bob (all the moving is in the shader, so they cost nothing to run)
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	var q := QuadMesh.new()
+	q.size = Vector2(0.18, 0.18)
+	mm.mesh = q
+	mm.instance_count = count
+	for k in count:
+		var a := _rng.randf() * TAU
+		var d := sqrt(_rng.randf()) * r
+		mm.set_instance_transform(k, Transform3D(Basis(), centre + Vector3(sin(a) * d, _rng.randf_range(0.6, 3.5), cos(a) * d)))
+	var sh := Shader.new()
+	sh.code = """
+shader_type spatial;
+render_mode unshaded, blend_add, depth_draw_never, cull_disabled;
+uniform vec4 glow : source_color = vec4(0.65, 0.85, 1.0, 1.0);
+varying float blink;
+void vertex() {
+	float id = float(INSTANCE_ID);
+	vec3 drift = vec3(sin(TIME * 0.4 + id * 1.7), sin(TIME * 0.9 + id * 2.3) * 0.5, cos(TIME * 0.35 + id * 0.9)) * 0.8;
+	vec3 world = (MODEL_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz + drift;
+	vec3 right = INV_VIEW_MATRIX[0].xyz;
+	vec3 up = INV_VIEW_MATRIX[1].xyz;
+	vec3 p = world + right * VERTEX.x + up * VERTEX.y;
+	POSITION = PROJECTION_MATRIX * VIEW_MATRIX * vec4(p, 1.0);
+	blink = 0.5 + 0.5 * sin(TIME * 2.0 + id * 3.1);
+}
+void fragment() {
+	float d = length(UV - 0.5) * 2.0;
+	float a = smoothstep(1.0, 0.0, d);
+	ALBEDO = glow.rgb * 3.0 * blink;
+	ALPHA = a * blink;
+}
+"""
+	var m := ShaderMaterial.new()
+	m.shader = sh
+	fireflies = MultiMeshInstance3D.new()
+	fireflies.name = "Fireflies"
+	fireflies.multimesh = mm
+	fireflies.material_override = m
+	fireflies.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	fireflies.extra_cull_margin = 4.0
+	add_child(fireflies)
+	placed["fireflies"] = count
 
 
 func _dress() -> void:
