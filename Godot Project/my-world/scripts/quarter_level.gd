@@ -53,6 +53,8 @@ const HOURS := {
 # through: Clock.sky_pull), open on its town side, and a piece at a time so the walk never stutters.
 var embedded := false
 var is_built := false
+var keep_clear: Array[Vector2] = []           # (embedded) the other quarters' middles, in the world: no hills there
+var ground_index := 0                          # (embedded) which quarter, so the far grounds sit at different depths
 signal built
 
 var placed := {}                               # (for tests) what kind -> how many models went in
@@ -268,6 +270,8 @@ func scatter(path: String, kind: String, centre: Vector3, r_min: float, r_max: f
 		var r := sqrt(_rng.randf_range(r_min * r_min, r_max * r_max))
 		var at := centre + Vector3(sin(a) * r, 0, cos(a) * r)
 		var ok := absf(at.x) > 5.0 or at.z < 4.0          # off the path in
+		if embedded and absf(at.x) < 11.0 and at.z > MOONPASS_FROM - 2.0:
+			ok = false                                     # out of the pass's gorge
 		for c in keep_clear:
 			if Vector2(at.x, at.z).distance_to(Vector2(c.x, c.z)) < c.y:
 				ok = false
@@ -345,8 +349,35 @@ func _ground() -> void:
 	add_child(g)
 	# Embedded, the ground stops where the Void's begins (just past the town's wall) and the path runs on out to it
 	var near_edge := WALL_R + 4.0 if embedded else 160.0
-	_box(g, "Quarter Ground", Vector3(320, 1.0, 160.0 + near_edge), Vector3(0, -0.5, (near_edge - 160.0) / 2.0),
-		_mat("Quarter Grass", h.grass, 0.95))
+	if embedded:
+		# A round floor out to just past the wall, and far ground under the hills a little lower, a different depth
+		# for each quarter: two quarters side by side overlap out there, and two grounds at one height would flicker
+		var disc := MeshInstance3D.new()
+		disc.name = "Quarter Ground"
+		var cm := CylinderMesh.new()
+		cm.top_radius = WALL_R + 5.0
+		cm.bottom_radius = WALL_R + 5.0
+		cm.height = 3.0
+		cm.radial_segments = 64
+		disc.mesh = cm
+		disc.material_override = _mat("Quarter Grass", h.grass, 0.95)
+		disc.position.y = -1.5
+		g.add_child(disc)
+		var body := StaticBody3D.new()
+		body.name = "Quarter Floor"
+		var cs := CollisionShape3D.new()
+		var cyl := CylinderShape3D.new()
+		cyl.radius = WALL_R + 5.0
+		cyl.height = 3.0
+		cs.shape = cyl
+		cs.position.y = -1.5
+		body.add_child(cs)
+		g.add_child(body)
+		_box(g, "Quarter Far Ground", Vector3(320, 1.0, 160.0 + WALL_R - 8.0),
+			Vector3(0, -2.0 - ground_index * 0.15, (WALL_R - 8.0 - 160.0) / 2.0), _mat("Quarter Grass", h.grass, 0.95), false)
+	else:
+		_box(g, "Quarter Ground", Vector3(320, 1.0, 160.0 + near_edge), Vector3(0, -0.5, (near_edge - 160.0) / 2.0),
+			_mat("Quarter Grass", h.grass, 0.95))
 	# The path in from the Crossing (or the pass) to the base
 	var path_end := near_edge if embedded else IN_Z
 	_box(g, "Quarter Path", Vector3(6.0, 0.06, path_end - 8.0), Vector3(0, 0.03, (path_end + 8.0) / 2.0),
@@ -358,6 +389,8 @@ func _ground() -> void:
 		var r := _rng.randf_range(125.0, 150.0)
 		if embedded and cos(a) > 0.5:
 			continue                               # (that side's the Void now)
+		if embedded and _near_neighbour(Vector3(sin(a) * r, 0, cos(a) * r), 46.0):
+			continue                               # (that's another quarter's ground)
 		var hill := MeshInstance3D.new()
 		hill.name = "Hill"
 		var sm := SphereMesh.new()
@@ -389,6 +422,15 @@ func _ground() -> void:
 		cs.position = Vector3(sin(a) * WALL_R, 15.0, cos(a) * WALL_R)
 		cs.rotation.y = a
 		walls.add_child(cs)
+
+
+func _near_neighbour(local: Vector3, room: float) -> bool:
+	# Is this spot (in the quarter's own space) within reach of another quarter's ground?
+	var w := global_transform * local if is_inside_tree() else local
+	for o in keep_clear:
+		if Vector2(w.x, w.z).distance_to(o) < WALL_R + 5.0 + room:
+			return true
+	return false
 
 
 func _crossing() -> void:
@@ -468,9 +510,10 @@ var fireflies: MultiMeshInstance3D
 
 
 func _details() -> void:
+	if embedded:
+		_pass()
 	if quarter_id != "midnight":
 		return
-	_moonpass()
 	_outcrops()
 	_stargazing_ring()
 	_fireflies(Vector3(0, 0, 10), 70.0, 110)
@@ -486,47 +529,64 @@ func _clear_of_places(p: Vector3, room := 0.0) -> bool:
 	return Vector2(p.x, p.z).length() < WALL_R - 8.0
 
 
-func _moonpass() -> void:
-	# The way in from the Void: a gorge of night-blue rock that bends round a spur, so the tower only shows once
-	# you're round the bend, with an arch of rock over its mouth. Walls stand either side of the path's line and the
-	# spur pushes the walk over to one side and back.
-	var night := Color(0.42, 0.48, 0.78)
+# Each quarter's way in from the Void: its name, the rock's tint, its lamps and the little things in the corners
+const PASSES := {
+	"midnight": {"name": "THE MOONPASS", "rock": Color(0.42, 0.48, 0.78),
+		"lamp": "res://models/props/dark_hollow/moon_lamp.glb", "lamp_h": 3.4,
+		"bits": "res://models/props/dark_hollow/glow_mushrooms.glb", "bits_tint": Color(0.6, 0.75, 1.0), "bits_h": [0.5, 0.9]},
+	"dawn": {"name": "THE DAYBREAK PASS", "rock": Color(1.0, 0.8, 0.66),
+		"lamp": "res://models/props/lanternmoor/lantern_post.glb", "lamp_h": 3.6,
+		"bits": "res://models/props/skyreach/star_bloom.glb", "bits_tint": Color(1.0, 0.75, 0.8), "bits_h": [0.5, 0.8]},
+	"noon": {"name": "THE SUNWAY", "rock": Color(1.0, 0.9, 0.7),
+		"lamp": "res://models/props/rhythm_springs/tiki_torch.glb", "lamp_h": 2.6,
+		"bits": "res://models/props/skyreach/star_bloom.glb", "bits_tint": Color(1.0, 0.95, 0.5), "bits_h": [0.5, 0.8]},
+	"dusk": {"name": "THE LANTERN PASS", "rock": Color(0.75, 0.52, 0.56),
+		"lamp": "res://models/props/lanternmoor/lantern_post.glb", "lamp_h": 3.6,
+		"bits": "res://models/props/dark_hollow/glow_mushrooms.glb", "bits_tint": Color(1.0, 0.7, 0.4), "bits_h": [0.5, 0.9]},
+}
+
+
+func _pass() -> void:
+	# The way in from the Void: a gorge of rock in the quarter's colours that bends round a spur, so its base only
+	# shows once you're round the bend, with an arch of rock over its mouth. Walls stand either side of the path's
+	# line and the spur pushes the walk over to one side and back.
+	var style: Dictionary = PASSES[quarter_id]
+	var rock: Color = style.rock
 	var z := WALL_R + 2.0
-	var k := 0
 	while z > MOONPASS_FROM:
 		var bend := sin((z - MOONPASS_FROM) / (WALL_R - MOONPASS_FROM) * PI) * 2.0   # the gorge sways round the spur
 		for side in [-1.0, 1.0]:
 			var x: float = side * (7.5 + _rng.randf_range(0.0, 1.5)) + bend
 			prop("res://models/props/boulder_canyon/canyon_wall.glb", "pass wall", Vector3(x, 0, z),
-				_rng.randf_range(-0.08, 0.08), _rng.randf_range(11.0, 16.0), true, night)
+				_rng.randf_range(-0.08, 0.08), _rng.randf_range(11.0, 16.0), true, rock)
 		z -= 4.0
-		k += 1
 	# The spur in the middle of the bend: a pillar you walk round (the path's wide enough either side)
-	prop("res://models/props/boulder_canyon/rock_pillar.glb", "pass spur", Vector3(-1.5, 0, 86.0), 0.4, 7.0, true, night)
+	prop("res://models/props/boulder_canyon/rock_pillar.glb", "pass spur", Vector3(-1.5, 0, 86.0), 0.4, 7.0, true, rock)
 	# The arch over the mouth, and its name
 	var arch := prop("res://models/props/boulder_canyon/arch_slab.glb", "pass arch", Vector3(0, 9.0, 96.0), 0.0, 0.0,
-		false, night)
+		false, rock)
 	if arch:
 		var b := bounds_of(arch.get_node("Model"))
 		if b.size.x > 0.01:
 			arch.scale = Vector3.ONE * (20.0 / b.size.x)
-	var name_l := _label(self, "THE MOONPASS", Vector3(0, 8.0, 99.0), 64)
+	var name_l := _label(self, str(style.name), Vector3(0, 8.0, 99.0), 64)
 	name_l.modulate = info().trim
-	# Kerb stones along the walk through, and moon lamps so it's never too dark to see the way
+	# Kerb stones along the walk through, and lamps so it's never too dark to see the way
 	for zz in range(int(WALL_R), int(MOONPASS_FROM) - 1, -6):
 		var bend2 := sin((float(zz) - MOONPASS_FROM) / (WALL_R - MOONPASS_FROM) * PI) * 3.0
 		for side in [-1.0, 1.0]:
 			prop("res://models/props/skyreach/kerb_stone.glb", "kerb stone", Vector3(side * 3.6 + bend2 * 0.3, 0, zz),
-				_rng.randf_range(-0.2, 0.2), 0.5, false, night)
+				_rng.randf_range(-0.2, 0.2), 0.5, false, rock)
 	for zz in [94.0, 80.0]:
-		prop("res://models/props/dark_hollow/moon_lamp.glb", "moon lamp", Vector3(-5.0, 0, zz), 0.0, 3.4, true)
-		_lamp(Vector3(-5.0, 3.4, zz), info().glow, 1.8, 10.0)
-	# Glow mushrooms in the gorge's corners
+		prop(str(style.lamp), "pass lamp", Vector3(-5.0, 0, zz), PI / 2.0, float(style.lamp_h), true)
+		_lamp(Vector3(-5.0, float(style.lamp_h), zz), info().glow, 1.8, 10.0)
+	# Little things in the gorge's corners
+	var hs: Array = style.bits_h
 	for n in 10:
 		var zz := _rng.randf_range(MOONPASS_FROM + 2.0, WALL_R)
 		var side := -1.0 if n % 2 == 0 else 1.0
-		prop("res://models/props/dark_hollow/glow_mushrooms.glb", "glow mushrooms", Vector3(side * 5.6, 0, zz),
-			_rng.randf() * TAU, _rng.randf_range(0.5, 0.9), false, Color(0.6, 0.75, 1.0))
+		prop(str(style.bits), "pass bits", Vector3(side * 5.6, 0, zz), _rng.randf() * TAU,
+			_rng.randf_range(float(hs[0]), float(hs[1])), false, style.bits_tint)
 
 
 func _outcrops() -> void:
