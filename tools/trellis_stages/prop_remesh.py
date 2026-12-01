@@ -7,6 +7,7 @@
 # the full-detail AI model onto it (the baked detail every new asset gets).
 #   blender -b --python prop_remesh.py -- <painted.glb> <old.glb> <out.glb> <triangles> [yaw degrees, default 0]
 #       [texture px, default 1024] [turn degrees, default 180: Pixal3D models come in facing away]
+#       [voxel|direct, default voxel: direct skips the voxel remesh, for props made of thin shells]
 # The old props were built facing Godot's +Z (Blender -Y); a Pixal3D model turned 180 faces the same way. "yaw" turns it
 # on further for an old prop built side-on (the picket's rails run along Z).
 import bpy, sys, math
@@ -18,6 +19,7 @@ SRC, OLD, OUT, FACES = a[0], a[1], a[2], int(a[3])
 YAW = float(a[4]) if len(a) > 4 else 0.0
 TEX = int(a[5]) if len(a) > 5 else 1024
 TURN = float(a[6]) if len(a) > 6 else 180.0
+MODE = a[7] if len(a) > 7 else "voxel"
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 
@@ -74,8 +76,16 @@ size = float((ohi - olo).max())
 new = src.copy(); new.data = src.data.copy(); new.name = OLD_NODE; new.data.name = OLD_NODE
 bpy.context.scene.collection.objects.link(new)
 bpy.ops.object.select_all(action="DESELECT"); new.select_set(True); bpy.context.view_layer.objects.active = new
-new.data.remesh_voxel_size = size / 360.0
-bpy.ops.object.voxel_remesh()
+if MODE == "voxel":
+    # voxels about as fine as the budget can keep: a skin far finer than the budget is torn apart when decimated
+    new.data.remesh_voxel_size = size / min(360.0, max(70.0, 4.0 * math.sqrt(FACES)))
+    bpy.ops.object.voxel_remesh()
+else:
+    # "direct": decimate the AI mesh as it is. A voxel remesh turns a mesh made of thin open shells (a strapped crate,
+    # a bush of little leaves and roses) into a holey, lumpy skin; decimating it straight keeps its shape.
+    bpy.ops.object.mode_set(mode="EDIT"); bpy.ops.mesh.select_all(action="SELECT")
+    bpy.ops.mesh.remove_doubles(threshold=size / 2000.0)
+    bpy.ops.object.mode_set(mode="OBJECT")
 tri = new.modifiers.new("tri", "TRIANGULATE"); bpy.ops.object.modifier_apply(modifier=tri.name)
 dec = new.modifiers.new("dec", "DECIMATE"); dec.ratio = min(1.0, FACES / max(len(new.data.polygons), 1))
 bpy.ops.object.modifier_apply(modifier=dec.name)

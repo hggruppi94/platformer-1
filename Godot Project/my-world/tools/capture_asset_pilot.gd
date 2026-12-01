@@ -30,8 +30,8 @@ func _run(jobs: Array) -> void:
 	root.get_node("Settings").tips = false
 	root.get_node("Clock").set("pulls_home", false)
 	for j in jobs:
-		var glb: String = j.split(":")[0]
-		var scene: String = j.split(":")[1]
+		var glb: String = j.get_slice(":", 0)
+		var scene: String = j.substr(glb.length() + 1)
 		if change_scene_to_file(scene) != OK:
 			print("NO SCENE ", scene)
 			continue
