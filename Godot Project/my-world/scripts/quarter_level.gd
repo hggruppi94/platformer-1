@@ -473,7 +473,7 @@ func _details() -> void:
 	_moonpass()
 	_outcrops()
 	_stargazing_ring()
-	_fireflies(Vector3(0, 0, 10), 70.0, 220)
+	_fireflies(Vector3(0, 0, 10), 70.0, 110)
 
 
 func _clear_of_places(p: Vector3, room := 0.0) -> bool:
