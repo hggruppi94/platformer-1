@@ -43,6 +43,8 @@ var insides := true            # Stars Hollow's plain buildings become rooms you
 var fire := true                # moving pixel flames on every torch, lamp, candle and bonfire (scripts/fire_fx.gd)
 var last_fire := 0              # how many flames the last place got
 var cosmic := true              # cosmic dust floating in the air (scripts/cosmic_dust.gd)
+var surfaces := true            # real baked surfaces on grassy ground: grass, moss, cobbles, sand, cliffs (ground_surfaces.gd)
+var last_surface_grounds := 0   # how many grounds the last place got them on
 var occluders := true           # invisible boxes in Stars Hollow's buildings for occlusion culling (town_occluders.gd)
 const SMALL_PLANTS := ["Ferns", "Grass"]   # the plant patches (scenes/town/foliage.gd) whose shadows are left out
 const LATER_BATCH := [1.0, 2.0]          # waits in turn (1 s, then 3 s after it loads) to merge what was put in since
@@ -227,11 +229,20 @@ func detail_ground(scene: Node) -> int:
 	# Puts the ground shader on every big flat ground mesh in the scene. Returns how many it changed (tests read it).
 	var alien := _alien(scene)
 	var n := 0
+	var gs: GDScript = load("res://scripts/ground_surfaces.gd")
+	var real: bool = surfaces and gs.ready()
+	var place: String = gs.place_kind(scene)
+	last_surface_grounds = 0
 	for mi in ground_meshes(scene):
 		var src := _source_material(mi)
 		if src == null:
 			continue
-		mi.material_override = _detailed(src, alien)
+		var layer: int = gs.layer_for(mi, src) if real else -2
+		if layer > -2:
+			mi.material_override = gs.material_for(src, layer, place, alien)
+			last_surface_grounds += 1
+		else:
+			mi.material_override = _detailed(src, alien)
 		mi.set_meta("ground_detail", true)
 		n += 1
 	return n
