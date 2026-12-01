@@ -1,7 +1,7 @@
 # Qwen-Image-Edit-2511 on this PC, through ComfyUI (ai3d/comfyui, its run_nvidia_gpu.bat; API at 127.0.0.1:8188):
 # give it one or two pictures and an instruction ("same girl, from the back, A-pose"), get a new picture back.
 # The model is unsloth's Q4_K_M GGUF (fits a 12 GB card), with the 4-step Lightning LoRA, so a picture takes seconds.
-#   python qwen_edit.py <out.png> "<instruction>" <image1> [image2] [--seed N] [--steps 4] [--size 1024]
+#   python qwen_edit.py <out.png> "<instruction>" <image1> [image2] [image3] [--seed N] [--steps 4] [--size 1024]
 # Licences: Qwen-Image-Edit-2511 and the Lightning LoRA are Apache-2.0; ComfyUI is GPL-3.0 (we only call it).
 import json, shutil, urllib.error, sys, time, urllib.parse, urllib.request, uuid
 from pathlib import Path
@@ -11,7 +11,7 @@ URL = "http://127.0.0.1:8188"
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
 opts = {sys.argv[i][2:]: sys.argv[i + 1] for i in range(1, len(sys.argv) - 1) if sys.argv[i].startswith("--")}
 args = [a for a in args if a not in opts.values()]
-out, instr, imgs = Path(args[0]), args[1], args[2:4]
+out, instr, imgs = Path(args[0]), args[1], args[2:5]
 seed, steps, size = int(opts.get("seed", 1)), int(opts.get("steps", 4)), int(opts.get("size", 1024))
 
 names = []

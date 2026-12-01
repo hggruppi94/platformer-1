@@ -73,6 +73,18 @@ the parts in flat colours and with the real texture.
 - **Plain white background**, one character.
 - **Several views help** (front, side, back) because the back is otherwise a guess. TRELLIS.2 on this PC only uses the
   first picture; TRELLIS 1 (`ai3d/trellis1_local`) uses several.
+- **Never use a picture of a character as the style anchor** (Hayden, Nov 30 2026: "the drawing pipeline is placing
+  nina into the other characters"). With Nina's front as Qwen's image 1, her face, red hair, pink overalls and
+  backpack turned up in 36 of the boss design tries. Qwen starts drawing from image 1, so whatever is in it leaks in.
+  Draw a new design on a plain grey canvas (`qwen_edit.py <out> "Draw on this plain grey picture a new character
+  <style block> The character: ..." canvas.png [its own reference] --seed N`) and give the look in words. The style
+  block that matches the cast: "in a smooth cute 3D animated film render style like a modern animated movie: soft
+  rounded chunky shapes, smooth satin-matte surfaces with fine detail, big expressive eyes, soft even studio lighting
+  from the front left, a soft shadow on the floor, crisp clean bright colours, on a plain light grey background. One
+  character only, centred, full body, facing the camera, front view, filling about four fifths of the picture's
+  height, no text." A still life with no character in it works as well, but keeping Nina as a second picture
+  ("copy only her style") is worse: it draws a human child. Side and back views still start from the character's
+  own front, which is fine: that's the same character.
 
 ## To do
 
