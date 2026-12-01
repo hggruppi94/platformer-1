@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bt4srt7f2ule6"
-path="res://.godot/imported/noticeboard_noticeboard_color.png-1efc1670e61e1fc816d20d89e87f88d1.ctex"
+path.s3tc="res://.godot/imported/noticeboard_noticeboard_color.png-1efc1670e61e1fc816d20d89e87f88d1.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "d9768a41ec7826626f9b9920206f6fcb"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/void_town/noticeboard_noticeboard_color.png"
-dest_files=["res://.godot/imported/noticeboard_noticeboard_color.png-1efc1670e61e1fc816d20d89e87f88d1.ctex"]
+dest_files=["res://.godot/imported/noticeboard_noticeboard_color.png-1efc1670e61e1fc816d20d89e87f88d1.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://di5ghxctbc3np"
-path="res://.godot/imported/human_girl_detail_tint.png-41cb25abdc4667c01c4ebb4b0af726ca.ctex"
+path.bptc="res://.godot/imported/human_girl_detail_tint.png-41cb25abdc4667c01c4ebb4b0af726ca.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "09dac71adb9a2729b2f67a962618f152"
@@ -14,12 +15,12 @@ generator_parameters={
 [deps]
 
 source_file="res://models/characters/human_girl_detail_tint.png"
-dest_files=["res://.godot/imported/human_girl_detail_tint.png-41cb25abdc4667c01c4ebb4b0af726ca.ctex"]
+dest_files=["res://.godot/imported/human_girl_detail_tint.png-41cb25abdc4667c01c4ebb4b0af726ca.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

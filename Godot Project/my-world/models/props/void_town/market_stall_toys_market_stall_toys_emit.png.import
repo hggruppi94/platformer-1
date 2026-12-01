@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dps4t0ieolrqd"
-path="res://.godot/imported/market_stall_toys_market_stall_toys_emit.png-890ad3c80be2e91860af88593289d88f.ctex"
+path.s3tc="res://.godot/imported/market_stall_toys_market_stall_toys_emit.png-890ad3c80be2e91860af88593289d88f.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "a148c7834c98a7aeb119620dc0ada703"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/void_town/market_stall_toys_market_stall_toys_emit.png"
-dest_files=["res://.godot/imported/market_stall_toys_market_stall_toys_emit.png-890ad3c80be2e91860af88593289d88f.ctex"]
+dest_files=["res://.godot/imported/market_stall_toys_market_stall_toys_emit.png-890ad3c80be2e91860af88593289d88f.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

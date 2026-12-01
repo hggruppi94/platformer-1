@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://caw1xmwqyf76o"
-path="res://.godot/imported/tree_house_tree_house_normal.png-dbcb07f7da663d3d6bb18adb5e63dbbc.ctex"
+path.bptc="res://.godot/imported/tree_house_tree_house_normal.png-dbcb07f7da663d3d6bb18adb5e63dbbc.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "1153d2b6d9cd9b3b1f2472ca648f5305"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/void_town/tree_house_tree_house_normal.png"
-dest_files=["res://.godot/imported/tree_house_tree_house_normal.png-dbcb07f7da663d3d6bb18adb5e63dbbc.ctex"]
+dest_files=["res://.godot/imported/tree_house_tree_house_normal.png-dbcb07f7da663d3d6bb18adb5e63dbbc.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

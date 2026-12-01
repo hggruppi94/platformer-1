@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://djvt4bd28vutr"
-path="res://.godot/imported/rook_ai_detail_ao.png-f82f4ca40960ff4f411c295f4acfc702.ctex"
+path.bptc="res://.godot/imported/rook_ai_detail_ao.png-f82f4ca40960ff4f411c295f4acfc702.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "97a3e71bcc07f7566ee4e86819d4446b"
@@ -14,12 +15,12 @@ generator_parameters={
 [deps]
 
 source_file="res://models/characters/rook_ai_detail_ao.png"
-dest_files=["res://.godot/imported/rook_ai_detail_ao.png-f82f4ca40960ff4f411c295f4acfc702.ctex"]
+dest_files=["res://.godot/imported/rook_ai_detail_ao.png-f82f4ca40960ff4f411c295f4acfc702.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

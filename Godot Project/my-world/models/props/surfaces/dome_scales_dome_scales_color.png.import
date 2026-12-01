@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://butjpklk44mfw"
-path="res://.godot/imported/dome_scales_dome_scales_color.png-1dd567feb5779106a628bb31e85d96f8.ctex"
+path.s3tc="res://.godot/imported/dome_scales_dome_scales_color.png-1dd567feb5779106a628bb31e85d96f8.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "c86a198855cf6881761115680e538da3"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/surfaces/dome_scales_dome_scales_color.png"
-dest_files=["res://.godot/imported/dome_scales_dome_scales_color.png-1dd567feb5779106a628bb31e85d96f8.ctex"]
+dest_files=["res://.godot/imported/dome_scales_dome_scales_color.png-1dd567feb5779106a628bb31e85d96f8.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

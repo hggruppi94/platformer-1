@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b2yffga18vsy6"
-path="res://.godot/imported/summit_cairn_summit_cairn_color.png-ace4c10740ddcd700988fccc9d2f310f.ctex"
+path.s3tc="res://.godot/imported/summit_cairn_summit_cairn_color.png-ace4c10740ddcd700988fccc9d2f310f.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "c8fd7930f7b5cd57f303dcd7e3ba8c1c"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/glenmoor/summit_cairn_summit_cairn_color.png"
-dest_files=["res://.godot/imported/summit_cairn_summit_cairn_color.png-ace4c10740ddcd700988fccc9d2f310f.ctex"]
+dest_files=["res://.godot/imported/summit_cairn_summit_cairn_color.png-ace4c10740ddcd700988fccc9d2f310f.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

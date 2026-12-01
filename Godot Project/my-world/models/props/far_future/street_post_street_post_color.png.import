@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ci4fg51syit8"
-path="res://.godot/imported/street_post_street_post_color.png-9dc3ee3f032a7d7c0e7ab226db12de23.ctex"
+path.s3tc="res://.godot/imported/street_post_street_post_color.png-9dc3ee3f032a7d7c0e7ab226db12de23.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "e8cea3645cfa553387e617a7566cad41"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/far_future/street_post_street_post_color.png"
-dest_files=["res://.godot/imported/street_post_street_post_color.png-9dc3ee3f032a7d7c0e7ab226db12de23.ctex"]
+dest_files=["res://.godot/imported/street_post_street_post_color.png-9dc3ee3f032a7d7c0e7ab226db12de23.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

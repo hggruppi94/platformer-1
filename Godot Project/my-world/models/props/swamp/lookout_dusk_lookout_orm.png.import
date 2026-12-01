@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://pyu3kxnqjkij"
-path="res://.godot/imported/lookout_dusk_lookout_orm.png-2dafb699be15af8fce30db25c25bc548.ctex"
+path.s3tc="res://.godot/imported/lookout_dusk_lookout_orm.png-2dafb699be15af8fce30db25c25bc548.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "344f62187df7ce5ed531d19a8e93d85b"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/swamp/lookout_dusk_lookout_orm.png"
-dest_files=["res://.godot/imported/lookout_dusk_lookout_orm.png-2dafb699be15af8fce30db25c25bc548.ctex"]
+dest_files=["res://.godot/imported/lookout_dusk_lookout_orm.png-2dafb699be15af8fce30db25c25bc548.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://op5nsn8o3wsx"
-path="res://.godot/imported/bark_limb_bark_limb_color.png-e0401706ae1c9dc411896ff33edb6e01.ctex"
+path.s3tc="res://.godot/imported/bark_limb_bark_limb_color.png-e0401706ae1c9dc411896ff33edb6e01.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "04a0977599aeb03b20f24a7f8baef06b"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/nature/bark_limb_bark_limb_color.png"
-dest_files=["res://.godot/imported/bark_limb_bark_limb_color.png-e0401706ae1c9dc411896ff33edb6e01.ctex"]
+dest_files=["res://.godot/imported/bark_limb_bark_limb_color.png-e0401706ae1c9dc411896ff33edb6e01.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

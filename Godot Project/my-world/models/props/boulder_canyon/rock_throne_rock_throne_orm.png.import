@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cbfo8pyxj1o47"
-path="res://.godot/imported/rock_throne_rock_throne_orm.png-cab89acfa642e4edaaddb4008a1046cf.ctex"
+path.s3tc="res://.godot/imported/rock_throne_rock_throne_orm.png-cab89acfa642e4edaaddb4008a1046cf.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "30aecbadc325a838b701822f2d3a350e"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/boulder_canyon/rock_throne_rock_throne_orm.png"
-dest_files=["res://.godot/imported/rock_throne_rock_throne_orm.png-cab89acfa642e4edaaddb4008a1046cf.ctex"]
+dest_files=["res://.godot/imported/rock_throne_rock_throne_orm.png-cab89acfa642e4edaaddb4008a1046cf.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

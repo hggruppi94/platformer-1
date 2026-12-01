@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bld7eklhrdhdy"
-path="res://.godot/imported/rowing_boat_rowing_boat_color.png-c98a5592280c55fd8076f36eb47d84e9.ctex"
+path.s3tc="res://.godot/imported/rowing_boat_rowing_boat_color.png-c98a5592280c55fd8076f36eb47d84e9.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "54469e957e844d854e6dcd4c44251350"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/stars_hollow/rowing_boat_rowing_boat_color.png"
-dest_files=["res://.godot/imported/rowing_boat_rowing_boat_color.png-c98a5592280c55fd8076f36eb47d84e9.ctex"]
+dest_files=["res://.godot/imported/rowing_boat_rowing_boat_color.png-c98a5592280c55fd8076f36eb47d84e9.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

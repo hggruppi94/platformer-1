@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://o3m2tmbxaehn"
-path="res://.godot/imported/gate_tower_gate_tower_color.png-8e8b9f8d161043f54e5726f6ba5c2bec.ctex"
+path.s3tc="res://.godot/imported/gate_tower_gate_tower_color.png-8e8b9f8d161043f54e5726f6ba5c2bec.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "c6959e9186e78cfc7bad75d0201c40bd"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/gloop_kingdom/gate_tower_gate_tower_color.png"
-dest_files=["res://.godot/imported/gate_tower_gate_tower_color.png-8e8b9f8d161043f54e5726f6ba5c2bec.ctex"]
+dest_files=["res://.godot/imported/gate_tower_gate_tower_color.png-8e8b9f8d161043f54e5726f6ba5c2bec.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

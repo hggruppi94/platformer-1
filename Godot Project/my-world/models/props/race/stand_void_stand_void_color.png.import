@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bctevpxw1087p"
-path="res://.godot/imported/stand_void_stand_void_color.png-dc79eee37c6364ed845acf883f7c41ef.ctex"
+path.s3tc="res://.godot/imported/stand_void_stand_void_color.png-dc79eee37c6364ed845acf883f7c41ef.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "281345ac50ce61b82b86f7275ff81be7"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/race/stand_void_stand_void_color.png"
-dest_files=["res://.godot/imported/stand_void_stand_void_color.png-dc79eee37c6364ed845acf883f7c41ef.ctex"]
+dest_files=["res://.godot/imported/stand_void_stand_void_color.png-dc79eee37c6364ed845acf883f7c41ef.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

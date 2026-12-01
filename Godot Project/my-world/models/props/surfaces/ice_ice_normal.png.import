@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bacsjfpt3elq7"
-path="res://.godot/imported/ice_ice_normal.png-69339670e759bbcca18b6df37ba86583.ctex"
+path.bptc="res://.godot/imported/ice_ice_normal.png-69339670e759bbcca18b6df37ba86583.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "0db52e5f500d527b7d4f8bdcca914608"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/surfaces/ice_ice_normal.png"
-dest_files=["res://.godot/imported/ice_ice_normal.png-69339670e759bbcca18b6df37ba86583.ctex"]
+dest_files=["res://.godot/imported/ice_ice_normal.png-69339670e759bbcca18b6df37ba86583.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

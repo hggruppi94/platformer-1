@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c3qnc2num58l4"
-path="res://.godot/imported/clock_pillar_clock_pillar_normal.png-a98252f436cd9c6e18598ec98d8dd4b7.ctex"
+path.bptc="res://.godot/imported/clock_pillar_clock_pillar_normal.png-a98252f436cd9c6e18598ec98d8dd4b7.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "ddd2803a85a518bf4a5c733987877353"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/race/clock_pillar_clock_pillar_normal.png"
-dest_files=["res://.godot/imported/clock_pillar_clock_pillar_normal.png-a98252f436cd9c6e18598ec98d8dd4b7.ctex"]
+dest_files=["res://.godot/imported/clock_pillar_clock_pillar_normal.png-a98252f436cd9c6e18598ec98d8dd4b7.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c6g2ognim5uyb"
-path="res://.godot/imported/arch_tower_arch_tower_color.png-58ec3ffc1ba863200d0b0efe0247d570.ctex"
+path.s3tc="res://.godot/imported/arch_tower_arch_tower_color.png-58ec3ffc1ba863200d0b0efe0247d570.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "60986829dc3b3fea0a4884280d553bfa"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/race/arch_tower_arch_tower_color.png"
-dest_files=["res://.godot/imported/arch_tower_arch_tower_color.png-58ec3ffc1ba863200d0b0efe0247d570.ctex"]
+dest_files=["res://.godot/imported/arch_tower_arch_tower_color.png-58ec3ffc1ba863200d0b0efe0247d570.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

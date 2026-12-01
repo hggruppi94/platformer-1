@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b1r1t4qjjbflp"
-path="res://.godot/imported/arena_hatch_arena_hatch_color.png-59775a3deae98af68455e378cbcd928c.ctex"
+path.s3tc="res://.godot/imported/arena_hatch_arena_hatch_color.png-59775a3deae98af68455e378cbcd928c.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "117f08f7899622c2285a7133a1af6e96"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/star_arena/arena_hatch_arena_hatch_color.png"
-dest_files=["res://.godot/imported/arena_hatch_arena_hatch_color.png-59775a3deae98af68455e378cbcd928c.ctex"]
+dest_files=["res://.godot/imported/arena_hatch_arena_hatch_color.png-59775a3deae98af68455e378cbcd928c.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d4jcqbbbiwy4u"
-path="res://.godot/imported/ring_rock_ring_rock_orm.png-1888303033115011042c9c5569a4614f.ctex"
+path.s3tc="res://.godot/imported/ring_rock_ring_rock_orm.png-1888303033115011042c9c5569a4614f.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "d492856e652ed1760862d2ff9e9ca321"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/skyreach/ring_rock_ring_rock_orm.png"
-dest_files=["res://.godot/imported/ring_rock_ring_rock_orm.png-1888303033115011042c9c5569a4614f.ctex"]
+dest_files=["res://.godot/imported/ring_rock_ring_rock_orm.png-1888303033115011042c9c5569a4614f.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

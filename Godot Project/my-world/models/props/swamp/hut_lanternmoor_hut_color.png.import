@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dibmdiun3mceo"
-path="res://.godot/imported/hut_lanternmoor_hut_color.png-cfc249d17db531ea28e21e6a16652c2e.ctex"
+path.s3tc="res://.godot/imported/hut_lanternmoor_hut_color.png-cfc249d17db531ea28e21e6a16652c2e.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "91a8ac77ad9681e4046c8cee067bd979"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/swamp/hut_lanternmoor_hut_color.png"
-dest_files=["res://.godot/imported/hut_lanternmoor_hut_color.png-cfc249d17db531ea28e21e6a16652c2e.ctex"]
+dest_files=["res://.godot/imported/hut_lanternmoor_hut_color.png-cfc249d17db531ea28e21e6a16652c2e.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

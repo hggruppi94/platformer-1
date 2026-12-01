@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cj33dbju4swuc"
-path="res://.godot/imported/ivy_clump_ivy_clump_orm.png-d9902a03948794601b7815644d3cb29e.ctex"
+path.s3tc="res://.godot/imported/ivy_clump_ivy_clump_orm.png-d9902a03948794601b7815644d3cb29e.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "0fb956e66be039d55bd3a891beba1b81"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/estate/ivy_clump_ivy_clump_orm.png"
-dest_files=["res://.godot/imported/ivy_clump_ivy_clump_orm.png-d9902a03948794601b7815644d3cb29e.ctex"]
+dest_files=["res://.godot/imported/ivy_clump_ivy_clump_orm.png-d9902a03948794601b7815644d3cb29e.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

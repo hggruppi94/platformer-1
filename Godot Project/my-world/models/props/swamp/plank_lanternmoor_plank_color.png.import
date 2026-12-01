@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dh6m11b5xwxil"
-path="res://.godot/imported/plank_lanternmoor_plank_color.png-f4491958c4aae1f8c2469e72d43f7c54.ctex"
+path.s3tc="res://.godot/imported/plank_lanternmoor_plank_color.png-f4491958c4aae1f8c2469e72d43f7c54.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "6c50958bd3a74a3b445ef972da272d7a"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/swamp/plank_lanternmoor_plank_color.png"
-dest_files=["res://.godot/imported/plank_lanternmoor_plank_color.png-f4491958c4aae1f8c2469e72d43f7c54.ctex"]
+dest_files=["res://.godot/imported/plank_lanternmoor_plank_color.png-f4491958c4aae1f8c2469e72d43f7c54.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

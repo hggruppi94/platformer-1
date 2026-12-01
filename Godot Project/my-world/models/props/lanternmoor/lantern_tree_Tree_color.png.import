@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c1jvrb8t2hwm"
-path="res://.godot/imported/lantern_tree_Tree_color.png-1536060c5cbbc1c9b248f94c73aaf0b7.ctex"
+path.s3tc="res://.godot/imported/lantern_tree_Tree_color.png-1536060c5cbbc1c9b248f94c73aaf0b7.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "834029cc29933d2f72ccbf378860a83e"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/lanternmoor/lantern_tree_Tree_color.png"
-dest_files=["res://.godot/imported/lantern_tree_Tree_color.png-1536060c5cbbc1c9b248f94c73aaf0b7.ctex"]
+dest_files=["res://.godot/imported/lantern_tree_Tree_color.png-1536060c5cbbc1c9b248f94c73aaf0b7.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

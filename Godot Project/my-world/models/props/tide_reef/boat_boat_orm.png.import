@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c082nkbs5ri6q"
-path="res://.godot/imported/boat_boat_orm.png-82a1977aca2a6586e8f0884bffcf6662.ctex"
+path.s3tc="res://.godot/imported/boat_boat_orm.png-82a1977aca2a6586e8f0884bffcf6662.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "b1dbb0d89ff747285c8f6562400f045e"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/tide_reef/boat_boat_orm.png"
-dest_files=["res://.godot/imported/boat_boat_orm.png-82a1977aca2a6586e8f0884bffcf6662.ctex"]
+dest_files=["res://.godot/imported/boat_boat_orm.png-82a1977aca2a6586e8f0884bffcf6662.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

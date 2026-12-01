@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cq1xoxg043ac0"
-path="res://.godot/imported/garden_folk_rosehip_detail_tint.png-f25d417af77d8197546f0355288f48d0.ctex"
+path.bptc="res://.godot/imported/garden_folk_rosehip_detail_tint.png-f25d417af77d8197546f0355288f48d0.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "6ceab8786bdfdd1ae586e6799849e24d"
@@ -14,12 +15,12 @@ generator_parameters={
 [deps]
 
 source_file="res://models/characters/garden_folk_rosehip_detail_tint.png"
-dest_files=["res://.godot/imported/garden_folk_rosehip_detail_tint.png-f25d417af77d8197546f0355288f48d0.ctex"]
+dest_files=["res://.godot/imported/garden_folk_rosehip_detail_tint.png-f25d417af77d8197546f0355288f48d0.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

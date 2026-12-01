@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://vd75vwry6vgw"
-path="res://.godot/imported/grove_lantern_grove_lantern_color.png-91926b96b4b7e9c9aaaf9eb7548b5242.ctex"
+path.s3tc="res://.godot/imported/grove_lantern_grove_lantern_color.png-91926b96b4b7e9c9aaaf9eb7548b5242.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "2dfe047a80001f836c6fd3ffd7973688"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/rhythm_springs/grove_lantern_grove_lantern_color.png"
-dest_files=["res://.godot/imported/grove_lantern_grove_lantern_color.png-91926b96b4b7e9c9aaaf9eb7548b5242.ctex"]
+dest_files=["res://.godot/imported/grove_lantern_grove_lantern_color.png-91926b96b4b7e9c9aaaf9eb7548b5242.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

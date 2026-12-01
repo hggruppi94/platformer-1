@@ -56,6 +56,9 @@ var _last: Node
 var dressed_for: Node
 var settled_for: Node
 var _cache := {}                # source material -> its detailed ShaderMaterial
+# How long each step of dressing the last place took, in ms (tools/profile_loading.gd reads it)
+var last_dress_ms := {}
+var _lap_at := 0
 
 
 func _ready() -> void:
@@ -92,6 +95,8 @@ func _dress(scene: Node) -> void:
 	dressed_for = null
 	settled_for = null
 	var path := scene.scene_file_path
+	last_dress_ms = {}
+	_lap_at = Time.get_ticks_usec()
 	if path == "res://scenes/town/town.tscn":
 		MOUNTAINS.dress(scene)
 		DUSK_GATE.move(scene)
@@ -103,9 +108,12 @@ func _dress(scene: Node) -> void:
 		FALLS.dress_earth(scene)
 	elif path == "res://scenes/portal_worlds/rhythm_springs.tscn":
 		FALLS.dress_rhythm(scene)
+	_lap("place")
 	detail_ground(scene)
+	_lap("ground")
 	if lighting:
 		WORLD_LIGHT.place(scene)
+	_lap("lighting")
 	if path == "res://scenes/earth/earth.tscn" and insides:
 		INSIDES.dress_earth(scene)
 	if path == "res://scenes/earth/earth.tscn" and detail_props:
@@ -146,17 +154,23 @@ func _dress(scene: Node) -> void:
 		last_props = DETAIL_PROPS.dress_dusks_embrace(scene)
 	elif path.begins_with("res://scenes/races/") and detail_props:
 		last_props = DETAIL_PROPS.dress_race_circuit(scene)
+	_lap("props")
 	if detail_props:
 		last_nature = DETAIL_PROPS.dress_nature(scene)
+		_lap("nature")
 		last_surfaces = DETAIL_PROPS.dress_buildings(scene)
+		_lap("surfaces")
 	if fire:
 		last_fire = FIRE.dress(scene)
 	if cosmic:
 		COSMIC.place(scene, 0.0 if Settings.reduce_motion else 1.0)
+	_lap("fire_dust")
 	if batching:
 		last_batch = STATIC_BATCH.batch(scene)
+	_lap("batch")
 	if lods:
 		MESH_LODS.on(scene).scan(scene)
+	_lap("lods")
 	if not plant_shadows:
 		small_plants_unshadowed(scene)
 	if batching or lods:
@@ -169,6 +183,12 @@ func _dress(scene: Node) -> void:
 			occ.name = "Town Occluders"
 			scene.add_child(occ)
 	dressed_for = scene
+
+
+func _lap(step: String) -> void:
+	var now := Time.get_ticks_usec()
+	last_dress_ms[step] = (now - _lap_at) / 1000.0
+	_lap_at = now
 
 
 func small_plants_unshadowed(scene: Node) -> int:
@@ -192,12 +212,14 @@ func _batch_later(scene: Node) -> void:
 		await get_tree().create_timer(wait, false).timeout
 		if not is_instance_valid(scene) or scene != get_tree().current_scene:
 			return
+		_lap_at = Time.get_ticks_usec()
 		if batching:
 			var more: Dictionary = STATIC_BATCH.batch(scene)
 			for k in more:
 				last_batch[k] = int(last_batch.get(k, 0)) + int(more[k])
 		if lods:
 			MESH_LODS.on(scene).scan(scene)
+		_lap("later_batch_%s" % wait)
 		settled_for = scene
 
 

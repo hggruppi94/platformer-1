@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bfmpc42shebad"
-path="res://.godot/imported/scarecrow_scarecrow_color.png-76882666edef9ccefba1b0a31974cf96.ctex"
+path.s3tc="res://.godot/imported/scarecrow_scarecrow_color.png-76882666edef9ccefba1b0a31974cf96.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "3e1991d3928eac327d24ffb08e419a8d"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/stars_hollow/scarecrow_scarecrow_color.png"
-dest_files=["res://.godot/imported/scarecrow_scarecrow_color.png-76882666edef9ccefba1b0a31974cf96.ctex"]
+dest_files=["res://.godot/imported/scarecrow_scarecrow_color.png-76882666edef9ccefba1b0a31974cf96.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

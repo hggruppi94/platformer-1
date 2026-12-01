@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cocpe3lh1vw37"
-path="res://.godot/imported/tree_house_tree_house_color.png-af34c130ec8f9a77bb919afb6c65d752.ctex"
+path.s3tc="res://.godot/imported/tree_house_tree_house_color.png-af34c130ec8f9a77bb919afb6c65d752.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "f9f248cb97ff10f85b390224a3d3a290"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/void_town/tree_house_tree_house_color.png"
-dest_files=["res://.godot/imported/tree_house_tree_house_color.png-af34c130ec8f9a77bb919afb6c65d752.ctex"]
+dest_files=["res://.godot/imported/tree_house_tree_house_color.png-af34c130ec8f9a77bb919afb6c65d752.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

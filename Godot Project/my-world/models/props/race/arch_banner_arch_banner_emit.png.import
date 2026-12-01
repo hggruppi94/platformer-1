@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cx6o2vidloikn"
-path="res://.godot/imported/arch_banner_arch_banner_emit.png-d69322475e03a33dd024455b5c0558ee.ctex"
+path.s3tc="res://.godot/imported/arch_banner_arch_banner_emit.png-d69322475e03a33dd024455b5c0558ee.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "31a8520a0fb8e2550bed7e46075e016a"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/race/arch_banner_arch_banner_emit.png"
-dest_files=["res://.godot/imported/arch_banner_arch_banner_emit.png-d69322475e03a33dd024455b5c0558ee.ctex"]
+dest_files=["res://.godot/imported/arch_banner_arch_banner_emit.png-d69322475e03a33dd024455b5c0558ee.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

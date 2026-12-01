@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dfkhx1lb1t71l"
-path="res://.godot/imported/shingles_shingles_orm.png-66ef1112dceee31728fe7945388f9fb0.ctex"
+path.s3tc="res://.godot/imported/shingles_shingles_orm.png-66ef1112dceee31728fe7945388f9fb0.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "c20b84a60ed79a45174a953e13b17ff2"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/surfaces/shingles_shingles_orm.png"
-dest_files=["res://.godot/imported/shingles_shingles_orm.png-66ef1112dceee31728fe7945388f9fb0.ctex"]
+dest_files=["res://.godot/imported/shingles_shingles_orm.png-66ef1112dceee31728fe7945388f9fb0.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -444,7 +444,8 @@ func _check_captain() -> void:
 	player.global_position = m + Vector3(0, 1.0, 10)
 	await _frames(4)
 	check(s.captain_awake and c.process_mode == Node.PROCESS_MODE_INHERIT, "with all three cores, he wakes up")
-	check(c.get_node_or_null("BossMeter") != null and (c.get_node("BossMeter") as Node3D).visible, "...with his name over him")
+	check(c.get_node_or_null("BossMeter") != null and ((c.get_node("BossMeter") as Node3D).visible
+		or root.get_node("BossHud").call("owns", c)), "...with his name over him (or along the bottom: scripts/boss_hud.gd)")
 	await _physics(20)
 	check(c.global_position.y > m.y + 2.0, "he floats up off the dais")
 	check(c.shot(1, Vector3.ZERO, Vector3.FORWARD) == "bounce", "in the air, bubbles bounce off his armour")

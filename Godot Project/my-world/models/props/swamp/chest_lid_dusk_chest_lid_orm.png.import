@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d6fwx2j1r1yv"
-path="res://.godot/imported/chest_lid_dusk_chest_lid_orm.png-481d449aa0fc5bd512df8a8780229a66.ctex"
+path.s3tc="res://.godot/imported/chest_lid_dusk_chest_lid_orm.png-481d449aa0fc5bd512df8a8780229a66.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "da1aa9a51e4a967cabeab188894b781f"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/swamp/chest_lid_dusk_chest_lid_orm.png"
-dest_files=["res://.godot/imported/chest_lid_dusk_chest_lid_orm.png-481d449aa0fc5bd512df8a8780229a66.ctex"]
+dest_files=["res://.godot/imported/chest_lid_dusk_chest_lid_orm.png-481d449aa0fc5bd512df8a8780229a66.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://vkjbs8lr6jim"
-path="res://.godot/imported/tower_bay_tower_bay_color.png-66c769bbba820d0f2b4510cd8c4cb1bd.ctex"
+path.s3tc="res://.godot/imported/tower_bay_tower_bay_color.png-66c769bbba820d0f2b4510cd8c4cb1bd.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "2c1a938a4ca4b72e0f569070937a0869"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/clock_tower/tower_bay_tower_bay_color.png"
-dest_files=["res://.godot/imported/tower_bay_tower_bay_color.png-66c769bbba820d0f2b4510cd8c4cb1bd.ctex"]
+dest_files=["res://.godot/imported/tower_bay_tower_bay_color.png-66c769bbba820d0f2b4510cd8c4cb1bd.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

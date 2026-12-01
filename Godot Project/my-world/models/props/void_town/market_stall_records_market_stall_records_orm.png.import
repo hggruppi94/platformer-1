@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ba6cyuj1bgash"
-path="res://.godot/imported/market_stall_records_market_stall_records_orm.png-cf9dd13743d437e916481c8ae7f9f087.ctex"
+path.s3tc="res://.godot/imported/market_stall_records_market_stall_records_orm.png-cf9dd13743d437e916481c8ae7f9f087.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "a8062fb119f189bf337dbd8de3ef4a39"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/void_town/market_stall_records_market_stall_records_orm.png"
-dest_files=["res://.godot/imported/market_stall_records_market_stall_records_orm.png-cf9dd13743d437e916481c8ae7f9f087.ctex"]
+dest_files=["res://.godot/imported/market_stall_records_market_stall_records_orm.png-cf9dd13743d437e916481c8ae7f9f087.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

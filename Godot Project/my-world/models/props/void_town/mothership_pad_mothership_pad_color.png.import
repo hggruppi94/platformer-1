@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bovfu0lfybsog"
-path="res://.godot/imported/mothership_pad_mothership_pad_color.png-40a4c04a9c45b7509513fd1ab438670b.ctex"
+path.s3tc="res://.godot/imported/mothership_pad_mothership_pad_color.png-40a4c04a9c45b7509513fd1ab438670b.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "b150fb9089ac8d1a01c25feb12c3b996"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/void_town/mothership_pad_mothership_pad_color.png"
-dest_files=["res://.godot/imported/mothership_pad_mothership_pad_color.png-40a4c04a9c45b7509513fd1ab438670b.ctex"]
+dest_files=["res://.godot/imported/mothership_pad_mothership_pad_color.png-40a4c04a9c45b7509513fd1ab438670b.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

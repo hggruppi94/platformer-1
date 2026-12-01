@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://djmym1ilhs862"
-path="res://.godot/imported/arena_hatch_arena_hatch_normal.png-8c5f4f1757d88a3e9e1f49abaf78d032.ctex"
+path.bptc="res://.godot/imported/arena_hatch_arena_hatch_normal.png-8c5f4f1757d88a3e9e1f49abaf78d032.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "4f07b0c1b1d65088113dd3371004435e"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/star_arena/arena_hatch_arena_hatch_normal.png"
-dest_files=["res://.godot/imported/arena_hatch_arena_hatch_normal.png-8c5f4f1757d88a3e9e1f49abaf78d032.ctex"]
+dest_files=["res://.godot/imported/arena_hatch_arena_hatch_normal.png-8c5f4f1757d88a3e9e1f49abaf78d032.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

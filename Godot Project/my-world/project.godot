@@ -61,6 +61,9 @@ Paint="*res://scripts/paint.gd"
 WorldDetail="*res://scripts/world_detail.gd"
 Hidden="*res://scripts/hidden_places.gd"
 Sports="*res://scripts/sports.gd"
+BossHud="*res://scripts/boss_hud.gd"
+Quarters="*res://scripts/quarters.gd"
+PlayMap="*res://scripts/play_map.gd"
 
 [display]
 

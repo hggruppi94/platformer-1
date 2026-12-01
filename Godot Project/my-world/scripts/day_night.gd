@@ -80,7 +80,7 @@ func _process(delta: float) -> void:
 
 
 func _update(delta: float) -> void:
-	var h := Clock.hours()
+	var h := Clock.sky_hours()
 	var day := Clock.daylight() * (1.0 - eclipse)        # 0 night .. 1 day
 	var night := 1.0 - day
 	# Dusk/dawn: strongest while the sun is low, gone at noon and midnight

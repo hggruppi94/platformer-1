@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cwxjnb0uej07h"
-path="res://.godot/imported/old_slide_old_slide_color.png-efef5122da4d00581e9a0526202da673.ctex"
+path.s3tc="res://.godot/imported/old_slide_old_slide_color.png-efef5122da4d00581e9a0526202da673.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "df25981770dd071f0cc7c266b8291e80"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/void_town/old_slide_old_slide_color.png"
-dest_files=["res://.godot/imported/old_slide_old_slide_color.png-efef5122da4d00581e9a0526202da673.ctex"]
+dest_files=["res://.godot/imported/old_slide_old_slide_color.png-efef5122da4d00581e9a0526202da673.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

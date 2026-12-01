@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://wa40od8w8yn0"
-path="res://.godot/imported/clock_case_clock_case_orm.png-37feb2fa794c3a8dea9ad6a92da9a174.ctex"
+path.s3tc="res://.godot/imported/clock_case_clock_case_orm.png-37feb2fa794c3a8dea9ad6a92da9a174.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "b52b48d62313a1d0f21f6ce792198c82"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/shared/clock_case_clock_case_orm.png"
-dest_files=["res://.godot/imported/clock_case_clock_case_orm.png-37feb2fa794c3a8dea9ad6a92da9a174.ctex"]
+dest_files=["res://.godot/imported/clock_case_clock_case_orm.png-37feb2fa794c3a8dea9ad6a92da9a174.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

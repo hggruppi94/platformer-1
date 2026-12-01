@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bx8gc2i3h2f6d"
-path="res://.godot/imported/clock_case_clock_case_normal.png-e62463f6a629d10d016afc0535c9ec48.ctex"
+path.bptc="res://.godot/imported/clock_case_clock_case_normal.png-e62463f6a629d10d016afc0535c9ec48.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "7f3a97745785be35a6c09d9d300db70a"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/shared/clock_case_clock_case_normal.png"
-dest_files=["res://.godot/imported/clock_case_clock_case_normal.png-e62463f6a629d10d016afc0535c9ec48.ctex"]
+dest_files=["res://.godot/imported/clock_case_clock_case_normal.png-e62463f6a629d10d016afc0535c9ec48.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

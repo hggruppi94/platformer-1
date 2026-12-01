@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cadn3772gpg4"
-path="res://.godot/imported/log_dusk_log_color.png-e67f8c3acd913134688f82e52dd67c6b.ctex"
+path.s3tc="res://.godot/imported/log_dusk_log_color.png-e67f8c3acd913134688f82e52dd67c6b.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "fba6ec5852786b4a60a9ccad1dbc47fd"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/swamp/log_dusk_log_color.png"
-dest_files=["res://.godot/imported/log_dusk_log_color.png-e67f8c3acd913134688f82e52dd67c6b.ctex"]
+dest_files=["res://.godot/imported/log_dusk_log_color.png-e67f8c3acd913134688f82e52dd67c6b.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://15kqmq7iyg5v"
-path="res://.godot/imported/beacon_beacon_color.png-53abfab5e590e34f239eb563e38510e9.ctex"
+path.s3tc="res://.godot/imported/beacon_beacon_color.png-53abfab5e590e34f239eb563e38510e9.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "eeb843db88328544b3e42f52f632ad1c"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/lanternmoor/beacon_beacon_color.png"
-dest_files=["res://.godot/imported/beacon_beacon_color.png-53abfab5e590e34f239eb563e38510e9.ctex"]
+dest_files=["res://.godot/imported/beacon_beacon_color.png-53abfab5e590e34f239eb563e38510e9.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

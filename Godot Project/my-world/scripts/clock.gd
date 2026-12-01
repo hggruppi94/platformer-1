@@ -48,6 +48,7 @@ const YEAR_DAYS := SEASON_DAYS * 4
 const CALENDAR_START := 2 * SEASON_DAYS + 18   # calendar days before Earth's day 1 (so day 1 is 19 Autumn, Year 1)
 const TODAY := -(1 << 40)            # "on_day" left out: today (any real number is a day, even before day 1)
 
+var sky_pull := {"k": 0.0, "to": 0.0}           # a clock quarter's hour pulling the sky (sky_hours())
 var day := 1                         # the Void's day
 var minutes := START_HOUR * 60.0     # the Void's time: minutes since midnight, 0..1440
 var running := true                  # false to stop the clock (e.g. during the sleep fade)
@@ -363,9 +364,24 @@ func shift_minutes_left() -> float:
 	return maxf(SHIFT_END_HOUR * 60.0 - earth_minutes, 0.0) * SHIFT_RATIO if in_shift() else 0.0
 
 
-func daylight() -> float:
-	# The Void's light: 0 at night, 1 in the day, easing through dawn (5-8 AM) and dusk (5:30-8:30 PM)
+func sky_hours() -> float:
+	# The hour the sky shows where she stands. Usually the Void's own (hours()), but the clock quarters round the Void
+	# are stuck at their own hours, so walking out towards one the sky turns to its hour on the way (Quarters sets
+	# sky_pull: how far, 0..1, and to which hour). It goes round the shorter way, through dusk when it's a tie, so a
+	# walk from noon to Midnight passes the sunset. The watch and everything else still read hours().
 	var h := hours()
+	var k: float = sky_pull.k
+	if k <= 0.0:
+		return h
+	var d := fposmod(float(sky_pull.to) - h + 12.0, 24.0) - 12.0
+	if d <= -11.99:
+		d = 12.0
+	return fposmod(h + d * clampf(k, 0.0, 1.0), 24.0)
+
+
+func daylight() -> float:
+	# The light where she is: 0 at night, 1 in the day, easing through dawn (5-8 AM) and dusk (5:30-8:30 PM)
+	var h := sky_hours()
 	return smoothstep(5.0, 8.0, h) * (1.0 - smoothstep(17.5, 20.5, h))
 
 

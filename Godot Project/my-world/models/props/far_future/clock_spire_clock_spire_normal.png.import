@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ctb4gq83407k5"
-path="res://.godot/imported/clock_spire_clock_spire_normal.png-2e9dcce33c57b1eef747441f3a4c4f44.ctex"
+path.bptc="res://.godot/imported/clock_spire_clock_spire_normal.png-2e9dcce33c57b1eef747441f3a4c4f44.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "20e4f3317c311ae8ae76a99afa005fd4"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/far_future/clock_spire_clock_spire_normal.png"
-dest_files=["res://.godot/imported/clock_spire_clock_spire_normal.png-2e9dcce33c57b1eef747441f3a4c4f44.ctex"]
+dest_files=["res://.godot/imported/clock_spire_clock_spire_normal.png-2e9dcce33c57b1eef747441f3a4c4f44.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

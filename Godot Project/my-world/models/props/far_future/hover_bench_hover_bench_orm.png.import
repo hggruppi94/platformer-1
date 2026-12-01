@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dck460vvau3w4"
-path="res://.godot/imported/hover_bench_hover_bench_orm.png-3ef2f0fb9a198788aa0c3bc58f483b29.ctex"
+path.s3tc="res://.godot/imported/hover_bench_hover_bench_orm.png-3ef2f0fb9a198788aa0c3bc58f483b29.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "6246a3840ac111fe87548a9eee56695b"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/far_future/hover_bench_hover_bench_orm.png"
-dest_files=["res://.godot/imported/hover_bench_hover_bench_orm.png-3ef2f0fb9a198788aa0c3bc58f483b29.ctex"]
+dest_files=["res://.godot/imported/hover_bench_hover_bench_orm.png-3ef2f0fb9a198788aa0c3bc58f483b29.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

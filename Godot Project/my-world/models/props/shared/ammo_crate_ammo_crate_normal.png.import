@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://vix182fuf3xd"
-path="res://.godot/imported/ammo_crate_ammo_crate_normal.png-2a1efd46b25515348729b4a3ff5cc6b0.ctex"
+path.bptc="res://.godot/imported/ammo_crate_ammo_crate_normal.png-2a1efd46b25515348729b4a3ff5cc6b0.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "17b58b463afb2cce9ab8501cdd03341f"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/shared/ammo_crate_ammo_crate_normal.png"
-dest_files=["res://.godot/imported/ammo_crate_ammo_crate_normal.png-2a1efd46b25515348729b4a3ff5cc6b0.ctex"]
+dest_files=["res://.godot/imported/ammo_crate_ammo_crate_normal.png-2a1efd46b25515348729b4a3ff5cc6b0.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

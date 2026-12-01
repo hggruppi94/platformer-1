@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dbawsbuotx53n"
-path="res://.godot/imported/vein_rock_vein_rock_emit.png-11a8e570fc459e3756be1713fbca0135.ctex"
+path.s3tc="res://.godot/imported/vein_rock_vein_rock_emit.png-11a8e570fc459e3756be1713fbca0135.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "9dfa74a3bb88ffc63bcbeb8a25e1ada5"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/shared/vein_rock_vein_rock_emit.png"
-dest_files=["res://.godot/imported/vein_rock_vein_rock_emit.png-11a8e570fc459e3756be1713fbca0135.ctex"]
+dest_files=["res://.godot/imported/vein_rock_vein_rock_emit.png-11a8e570fc459e3756be1713fbca0135.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

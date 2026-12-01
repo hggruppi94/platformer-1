@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bgjvm5letxirb"
-path="res://.godot/imported/shiny_stone_shiny_stone_orm.png-2821916b0ca9218e297451c6dca87322.ctex"
+path.s3tc="res://.godot/imported/shiny_stone_shiny_stone_orm.png-2821916b0ca9218e297451c6dca87322.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "8594193a03eec1c66ca62091d68f04fb"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/garden_folk/shiny_stone_shiny_stone_orm.png"
-dest_files=["res://.godot/imported/shiny_stone_shiny_stone_orm.png-2821916b0ca9218e297451c6dca87322.ctex"]
+dest_files=["res://.godot/imported/shiny_stone_shiny_stone_orm.png-2821916b0ca9218e297451c6dca87322.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

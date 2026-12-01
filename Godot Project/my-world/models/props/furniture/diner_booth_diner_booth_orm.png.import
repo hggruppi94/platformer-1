@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cm1f5cpkyxyyq"
-path="res://.godot/imported/diner_booth_diner_booth_orm.png-b62e3c997fcb65b18262911adc49506f.ctex"
+path.s3tc="res://.godot/imported/diner_booth_diner_booth_orm.png-b62e3c997fcb65b18262911adc49506f.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "d27c8e02f6c3f09b878e435485e59a47"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/furniture/diner_booth_diner_booth_orm.png"
-dest_files=["res://.godot/imported/diner_booth_diner_booth_orm.png-b62e3c997fcb65b18262911adc49506f.ctex"]
+dest_files=["res://.godot/imported/diner_booth_diner_booth_orm.png-b62e3c997fcb65b18262911adc49506f.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

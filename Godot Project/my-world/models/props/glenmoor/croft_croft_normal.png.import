@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bdcjfo8eg2ne5"
-path="res://.godot/imported/croft_croft_normal.png-c49d73f9e59c62226c42ed85d73567ad.ctex"
+path.bptc="res://.godot/imported/croft_croft_normal.png-c49d73f9e59c62226c42ed85d73567ad.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "bd58c8560197c66c7f4bc9e68eb67732"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/glenmoor/croft_croft_normal.png"
-dest_files=["res://.godot/imported/croft_croft_normal.png-c49d73f9e59c62226c42ed85d73567ad.ctex"]
+dest_files=["res://.godot/imported/croft_croft_normal.png-c49d73f9e59c62226c42ed85d73567ad.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

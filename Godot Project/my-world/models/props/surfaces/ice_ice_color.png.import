@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://rmcbgp8reb10"
-path="res://.godot/imported/ice_ice_color.png-79e77959b244d3111b77fa4abb7cfee5.ctex"
+path.s3tc="res://.godot/imported/ice_ice_color.png-79e77959b244d3111b77fa4abb7cfee5.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "dedc2cae7e558f91d2f418627c54d23c"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/surfaces/ice_ice_color.png"
-dest_files=["res://.godot/imported/ice_ice_color.png-79e77959b244d3111b77fa4abb7cfee5.ctex"]
+dest_files=["res://.godot/imported/ice_ice_color.png-79e77959b244d3111b77fa4abb7cfee5.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c20hxe766d0jo"
-path="res://.godot/imported/hay_bale_hay_bale_color.png-3893f3c4a873dc2514a86562a7602eed.ctex"
+path.s3tc="res://.godot/imported/hay_bale_hay_bale_color.png-3893f3c4a873dc2514a86562a7602eed.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "a8cf41fd3060add3e040f1406b7289b0"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/shared/hay_bale_hay_bale_color.png"
-dest_files=["res://.godot/imported/hay_bale_hay_bale_color.png-3893f3c4a873dc2514a86562a7602eed.ctex"]
+dest_files=["res://.godot/imported/hay_bale_hay_bale_color.png-3893f3c4a873dc2514a86562a7602eed.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cmo3gae2ju5pq"
-path="res://.godot/imported/trail_pine_trail_pine_orm.png-1e3e0fc6c1ac55c257dca214d112eb41.ctex"
+path.s3tc="res://.godot/imported/trail_pine_trail_pine_orm.png-1e3e0fc6c1ac55c257dca214d112eb41.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "623d843297d78f99eaa080234e9f377b"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/skyreach/trail_pine_trail_pine_orm.png"
-dest_files=["res://.godot/imported/trail_pine_trail_pine_orm.png-1e3e0fc6c1ac55c257dca214d112eb41.ctex"]
+dest_files=["res://.godot/imported/trail_pine_trail_pine_orm.png-1e3e0fc6c1ac55c257dca214d112eb41.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

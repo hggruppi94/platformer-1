@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d4jhs5vf6nkle"
-path="res://.godot/imported/plaster_plaster_orm.png-19b9f1ba278b56a6b7cbd7440156557c.ctex"
+path.s3tc="res://.godot/imported/plaster_plaster_orm.png-19b9f1ba278b56a6b7cbd7440156557c.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "d0e859fbf0a2d3853c71ac84abfdd3c3"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/surfaces/plaster_plaster_orm.png"
-dest_files=["res://.godot/imported/plaster_plaster_orm.png-19b9f1ba278b56a6b7cbd7440156557c.ctex"]
+dest_files=["res://.godot/imported/plaster_plaster_orm.png-19b9f1ba278b56a6b7cbd7440156557c.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

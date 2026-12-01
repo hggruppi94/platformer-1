@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dv0rnhoq2mj3y"
-path="res://.godot/imported/arch_slab_arch_slab_orm.png-b634a75d327db4b79b52b455bd438f58.ctex"
+path.s3tc="res://.godot/imported/arch_slab_arch_slab_orm.png-b634a75d327db4b79b52b455bd438f58.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "cdc89f8d0857d10a4da411c034cc79e6"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/boulder_canyon/arch_slab_arch_slab_orm.png"
-dest_files=["res://.godot/imported/arch_slab_arch_slab_orm.png-b634a75d327db4b79b52b455bd438f58.ctex"]
+dest_files=["res://.godot/imported/arch_slab_arch_slab_orm.png-b634a75d327db4b79b52b455bd438f58.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

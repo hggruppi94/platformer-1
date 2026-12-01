@@ -2484,11 +2484,72 @@ static func _palm(g: Node3D, model: PackedScene) -> int:
 	return 1
 
 
+static var load_usec := 0                          # time spent reading models in _scene() (tools/profile_loading.gd)
+# Baked models stay read once a place has used them (30 Nov 2026, Hayden: "optimize the loading"). Every trip used to
+# read them all off disk again on the main thread while the cover was up: about 6 s of the Void's 22 s in the cloud,
+# 3 s of Earth's, even straight back from a portal world. Now _scene() keeps what it reads in _kept, notes which place
+# used it (_used_by), and Loading tells it after each trip which places to keep (keep_only(): Earth, the Void and the
+# last few places), so what nothing kept uses is let go again and memory doesn't grow with every world visited.
+static var _kept := {}                             # model path -> PackedScene
+static var _used_by := {}                          # place's scene path -> {model path: true}
+
+
 static func _scene(path: String) -> PackedScene:
 	# A model that hasn't been imported yet (a fresh checkout before the editor's opened) just leaves the old props.
 	if not ResourceLoader.exists(path):
 		return null
-	return load(path) as PackedScene
+	var tree := Engine.get_main_loop() as SceneTree
+	var place := tree.current_scene.scene_file_path if tree and tree.current_scene else ""
+	if not _used_by.has(place):
+		_used_by[place] = {}
+	_used_by[place][path] = true
+	if _kept.has(path):
+		return _kept[path]
+	var t := Time.get_ticks_usec()
+	var out := load(path) as PackedScene
+	load_usec += Time.get_ticks_usec() - t
+	if out:
+		_kept[path] = out
+	return out
+
+
+static func models_for(place: String) -> Array:
+	# The baked models a place read last time it was dressed (Loading saves these to read them early next time)
+	return (_used_by.get(place, {}) as Dictionary).keys()
+
+
+static func is_kept(path: String) -> bool:
+	return _kept.has(path)
+
+
+static func note_used(place: String, path: String, packed: PackedScene) -> void:
+	# Something else in a place was made from this model (a character, a creature): keep it like a baked one
+	if packed == null:
+		return
+	if not _used_by.has(place):
+		_used_by[place] = {}
+	_used_by[place][path] = true
+	_kept[path] = packed
+
+
+static func keep(path: String, packed: PackedScene) -> void:
+	# A model Loading read early, on its loader thread
+	if packed:
+		_kept[path] = packed
+
+
+static func keep_only(places: Array) -> void:
+	# Let go of every model none of these places uses
+	var want := {}
+	for place in places:
+		for path in (_used_by.get(place, {}) as Dictionary):
+			want[path] = true
+	for path in _kept.keys():
+		if not want.has(path):
+			_kept.erase(path)
+	for place in _used_by.keys():
+		if not place in places:
+			_used_by.erase(place)
 
 
 static func _hide(mi: MeshInstance3D) -> void:

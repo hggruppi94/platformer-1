@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d3525odnrbv4j"
-path="res://.godot/imported/tower_gear_tower_gear_orm.png-b7656b1f22f214ac6c0dd13d38c7bdb8.ctex"
+path.s3tc="res://.godot/imported/tower_gear_tower_gear_orm.png-b7656b1f22f214ac6c0dd13d38c7bdb8.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "45682846decf48ddd352806852bd5c51"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/clock_tower/tower_gear_tower_gear_orm.png"
-dest_files=["res://.godot/imported/tower_gear_tower_gear_orm.png-b7656b1f22f214ac6c0dd13d38c7bdb8.ctex"]
+dest_files=["res://.godot/imported/tower_gear_tower_gear_orm.png-b7656b1f22f214ac6c0dd13d38c7bdb8.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

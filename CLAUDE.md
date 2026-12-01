@@ -106,6 +106,202 @@ For the full skill list, invoke `godot-prompter:using-godot-prompter`.
 
 ## Log (newest first)
 
+- 2026-12-01: **The Midnight Quarter joins the Void with no door: walk north up the Moonpass and the sky turns to
+  midnight on the way** (Hayden: "is there any way to make it one seamless world with the cycles of time", then "Yes,
+  go seamless", Midnight first; "read some github posts about world building"). Built and tested in the cloud (own
+  Godot user folders, no save touched). Ideas read first: DigitallyTailored/Godot-Open-World-Database and
+  etodd/godot-scattershot (MIT: stream regions by distance, read on a thread, build a piece a frame), ProtonScatter
+  and Terrain3D (scatter along paths), Fortnite-style region skies. Nothing copied.
+  - **`scripts/quarter_stream.gd`** ("Quarter Stream", put in the town by `Quarters` for ids in `Quarters.SEAMLESS`,
+    only "midnight" for now): splits the town's unseen north wall round a gap (x -30..-10) with a "Pass Gate" that
+    stays shut until the quarter's built; reads the quarter's models on a thread within `READ_AT` 160 m of the pass
+    mouth (-20, -256), builds it (`quarter_level.gd` with `embedded` on, in the same world at `ORIGIN` (-20, -356))
+    within `BUILD_AT` 110 m, frees it past `FREE_AT` 220 m. Mountains standing in the quarter are hidden while it's
+    there. No Crossing for a seamless quarter.
+  - **The Moonpass** (`quarter_level.gd`, embedded only): a winding gorge of canyon walls from the gap round a spur, so
+    the Moonwatch Tower only comes into view round the bend, moon lamps, outcrops, fireflies and a waystone.
+  - **Sky:** `Clock.sky_pull` (`{"k", "to"}`) blends the Void's sky towards the quarter's frozen hour; `Quarters`
+    sets it from how far north you are (`SKY_FROM` -226 to `SKY_TO` -286, smoothstep), and `here()` says "midnight"
+    once you're inside the ring (`QuarterStream.in_quarter()`).
+  - Tests: `test_quarters` really walks from the town up the pass into the quarter and back (sky, gate, freeing);
+    layout, map, walk_through, world_detail pass. Pictures: `tools/capture_moonpass.gd -- <folder>` (project files,
+    world/previews/clock_quarters/seamless, with frame times).
+  - My choices Hayden may change: where the gap is, the stream distances, how fast the sky turns. Next: more detail
+    in the pass and quarter, then Dawn, Noon and Dusk the same way.
+
+- 2026-11-30: **Textures squeezed for the graphics card: the Void holds 4.6 GB of video memory, not 7.8, and a
+  Render quality setting** (Hayden: "How do massive AAA games with crazy graphics get their gpu usage down?", then
+  "Both and check github for any guidance"). Measured on Hayden's PC (RTX 4070 SUPER, temp copy of the save, hash
+  unchanged). Guidance read first: Godot's docs on importing images and resolution scaling, godotengine/tps-demo
+  (MIT: graphics presets with FSR 2 steps), Calinou's anti-aliasing comparison demo.
+  - **What it was** (`tools/audit_textures.py`: every picture, its size, import mode and rough cost on the card):
+    all 974 pictures under `models/` were imported Lossless with no mipmaps, so they went to the card as plain RGBA,
+    a 4096 character texture 64 MB. Godot's "Detect 3D" never switched them, since the bake scripts import headless.
+  - **Now** (`tools/compress_textures.py`, then `--import`, about 12 minutes): VRAM compressed with mipmaps: characters
+    and normal maps BC7 (normal maps keep three channels, since trees.gd and foliage.gd read `.rgb`), other props and
+    surfaces BC1/BC3. Pictures outside `models/` (HUD, map, pixel effects) unchanged. **A new texture added under
+    models/ is imported Lossless again: run compress_textures.py after a bake.**
+  - **Numbers** (`tools/profile_gpu.gd -- --textures --shots <folder>`, needs a window): video memory Earth 5.0 ->
+    3.2 GB, the Void 7.8 -> 4.6, the school 7.3 -> 4.0, the Secret Garden 8.8 -> 4.5, Rhythm Springs 7.4 -> 4.4, the
+    Far Future 7.1 -> 4.0; the Void's own textures 2.4 GB -> 0.65 GB. Frame times the same. In pictures the
+    compressed textures look the same.
+  - **Render quality** (Settings > Display, `Settings.render_quality`, `RENDER_SCALES`: Native (default, the old
+    look), Ultra, Quality, Balanced, Performance): FSR 2 draws the world with fewer pixels and rebuilds it. On the PC it
+    saves nothing yet: the card only spends 1.5 to 5 ms a frame, the slow part (the Void at ~70 fps) is the processor.
+    It's for weaker cards; Performance looks softer on the ground.
+  - `profile_gpu.gd` lists textures from the place's materials (RenderingServer.texture_debug_usage() isn't open to
+    scripts). Tests: ui_style, player_menu, world_light, trees, friend_detail, detail_props, title pass.
+  - My choices Hayden may change: BC7 vs BC1 per folder, Native as the default.
+
+- 2026-11-30: **Trips load much quicker: what a place reads stays read, Earth and the Void are read ahead while you
+  play, and the Secret Garden keeps its hill** (Hayden: "i do want to optimize the loading", with the map maybe growing
+  4x round the Void). Built and measured in the cloud (own Godot user folders, no save touched).
+  - **Measured first:** new `tools/profile_loading.gd [-- <only paths with this>] [--twice] [--no-keep]` goes to every
+    place the real way (`Loading.travel()`, cover up) and prints each trip's parts (`Loading.last_timings`: cover,
+    load, enter, dress, hold, total), the dressing's steps (`WorldDetail.last_dress_ms`), how long reading baked models
+    took, the worst frame after, and memory. Most of a trip was reading: the Void's scene (~7 s in the cloud) and the
+    baked models `detail_props.gd` reads while dressing (Void ~6 s, Earth ~3 s), all read again on every visit.
+  - We compared open-source loaders first (Hayden's rule): Maaack/Godot-Scene-Loader, jocamar/Godot-Common-Game-Framework
+    (async loading and a scene cache), ImmersiveRPG/GodotAsyncLoader, DigitallyTailored/Godot-Open-World-Database
+    (chunk streaming). All read on a thread and keep what's likely to be needed again.
+  - **Kept:** `detail_props.gd _scene()` keeps every model it reads and notes which place used it; `Loading` also notes
+    every instanced .glb/.tscn in a place once it's in (characters, creatures). After each trip `Loading._arrived()`
+    keeps those for Earth, the Void and the last `KEEP_RECENT` places (`DETAIL.keep_only()`), so memory stays flat, and
+    keeps Earth's and the Void's scenes themselves (`HUBS`, `_packed`).
+  - **Read ahead:** `READ_AHEAD_AFTER` 8 s into a place, the hub you're not in and the models it used last time
+    (remembered between games in `user://load_hints.json`) are read in the background, one thing at a time with
+    `load_threaded_request(..., false)` (never sub-threads: the 28 Nov crash), never during a trip; a trip waits for the
+    one read under way to finish first. `Loading.read_ahead` / `keep` switch them off.
+  - **Secret Garden:** its hill (`secret_garden_land.gd`) is kept once made, in memory and in
+    `user://land_cache/secret_garden_land.res` (labelled with a hash of the file's code, so changing the land makes it
+    again); `_solidify()` adds its ~480 bodies a few ms a frame instead of all at once.
+  - Cloud numbers (headless, the PC is about 3x quicker): back to the Void 22 s -> 7 s, Earth 9.4 s -> 3.5 s, the
+    Secret Garden 21 s -> 15 s first time and 9 s after, most portal worlds 3-5 s -> 1.5-3 s.
+  - **On the PC** (same day, PR #261) first visits were much slower at first (Rhythm Springs 10 s -> 150 s): reading
+    ahead while a place was still being dressed, with the graphics card nearly full, made `static_batch` merging stall.
+    Now the read-ahead only starts once the place is settled (`Loading._settled()`), and nothing past the hubs is kept
+    when video memory is over `VIDEO_BUDGET` (4.5 GB; `over_budget()`). PC after: first visits as quick or quicker than
+    before (Far Future 9.9 -> 4.9 s, Rhythm Springs 10.3 -> 7.6 s; the Void still ~40 s), second visits the Void
+    28.9 -> 9.6 s, Earth 11.8 -> 5.1 s, merging at most ~2 s. Video memory still sits at 6.5-8.8 GB on the 12 GB card:
+    worth looking at (the hubs alone may be that much). `profile_loading.gd` takes `--no-read-ahead`.
+  - Still slow, for later: the Void's dressing places its baked props (~2.5 s cloud even with them read), the Secret
+    Garden's other building, Rhythm Springs' 4 MB scene. The quarters round the Void should stream in with the same
+    one-at-a-time reading.
+
+- 2026-11-30: **The clock quarters, slice one: four rival quarters round the Void, each stuck at one hour, and
+  a count of where you spend your time** (Hayden: "making what we have built so far just 1/4 of the overarching map
+  that includes 3 other rival factions", "its in the middle with 4 around it", "charactrs choose to stay in time zones
+  based on personlity", "that feeds right into studying gameplay how long someone spends in certain areas"; the plan:
+  claude.ai/artifact/XV6kkaZd44f9odyMW4XtAE). Built and tested in the cloud (own Godot user folders, no save touched).
+  First we read open-source work (Hayden's rule): DigitallyTailored/Godot-Open-World-Database and SlashScreen/chunx
+  (MIT: streaming a big world in chunks; we went with one level per quarter instead, so only the place you're in is
+  loaded) and Onefixer/playtest-lens (MIT: sampling the player's spot on a beat and drawing a heatmap).
+  - **`scripts/quarters.gd`** (autoload `Quarters`): the Void is the Turning Quarter in the middle, where time still
+    turns. Round it: **Midnight** (north, the Moonwatch, stargazers), **Dawn** (east, the Daybreakers, early
+    risers), **Noon** (south-east, the Highsun Crew, sporty) and **Dusk** (west, the Lanternlight, storytellers).
+    Once The First Night's done a **Crossing** (`scripts/crossing.gd`: the race arch's baked towers and banner, a
+    shimmer of the quarter's sky, its crest and its hour) stands out at that side of the town (`QUARTERS[id].gate`,
+    checked flat, dry, clear of paths, trees, races, the soccer field and the Lily Pond). Interact to cross; the
+    Crossing Home inside puts you back in front of it. Every second in each quarter (and the middle) is counted per
+    save (`"quarters"` in the save); a faction warms to you the more time you spend there (`warmth()`: a new face,
+    friendly, good friends, best friends at 0, 2, 10, 30 minutes) and says hello warmer. Nothing is ever locked.
+  - **The quarters** (`scenes/quarters/<id>.tscn` from `tools/build_quarters.gd`, everything built at load by
+    `scripts/quarter_level.gd`, like the Star Arena): each its own frozen sky and light (`HOURS`), a dream sky
+    (`world_sky.gd` themes `q_<id>`), a ring of hills, a path in, faction flags, a **faction board** ("Who knows you
+    best", ranked by minutes) and a base made of baked props from other places (no new models): the Moonwatch Tower
+    and Falling Star Fields, the Sunrise Hall and Dew Meadows, the Highsun Stadium with a start arch, the Story Circle
+    with lantern huts. Paths and floors wear baked patches (`dress_place`).
+  - **`scripts/play_map.gd`** (autoload `PlayMap`): once a second while playing it adds one to the 4 m square she's
+    standing on in the place she's in. Kept only on this computer (`user://play_map.json`, one per slot), never sent
+    anywhere, cleared by a new game. Tests and tools never record.
+  - Not yet: the faction leaders and kids (Hush, Aurora, Blaze, Ember: they need pictures first, for the character
+    recipe), faction quests and contests, a heatmap picture tool.
+  - Tests: new `tools/test_quarters.gd`. Pictures: `tools/capture_quarters.gd -- <folder>` (project files,
+    world/previews/clock_quarters).
+  - My choices Hayden may change: every name, colour and hour, where each Crossing is, the warmth minutes, what's in
+    each base.
+- 2026-11-30: **Every boss's first-time intro is its own little film now** (Hayden: "Im talking aboit AAAA gaming
+  cinematic"; the layout and camera ideas only, nothing copied). Built and tested in the cloud (own Godot user folders,
+  no save touched). First we read open-source cinematic tools (Hayden's rule): devkine/Epic-Camera-X (MIT: lens pass,
+  grain, grading, depth of field), anna-claudette/godot-cinematic-camera (MIT: lens profiles, rail moves, hand-held
+  trauma), ramokz/phantom-camera (MIT: framing and eases) and TheAenema/The-Run-Cinematic-Project (CC BY 4.0: a
+  hand-held camera on top of an animated one). Ideas only: it's all built on our own `place_intro.gd`, no addon.
+  - **`scripts/place_intro.gd`** shots can now say `fov` (eased between shots: a dolly zoom is fov against distance),
+    `roll` (a dutch tilt), `ease` ("snap" punches in, "out" settles), `orbit` (degrees round the look point),
+    `handheld` (Camera Shakify-like drift, only ever in a cutscene), `dof` (soft background), `flash` and `plate` (a
+    name plate in the lower third). A **film lens** (`_film`, a screen shader: grain, vignette, a touch of colour
+    grade and chromatic edge) and widescreen bars play over every cutscene. Reduce motion takes out the hand-held
+    drift and the shake; Reduce flashing softens the flash.
+  - **`scripts/boss_hud.gd INTROS`**: each of the 20 bosses has its own plan (no two alike, the test checks): two or
+    three camera moves (`high_wide`, `crane_down`, `ground_rush`, `orbit`, `rise_up`, `dolly_zoom`, `top_down`,
+    `over_shoulder`, `push_in`), a name shot (`low_hero`, `snap`, `dutch`, `close`), its own ring, a "beat" its body
+    does on the name (squash, slam, grow, spin, rise, shiver, flicker, sway), its own sound, a colour key light and rim
+    light, its tint and exposure, how hard the shake and flash are. A rising swell (`intro_riser`) under the moves and
+    a deep boom (`intro_boom`) on the name, both made in code (`gadget_sfx.gd`). About 6 to 8 s, still skippable.
+  - **Framing:** the boss's size is measured from what's drawn (`_drawn_box`), and every camera spot is checked with a
+    ray from the boss's face (`_clear`): blocked, it tries higher and swung round either side, so the camera never ends
+    up inside a throne, a wall or the boss.
+  - Tests: `test_boss_hud` (every boss has a plan, all different, a name plate, under 9 s, the film lens on);
+    crack_opening, opening, gloop_kingdom, boss_tells and guardians pass (the other cutscenes use the same player).
+    `test_cracks` fails "they pop up out of the crack" the same on main without this change. Pictures:
+    `tools/capture_boss_intros.gd -- <folder> [frames] [ids...]` (project files,
+    world/previews/boss_hud/cinematic_intros).
+  - My choices Hayden may change: every boss's moves, name shot, sound and colours, the grain and bars, the length.
+
+- 2026-11-30: **Every boss has its own big health bar along the bottom of the screen, edge to edge, and a short intro
+  the first time its fight starts** (Hayden: "each boss has a cutscene and a personal stylized health bar that goes to
+  the edge of the screen like dark souls"; the layout idea only, nothing copied). Built and tested in the cloud (own
+  Godot user folders, no save touched).
+  - First we compared open-source approaches (Hayden's rule): the "lost HP catches up late" gauge (uhiyama-lab's Godot
+    notes), Astridson/godot-segmented-bar (phase marks), filloax/boss-hp-bars (a style per boss from a table), and
+    ramokz/phantom-camera and nezvers/Godot_cutscene_system for cutscenes. We already had a shot-list cutscene player
+    (`place_intro.gd`), so the intros reuse it instead of an addon.
+  - **`scripts/boss_hud.gd`** (autoload `BossHud`): `BossBar.make()` and the Gloop King's goo meter (and his cousins)
+    call `track()`, so every boss with a meter joined at once. A tracked thing has `hud_near` (when its old floating
+    meter would show) and `hud_fill`; the floating meter hides while the big bar shows it (`owns()`). The bar is drawn
+    in code (`_draw_bar`, `_unit`): a dark band the width of the screen, the health with slanted sliding stripes, a pale
+    "just lost" chip that waits `CHIP_WAIT` then slides down, phase marks (the Agent of Chaos), and the boss's own
+    pattern along it and as an emblem by its name on a tab (`THEMES`: goo drips, icicles, bubbles, cogs, feathers,
+    rocks, lightning, moth wings, ribbons, rays of light, flames, centipede legs, glitch cubes, cracks, honeycomb,
+    music notes, wisps, moons; 20 bosses, 18 patterns). It slides up when the fight starts and fills up (`SWEEP`), and
+    slides off when you walk away or the boss pops. The HUD's messages, the minimap and the gadget readout sit over it
+    (`TownMap.boss_room()`).
+  - **The intro** (once per boss, flag `boss_intro_<id>`; id is the boss's script name, guardians `guardian_<place>`):
+    a glide round to the boss's face, closer for its name and a few words (`THEMES.words`, 5 words at most, no
+    spoilers) with a roar (a shake: fine, the player can't move), then back to the player's camera, about 5 s. Jump,
+    Interact or Accept skips it. Every enemy and boss is frozen while it plays and the player can't be hurt
+    (`player.gd is_invulnerable()`: any "cutscene_playing"). A boss with `boss_fighting()` (guardians, the Seraph, Old
+    Ember, the Stormram, Captain Glitch) waits till it's really up. Not headless unless `BossHud.force`.
+  - `place_intro.gd` counts a hitch as 0.1 s at most, so a slow frame no longer skips a whole shot (crack cutscenes too).
+  - No new models (it's all drawn in code), so nothing to bake.
+  - Tests: new `tools/test_boss_hud.gd`; skyreach_trail and far_future accept the big bar in place of the floating
+    meter; gloop_kingdom, boss_tells, guardians, chaos_fight, tide_reef, kid_ui and map pass. Pictures:
+    `tools/capture_boss_hud.gd -- <folder> [intro] [ids...]` (project files, world/previews/boss_hud).
+  - My choices Hayden may change: every pattern, colour and set of words, the bar's thickness, the intro's length.
+
+- 2026-11-29: **The eight named Tuftlings are AI-made too: Fennick, Moss, Bluebell, Tumble, Rosehip, Clem, Bracken
+  and Thistle** (Hayden, from the little archer picture: "make them unique", "I actually prefer the befores on clem
+  bracken and thistle", "make tumble shorter", then "can you merge what you have so far though"). Made on Hayden's PC
+  on branch `claude/ai-rebuild` like the friends: Fennick from Hayden's picture
+  (`source_art/reference/Tuftling - archer (Hayden).jpg`), the other seven by having Qwen change Fennick's front
+  picture into each (so they stay one species; designs in each one's json), Pixal3D, rig, `cheer` and `sit`
+  (`moves.py`), remesh. Sources `source_art/characters/<name>_ai.blend` -> `models/characters/<name>_ai.glb`; jsons in
+  `tools/trellis_characters/<name>_qwen.json`. 64k to 82k triangles each.
+  - `garden_folk.gd` shows them (`AI_FOLK`) at `AI_SCALE` 0.57 of their built 1.2 m, times their own size; Tumble
+    is 0.82 of that again (`AI_EXTRA`), and the hiding Tumble too. The crowd wears them recoloured. The code-built
+    `garden_folk_<name>.glb` stay as a fallback.
+  - Fennick's bow is strapped to his back (`strap.py`: carried parts weighted to the chest and spine) and his pendant
+    only shows on the front. `rig.py` takes a json `"yaw_add"` when something white up top fools the eye search
+    (Tumble's spotted cap). `remesh.py` takes `"~Part"`: only orange-brown blotches in that part are evened (Moss).
+  - **Thistle** (Hayden: "she is going to be important") is built from her front, side and back pictures together
+    (`side_persp.png`, `back_persp.png` beside front.png: the others, and the friends, were made from the front alone,
+    which turned her long hair and petal dress into shards), with Pixal3D's own colours (projecting the pictures back
+    blotched her petals). `rig.py` now drops a generator's metal/roughness map, which landed scrambled after the
+    remesh. The white-grey smudges on the back of her skirt (Nov 30: found by where they are, since some had been
+    called fur) take the pink of the petals round them, light and shade kept; the fixed picture is packed into
+    her source blend too.
+  - Tests: the whole suite (its own user folder, save untouched; see the PR).
+
 - 2026-11-29: **Tuskwinter is AI-made too, the first boss built like the friends** (Hayden: "I would like a trial boss
   image of before and after", then after fighting him in the test game: "Go ahead and merge him to main"). Qwen
   pictures in Nina's style from the code-built walrus, Pixal3D, colours projected back, `rig_quad.py` (his flippers

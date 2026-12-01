@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cywl5h8r6glrv"
-path="res://.godot/imported/window_light_window_light_normal.png-a5a5e87e3b434c4e4072b8b57e772d92.ctex"
+path.bptc="res://.godot/imported/window_light_window_light_normal.png-a5a5e87e3b434c4e4072b8b57e772d92.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "dbbcd0a7533eabb0a8e57eef79abbd57"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/estate/window_light_window_light_normal.png"
-dest_files=["res://.godot/imported/window_light_window_light_normal.png-a5a5e87e3b434c4e4072b8b57e772d92.ctex"]
+dest_files=["res://.godot/imported/window_light_window_light_normal.png-a5a5e87e3b434c4e4072b8b57e772d92.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cr8i0ygf7thjs"
-path="res://.godot/imported/vein_stubs_vein_stubs_orm.png-f2a5aa2f9de0cc04dd5bbcd919290811.ctex"
+path.s3tc="res://.godot/imported/vein_stubs_vein_stubs_orm.png-f2a5aa2f9de0cc04dd5bbcd919290811.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "38a4bf69a2f6fd90f6ba9ab27dc17954"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/shared/vein_stubs_vein_stubs_orm.png"
-dest_files=["res://.godot/imported/vein_stubs_vein_stubs_orm.png-f2a5aa2f9de0cc04dd5bbcd919290811.ctex"]
+dest_files=["res://.godot/imported/vein_stubs_vein_stubs_orm.png-f2a5aa2f9de0cc04dd5bbcd919290811.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -35,6 +35,8 @@ var throw_look := "blob"                      # what he throws (scripts/boss_bit
 var ring_style := "goo"                        # how his wave looks (scripts/shock_ring.gd STYLES): his cousins set their own
 var court_stats := {}                         # set on every Gloop he calls in (his kingdom's fiercer subjects)
 var court_call := 2                           # how many he calls in each time
+var hud_near := false                         # his fight's on and you're close (the big bar, scripts/boss_hud.gd)
+var hud_fill := 1.0
 
 
 func _ready() -> void:
@@ -57,7 +59,10 @@ func _physics_process(delta: float) -> void:
 		_bar.visible = false
 		return
 	var near := player != null and global_position.distance_to(player.global_position) < sight_range + 6.0
-	_bar.visible = near
+	hud_near = near
+	hud_fill = 1.0 - float(hits) / stomps_to_defeat
+	var hud := get_node_or_null("/root/BossHud")
+	_bar.visible = near and not (hud != null and hud.call("owns", self))
 	var cam := get_viewport().get_camera_3d()
 	if near and cam:
 		_bar.global_basis = cam.global_basis                  # the meter always faces you
@@ -207,6 +212,9 @@ func _make_bar() -> void:
 	label.position.y = 0.28
 	_bar.add_child(label)
 	_bar.visible = false
+	var hud := get_node_or_null("/root/BossHud")
+	if hud:
+		hud.call("track", self, self, title, 1.25 * size + 0.5)
 
 
 func _dress_baked() -> void:

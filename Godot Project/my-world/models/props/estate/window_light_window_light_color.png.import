@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://kq5c80vuackk"
-path="res://.godot/imported/window_light_window_light_color.png-061c78979e899a9b1347b8a21c379da5.ctex"
+path.s3tc="res://.godot/imported/window_light_window_light_color.png-061c78979e899a9b1347b8a21c379da5.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "b37babe3a5fdadeff604e5136e643791"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/estate/window_light_window_light_color.png"
-dest_files=["res://.godot/imported/window_light_window_light_color.png-061c78979e899a9b1347b8a21c379da5.ctex"]
+dest_files=["res://.godot/imported/window_light_window_light_color.png-061c78979e899a9b1347b8a21c379da5.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

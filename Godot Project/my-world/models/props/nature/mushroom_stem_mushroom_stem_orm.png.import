@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dqi3y4ew3s2nx"
-path="res://.godot/imported/mushroom_stem_mushroom_stem_orm.png-b4dcc35f9fda3bb24a585fae7ea1c1ac.ctex"
+path.s3tc="res://.godot/imported/mushroom_stem_mushroom_stem_orm.png-b4dcc35f9fda3bb24a585fae7ea1c1ac.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "235cb80724b037ccb9475adaad04f763"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/nature/mushroom_stem_mushroom_stem_orm.png"
-dest_files=["res://.godot/imported/mushroom_stem_mushroom_stem_orm.png-b4dcc35f9fda3bb24a585fae7ea1c1ac.ctex"]
+dest_files=["res://.godot/imported/mushroom_stem_mushroom_stem_orm.png-b4dcc35f9fda3bb24a585fae7ea1c1ac.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

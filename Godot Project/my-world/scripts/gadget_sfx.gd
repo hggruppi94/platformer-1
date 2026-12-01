@@ -12,7 +12,7 @@ static var _made := {}
 
 
 static func has(name: String) -> bool:
-	return name in ["plush_poof", "buzz", "rainbow_hum", "rainbow_pop", "jelly", "frost", "crate"]
+	return name in ["plush_poof", "buzz", "rainbow_hum", "rainbow_pop", "jelly", "frost", "crate", "intro_boom", "intro_riser"]
 
 
 static func stream(name: String) -> AudioStreamWAV:
@@ -37,6 +37,11 @@ static func stream(name: String) -> AudioStreamWAV:
 			s = _mix(_noise(rng, 0.3, 0.12, 0.01, 0.28), _mix(_tone(0.4, 2093.0, 0.15, 0.0, 0.4), _tone(0.4, 2637.0, 0.12, 0.05, 0.35)))
 		"crate":            # bubble wrap: a quick rattle of pops
 			s = _crackle(rng, 0.4)
+		"intro_boom":       # a boss intro's big film-trailer hit: a deep drop with a puff of air on top
+			s = _mix(_mix(_sweep(1.4, 120.0, 32.0, 0.55, 0.004, 1.0), _sweep(0.9, 240.0, 70.0, 0.18, 0.004, 0.7)),
+				_noise(rng, 0.5, 0.3, 0.003, 0.45))
+		"intro_riser":      # the swell before it: a hiss and a tone climbing together
+			s = _mix(_noise(rng, 1.1, 0.16, 0.9, 0.05), _sweep(1.1, 180.0, 720.0, 0.12, 0.9, 0.05))
 	var w := _wav(s, name == "rainbow_hum")
 	_made[name] = w
 	return w

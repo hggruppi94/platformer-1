@@ -10,6 +10,7 @@ extends CanvasLayer
 # Under the stats, a little "To do" list: what to do right now for the quest being followed (Quests.objectives()).
 
 var panel: PanelContainer
+var _boss_lift := 0.0                        # how far a boss's big bar has pushed the messages up (scripts/boss_hud.gd)
 var stats_label: Label
 var sparkle_label: Label                    # "✦ 12": sparkles, the money (scripts/game.gd)
 var remnant_label: Label                    # "◆ 3 Remnants", the rarer crystal money, once there are any (scripts/remnants.gd)
@@ -238,8 +239,8 @@ func _apply_look() -> void:
 		w = minf(w, vp - 2.0 * ((TownMap.MINI_SIZE + TownMap.MINI_RING * 2.0) * Settings.hud_size + 32.0))
 	message_label.offset_left = -w / 2.0
 	message_label.offset_right = w / 2.0
-	message_label.offset_bottom = -40
-	message_label.offset_top = -40 - _fs(64)
+	message_label.offset_bottom = -40 - _boss_lift
+	message_label.offset_top = -40 - _fs(64) - _boss_lift
 	for c in captions_box.get_children():
 		_style_caption(c)
 
@@ -548,6 +549,13 @@ func _process(delta: float) -> void:
 	if Engine.get_process_frames() % 20 == 0:
 		_refresh_todo()
 	todo.visible = _has_todo and not Dialogue.is_active()
+	# Messages and captions sit over a boss's big bar along the bottom (scripts/boss_hud.gd)
+	var lift := roundf(TownMap.boss_room())
+	if lift != _boss_lift:
+		_boss_lift = lift
+		message_label.offset_bottom = -40 - lift
+		message_label.offset_top = -40 - _fs(64) - lift
+		captions_box.offset_bottom = -20 - lift
 	if InputMap.has_action("check_watch") and Input.is_action_just_pressed("check_watch") and _can_check_watch():
 		check_watch()
 	if _glance_t > 0.0:

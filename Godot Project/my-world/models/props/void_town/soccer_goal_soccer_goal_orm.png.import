@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cad625ehtch4p"
-path="res://.godot/imported/soccer_goal_soccer_goal_orm.png-4d26ee95c7c5c1c12704f95747ef674a.ctex"
+path.s3tc="res://.godot/imported/soccer_goal_soccer_goal_orm.png-4d26ee95c7c5c1c12704f95747ef674a.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "8ddf23a55bc97532ac95ef1ad73612c8"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/void_town/soccer_goal_soccer_goal_orm.png"
-dest_files=["res://.godot/imported/soccer_goal_soccer_goal_orm.png-4d26ee95c7c5c1c12704f95747ef674a.ctex"]
+dest_files=["res://.godot/imported/soccer_goal_soccer_goal_orm.png-4d26ee95c7c5c1c12704f95747ef674a.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

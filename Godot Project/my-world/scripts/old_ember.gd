@@ -844,3 +844,8 @@ func _dress_skin(skin: Material) -> void:
 # Test branch (Nov 30 2026): the AI-made look (scripts/ai_look.gd), if it's there
 func _ai_swap(root: Node3D, glb: String, skip: Array = [], fit := "height") -> void:
 	(load("res://scripts/ai_look.gd") as GDScript).call("swap", root, glb, 2.5, skip, fit)
+
+
+func boss_fighting() -> bool:
+	# Awake and up for it (its intro waits till then: scripts/boss_hud.gd)
+	return state != State.SLEEP and state != State.CALMED

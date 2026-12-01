@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dbyeydgarcmj0"
-path="res://.godot/imported/posy_posy_orm.png-6d85f02a9f82edc7d861cb0528955566.ctex"
+path.s3tc="res://.godot/imported/posy_posy_orm.png-6d85f02a9f82edc7d861cb0528955566.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "c2a892c56ef19934cbc65aa57e194b8c"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/garden_folk/posy_posy_orm.png"
-dest_files=["res://.godot/imported/posy_posy_orm.png-6d85f02a9f82edc7d861cb0528955566.ctex"]
+dest_files=["res://.godot/imported/posy_posy_orm.png-6d85f02a9f82edc7d861cb0528955566.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

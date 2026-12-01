@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dnot5i01vfrq7"
-path="res://.godot/imported/cog_gate_cog_gate_normal.png-dd29765ac0b823185b8ba1e5abc677d8.ctex"
+path.bptc="res://.godot/imported/cog_gate_cog_gate_normal.png-dd29765ac0b823185b8ba1e5abc677d8.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "66c89d0a5352d395dafb02c8be48546f"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/clock_tower/cog_gate_cog_gate_normal.png"
-dest_files=["res://.godot/imported/cog_gate_cog_gate_normal.png-dd29765ac0b823185b8ba1e5abc677d8.ctex"]
+dest_files=["res://.godot/imported/cog_gate_cog_gate_normal.png-dd29765ac0b823185b8ba1e5abc677d8.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cv60vmp3kmbws"
-path="res://.godot/imported/chest_box_chest_box_color.png-a6cf64b1994d87058bb35d393bb895b9.ctex"
+path.s3tc="res://.godot/imported/chest_box_chest_box_color.png-a6cf64b1994d87058bb35d393bb895b9.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "a793ded0de3c1f51e45f026885c0126f"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/gloop_kingdom/chest_box_chest_box_color.png"
-dest_files=["res://.godot/imported/chest_box_chest_box_color.png-a6cf64b1994d87058bb35d393bb895b9.ctex"]
+dest_files=["res://.godot/imported/chest_box_chest_box_color.png-a6cf64b1994d87058bb35d393bb895b9.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -25,8 +25,9 @@ const WALKER := preload("res://scripts/garden_folk_walker.gd")
 const SPOT := preload("res://scripts/quest_spot.gd")
 const MODEL := "res://models/characters/garden_folk_%s.glb"
 const PROP := "res://models/props/garden_folk/%s.glb"
-# Test branch (Nov 29 2026): the Tuftlings remade with the friends' AI build, starting with Fennick. Those models are
-# built 1.2 m tall (with the feather), the code-built ones about 0.62 m, so they're shown smaller to match.
+# The eight named Tuftlings are AI-made like the friends (Nov 29 2026: Hayden, "merge what you have"), and the crowd wears
+# them recoloured. The AI ones are built 1.2 m tall (with Fennick's feather), the code-built ones about
+# 0.62 m, so they're shown smaller to match. The code-built eight stay as a fallback.
 const AI_FOLK := ["fennick", "moss", "bluebell", "tumble", "rosehip", "clem", "bracken", "thistle"]
 # a little more or less than their own size (Hayden, Nov 30 2026: "make tumble shorter")
 const AI_EXTRA := {"tumble": 0.82}

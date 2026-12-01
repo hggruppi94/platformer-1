@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dr30usvy7dpt2"
-path="res://.godot/imported/grip_tape_grip_tape_color.png-b7e3ee96171ba724afb26fe553c316cd.ctex"
+path.s3tc="res://.godot/imported/grip_tape_grip_tape_color.png-b7e3ee96171ba724afb26fe553c316cd.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "5df8743b14bf44a849ef659419e58c7e"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/surfaces/grip_tape_grip_tape_color.png"
-dest_files=["res://.godot/imported/grip_tape_grip_tape_color.png-b7e3ee96171ba724afb26fe553c316cd.ctex"]
+dest_files=["res://.godot/imported/grip_tape_grip_tape_color.png-b7e3ee96171ba724afb26fe553c316cd.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

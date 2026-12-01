@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d2k05rupx1hrw"
-path="res://.godot/imported/seraph_crown_seraph_crown_normal.png-025e89d9b3138493fe5dc1eab6586f4f.ctex"
+path.bptc="res://.godot/imported/seraph_crown_seraph_crown_normal.png-025e89d9b3138493fe5dc1eab6586f4f.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "5ba66fd927b66472b4922191a377708b"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/seraph/seraph_crown_seraph_crown_normal.png"
-dest_files=["res://.godot/imported/seraph_crown_seraph_crown_normal.png-025e89d9b3138493fe5dc1eab6586f4f.ctex"]
+dest_files=["res://.godot/imported/seraph_crown_seraph_crown_normal.png-025e89d9b3138493fe5dc1eab6586f4f.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

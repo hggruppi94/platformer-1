@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cdcgotybjr2ya"
-path="res://.godot/imported/rock_pillar_rock_pillar_orm.png-dbd4c7f9a310f5a08f9aa3c861a54b88.ctex"
+path.s3tc="res://.godot/imported/rock_pillar_rock_pillar_orm.png-dbd4c7f9a310f5a08f9aa3c861a54b88.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "33043a5eb9ff0491940f4ca9ddc5e81b"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/boulder_canyon/rock_pillar_rock_pillar_orm.png"
-dest_files=["res://.godot/imported/rock_pillar_rock_pillar_orm.png-dbd4c7f9a310f5a08f9aa3c861a54b88.ctex"]
+dest_files=["res://.godot/imported/rock_pillar_rock_pillar_orm.png-dbd4c7f9a310f5a08f9aa3c861a54b88.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

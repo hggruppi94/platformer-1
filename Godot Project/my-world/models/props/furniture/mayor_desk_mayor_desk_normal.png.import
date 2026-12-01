@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://drfm0y52sgrgy"
-path="res://.godot/imported/mayor_desk_mayor_desk_normal.png-54ed9c41e611e0c7cb605ad12545b111.ctex"
+path.bptc="res://.godot/imported/mayor_desk_mayor_desk_normal.png-54ed9c41e611e0c7cb605ad12545b111.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "0d0898880179b1e286c55eb61ec09c22"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/furniture/mayor_desk_mayor_desk_normal.png"
-dest_files=["res://.godot/imported/mayor_desk_mayor_desk_normal.png-54ed9c41e611e0c7cb605ad12545b111.ctex"]
+dest_files=["res://.godot/imported/mayor_desk_mayor_desk_normal.png-54ed9c41e611e0c7cb605ad12545b111.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

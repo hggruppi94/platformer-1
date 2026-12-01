@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://5twohb4y8icw"
-path="res://.godot/imported/floorboards_floorboards_color.png-6f7131cb5f610b9ce5af3034b32821b4.ctex"
+path.s3tc="res://.godot/imported/floorboards_floorboards_color.png-6f7131cb5f610b9ce5af3034b32821b4.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "78dad0bbe206586a7f5df4b6e5d0a255"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/surfaces/floorboards_floorboards_color.png"
-dest_files=["res://.godot/imported/floorboards_floorboards_color.png-6f7131cb5f610b9ce5af3034b32821b4.ctex"]
+dest_files=["res://.godot/imported/floorboards_floorboards_color.png-6f7131cb5f610b9ce5af3034b32821b4.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

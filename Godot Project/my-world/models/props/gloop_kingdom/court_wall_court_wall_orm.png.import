@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cerv400ukqq03"
-path="res://.godot/imported/court_wall_court_wall_orm.png-788c24ba6351103e2a01795c8b405041.ctex"
+path.s3tc="res://.godot/imported/court_wall_court_wall_orm.png-788c24ba6351103e2a01795c8b405041.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "efe6c9ebb465f32cad1e5e8896df2d2e"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/gloop_kingdom/court_wall_court_wall_orm.png"
-dest_files=["res://.godot/imported/court_wall_court_wall_orm.png-788c24ba6351103e2a01795c8b405041.ctex"]
+dest_files=["res://.godot/imported/court_wall_court_wall_orm.png-788c24ba6351103e2a01795c8b405041.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

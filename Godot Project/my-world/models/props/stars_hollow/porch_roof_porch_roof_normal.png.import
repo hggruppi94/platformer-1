@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cdirnv1qdc14l"
-path="res://.godot/imported/porch_roof_porch_roof_normal.png-44ea2a5a380815afc9ddd228ba7f6fa2.ctex"
+path.bptc="res://.godot/imported/porch_roof_porch_roof_normal.png-44ea2a5a380815afc9ddd228ba7f6fa2.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "1d32b90e955fef1d5e06790c6d04ef32"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/stars_hollow/porch_roof_porch_roof_normal.png"
-dest_files=["res://.godot/imported/porch_roof_porch_roof_normal.png-44ea2a5a380815afc9ddd228ba7f6fa2.ctex"]
+dest_files=["res://.godot/imported/porch_roof_porch_roof_normal.png-44ea2a5a380815afc9ddd228ba7f6fa2.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

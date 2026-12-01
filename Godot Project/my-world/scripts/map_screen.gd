@@ -209,6 +209,13 @@ func minimap_width() -> float:
 	return (MINI_SIZE + 16.0 + MINI_RING + 10.0) * _mini_layer.scale.x
 
 
+func boss_room() -> float:
+	# How far up the bottom of the screen a boss's big bar reaches (0 with no fight on): the corner map, the gadget
+	# readout and the HUD's messages sit above it
+	var hud := get_node_or_null("/root/BossHud")
+	return float(hud.call("room")) if hud else 0.0
+
+
 func has_map() -> bool:
 	# Somewhere with a map (not indoors)
 	return in_town() or on_earth() or has_snap()
@@ -520,6 +527,7 @@ func _process(delta: float) -> void:
 		var hs := Settings.hud_size
 		_mini_layer.scale = Vector2(hs, hs)
 		_mini_layer.offset = _mini_layer.get_viewport().get_visible_rect().size * (1.0 - hs)
+		_mini_layer.offset.y -= boss_room()                 # up over a boss's big bar (scripts/boss_hud.gd)
 		var full := _mini_scale_px()
 		var at := to_map(nina().global_position) * full
 		_mini_origin = Vector2(MINI_SIZE, MINI_SIZE) / 2.0 - at

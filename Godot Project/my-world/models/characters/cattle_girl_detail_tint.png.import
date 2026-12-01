@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://yr06new2reyr"
-path="res://.godot/imported/cattle_girl_detail_tint.png-534b0bb4247859296f792f1bad1aeb8e.ctex"
+path.bptc="res://.godot/imported/cattle_girl_detail_tint.png-534b0bb4247859296f792f1bad1aeb8e.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "66507c74421a9b23b5cb1251657418a5"
@@ -14,12 +15,12 @@ generator_parameters={
 [deps]
 
 source_file="res://models/characters/cattle_girl_detail_tint.png"
-dest_files=["res://.godot/imported/cattle_girl_detail_tint.png-534b0bb4247859296f792f1bad1aeb8e.ctex"]
+dest_files=["res://.godot/imported/cattle_girl_detail_tint.png-534b0bb4247859296f792f1bad1aeb8e.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

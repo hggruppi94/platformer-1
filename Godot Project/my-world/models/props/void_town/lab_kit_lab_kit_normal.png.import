@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://buryetqvfpy6o"
-path="res://.godot/imported/lab_kit_lab_kit_normal.png-bfc1704b56437860efca2a4c0ee7ecdf.ctex"
+path.bptc="res://.godot/imported/lab_kit_lab_kit_normal.png-bfc1704b56437860efca2a4c0ee7ecdf.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "cddb7bc0da71448c013a09f80e44212e"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/void_town/lab_kit_lab_kit_normal.png"
-dest_files=["res://.godot/imported/lab_kit_lab_kit_normal.png-bfc1704b56437860efca2a4c0ee7ecdf.ctex"]
+dest_files=["res://.godot/imported/lab_kit_lab_kit_normal.png-bfc1704b56437860efca2a4c0ee7ecdf.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://pgc8gsfleg3m"
-path="res://.godot/imported/giant_leaf_giant_leaf_normal.png-6471e1fd008f7acefe1028415c2b0d78.ctex"
+path.bptc="res://.godot/imported/giant_leaf_giant_leaf_normal.png-6471e1fd008f7acefe1028415c2b0d78.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "367ef2fcf42e10c6bbe9380393d481b6"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/nature/giant_leaf_giant_leaf_normal.png"
-dest_files=["res://.godot/imported/giant_leaf_giant_leaf_normal.png-6471e1fd008f7acefe1028415c2b0d78.ctex"]
+dest_files=["res://.godot/imported/giant_leaf_giant_leaf_normal.png-6471e1fd008f7acefe1028415c2b0d78.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

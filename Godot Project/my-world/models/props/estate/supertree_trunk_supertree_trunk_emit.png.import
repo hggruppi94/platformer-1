@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dsfgr10a51edq"
-path="res://.godot/imported/supertree_trunk_supertree_trunk_emit.png-7e8ee576278b3a322546a78a06f8685e.ctex"
+path.s3tc="res://.godot/imported/supertree_trunk_supertree_trunk_emit.png-7e8ee576278b3a322546a78a06f8685e.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "fc8b4334c268b09c11ca4cb3af742d54"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/estate/supertree_trunk_supertree_trunk_emit.png"
-dest_files=["res://.godot/imported/supertree_trunk_supertree_trunk_emit.png-7e8ee576278b3a322546a78a06f8685e.ctex"]
+dest_files=["res://.godot/imported/supertree_trunk_supertree_trunk_emit.png-7e8ee576278b3a322546a78a06f8685e.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

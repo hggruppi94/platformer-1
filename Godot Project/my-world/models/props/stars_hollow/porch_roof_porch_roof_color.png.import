@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cclqw5w377aew"
-path="res://.godot/imported/porch_roof_porch_roof_color.png-23945ef455ee87c4748d18a6c5b9a349.ctex"
+path.s3tc="res://.godot/imported/porch_roof_porch_roof_color.png-23945ef455ee87c4748d18a6c5b9a349.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "5b05596481dce2cad2cb1def26ea04b8"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/stars_hollow/porch_roof_porch_roof_color.png"
-dest_files=["res://.godot/imported/porch_roof_porch_roof_color.png-23945ef455ee87c4748d18a6c5b9a349.ctex"]
+dest_files=["res://.godot/imported/porch_roof_porch_roof_color.png-23945ef455ee87c4748d18a6c5b9a349.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

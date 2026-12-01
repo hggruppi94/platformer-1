@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ba8fp33aof0xn"
-path="res://.godot/imported/stone_stone_orm.png-a1b4b9b71b4b4ca58a2561301acb149e.ctex"
+path.s3tc="res://.godot/imported/stone_stone_orm.png-a1b4b9b71b4b4ca58a2561301acb149e.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "1ecbbab436bc9f8372eb79dfe5e52baa"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/surfaces/stone_stone_orm.png"
-dest_files=["res://.godot/imported/stone_stone_orm.png-a1b4b9b71b4b4ca58a2561301acb149e.ctex"]
+dest_files=["res://.godot/imported/stone_stone_orm.png-a1b4b9b71b4b4ca58a2561301acb149e.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
