@@ -1,0 +1,22 @@
+[
+ {"id": "street_lamp", "glb": "stars_hollow/street_lamp", "kind": "lamp post", "where": "Stars Hollow's streets (40 of them)",
+  "design": "A single tall old-fashioned cast-iron Victorian street lamp post, dark green-black iron: an octagonal base, a fluted column, brass collars, a short ladder bar near the top, curly scroll brackets, and a four-sided glass lantern on top with warm glowing panes, a flared little roof and a pointed finial. Tall and thin, standing straight up."},
+ {"id": "park_bench", "glb": "stars_hollow/park_bench", "kind": "bench", "where": "Stars Hollow's town green and Main Street",
+  "design": "A single park bench seen from the front: two cast-iron ends with curling scrolls and armrests, painted dark green, and seven warm honey-brown wooden slats for the seat and backrest with rounded edges and little bolt heads. Long and low, about twice as wide as it is tall."},
+ {"id": "palm", "glb": "rhythm_springs/palm", "kind": "tree", "where": "Rhythm Springs' island (90 palms)",
+  "design": "A single cute tropical coconut palm tree: a tall ringed tan trunk curving gently over to one side, a crown of about eleven bright green fronds of leaflets arching out and drooping, and a cluster of brown coconuts under the fronds. The whole tree, top to bottom."},
+ {"id": "boulder", "glb": "shared/boulder", "kind": "rock", "where": "Boulder Hollow and the Void's hills",
+  "design": "A single rounded lumpy boulder, soft lilac-grey stone with faint darker bands and little specks, a few cracks, and a cap of bright green moss on top. Round and chunky, about as tall as it is wide."},
+ {"id": "market_stall_fruit", "glb": "void_town/market_stall_fruit", "kind": "market stall", "where": "the Void's Market Square",
+  "design": "A single cute alien market fruit stall seen from the front: a wooden plank counter with boarded sides and trim, four turned wooden posts, a striped pink and cream canvas awning on top with a scalloped hanging edge, and baskets heaped with colourful round alien fruit on the counter."},
+ {"id": "ammo_crate", "glb": "shared/ammo_crate", "kind": "crate", "where": "ammo crates all over the Void",
+  "design": "A single chunky wooden supply crate, a perfect cube: lilac-painted planks, teal metal straps across it, brass corner caps and a big gold star stencilled on the front. Clean and toy-like."},
+ {"id": "noticeboard", "glb": "void_town/noticeboard", "kind": "sign", "where": "Rex's noticeboard by the Market fountain",
+  "design": "A single wooden noticeboard on two carved wooden posts, seen from the front: a wide framed cork board with a few coloured paper notes pinned on, under a little shingled roof. Wider than it is tall."},
+ {"id": "picket", "glb": "stars_hollow/picket", "kind": "fence piece", "where": "the picket fences round Stars Hollow's houses (hundreds of pickets)",
+  "design": "A single white painted wooden picket fence board with a pointed top, standing upright, with two short horizontal white rails crossing behind it near the top and the bottom. Simple, clean and toy-like."},
+ {"id": "rose_bush", "glb": "estate/rose_bush", "kind": "flower bush", "where": "the Secret Garden's Formal Garden and Rose Walk",
+  "design": "A single round clipped rose bush: a neat mound of small glossy dark green leaves with white and soft blush-pink roses opening all over its top. Round, a little wider than tall."},
+ {"id": "croft", "glb": "glenmoor/croft", "kind": "small building", "where": "Heather's croft in Glenmoor",
+  "design": "A single small cosy Scottish croft cottage seen from the front: whitewashed stone walls, a dark grey slate roof, a stone chimney with pots at each end, sash windows glowing warm, a red panelled front door with window boxes of flowers, and a small wooden porch with a rocking chair. Wider than it is tall."}
+]

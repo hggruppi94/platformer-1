@@ -1,0 +1,142 @@
+# A remade prop (Dec 1 2026: Hayden, "go through the asset catalog and redo everything with our new asset creation
+# pipeline"). The Pixal3D model of a prop (best after project_views.py has painted it from its own pictures) is made
+# into a drop-in replacement for the old baked prop: the same one mesh, with the old one's node and material name (the
+# game finds props by those: scripts/detail_props.gd), fitted into exactly the old one's box (so its pivot, size and
+# footprint match and every placement, MultiMesh and collision in the game still fits), one closed skin decimated to a
+# triangle budget for how often it's drawn, new UVs, and its own colours, a normal map and soft shadows (AO) baked from
+# the full-detail AI model onto it (the baked detail every new asset gets).
+#   blender -b --python prop_remesh.py -- <painted.glb> <old.glb> <out.glb> <triangles> [yaw degrees, default 0]
+#       [texture px, default 1024] [turn degrees, default 180: Pixal3D models come in facing away]
+# The old props were built facing Godot's +Z (Blender -Y); a Pixal3D model turned 180 faces the same way. "yaw" turns it
+# on further for an old prop built side-on (the picket's rails run along Z).
+import bpy, sys, math
+import numpy as np
+from mathutils import Matrix, Vector
+
+a = sys.argv[sys.argv.index("--") + 1:]
+SRC, OLD, OUT, FACES = a[0], a[1], a[2], int(a[3])
+YAW = float(a[4]) if len(a) > 4 else 0.0
+TEX = int(a[5]) if len(a) > 5 else 1024
+TURN = float(a[6]) if len(a) > 6 else 180.0
+
+bpy.ops.wm.read_factory_settings(use_empty=True)
+
+
+def _import(path):
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=path)
+    new = [o for o in bpy.data.objects if o not in before]
+    ms = [o for o in new if o.type == "MESH"]
+    for o in ms:
+        mw = o.matrix_world.copy(); o.parent = None; o.matrix_world = mw
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in ms:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = ms[0]
+    if len(ms) > 1:
+        bpy.ops.object.join()
+    ob = bpy.context.view_layer.objects.active
+    for o in new:
+        if o != ob and o.name in bpy.data.objects:
+            bpy.data.objects.remove(o)
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    return ob
+
+
+old = _import(OLD)
+OLD_NODE = old.name
+OLD_MAT = old.data.materials[0].name if old.data.materials else "prop"
+oc = np.array([v.co[:] for v in old.data.vertices])
+olo, ohi = oc.min(0), oc.max(0)
+print("OLD", OLD_NODE, OLD_MAT, olo.round(3), ohi.round(3), len(old.data.polygons))
+bpy.data.objects.remove(old)
+
+src = _import(SRC)
+for m in src.data.materials:
+    if m and m.use_nodes:
+        for n in m.node_tree.nodes:
+            if n.type == "BSDF_PRINCIPLED":
+                for k in ("Metallic", "Roughness"):
+                    for ln in list(n.inputs[k].links):
+                        m.node_tree.links.remove(ln)
+src.matrix_world = Matrix.Rotation(math.radians(TURN + YAW), 4, "Z")
+bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+co = np.array([v.co[:] for v in src.data.vertices])
+lo, hi = co.min(0), co.max(0)
+# into the old box, axis by axis
+k = (ohi - olo) / np.maximum(hi - lo, 1e-6)
+src.matrix_world = Matrix.Translation(Vector(olo)) @ Matrix.Diagonal(Vector((k[0], k[1], k[2], 1.0))) @ \
+    Matrix.Translation(Vector(-lo))
+bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+size = float((ohi - olo).max())
+
+# 1. one closed skin at the budget
+new = src.copy(); new.data = src.data.copy(); new.name = OLD_NODE; new.data.name = OLD_NODE
+bpy.context.scene.collection.objects.link(new)
+bpy.ops.object.select_all(action="DESELECT"); new.select_set(True); bpy.context.view_layer.objects.active = new
+new.data.remesh_voxel_size = size / 360.0
+bpy.ops.object.voxel_remesh()
+tri = new.modifiers.new("tri", "TRIANGULATE"); bpy.ops.object.modifier_apply(modifier=tri.name)
+dec = new.modifiers.new("dec", "DECIMATE"); dec.ratio = min(1.0, FACES / max(len(new.data.polygons), 1))
+bpy.ops.object.modifier_apply(modifier=dec.name)
+sm = new.modifiers.new("taubin", "SMOOTH"); sm.factor = 0.4; sm.iterations = 3
+bpy.ops.object.modifier_apply(modifier="taubin")
+bpy.ops.object.shade_smooth()
+for uvl in list(new.data.uv_layers):
+    new.data.uv_layers.remove(uvl)
+new.data.uv_layers.new(name="UVMap")
+bpy.ops.object.mode_set(mode="EDIT"); bpy.ops.mesh.select_all(action="SELECT")
+bpy.ops.uv.smart_project(angle_limit=math.radians(66), island_margin=0.006)
+bpy.ops.object.mode_set(mode="OBJECT")
+
+# 2. colour, normal and AO baked from the full-detail model
+sc = bpy.context.scene
+sc.render.engine = "CYCLES"; sc.cycles.device = "CPU"; sc.cycles.samples = 8
+bk = sc.render.bake
+bk.use_selected_to_active = True; bk.cage_extrusion = size * 0.012; bk.max_ray_distance = size * 0.03; bk.margin = 8
+holder = bpy.data.materials.new(OLD_MAT); holder.use_nodes = True
+new.data.materials.clear(); new.data.materials.append(holder)
+nt = holder.node_tree
+bsdf = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+
+
+def bake(kind, colour_space, **kw):
+    img = bpy.data.images.new(OLD_NODE + "_" + kind.lower(), TEX, TEX, alpha=False)
+    img.colorspace_settings.name = colour_space
+    t = nt.nodes.new("ShaderNodeTexImage"); t.image = img
+    nt.nodes.active = t
+    bpy.ops.object.select_all(action="DESELECT"); src.select_set(True); new.select_set(True)
+    bpy.context.view_layer.objects.active = new
+    bpy.ops.object.bake(type=kind, **kw)
+    return t
+
+
+col = bake("DIFFUSE", "sRGB", pass_filter={"COLOR"})
+nrm = bake("NORMAL", "Non-Color")
+# AO on the new skin itself (no selected-to-active), so contact shadows come from its own shape
+bk.use_selected_to_active = False
+sc.cycles.samples = 32
+img = bpy.data.images.new(OLD_NODE + "_ao", TEX, TEX, alpha=False); img.colorspace_settings.name = "Non-Color"
+ao = nt.nodes.new("ShaderNodeTexImage"); ao.image = img; nt.nodes.active = ao
+bpy.ops.object.select_all(action="DESELECT"); new.select_set(True); bpy.context.view_layer.objects.active = new
+bpy.ops.object.bake(type="AO")
+# soft AO into the colour (glTF's occlusion map needs an ORM; a gentle multiply reads the same in the game)
+W = TEX
+c = np.empty(W * W * 4, np.float32); col.image.pixels.foreach_get(c); c = c.reshape(-1, 4)
+o = np.empty(W * W * 4, np.float32); ao.image.pixels.foreach_get(o); o = o.reshape(-1, 4)
+c[:, :3] *= (0.62 + 0.38 * o[:, :1])
+col.image.pixels.foreach_set(c.ravel())
+nt.nodes.remove(ao)
+nt.links.new(col.outputs["Color"], bsdf.inputs["Base Color"])
+nm = nt.nodes.new("ShaderNodeNormalMap")
+nt.links.new(nrm.outputs["Color"], nm.inputs["Color"]); nt.links.new(nm.outputs["Normal"], bsdf.inputs["Normal"])
+bsdf.inputs["Roughness"].default_value = 0.7
+for t in (col, nrm):
+    t.image.filepath_raw = OUT.replace(".glb", "_" + t.image.name.split("_")[-1] + ".png"); t.image.file_format = "PNG"
+    t.image.save(); t.image.pack()
+bpy.data.objects.remove(src)
+bpy.ops.object.select_all(action="DESELECT"); new.select_set(True); bpy.context.view_layer.objects.active = new
+bpy.ops.export_scene.gltf(filepath=OUT, export_format="GLB", use_selection=True, export_cameras=False,
+                          export_lights=False, export_yup=True)
+nc = np.array([v.co[:] for v in new.data.vertices])
+print("PROP done", OUT, len(new.data.polygons), "tris box", nc.min(0).round(3), nc.max(0).round(3))

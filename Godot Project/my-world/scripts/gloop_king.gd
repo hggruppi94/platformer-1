@@ -219,19 +219,19 @@ func _make_bar() -> void:
 
 func _dress_baked() -> void:
 	(load("res://scripts/detail_props.gd") as GDScript).call("dress_king_crown", self)
-	_ai_look()
+	_king_ai_look()
 
 
 # Test branch (Nov 30 2026): the King AI-made like the friends (Qwen pictures from the code-built King, Pixal3D from
 # front, side and back, tools/trellis_stages/static_remesh.py). He has no bones: his squash, wobble and hops are the
 # Body and Visual moving, so the model rides inside Body and they still work. Only the King himself: his cousins
 # (Tuskwinter, Grumblefin, the Dawn Snatcher) build their own looks on his scene.
-const AI_MODEL := "res://models/characters/king_ai.glb"
+const KING_AI_MODEL := "res://models/characters/king_ai.glb"
 const AI_HEIGHT := 2.5                        # king_ai.glb is built 2.5 m tall, crown and all
 
 
-func _ai_look() -> void:
-	if not (get_script() as Script).resource_path.ends_with("gloop_king.gd") or not ResourceLoader.exists(AI_MODEL):
+func _king_ai_look() -> void:
+	if not (get_script() as Script).resource_path.ends_with("gloop_king.gd") or not ResourceLoader.exists(KING_AI_MODEL):
 		return
 	var body := visual.get_node_or_null("Body") as MeshInstance3D
 	if body == null or body.has_node("AI King"):
@@ -249,7 +249,7 @@ func _ai_look() -> void:
 		var bb := visual.global_transform.affine_inverse() * mi.global_transform * mi.get_aabb()
 		box = bb if first else box.merge(bb)
 		first = false
-	var model: Node3D = (load(AI_MODEL) as PackedScene).instantiate()
+	var model: Node3D = (load(KING_AI_MODEL) as PackedScene).instantiate()
 	model.name = "AI King"
 	var tall := box.size.y if box.size.y > 0.01 else AI_HEIGHT
 	var place := Transform3D(Basis.from_scale(Vector3.ONE * tall / AI_HEIGHT),
