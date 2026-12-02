@@ -48,6 +48,7 @@ var cosmic := true              # cosmic dust floating in the air (scripts/cosmi
 var water := true               # the Secret Garden's water in every world, in each one's colours (scripts/world_water.gd)
 var last_water := 0             # how many water surfaces the last place got (tests read it)
 var surfaces := true            # real baked surfaces on grassy ground: grass, moss, cobbles, sand, cliffs (ground_surfaces.gd)
+var grass_shells := true        # fluffy zoysia blades standing up on the grass near the camera (grass_shells.gd)
 var last_surface_grounds := 0   # how many grounds the last place got them on
 var occluders := true           # invisible boxes in Stars Hollow's buildings for occlusion culling (town_occluders.gd)
 const SMALL_PLANTS := ["Ferns", "Grass"]   # the plant patches (scenes/town/foliage.gd) whose shadows are left out
@@ -255,6 +256,10 @@ func detail_ground(scene: Node) -> int:
 		if layer > -2:
 			mi.material_override = gs.material_for(src, layer, place, alien)
 			last_surface_grounds += 1
+			if grass_shells and layer != 1 and gs.zoysia > 0.0:
+				var shells: GDScript = load("res://scripts/grass_shells.gd")
+				if shells.wanted():
+					shells.add(mi, mi.material_override)
 		else:
 			mi.material_override = _detailed(src, alien)
 		mi.set_meta("ground_detail", true)

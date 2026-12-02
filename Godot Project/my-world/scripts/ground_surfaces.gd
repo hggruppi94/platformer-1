@@ -35,6 +35,7 @@ const GLOW_OTHER := Color(0.4, 0.95, 0.9)
 static var _arrays := {}            # "albedo"/"normal"/"orm" -> Texture2DArray, made once
 static var _cache := {}             # [source material, place kind, layer] -> ShaderMaterial
 static var mystic := 1.0            # tests and pictures can turn the glow off
+static var zoysia := 1.0            # the zoysia cushions, combing and wind on the turf (pictures turn it off for "before")
 
 
 static func ready() -> bool:
@@ -85,6 +86,11 @@ static func material_for(src: StandardMaterial3D, layer: int, place: String, ali
 	m.set_shader_parameter("normal_tex", _arrays["normal"])
 	m.set_shader_parameter("orm_tex", _arrays["orm"])
 	m.set_shader_parameter("mystic", mystic)
+	m.set_shader_parameter("zoysia", zoysia)
+	# Reduce motion: the grass still breathes in the wind, just gently
+	var settings := (Engine.get_main_loop() as SceneTree).root.get_node_or_null("Settings")
+	if settings and settings.reduce_motion:
+		m.set_shader_parameter("wind", 0.3)
 	match place:
 		"void":
 			m.set_shader_parameter("path_tint", _lin(VOID_PATH, src))
