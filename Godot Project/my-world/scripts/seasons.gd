@@ -105,6 +105,10 @@ func _collect_materials(scene: Node) -> void:
 	# Every material the town's made of that the seasons change, by name, as its own copy for this load
 	for mi in scene.find_children("*", "MeshInstance3D", true, false):
 		var m := mi as MeshInstance3D
+		# Water wearing the garden water (scripts/world_water.gd) keeps its old material as its colour source
+		var ws: Variant = m.get_meta("water_source") if m.has_meta("water_source") else null
+		if ws is StandardMaterial3D and _wanted((ws as StandardMaterial3D).resource_name):
+			m.set_meta("water_source", _own(ws as StandardMaterial3D))
 		if m.material_override is StandardMaterial3D:
 			m.material_override = _own(m.material_override as StandardMaterial3D)
 		if m.mesh:

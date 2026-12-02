@@ -518,7 +518,7 @@ func _run() -> void:
 	var springs_left := 0
 	for c in s.get_node("Hot Springs").get_children():
 		var mi := c as MeshInstance3D
-		if mi and _shown(mi) and not String(mi.name).begins_with("Batched") and mi.material_override and mi.material_override.resource_name in ["Cave Glow", "Spring Water"]:
+		if mi and _shown(mi) and not String(mi.name).begins_with("Batched") and mi.material_override and mi.material_override.resource_name in ["Cave Glow", "Spring Water", "Spring Water (garden water)"]:
 			springs_left += 1
 	check(aimed == 7 and rings == 3 and s.has_node("Mothership Pad/PadCall") and notes == 3
 		and s.has_node("Noticeboard/Poster Spot 4") and springs_left == 6,
