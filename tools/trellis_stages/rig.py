@@ -186,7 +186,8 @@ for v in me.vertices:
 for side, sgn in (("R", -1), ("L", 1)):
     f = [v.co for v in me.vertices if sgn * v.co.x > 0.03 and v.co.z < 0.12]
     print("FOOT", side, "low z", round(min(c.z for c in f), 4), "front y", round(min(c.y for c in f), 3), "back y", round(max(c.y for c in f), 3), "x", round(sum(c.x for c in f) / len(f), 3))
-hd = [v.co for v in me.vertices if v.co.z > 1.1]
+# the top tenth of the height (it was a fixed 1.1 m, which finds nothing on a character shorter than that)
+hd = [v.co for v in me.vertices if v.co.z > 0.9 * HEIGHT]
 ft = [v.co for v in me.vertices if v.co.z < 0.12]
 print("LEAN head mid", round(sum(c.x for c in hd)/len(hd), 3), round(sum(c.y for c in hd)/len(hd), 3), "feet mid", round(sum(c.x for c in ft)/len(ft), 3), round(sum(c.y for c in ft)/len(ft), 3))
 # Parts (stage "parts"): every face sorted into the json's named parts by its texture colour and height, each part

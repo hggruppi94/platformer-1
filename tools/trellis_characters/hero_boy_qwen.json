@@ -1,0 +1,206 @@
+{
+ "name": "hero_boy_qwen",
+ "about": "The player hero's neutral boy base (Dec 2 2026, Hayden: every round 1 look reachable with the creator's sliders): Qwen front drawn on the plain grey canvas from words only (no character picture), plain face, bald, light grey fitted tee and shorts, bare feet; side, mirrored side and back by Qwen; Pixal3D multi-view, colours projected back. Eyes, brows, mouth, marks, hair, clothes and shoes go on later as separate layers.",
+ "reference": "previews/hero_rework/base/boy_front.png",
+ "height": 1.08,
+ "weight_rules": false,
+ "secondary": true,
+ "front": "previews/rebuild_all/trellis/hero_boy_qwen/front.png",
+ "rig": {
+  "box": [
+   310,
+   54,
+   713,
+   990
+  ],
+  "torso_edge": [
+   400,
+   625
+  ],
+  "shoulder_inner": [
+   420,
+   605
+  ],
+  "armpit": 470,
+  "joints": {
+   "hips": [
+    512,
+    630
+   ],
+   "spine": [
+    512,
+    530
+   ],
+   "chest": [
+    512,
+    430
+   ],
+   "neck": [
+    512,
+    335
+   ],
+   "head_top": [
+    512,
+    54
+   ],
+   "shoulder.R": [
+    405,
+    400
+   ],
+   "elbow.R": [
+    355,
+    520
+   ],
+   "wrist.R": [
+    330,
+    630
+   ],
+   "fingers.R": [
+    335,
+    690
+   ],
+   "shoulder.L": [
+    620,
+    400
+   ],
+   "elbow.L": [
+    665,
+    520
+   ],
+   "wrist.L": [
+    690,
+    630
+   ],
+   "fingers.L": [
+    690,
+    690
+   ],
+   "hip.R": [
+    460,
+    680
+   ],
+   "knee.R": [
+    450,
+    830
+   ],
+   "ankle.R": [
+    440,
+    935
+   ],
+   "hip.L": [
+    565,
+    680
+   ],
+   "knee.L": [
+    575,
+    830
+   ],
+   "ankle.L": [
+    585,
+    935
+   ]
+  }
+ },
+ "parts": [
+  {
+   "name": "Skin",
+   "rgb": [
+    [
+     205,
+     120,
+     80
+    ],
+    [
+     185,
+     100,
+     65
+    ],
+    [
+     225,
+     145,
+     105
+    ],
+    [
+     160,
+     85,
+     55
+    ],
+    [
+     215,
+     130,
+     95
+    ]
+   ]
+  },
+  {
+   "name": "Shorts",
+   "rgb": [
+    [
+     180,
+     180,
+     185
+    ],
+    [
+     160,
+     160,
+     165
+    ],
+    [
+     205,
+     205,
+     210
+    ],
+    [
+     140,
+     140,
+     148
+    ],
+    [
+     225,
+     215,
+     210
+    ]
+   ],
+   "z": [
+    0.18,
+    0.38
+   ]
+  },
+  {
+   "name": "Top",
+   "rgb": [
+    [
+     180,
+     180,
+     185
+    ],
+    [
+     160,
+     160,
+     165
+    ],
+    [
+     205,
+     205,
+     210
+    ],
+    [
+     140,
+     140,
+     148
+    ],
+    [
+     225,
+     215,
+     210
+    ]
+   ],
+   "z": [
+    0.38,
+    0.72
+   ]
+  }
+ ],
+ "voxel_weights": true,
+ "limb_blend": 0.06
+}
