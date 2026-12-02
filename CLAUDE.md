@@ -106,6 +106,27 @@ For the full skill list, invoke `godot-prompter:using-godot-prompter`.
 
 ## Log (newest first)
 
+- 2026-12-02: **The Void stands in a bowl of real landforms: the land past its walls rises into each quarter's country,
+  rock towers stand inside, and huge islands float over it** (Hayden: "more structural architecture of the world, like
+  how you did in the new edges with the fantasy landscapes", "Spend the night on it"). Built and pictured in the cloud
+  (own Godot user folders, no save touched). `scripts/void_land.gd` (no class_name; `world_detail.gd` calls
+  `VOID_LAND.dress(scene)` when the Void loads, about 0.7 s; `VOID_LAND.enabled` switches it off), on the same noise as
+  `quarter_land.gd`, so no scene was rebuilt.
+  - **The rim** ("Void Rim Land", one vertex-coloured mesh, no collision: nobody walks past the walls): east green
+    terraced hills (Dawn), south red-rock mesas with arches (Noon), west autumn bluffs (Dusk), north slate highlands
+    with snow (Midnight). It stays flat in the quarters' rings and passes and in the Gloop Kingdom's view and its road
+    (`height()`, `keep()`), and never comes inside the walls (`outside()`).
+  - **Inside the walls** (`INNER`, "Landforms", solid, each settled onto the ground under it, `ground_at()`): badland
+    hoodoos and a butte round Boulder Hollow, crags on the east wall either side of the Goblin Clockyard, ice crags under
+    the north mountains. Each spot is checked off paths, races, trees, portals, lairs and anything else in the town.
+  - **Floating islands** (`ISLES`, "Void Isles", `land_whimsy.gd` shapes, only to look at): one over each side's rim and
+    three huge ones high over the town.
+  - The boss lairs and portals stay where they are: each already sits by the side or landmark it belongs to.
+  - Tests: new `tools/test_void_land.gd`; layout, map, walk_through, world_detail, quarters, boss_lairs, trees,
+    hidden_places, arena, plant_clearance. Pictures: `tools/capture_void_land.gd -- <folder> [--old]` (project files,
+    world/previews/void_landforms, before and after).
+  - My choices Hayden may change: every colour and height, where the rock towers stand, the islands.
+
 - 2026-12-02: **The ground gets real surfaces, and each quarter its own land: frosty highlands, terraces, mesas and a
   bog, with floating islands** (Hayden: "the character and boss treatment" for the map, "feel mystical", "a genuine
   world with unique terrains", "whimsical fantasy-style game detail", then "Dont be afraid to make them huge"). Built and
@@ -127,7 +148,7 @@ For the full skill list, invoke `godot-prompter:using-godot-prompter`.
   - Tests: `test_quarters` (and layout, walk_through, world_detail) pass; map fails only its picture check in the
     cloud (no LFS pictures there). Pictures: `tools/capture_ground_surfaces.gd -- <folder> [--old]`,
     `tools/capture_quarter_land.gd -- <folder> <id>` (project files, world/previews/ground_surfaces and quarter_land).
-  - Not yet: foothills round the Void's edges and rock in the passes.
+  - Not yet: rock in the passes (the Void's own landforms came the same day, above).
   - My choices Hayden may change: every colour, how many islands and how big, the night glow.
 
 - 2026-12-02: **The Noon Quarter blazes: walking up the Sunway the sky bleaches gold-white and the sun climbs straight
