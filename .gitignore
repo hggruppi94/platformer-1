@@ -10,3 +10,6 @@ _archive/
 
 __pycache__/
 meshy_output/
+
+# Full output kept by tools/quiet_run.py
+tools/.quiet_logs/
