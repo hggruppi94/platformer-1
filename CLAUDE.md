@@ -106,6 +106,16 @@ For the full skill list, invoke `godot-prompter:using-godot-prompter`.
 
 ## Log (newest first)
 
+- 2026-12-02: **The Noon Quarter blazes: walking up the Sunway the sky bleaches gold-white and the sun climbs straight
+  overhead** (Hayden: "noon doesnt change"). The Void's own day is fully lit from 8 AM to 5:30 PM, so turning the sky to
+  12:00 showed nothing in the daytime. `day_night.gd noon_glare()` (how far `Clock.sky_pull` has pulled towards 12:00)
+  now lerps the sky to `NOON_TOP`/`NOON_HORIZON`, stands the sun at 84 degrees, brighter (`NOON_SUN_BOOST`) and warmer,
+  widens its glow, warms the fog and lifts the ambient light a little. New `tools/capture_quarter_gif.gd -- <folder>
+  <quarter>` records a walk into any quarter as frames for a GIF. quarters, layout and walk_through pass.
+  - Toned down the same day (Hayden: "Is it too bright though?"): the gold-white sky washed everything out, so the sky
+    now turns to the Noon Quarter's own deep blue (`NOON_TOP`/`NOON_HORIZON` match `quarter_level.gd HOURS.noon`), the
+    sun boost is small (0.15), no ambient boost, a lighter warm haze, and the Noon path is sandstone (was near white).
+
 - 2026-12-01: **The pause menu is big picture tiles now, over the game blurred, and every button springs** (Hayden:
   "improving the menu UI. Can you research some projects on github and work on it?"). Built and tested in the cloud (own
   Godot user folders, no save touched). First we read open-source menu kits (Hayden's rule), all MIT, ideas only:
