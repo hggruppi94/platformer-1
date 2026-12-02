@@ -16,10 +16,17 @@ from mathutils import Matrix, Vector
 
 a = sys.argv[sys.argv.index("--") + 1:]
 SRC, OLD, OUT, FACES = a[0], a[1], a[2], int(a[3])
-YAW = float(a[4]) if len(a) > 4 else 0.0
+YAW = a[4] if len(a) > 4 else "0"
+AUTO = YAW == "auto"
+YAW = 0.0 if AUTO else float(YAW)
 TEX = int(a[5]) if len(a) > 5 else 1024
 TURN = float(a[6]) if len(a) > 6 else 180.0
 MODE = a[7] if len(a) > 7 else "voxel"
+# glow colours (Dec 1: Hayden, "I want this game to feel mystical"): the bright, strongly coloured pixels of these hues
+# in the baked colour shine in the game (an emission map). Names from HUES, comma separated, or "none".
+GLOW = [g for g in (a[8] if len(a) > 8 else "none").split(",") if g and g != "none"]
+HUES = {"teal": (165, 200), "blue": (200, 235), "violet": (255, 290), "magenta": (295, 330), "pink": (325, 350),
+        "amber": (22, 52), "gold": (40, 58), "lime": (65, 105), "red": (350, 12)}
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 
@@ -65,6 +72,16 @@ src.matrix_world = Matrix.Rotation(math.radians(TURN + YAW), 4, "Z")
 bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
 co = np.array([v.co[:] for v in src.data.vertices])
 lo, hi = co.min(0), co.max(0)
+if AUTO:
+    # "auto" (buildings): a quarter turn more when that makes the footprint's long side lie along the old one's, so it
+    # isn't squashed into the old box the wrong way round (the croft in the pilot)
+    ext, oext = hi - lo, ohi - olo
+    if (ext[0] > ext[1]) != (oext[0] > oext[1]) and abs(ext[0] - ext[1]) > 0.08 * max(ext[0], ext[1]):
+        src.matrix_world = Matrix.Rotation(math.radians(90), 4, "Z")
+        bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+        co = np.array([v.co[:] for v in src.data.vertices])
+        lo, hi = co.min(0), co.max(0)
+        print("AUTO YAW turned 90")
 # into the old box, axis by axis
 k = (ohi - olo) / np.maximum(hi - lo, 1e-6)
 src.matrix_world = Matrix.Translation(Vector(olo)) @ Matrix.Diagonal(Vector((k[0], k[1], k[2], 1.0))) @ \
@@ -80,6 +97,29 @@ if MODE == "voxel":
     # voxels about as fine as the budget can keep: a skin far finer than the budget is torn apart when decimated
     new.data.remesh_voxel_size = size / min(360.0, max(70.0, 4.0 * math.sqrt(FACES)))
     bpy.ops.object.voxel_remesh()
+    # drop little loose bits floating off the prop (a weathervane's tail, a stray stick by a stall): pieces under 2% of
+    # the skin, which read as litter in the game
+    import bmesh
+    bm = bmesh.new(); bm.from_mesh(new.data)
+    seen, parts = set(), []
+    for v in bm.verts:
+        if v.index in seen:
+            continue
+        stack, part = [v], []
+        seen.add(v.index)
+        while stack:
+            u = stack.pop(); part.append(u)
+            for e in u.link_edges:
+                w2 = e.other_vert(u)
+                if w2.index not in seen:
+                    seen.add(w2.index); stack.append(w2)
+        parts.append(part)
+    total = len(bm.verts)
+    drop = [u for p in parts if len(p) < 0.02 * total for u in p]
+    if drop:
+        bmesh.ops.delete(bm, geom=drop, context="VERTS")
+        print("LOOSE dropped", len(drop), "of", total, "in", sum(1 for p in parts if len(p) < 0.02 * total), "bits")
+    bm.to_mesh(new.data); bm.free()
 else:
     # "direct": decimate the AI mesh as it is. A voxel remesh turns a mesh made of thin open shells (a strapped crate,
     # a bush of little leaves and roses) into a holey, lumpy skin; decimating it straight keeps its shape.
@@ -134,14 +174,50 @@ bpy.ops.object.bake(type="AO")
 W = TEX
 c = np.empty(W * W * 4, np.float32); col.image.pixels.foreach_get(c); c = c.reshape(-1, 4)
 o = np.empty(W * W * 4, np.float32); ao.image.pixels.foreach_get(o); o = o.reshape(-1, 4)
-c[:, :3] *= (0.62 + 0.38 * o[:, :1])
+c[:, :3] *= (0.8 + 0.2 * o[:, :1])  # gentle: the AI colours already carry their own shading
+# the 3D build's colours come out duller than the picture it was made from: lift them back to its brightness
+import os
+FRONT = os.path.join(os.path.dirname(SRC), "front.png")
+if os.path.exists(FRONT):
+    fi = bpy.data.images.load(FRONT)
+    fp = np.empty(fi.size[0] * fi.size[1] * fi.channels, np.float32); fi.pixels.foreach_get(fp)
+    fp = fp.reshape(-1, fi.channels)[:, :3]
+    bg = fp[0]
+    obj = fp[np.abs(fp - bg).max(1) > 0.08]
+    used = c[c[:, :3].sum(1) > 0.03, :3]
+    if len(obj) and len(used):
+        lift = float(np.clip(obj.mean() / max(used.mean(), 1e-4), 1.0, 1.4))
+        c[:, :3] = np.clip(c[:, :3] * lift, 0, 1)
+        print("LIFT", round(lift, 3))
 col.image.pixels.foreach_set(c.ravel())
 nt.nodes.remove(ao)
+emi = None
+if GLOW:
+    rgb = c[:, :3]
+    mx, mn = rgb.max(1), rgb.min(1)
+    sat = (mx - mn) / np.maximum(mx, 1e-5)
+    d = np.maximum(mx - mn, 1e-5)
+    r, g, b = rgb[:, 0], rgb[:, 1], rgb[:, 2]
+    hue = np.where(mx == r, ((g - b) / d) % 6, np.where(mx == g, (b - r) / d + 2, (r - g) / d + 4)) * 60.0
+    keep = np.zeros(len(rgb), bool)
+    for name in GLOW:
+        lo_h, hi_h = HUES[name]
+        inh = (hue >= lo_h) & (hue <= hi_h) if lo_h < hi_h else (hue >= lo_h) | (hue <= hi_h)
+        keep |= inh
+    # soft ramp on brightness and saturation, so only the lit-up bits shine, not every surface of that colour
+    k = np.clip((mx - 0.42) / 0.3, 0, 1) * np.clip((sat - 0.3) / 0.3, 0, 1) * keep
+    e = np.zeros_like(c); e[:, :3] = rgb * k[:, None]; e[:, 3] = 1.0
+    img = bpy.data.images.new(OLD_NODE + "_emission", TEX, TEX, alpha=False)
+    img.pixels.foreach_set(e.ravel())
+    emi = nt.nodes.new("ShaderNodeTexImage"); emi.image = img
+    nt.links.new(emi.outputs["Color"], bsdf.inputs["Emission Color"])
+    bsdf.inputs["Emission Strength"].default_value = 1.6
+    print("GLOW", GLOW, "lit share", round(float((k > 0.1).mean()), 4))
 nt.links.new(col.outputs["Color"], bsdf.inputs["Base Color"])
 nm = nt.nodes.new("ShaderNodeNormalMap")
 nt.links.new(nrm.outputs["Color"], nm.inputs["Color"]); nt.links.new(nm.outputs["Normal"], bsdf.inputs["Normal"])
 bsdf.inputs["Roughness"].default_value = 0.7
-for t in (col, nrm):
+for t in (col, nrm) + ((emi,) if emi else ()):
     t.image.filepath_raw = OUT.replace(".glb", "_" + t.image.name.split("_")[-1] + ".png"); t.image.file_format = "PNG"
     t.image.save(); t.image.pack()
 bpy.data.objects.remove(src)
