@@ -110,7 +110,7 @@ For the full skill list, invoke `godot-prompter:using-godot-prompter`.
 
 ## Log (moved to docs/log/)
 
-The full work log (284 entries, Oct to Dec 2026) lives in `docs/log/`, split by week, word for word, so it is no
+The full work log (285 entries, Oct to Dec 2026) lives in `docs/log/`, split by week, word for word, so it is no
 longer loaded into every session. It is still the memory of every decision Hayden made, so use it:
 
 - **Search the log first.** Before you change, explain or look for a system, place, character or script, Grep
@@ -124,12 +124,12 @@ longer loaded into every session. It is still the memory of every decision Hayde
 
 Most recent work (see INDEX.md for the rest):
 
+- 2026-12-02: The Void stands in a bowl of real landforms: the land past its walls rises into each quarter's country, rock towers stand inside, and huge islands... [2026-12_01-07.md; void_land.gd, world_detail.gd, quarter_land.gd, land_whimsy.gd]
 - 2026-12-02: The ground gets real surfaces, and each quarter its own land: frosty highlands, terraces, mesas and a bog, with floating islands [2026-12_01-07.md; build_prop_surfaces.py, ground_surface.gd, ground_surfaces.gd, compress_textures.py]
 - 2026-12-02: The Noon Quarter blazes: walking up the Sunway the sky bleaches gold-white and the sun climbs straight overhead [2026-12_01-07.md; day_night.gd, capture_quarter_gif.gd, quarter_level.gd]
 - 2026-12-01: The pause menu is big picture tiles now, over the game blurred, and every button springs [2026-12_01-07.md; ui_juice.gd, pause_menu.gd, menu_backdrop.gd, capture_menus.gd]
 - 2026-12-01: The corner minimap turns with the camera, so the way you're looking is always up [2026-12_01-07.md; map_screen.gd, capture_minimap_turn.gd]
 - 2026-12-01: Dawn, Noon and Dusk are seamless too: every quarter is walked into over its own pass [2026-12_01-07.md; quarter_stream.gd, quarter_level.gd, capture_quarter_pass.gd]
-- 2026-12-01: The Midnight Quarter joins the Void with no door: walk north up the Moonpass and the sky turns to midnight on the way [2026-12_01-07.md; quarter_level.gd, quarter_stream.gd, capture_moonpass.gd]
 
 ## Open ideas / next up
 
