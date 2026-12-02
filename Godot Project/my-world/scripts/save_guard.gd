@@ -27,8 +27,13 @@ func _init() -> void:
 	# printerr isn't buffered, so the message survives the hard stop below even when the output is piped.
 	printerr(msg)
 	push_error(msg)
-	# A hard stop: quitting the tree the normal way would still let the tool's _initialize() run first.
-	OS.kill(OS.get_process_id())
+	# A hard stop, right here: quitting the tree the normal way would still let the tool's _initialize() and the other
+	# autoloads' start-up run first. It has to end with a failing exit code, so a runner that only checks that sees
+	# the run failed: OS.kill ends a Windows process with 0, but taskkill /F ends it with 1 (Linux: OS.kill gives 137).
+	var pid := OS.get_process_id()
+	if OS.get_name() == "Windows":
+		OS.execute("taskkill", ["/F", "/PID", str(pid)])
+	OS.kill(pid)
 
 
 # The res://tools/ script this run was started with (--script), or "" when the game itself is running.
