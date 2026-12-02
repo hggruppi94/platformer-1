@@ -27,6 +27,7 @@ const INSIDES := preload("res://scripts/insides.gd")
 const WORLD_LIGHT := preload("res://scripts/world_light.gd")
 const FIRE := preload("res://scripts/fire_fx.gd")
 const COSMIC := preload("res://scripts/cosmic_dust.gd")
+const WATER := preload("res://scripts/world_water.gd")
 
 const MIN_SPAN := 10.0          # a ground mesh is at least this wide both ways...
 const FLAT := 0.4               # ...and no taller than this much of its narrower side
@@ -44,6 +45,8 @@ var insides := true            # Stars Hollow's plain buildings become rooms you
 var fire := true                # moving pixel flames on every torch, lamp, candle and bonfire (scripts/fire_fx.gd)
 var last_fire := 0              # how many flames the last place got
 var cosmic := true              # cosmic dust floating in the air (scripts/cosmic_dust.gd)
+var water := true               # the Secret Garden's water in every world, in each one's colours (scripts/world_water.gd)
+var last_water := 0             # how many water surfaces the last place got (tests read it)
 var surfaces := true            # real baked surfaces on grassy ground: grass, moss, cobbles, sand, cliffs (ground_surfaces.gd)
 var grass_shells := true        # fluffy zoysia blades standing up on the grass near the camera (grass_shells.gd)
 var last_surface_grounds := 0   # how many grounds the last place got them on
@@ -71,15 +74,20 @@ func _ready() -> void:
 
 
 func _on_added(node: Node) -> void:
-	if fire and enabled and node is Node3D and (node.name == "Flame" or node is MeshInstance3D):
+	if (fire or water) and enabled and node is Node3D and (node.name == "Flame" or node is MeshInstance3D):
 		_fire_later.call_deferred(node.get_instance_id())
 
 
 func _fire_later(id: int) -> void:
 	# By id, since a piece can be freed again before the frame's out.
 	var node := instance_from_id(id) as Node
-	if node:
+	if node and fire:
 		FIRE.check(node)
+	# Water put in after the place was dressed (a sunken pool, the tide coming in) gets the garden water too
+	# (only once the place is dressed: the props find some water by its old material first)
+	if node and water and is_instance_valid(node) and node.is_inside_tree() and dressed_for != null \
+			and dressed_for == get_tree().current_scene:
+		WATER.check(node)
 
 
 func _process(_delta: float) -> void:
@@ -165,6 +173,10 @@ func _dress(scene: Node) -> void:
 		_lap("nature")
 		last_surfaces = DETAIL_PROPS.dress_buildings(scene)
 		_lap("surfaces")
+	# After the props: they find some water by its old material's name (the hot springs' pools and grottos)
+	if water:
+		last_water = WATER.dress(scene)
+	_lap("water")
 	if fire:
 		last_fire = FIRE.dress(scene)
 	if cosmic:
