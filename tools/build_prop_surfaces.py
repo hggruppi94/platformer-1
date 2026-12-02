@@ -61,6 +61,19 @@
 #   leaf_skin      a leaf's skin, 0.8 m: a midrib with veins branching off and little cells between them (the leaf
 #                  board)
 #
+# Batch nineteen, the ground (1 Dec 2026, Hayden: "redo the map ... more realistic map surfaces", "I want this game to
+# feel mystical"): the ground was only vertex colours with noise worked in by scripts/ground_detail.gdshader. These are
+# the ground's own patches, baked pale so the ground shader tints them with each spot's colour and blends one into the
+# next by height (scripts/ground_surface.gdshader):
+#   turf          short meadow grass, 1.2 m: thousands of blades leaning every way in clumps, little round leaves and
+#                 the soil showing between (grass, hill grass)
+#   moss_ground   mossy earth, 2 m: soft moss cushions, pebbles and twigs on dark crumbly soil (wild ground, woods)
+#   cobble_path   a worn path, 2 m: rounded cobbles of every size bedded in packed dirt, a few sunk or missing (paths,
+#                 the promenade)
+#   sand          rippled sand, 2 m: wind ripples, little shells and grains (the shore)
+#   cliff_strata  layered cliff rock, 4 m: bands of rock in ledges of different depths with cracks down them, used up
+#                 steep slopes (cliffs, banks, the passes)
+#
 #   python tools/build_prop_surfaces.py "<out>.glb" <kind> [--preview]
 import math
 import os
@@ -75,14 +88,16 @@ import bpy  # noqa: E402
 
 KINDS = ["clapboard", "shingles", "brick", "stone", "barn_boards", "dome_scales", "bark", "rock", "ice", "snow",
          "coral", "metal_panel", "drystone", "glass_facade", "floorboards", "floor_tiles", "plaster", "reptile_scales", "goblin_skin", "tweed",
-         "maple", "grip_tape", "brushed_metal", "tread", "leaf_skin"]
+         "maple", "grip_tape", "brushed_metal", "tread", "leaf_skin",
+         "turf", "moss_ground", "cobble_path", "sand", "cliff_strata"]
 KIND = next((a for a in sys.argv if a in KINDS), "clapboard")
 OUT = K.out_path(KIND + ".glb")
 TILE = {"clapboard": 2.0, "shingles": 2.0, "brick": 1.2, "stone": 2.4, "barn_boards": 2.0, "dome_scales": 1.6,
         "bark": 1.6, "rock": 3.0, "ice": 3.0, "snow": 3.0, "coral": 1.2, "metal_panel": 2.0, "drystone": 2.0,
         "glass_facade": 3.0, "floorboards": 1.6, "floor_tiles": 1.2, "plaster": 2.0,
         "reptile_scales": 0.8, "goblin_skin": 0.6, "tweed": 0.5,
-        "maple": 0.6, "grip_tape": 0.3, "brushed_metal": 0.4, "tread": 0.4, "leaf_skin": 0.8}[KIND]
+        "maple": 0.6, "grip_tape": 0.3, "brushed_metal": 0.4, "tread": 0.4, "leaf_skin": 0.8,
+        "turf": 1.2, "moss_ground": 2.0, "cobble_path": 2.0, "sand": 2.0, "cliff_strata": 4.0}[KIND]
 
 K.reset()
 HIGH = K.new_collection("High")
@@ -797,6 +812,217 @@ def leaf_skin():
     return objs
 
 
+# ---------------------------------------------------------------- the ground (batch nineteen)
+
+def _tnoise(x, y, scale, octaves=4, seed=0.0):
+    """Cloud noise that repeats exactly across the patch: four shifted reads blended by where you are in it."""
+    from mathutils import Vector, noise
+    fx, fy = x / TILE, y / TILE
+
+    def f(a, b):
+        return noise.fractal(Vector((a / scale, b / scale, seed)), 0.5, 2.0, octaves)
+
+    return (f(x, y) * (1 - fx) * (1 - fy) + f(x - TILE, y) * fx * (1 - fy) + f(x, y - TILE) * (1 - fx) * fy
+            + f(x - TILE, y - TILE) * fx * fy)
+
+
+def _bed(name, m, z, bumps, n=96):
+    """A flat bed under a ground patch, n x n squares, its height a sum of waves that repeat exactly across the patch
+    (bumps: (cycles along x, cycles along y, height, phase) each), so its copies meet without a seam. (A box with a
+    subsurf goes round like a pebble, which is why the beds aren't boxes.)"""
+    bm = bmesh.new()
+    step = TILE / n
+    ext = 0.0                    # copies meet edge to edge (overlapping beds shade each other in the AO)
+    k = n + int(2 * ext / step)
+    verts = []
+    for j in range(k + 1):
+        row = []
+        for i in range(k + 1):
+            x = -ext + i * step
+            y = -ext + j * step
+            h = z
+            for cx, cy, amp, ph in bumps:
+                h += amp * math.sin(math.tau * (cx * x + cy * y) / TILE + ph)
+            row.append(bm.verts.new((x, y, h)))
+        verts.append(row)
+    for j in range(k):
+        for i in range(k):
+            bm.faces.new((verts[j][i], verts[j][i + 1], verts[j + 1][i + 1], verts[j + 1][i]))
+    return K._obj(name, bm, m, smooth=True, col=HIGH)
+
+
+def _waves(count, low, high, amp, seed):
+    """Random waves for _bed, each a whole number of cycles across the patch."""
+    r = random.Random(seed)
+    return [(r.randint(-high, high) or low, r.randint(low, high), amp * r.uniform(0.4, 1.0), r.uniform(0, math.tau))
+            for _ in range(count)]
+
+
+def _soil(z=-0.02, v=0.42):
+    """A crumbly soil bed under a ground patch, so whatever's between the pieces reads as dark earth."""
+    dirt = K.mat("Soil", (v, v * 0.92, v * 0.84), rough=1.0, pits=0.6, bump=1.2)
+    return _bed("Soil", dirt, z, _waves(10, 2, 9, 0.004, 3))
+
+
+def turf():
+    # Thousands of blades, so they're built straight into one mesh per shade (a thin three-sided spike each) rather
+    # than one object a blade, which took Blender most of an hour.
+    blades = [K.mat("Blade %d" % i, (v, v, v * 0.96), rough=0.7, bump=0.2) for i, v in enumerate([0.95, 0.82, 0.7])]
+    leaf = K.mat("Clover", (0.88, 0.9, 0.86), rough=0.6)
+    meshes = [bmesh.new() for _ in blades]
+    clumps = [(random.uniform(0, TILE), random.uniform(0, TILE)) for _ in range(120)]
+    for _ in range(9000):
+        if random.random() < 0.5:
+            cx, cy = random.choice(clumps)
+            x, y = cx + random.gauss(0, 0.05), cy + random.gauss(0, 0.05)
+        else:
+            x, y = random.uniform(0, TILE), random.uniform(0, TILE)
+        x, y = x % TILE, y % TILE
+        h = random.uniform(0.025, 0.07)
+        lean = random.uniform(0.15, 1.2)
+        turn = random.uniform(0, math.tau)
+        r = random.uniform(0.003, 0.006)
+        bm = random.choice(meshes)
+        base = [bm.verts.new((x + r * math.cos(turn + k * math.tau / 3), y + r * math.sin(turn + k * math.tau / 3),
+                              -0.005)) for k in range(3)]
+        tip = bm.verts.new((x + math.sin(lean) * h * math.cos(turn), y + math.sin(lean) * h * math.sin(turn),
+                            math.cos(lean) * h))
+        for k in range(3):
+            bm.faces.new((base[k], base[(k + 1) % 3], tip))
+    objs = [K._obj("Blades %d" % i, bm, m, smooth=False, col=HIGH) for i, (bm, m) in enumerate(zip(meshes, blades))]
+    leaves = []
+    for _ in range(60):
+        x, y = random.uniform(0, TILE), random.uniform(0, TILE)
+        for k in range(3):
+            a = k * math.tau / 3 + random.uniform(-0.2, 0.2)
+            leaves.append(K.sphere("Leaf", 0.008, at=(x + math.cos(a) * 0.008, y + math.sin(a) * 0.008, 0.012),
+                                   m=leaf, seg=6, scale=(1.0, 1.0, 0.25), col=HIGH))
+    objs.append(tile_obj("Clover", leaves))
+    objs.append(_soil(-0.01, 0.62))
+    return objs
+
+
+def moss_ground():
+    moss = [K.mat("Moss %d" % i, (v, v, v * 0.95), rough=0.95, bump=2.0) for i, v in enumerate([0.9, 0.82, 0.74])]
+    stone = K.mat("Pebble", (0.78, 0.77, 0.75), rough=0.8, pits=0.3)
+    twig = K.mat("Twig", (0.62, 0.57, 0.5), rough=0.9)
+    pieces = {m.name: [] for m in moss}
+    for _ in range(170):
+        m = random.choice(moss)
+        r = random.uniform(0.04, 0.14)
+        c = K.sphere("Cushion", r, at=(random.uniform(0, TILE), random.uniform(0, TILE), -r * 0.32), m=m, seg=16,
+                     scale=(random.uniform(0.9, 1.6), random.uniform(0.9, 1.6), 0.4), col=HIGH)
+        pieces[m.name].append(_lumpy(c, 0.012, 0.01, "Moss"))
+    pebbles = [K.sphere("Pebble", random.uniform(0.01, 0.03), at=(random.uniform(0, TILE), random.uniform(0, TILE),
+               0.0), m=stone, seg=8, scale=(1.2, 1.0, 0.6), col=HIGH) for _ in range(40)]
+    twigs = []
+    for _ in range(14):
+        x, y, a = random.uniform(0, TILE), random.uniform(0, TILE), random.uniform(0, math.tau)
+        L = random.uniform(0.08, 0.22)
+        twigs.append(K.wire("Twig", [(x, y, 0.004), (x + math.cos(a) * L, y + math.sin(a) * L, 0.006)],
+                            random.uniform(0.003, 0.006), m=twig, col=HIGH))
+    objs = [tile_obj(n_, ob) for n_, ob in pieces.items() if ob]
+    objs += [tile_obj("Pebbles", pebbles), tile_obj("Twigs", twigs), _soil(-0.02, 0.6)]
+    return objs
+
+
+def cobble_path():
+    tones = [K.mat("Cobble %d" % i, (v, v * 0.99, v * 0.96), rough=0.75, pits=0.4, wear=0.5, bump=0.6) for i, v in
+             enumerate([0.86, 0.78, 0.92, 0.72, 0.82])]
+    pieces = {m.name: [] for m in tones}
+    n = 11
+    step = TILE / n
+    for i in range(n):
+        for j in range(n):
+            if random.random() < 0.04:
+                continue                                      # a missing one: dirt shows
+            m = random.choice(tones)
+            r = step * random.uniform(0.48, 0.62)
+            sunk = random.uniform(0.0, 0.02)
+            c = K.sphere("Cobble", r, at=((i + 0.5 + random.uniform(-0.3, 0.3)) * step,
+                                          (j + 0.5 + random.uniform(-0.3, 0.3)) * step, -r * 0.3 - sunk), m=m,
+                         seg=16, scale=(random.uniform(0.75, 1.25), random.uniform(0.75, 1.25), 0.38),
+                         col=HIGH)
+            c.rotation_euler = (0, 0, random.uniform(0, math.tau))
+            pieces[m.name].append(_lumpy(c, 0.05, 0.008, "Cobble"))
+    objs = [tile_obj(n_, ob) for n_, ob in pieces.items() if ob]
+    objs.append(_soil(-0.03, 0.6))
+    return objs
+
+
+def sand():
+    grain = K.mat("Sand", (0.95, 0.93, 0.88), rough=0.95, pits=0.3, bump=2.0)
+    shell = K.mat("Shell", (1.0, 0.97, 0.95), rough=0.4)
+    # wind ripples: a run of waves mostly across one way, a little wobbly, and some soft dunes under them
+    ripples = [(1, 14, 0.006, 0.0), (2, 15, 0.003, 1.3), (-1, 13, 0.002, 2.1)] + _waves(6, 1, 3, 0.006, 8)
+    shells = [K.sphere("Shell", random.uniform(0.008, 0.02), at=(random.uniform(0, TILE), random.uniform(0, TILE),
+              0.002), m=shell, seg=8, scale=(1.3, 1.0, 0.4), col=HIGH) for _ in range(40)]
+    return [_bed("Sand", grain, 0.0, ripples, n=160), tile_obj("Shells", shells)]
+
+
+def cliff_strata():
+    # One rock face, not blocks: a fine grid whose height is the band it's in (each band its own depth, the edges
+    # between them wobbling and crumbled), rough knobbly noise over all of it, and a few deep cracks running down
+    # through the bands. Every wave repeats exactly across the patch, so it tiles. Bands alternate four tones.
+    tones = [K.mat("Strata %d" % i, (v, v * 0.98, v * 0.95), rough=0.9, pits=0.6, bump=1.2) for i, v in
+             enumerate([0.9, 0.74, 0.84, 0.66])]
+    r = random.Random(21)
+    bands = []
+    y = 0.0
+    while y < TILE - 0.25:
+        h = r.uniform(0.2, 0.6)
+        bands.append((y, min(y + h, TILE), r.uniform(-0.09, 0.03), r.randrange(4)))
+        y += h
+    bands[-1] = (bands[-1][0], TILE, bands[-1][2], bands[-1][3])
+    wobble = _waves(6, 1, 6, 0.04, 23)
+    cracks = [(r.uniform(0, TILE), r.uniform(0.01, 0.025), r.uniform(0.03, 0.07)) for _ in range(7)]
+
+    def height(x, yy):
+        w = sum(a * math.sin(math.tau * (cx * x + cy * yy) / TILE + ph) for cx, cy, a, ph in wobble)
+        yw = (yy + w) % TILE
+        depth, tone = bands[0][2], bands[0][3]
+        for k, (y0, y1, d, t) in enumerate(bands):
+            if y0 <= yw < y1:
+                nxt = bands[(k + 1) % len(bands)][2]
+                f = max(0.0, (yw - (y1 - 0.05)) / 0.05)          # the lip rounds over into the next band
+                depth = d + (nxt - d) * f * f
+                tone = t
+                break
+        z = depth + 0.04 + 0.03 * _tnoise(x, yy, 0.35, 5, 1.0) + 0.012 * _tnoise(x, yy, 0.08, 3, 2.0)
+        for cx_, cw, cd in cracks:
+            dx = abs(((x - cx_ + TILE / 2) % TILE) - TILE / 2 + 0.03 * math.sin(math.tau * 5 * yy / TILE))
+            if dx < cw:
+                z -= cd * (1.0 - dx / cw)
+        return z, tone
+
+    bm = bmesh.new()
+    n = 220
+    step = TILE / n
+    ext = 0.0
+    k = n + int(2 * ext / step)
+    verts = []
+    tone_at = []
+    for j in range(k + 1):
+        row = []
+        trow = []
+        for i in range(k + 1):
+            x = -ext + i * step
+            yy = -ext + j * step
+            z, t = height(x, yy)
+            row.append(bm.verts.new((x, yy, z)))
+            trow.append(t)
+        verts.append(row)
+        tone_at.append(trow)
+    for j in range(k):
+        for i in range(k):
+            f = bm.faces.new((verts[j][i], verts[j][i + 1], verts[j + 1][i + 1], verts[j + 1][i]))
+            f.material_index = tone_at[j][i]
+    ob = K._obj("Cliff", bm, tones[0], smooth=True, col=HIGH)
+    for m in tones[1:]:
+        ob.data.materials.append(m)
+    return [ob]
+
+
 # ---------------------------------------------------------------- the bake
 def low_square():
     bm = bmesh.new()
@@ -866,7 +1092,9 @@ BUILD = {"clapboard": clapboard, "shingles": shingles, "brick": brick, "stone": 
          "metal_panel": metal_panel, "drystone": drystone, "glass_facade": glass_facade, "floorboards": floorboards,
          "floor_tiles": floor_tiles, "plaster": plaster,
          "reptile_scales": reptile_scales, "goblin_skin": goblin_skin, "tweed": tweed,
-         "maple": maple, "grip_tape": grip_tape, "brushed_metal": brushed_metal, "tread": tread, "leaf_skin": leaf_skin}
+         "maple": maple, "grip_tape": grip_tape, "brushed_metal": brushed_metal, "tread": tread, "leaf_skin": leaf_skin,
+         "turf": turf, "moss_ground": moss_ground, "cobble_path": cobble_path, "sand": sand,
+         "cliff_strata": cliff_strata}
 
 
 def main():

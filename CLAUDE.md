@@ -106,6 +106,30 @@ For the full skill list, invoke `godot-prompter:using-godot-prompter`.
 
 ## Log (newest first)
 
+- 2026-12-02: **The ground gets real surfaces, and each quarter its own land: frosty highlands, terraces, mesas and a
+  bog, with floating islands** (Hayden: "the character and boss treatment" for the map, "feel mystical", "a genuine
+  world with unique terrains", "whimsical fantasy-style game detail", then "Dont be afraid to make them huge"). Built and
+  pictured in the cloud (own Godot user folders, no save touched). Ideas read first (Hayden's rule): TokisanGames/
+  Terrain3D (MIT: layer blending, anti-tiling), acegiak/Godot4TerrainShader (triplanar cliffs), ozikazina/Hydra and
+  Guy-Shalev/terrain-generator (MIT: erosion shapes). Nothing copied.
+  - **Surfaces** (`tools/build_prop_surfaces.py turf|moss_ground|cobble_path|sand|cliff_strata`, baked like the other
+    patches, in `models/props/surfaces/`): `scripts/ground_surface.gdshader` blends them by the land's vertex colours
+    and height, with anti-tiling and triplanar cliff rock, plus teal glowing threads, runes and fairy rings at night.
+    `scripts/ground_surfaces.gd` puts it on vertex-coloured land and grass grounds (`WorldDetail.surfaces`); headless
+    keeps the old shader. Run `tools/compress_textures.py` on the PC after pulling.
+  - **Each quarter's land** (`scripts/quarter_land.gd`, used by `quarter_level.gd` in place of the flat disc): Midnight
+    frost highlands round an iced tarn (`tarn_ice.gdshader`), Dawn terraced meadows and a river (`land_water.gd`), Noon
+    mesas, an arch and dunes, Dusk autumn woods and a bog. One height function for building, walking and placing.
+  - **Storybook bits** (`scripts/land_whimsy.gd`): toadstools, glow flowers and floating islands, 6 round the edge
+    (one giant) and 4 huge ones high overhead (`ISLANDS`, `OVERHEAD`), each its own shape (dome, spire, slab, twin,
+    tilted, cluster) twisted and lumped by noise, never hanging down to the ground. Size is only scale, so huge ones
+    cost nothing in frames.
+  - Tests: `test_quarters` (and layout, walk_through, world_detail) pass; map fails only its picture check in the
+    cloud (no LFS pictures there). Pictures: `tools/capture_ground_surfaces.gd -- <folder> [--old]`,
+    `tools/capture_quarter_land.gd -- <folder> <id>` (project files, world/previews/ground_surfaces and quarter_land).
+  - Not yet: foothills round the Void's edges and rock in the passes.
+  - My choices Hayden may change: every colour, how many islands and how big, the night glow.
+
 - 2026-12-02: **The Noon Quarter blazes: walking up the Sunway the sky bleaches gold-white and the sun climbs straight
   overhead** (Hayden: "noon doesnt change"). The Void's own day is fully lit from 8 AM to 5:30 PM, so turning the sky to
   12:00 showed nothing in the daytime. `day_night.gd noon_glare()` (how far `Clock.sky_pull` has pulled towards 12:00)

@@ -328,7 +328,14 @@ func _seamless(id: String) -> void:
 	var S := load("res://scripts/quarter_stream.gd")
 	var clock := root.get_node("Clock")
 	var name: String = id.capitalize()
+	var was := current_scene
 	change_scene_to_file(TOWN)
+	# Wait for the new town to really be in (the last one's freeing can take a few frames), so nothing below holds
+	# on to the old one
+	for i in 300:
+		await process_frame
+		if current_scene != null and current_scene != was and current_scene.is_inside_tree():
+			break
 	await _frames(8)
 	await _physics(4)
 	var town := current_scene as Node3D
@@ -345,6 +352,21 @@ func _seamless(id: String) -> void:
 		return o + b * Vector3(side, 0, S.OUT - d)
 	var p := town.find_child("Player", true, false) as CharacterBody3D
 	var far := mouth - out * 240.0            # well back in town, past FREE_AT from this pass
+	# ...but never in a doorway (Dawn's spot was the Potion Shop's door, which took her inside)
+	var doors: Array = []
+	for n in town.find_children("*", "Area3D", true, false):
+		if n.get_script() == load("res://scripts/door.gd"):
+			doors.append(n)
+	var side := Vector2(-out.y, out.x)
+	for k in [0.0, 14.0, -14.0, 28.0, -28.0, 42.0, -42.0]:
+		var spot: Vector2 = mouth - out * 240.0 + side * k
+		var clear := true
+		for d in doors:
+			if Vector2(d.global_position.x, d.global_position.z).distance_to(spot) < 9.0:
+				clear = false
+		if clear:
+			far = spot
+			break
 	p.global_position = Vector3(far.x, 2, far.y)
 	await _frames(30)
 	await _physics(10)

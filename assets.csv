@@ -396,3 +396,8 @@ Sound effects (43 files),Godot Project/my-world/audio/sfx/*.wav,Audio,Sound effe
 Music (12 files),Godot Project/my-world/audio/music/*.ogg,Audio,Music,Everywhere,Made in code; drop-in replacements welcome,,n/a,In game,
 Placeholder music (4 files),Godot Project/my-world/audio/music/placeholder/*.ogg,Audio,Placeholder music,Everywhere,Placeholder,,n/a,Placeholder,
 Ambience loops (6 files),Godot Project/my-world/audio/ambience/*.ogg,Audio,Ambience loops,Everywhere,Made in code (make_soundscape.py),,n/a,In game,
+Turf,Godot Project/my-world/models/props/surfaces/turf.glb,Detail surfaces,Ground surfaces (terrain layers),Everywhere (ground),"Blender script, baked high→low (bake_kit)",build_prop_surfaces.py,Baked,In game,2
+Moss Ground,Godot Project/my-world/models/props/surfaces/moss_ground.glb,Detail surfaces,Ground surfaces (terrain layers),Everywhere (ground),"Blender script, baked high→low (bake_kit)",build_prop_surfaces.py,Baked,In game,2
+Cobble Path,Godot Project/my-world/models/props/surfaces/cobble_path.glb,Detail surfaces,Ground surfaces (terrain layers),Everywhere (ground),"Blender script, baked high→low (bake_kit)",build_prop_surfaces.py,Baked,In game,2
+Sand,Godot Project/my-world/models/props/surfaces/sand.glb,Detail surfaces,Ground surfaces (terrain layers),Everywhere (ground),"Blender script, baked high→low (bake_kit)",build_prop_surfaces.py,Baked,In game,2
+Cliff Strata,Godot Project/my-world/models/props/surfaces/cliff_strata.glb,Detail surfaces,Ground surfaces (terrain layers),Everywhere (ground),"Blender script, baked high→low (bake_kit)",build_prop_surfaces.py,Baked,In game,2
