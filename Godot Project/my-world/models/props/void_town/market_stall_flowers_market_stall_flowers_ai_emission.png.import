@@ -2,10 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dboojcsc4a0x6"
-path="res://.godot/imported/market_stall_flowers_market_stall_flowers_ai_emission.png-37b28d6041659ae277f877a3aa96c86e.ctex"
+uid="uid://ctuk7f8sc0ddw"
+path.s3tc="res://.godot/imported/market_stall_flowers_market_stall_flowers_ai_emission.png-37b28d6041659ae277f877a3aa96c86e.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "efc90da921009bc9bdb664c479b1d9df"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/void_town/market_stall_flowers_market_stall_flowers_ai_emission.png"
-dest_files=["res://.godot/imported/market_stall_flowers_market_stall_flowers_ai_emission.png-37b28d6041659ae277f877a3aa96c86e.ctex"]
+dest_files=["res://.godot/imported/market_stall_flowers_market_stall_flowers_ai_emission.png-37b28d6041659ae277f877a3aa96c86e.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

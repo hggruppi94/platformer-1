@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ckk3wqd1gvsg5"
-path="res://.godot/imported/dome_door_dome_door_ai_normal.png-cdf122c82085382eb4dd5c7c901d1dad.ctex"
+path.bptc="res://.godot/imported/dome_door_dome_door_ai_normal.png-cdf122c82085382eb4dd5c7c901d1dad.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "64eb17843092a9e383bbd9578e5ef87c"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/void_town/dome_door_dome_door_ai_normal.png"
-dest_files=["res://.godot/imported/dome_door_dome_door_ai_normal.png-cdf122c82085382eb4dd5c7c901d1dad.ctex"]
+dest_files=["res://.godot/imported/dome_door_dome_door_ai_normal.png-cdf122c82085382eb4dd5c7c901d1dad.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

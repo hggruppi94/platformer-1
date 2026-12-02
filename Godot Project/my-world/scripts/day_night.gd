@@ -22,6 +22,15 @@ const NIGHT_SKY := {"top": Color(0.03, 0.02, 0.1), "horizon": Color(0.16, 0.08, 
 const DUSK_HORIZON := Color(1.0, 0.45, 0.3)
 const DUSK_SUN := Color(1.0, 0.55, 0.35)
 const SHIFT_GLOW := Color(0.55, 0.2, 0.85)   # violet tint on the night sky during the Shift
+# The Noon Quarter's blazing high noon. The Void's own day is already fully lit from 8 AM to 5:30 PM, so pulling the sky
+# to 12:00 alone barely shows (Hayden: "noon doesnt change"). Walking into Noon the sky bleaches to a hot gold-white,
+# the sun stands straight up, bigger and brighter, and the air goes warm and hazy.
+const NOON_TOP := Color(0.2, 0.45, 0.95)
+const NOON_HORIZON := Color(0.72, 0.87, 1.0)
+const NOON_SUN := Color(1.0, 0.94, 0.72)
+const NOON_FOG := Color(1.0, 0.86, 0.55)
+const NOON_SUN_BOOST := 0.15         # extra sun energy (times the scene's own) at full glare
+const NOON_AMBIENT_BOOST := 0.0
 # Material name -> emission energy at night (the day value is whatever it was built with)
 const NIGHT_GLOW := {"Lamp": 4.0, "Window": 1.6, "Castle Window": 2.6, "Haunted Window": 1.8, "Castle Door Glow": 2.2,
 	"Castle Rose Window": 3.2}
@@ -75,6 +84,14 @@ func _find_glow_materials(n: Node) -> void:
 		_find_glow_materials(c)
 
 
+func noon_glare() -> float:
+	# 0..1: how far into the Noon Quarter's blaze she's walked (Quarters pulls the sky to 12:00 there).
+	var pull: Dictionary = Clock.sky_pull
+	if absf(float(pull.get("to", 0.0)) - 12.0) > 0.01:
+		return 0.0
+	return clampf(float(pull.get("k", 0.0)), 0.0, 1.0)
+
+
 func _process(delta: float) -> void:
 	_update(delta)
 
@@ -85,6 +102,7 @@ func _update(delta: float) -> void:
 	var night := 1.0 - day
 	# Dusk/dawn: strongest while the sun is low, gone at noon and midnight
 	var low_sun := clampf(1.0 - absf(day - 0.5) * 2.0, 0.0, 1.0)
+	var glare := noon_glare()
 	var target_shift := 1.0 if Clock.in_shift() else 0.0
 	_shift = move_toward(_shift, target_shift, delta * 0.5) if delta > 0.0 else target_shift
 
@@ -95,9 +113,10 @@ func _update(delta: float) -> void:
 		var moon_up := smoothstep(-0.02, 0.12, -arc)
 		var heading := SUN_YAW + 90.0 - (h - 6.0) / 12.0 * 180.0      # east in the morning, west in the evening
 		if arc >= 0.0:
-			_sun.rotation_degrees = Vector3(-maxf(arc * SUN_MAX_ELEVATION, 4.0), heading, 0.0)
-			_sun.light_color = (_day.get("sun_color", Color.WHITE) as Color).lerp(DUSK_SUN, low_sun * 0.8)
-			_sun.light_energy = _day.get("sun_energy", 1.0) * sun_up
+			var elevation := lerpf(arc * SUN_MAX_ELEVATION, 84.0, glare)
+			_sun.rotation_degrees = Vector3(-maxf(elevation, 4.0), heading, 0.0)
+			_sun.light_color = (_day.get("sun_color", Color.WHITE) as Color).lerp(DUSK_SUN, low_sun * 0.8).lerp(NOON_SUN, glare)
+			_sun.light_energy = _day.get("sun_energy", 1.0) * sun_up * (1.0 + NOON_SUN_BOOST * glare)
 		else:
 			_sun.rotation_degrees = Vector3(-maxf(-arc * 50.0, 4.0), heading + 180.0, 0.0)
 			_sun.light_color = MOON_COLOR.lerp(SHIFT_GLOW, _shift * 0.4)
@@ -106,18 +125,19 @@ func _update(delta: float) -> void:
 		_sun.shadow_enabled = _sun.light_energy > 0.02
 
 	if _env:
-		_env.ambient_light_energy = lerpf(NIGHT_AMBIENT, _day.get("ambient", 1.0), day)
+		_env.ambient_light_energy = lerpf(NIGHT_AMBIENT, _day.get("ambient", 1.0), day) * (1.0 + NOON_AMBIENT_BOOST * glare)
 		if _day.has("fog_color"):
-			_env.fog_light_color = (_day["fog_color"] as Color).lerp(NIGHT_SKY.horizon, night * 0.8)
+			_env.fog_light_color = (_day["fog_color"] as Color).lerp(NIGHT_SKY.horizon, night * 0.8).lerp(NOON_FOG, glare * 0.25)
 	if _sky:
 		var night_top: Color = NIGHT_SKY.top.lerp(SHIFT_GLOW * 0.45, _shift)
 		var night_horizon: Color = NIGHT_SKY.horizon.lerp(SHIFT_GLOW, _shift * 0.7)
 		var horizon: Color = (_day.horizon as Color).lerp(DUSK_HORIZON, low_sun * 0.6)
-		_sky.sky_top_color = (_day.top as Color).lerp(night_top, night)
-		_sky.sky_horizon_color = horizon.lerp(night_horizon, night)
+		_sky.sky_top_color = (_day.top as Color).lerp(night_top, night).lerp(NOON_TOP, glare * 0.85)
+		_sky.sky_horizon_color = horizon.lerp(night_horizon, night).lerp(NOON_HORIZON, glare * 0.9)
 		_sky.ground_horizon_color = _sky.sky_horizon_color
 		_sky.ground_bottom_color = (_day.bottom as Color).lerp(NIGHT_SKY.bottom, night)
-		_sky.sun_curve = 0.15
+		_sky.sun_curve = lerpf(0.15, 0.04, glare)        # a wider, hotter glow round the sun
+		_sky.sun_angle_max = lerpf(30.0, 55.0, glare)
 
 	# Clouds fade away at night
 	for m: StandardMaterial3D in _cloud_mats:

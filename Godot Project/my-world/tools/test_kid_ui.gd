@@ -7,7 +7,7 @@ extends SceneTree
 #   - the "To do" list under the stats: a quest's checklist, or the sentence of its step that says what to do
 #   - the player menu's picture tabs, the sentence about each sheet, the key chips and the round X, and the menu tour
 #     (every sheet in turn, Q / E step through it, closing ends it, and it's remembered)
-#   - the pause menu's pictures and its "Show me the menu"
+#   - the pause menu's pictures and its "Menu tour"
 #   - sprinting: hold the roll button
 #
 #   godot --headless --path "Godot Project/my-world" --script res://tools/test_kid_ui.gd
@@ -211,7 +211,10 @@ func _run() -> void:
 	var buttons: Array = pause.box.find_children("*", "Button", true, false)
 	var resume: Button = buttons.filter(func(b: Button) -> bool: return b.text == "Resume").front() if not buttons.is_empty() else null
 	check(resume != null and resume.icon != null, "the pause menu's Resume has a picture")
-	check(buttons.any(func(b: Button) -> bool: return b.text == "Show me the menu"), "...and there's \"Show me the menu\"")
+	check(buttons.any(func(b: Button) -> bool: return b.text == "Menu tour"), "...and there's \"Menu tour\"")
+	var tiles: Array = pause.box.find_child("Tiles", true, false).get_children() if pause.box.find_child("Tiles", true, false) else []
+	check(tiles.size() >= 4 and tiles.all(func(b: Button) -> bool: return b.icon != null and b.text.split(" ").size() <= 2),
+		"the pause menu's tiles each have a picture and two words at most (%d tiles)" % tiles.size())
 	pause.close()
 	await _frames(3)
 

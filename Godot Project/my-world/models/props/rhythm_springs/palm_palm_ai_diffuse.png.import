@@ -2,10 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cmrxf0osugwjh"
-path="res://.godot/imported/palm_palm_ai_diffuse.png-8798b02ab1b3417d98c3a2974e921570.ctex"
+uid="uid://bffa8sgc348tn"
+path.s3tc="res://.godot/imported/palm_palm_ai_diffuse.png-8798b02ab1b3417d98c3a2974e921570.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "c6e1deb197f4d518c9cb95171324fa8d"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/rhythm_springs/palm_palm_ai_diffuse.png"
-dest_files=["res://.godot/imported/palm_palm_ai_diffuse.png-8798b02ab1b3417d98c3a2974e921570.ctex"]
+dest_files=["res://.godot/imported/palm_palm_ai_diffuse.png-8798b02ab1b3417d98c3a2974e921570.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

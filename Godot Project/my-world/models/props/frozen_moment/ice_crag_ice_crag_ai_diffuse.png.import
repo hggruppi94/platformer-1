@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://p40rvdu5u75p"
-path="res://.godot/imported/ice_crag_ice_crag_ai_diffuse.png-2e0f05cf1bd352c78a67cdf51c081557.ctex"
+path.s3tc="res://.godot/imported/ice_crag_ice_crag_ai_diffuse.png-2e0f05cf1bd352c78a67cdf51c081557.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "066507ed2b187e1553d77bedf63fed94"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/frozen_moment/ice_crag_ice_crag_ai_diffuse.png"
-dest_files=["res://.godot/imported/ice_crag_ice_crag_ai_diffuse.png-2e0f05cf1bd352c78a67cdf51c081557.ctex"]
+dest_files=["res://.godot/imported/ice_crag_ice_crag_ai_diffuse.png-2e0f05cf1bd352c78a67cdf51c081557.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

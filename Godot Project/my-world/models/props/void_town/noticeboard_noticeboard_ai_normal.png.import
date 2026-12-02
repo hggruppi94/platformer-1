@@ -2,10 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cku06iobbds56"
-path="res://.godot/imported/noticeboard_noticeboard_ai_normal.png-cba917fb92b21266452b636e82c50e46.ctex"
+uid="uid://cefyghach5jfl"
+path.bptc="res://.godot/imported/noticeboard_noticeboard_ai_normal.png-cba917fb92b21266452b636e82c50e46.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "d0e89beb75a5cc0eca3ef570428d3d99"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/void_town/noticeboard_noticeboard_ai_normal.png"
-dest_files=["res://.godot/imported/noticeboard_noticeboard_ai_normal.png-cba917fb92b21266452b636e82c50e46.ctex"]
+dest_files=["res://.godot/imported/noticeboard_noticeboard_ai_normal.png-cba917fb92b21266452b636e82c50e46.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

@@ -85,6 +85,12 @@ var _mini_origin := Vector2.ZERO
 var _mini_window := AtlasTexture.new()
 var _mini_overlay: Control
 var _mini_frame: Control                             # the compass ring, drawn over the round minimap
+# Settings.minimap_turns: everything on the corner map sits on this one layer, turned round its middle with the camera
+# so the way the camera looks is always up the map (like most 3D games' minimaps; the big map stays north-up). Only the
+# layer turns, so nothing is drawn again for it: the marks keep their cached drawings and the compass letters move round.
+var _mini_spin: Control
+var _mini_turn := 0.0                                # how far it's turned (radians; 0 is north up)
+var _compass_turn := 0.0                             # the turn the compass ring was last drawn at (it starts north up)
 var _mini_under: ColorRect                           # behind the corner map: dusk round a place's picture, grass on Earth
 # Earth's streets and buildings on the corner map. They never move, so they're drawn once onto a layer of their own
 # that slides under the minimap as she walks, instead of all being drawn again every frame (about 0.8 ms).
@@ -528,6 +534,11 @@ func _process(delta: float) -> void:
 		_mini_layer.scale = Vector2(hs, hs)
 		_mini_layer.offset = _mini_layer.get_viewport().get_visible_rect().size * (1.0 - hs)
 		_mini_layer.offset.y -= boss_room()                 # up over a boss's big bar (scripts/boss_hud.gd)
+		_mini_turn = mini_turn()
+		_mini_spin.rotation = _mini_turn
+		if absf(angle_difference(_mini_turn, _compass_turn)) > 0.004:
+			_compass_turn = _mini_turn
+			_mini_frame.queue_redraw()
 		var full := _mini_scale_px()
 		var at := to_map(nina().global_position) * full
 		_mini_origin = Vector2(MINI_SIZE, MINI_SIZE) / 2.0 - at
@@ -556,6 +567,28 @@ func _process(delta: float) -> void:
 		if _mini_tex.visible:
 			_show_window(_earth_tex if earth_pic else (_snap.tex if has_snap() else _texture), full)
 		_mini_overlay.queue_redraw()
+
+
+func mini_turn() -> float:
+	# How far the corner map turns: the camera's heading, so looking north it's north up and looking east, east is up.
+	# Worked out from where the camera looks along the ground (its yaw), so tilting it up or down changes nothing.
+	# Straight down (a camera with nowhere it's looking along the ground) keeps the last turn.
+	if not Settings.minimap_turns:
+		return 0.0
+	var cam := get_viewport().get_camera_3d()
+	if cam == null:
+		return _mini_turn
+	var fwd := -cam.global_basis.z
+	if Vector2(fwd.x, fwd.z).length() < 0.05:
+		return _mini_turn
+	return atan2(-fwd.x, -fwd.z)
+
+
+func _mini_seen() -> Rect2:
+	# The part of the corner map that can show, in its own pixels: just the circle's square when it's north up, the
+	# square round the circle turned any way (a little bigger) when it turns
+	var r := Rect2(Vector2.ZERO, Vector2(MINI_SIZE, MINI_SIZE))
+	return r if is_zero_approx(_mini_turn) else r.grow(MINI_SIZE * 0.21)
 
 
 func _map_metres() -> float:
@@ -598,7 +631,8 @@ func _show_window(tex: Texture2D, full: float) -> void:
 	if tex == null or full <= 0.0:
 		_mini_tex.visible = false
 		return
-	var view := Rect2(-_mini_origin, Vector2(MINI_SIZE, MINI_SIZE)).intersection(Rect2(Vector2.ZERO, Vector2.ONE * full))
+	var seen := _mini_seen()
+	var view := Rect2(seen.position - _mini_origin, seen.size).intersection(Rect2(Vector2.ZERO, Vector2.ONE * full))
 	if view.size.x <= 0.0 or view.size.y <= 0.0:
 		_mini_tex.visible = false
 		return
@@ -1060,29 +1094,35 @@ func _build() -> void:
 	_mini_under.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_mini_under.size = Vector2(MINI_SIZE, MINI_SIZE)
 	_mini.add_child(_mini_under)
+	_mini_spin = Control.new()                                    # (turns with the camera: Settings.minimap_turns)
+	_mini_spin.name = "Turns"
+	_mini_spin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_mini_spin.size = Vector2(MINI_SIZE, MINI_SIZE)
+	_mini_spin.pivot_offset = Vector2(MINI_SIZE, MINI_SIZE) / 2.0
+	_mini.add_child(_mini_spin)
 	_mini_tex = TextureRect.new()
 	_mini_window.atlas = _texture
 	_mini_tex.texture = _mini_window
 	_mini_tex.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_mini_tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_mini_tex.size = Vector2.ONE * _mini_scale_px()
-	_mini.add_child(_mini_tex)
+	_mini_spin.add_child(_mini_tex)
 	_mini_earth = Control.new()
 	_mini_earth.name = "Earth Streets"
 	_mini_earth.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_mini_earth.visible = false
 	_mini_earth.draw.connect(func() -> void: _draw_earth(_mini_earth, Vector2.ZERO, _mini_scale_px(), false, false))
-	_mini.add_child(_mini_earth)
+	_mini_spin.add_child(_mini_earth)
 	_mini_world = Control.new()
 	_mini_world.name = "Map Marks"
 	_mini_world.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_mini_world.draw.connect(_draw_mini_world)
-	_mini.add_child(_mini_world)
+	_mini_spin.add_child(_mini_world)
 	_mini_overlay = Control.new()
 	_mini_overlay.size = Vector2(MINI_SIZE, MINI_SIZE)
 	_mini_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_mini_overlay.draw.connect(_draw_mini)
-	_mini.add_child(_mini_overlay)
+	_mini_spin.add_child(_mini_overlay)
 	_mini_frame = Control.new()
 	_mini_frame.name = "Compass"
 	_mini_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1385,7 +1425,7 @@ func _draw_mini_world() -> void:
 	_draw_mini_places(c, origin, scale, false)
 	_draw_boosters(c, origin, scale, false, _mini_boosters)
 	if shows("people"):
-		var view := Rect2(Vector2.ONE * -12.0, Vector2.ONE * (MINI_SIZE + 24.0))   # (a little past the edge: it slides)
+		var view := _mini_seen().grow(12.0)                 # (a little past the edge: it slides)
 		for p in _mini_people:
 			if not p.home and p.met:
 				var at: Vector2 = origin + to_map(_live(p)) * scale
@@ -1451,7 +1491,8 @@ func _bag(c: Control, at: Vector2, r: float) -> void:
 
 
 func _draw_compass(c: Control = null) -> void:
-	# The ring round the minimap: ink, then lavender, a gold rim, and the four compass points (north is up the map)
+	# The ring round the minimap: ink, then lavender, a gold rim, and the four compass points (north is up the map,
+	# or wherever it's turned to when the map turns with the camera: the letters go round the ring with it)
 	c = _mini_frame
 	var mid := Vector2(MINI_SIZE, MINI_SIZE) / 2.0
 	var r := MINI_SIZE / 2.0
@@ -1459,7 +1500,7 @@ func _draw_compass(c: Control = null) -> void:
 	c.draw_arc(mid, r + MINI_RING / 2.0, 0, TAU, 64, Color(0.29, 0.18, 0.5), MINI_RING - 2.0, true)
 	c.draw_arc(mid, r + 1.0, 0, TAU, 64, Color(1.0, 0.85, 0.35), 2.5, true)
 	for k in 4:
-		var a := -PI / 2.0 + k * PI / 2.0
+		var a := -PI / 2.0 + k * PI / 2.0 + _mini_turn
 		var at := mid + Vector2(cos(a), sin(a)) * (r + MINI_RING / 2.0)
 		var size := _fs(17) if k == 0 else _fs(14)
 		var letter: String = ["N", "E", "S", "W"][k]

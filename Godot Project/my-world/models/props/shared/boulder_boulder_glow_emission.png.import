@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c5fufirc0r1m"
-path="res://.godot/imported/boulder_boulder_glow_emission.png-135572afdd9232f1259375e9837d72f3.ctex"
+path.s3tc="res://.godot/imported/boulder_boulder_glow_emission.png-135572afdd9232f1259375e9837d72f3.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "870ef91aa4c4f772bed577d1194c445e"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/shared/boulder_boulder_glow_emission.png"
-dest_files=["res://.godot/imported/boulder_boulder_glow_emission.png-135572afdd9232f1259375e9837d72f3.ctex"]
+dest_files=["res://.godot/imported/boulder_boulder_glow_emission.png-135572afdd9232f1259375e9837d72f3.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dxyvsltlotmxl"
-path="res://.godot/imported/rose_bush_rose_bush_ai_normal.png-c46be8afb5b27a056a57a8a94621053a.ctex"
+path.bptc="res://.godot/imported/rose_bush_rose_bush_ai_normal.png-c46be8afb5b27a056a57a8a94621053a.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "cf0d060101af48714625da85dbedce8f"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/estate/rose_bush_rose_bush_ai_normal.png"
-dest_files=["res://.godot/imported/rose_bush_rose_bush_ai_normal.png-c46be8afb5b27a056a57a8a94621053a.ctex"]
+dest_files=["res://.godot/imported/rose_bush_rose_bush_ai_normal.png-c46be8afb5b27a056a57a8a94621053a.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

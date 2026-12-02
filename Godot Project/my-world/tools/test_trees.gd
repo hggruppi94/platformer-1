@@ -68,7 +68,7 @@ func _run() -> void:
 
 	# Every twinkle is close to a tree, up in its canopy rather than on the ground
 	var spots: PackedVector3Array = trees.get("twinkle_spots")
-	check(spots.size() >= positions.size() * 5, "five or more twinkles a tree (%d)" % spots.size())
+	check(spots.size() >= positions.size() * 3, "three or more twinkles a tree (%d)" % spots.size())
 	var stray := 0
 	for at in spots:
 		var near := false

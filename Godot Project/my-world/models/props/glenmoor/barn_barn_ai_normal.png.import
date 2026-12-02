@@ -2,10 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bsahjm3bhemd5"
-path="res://.godot/imported/barn_barn_ai_normal.png-3767f12bd88c62b22c0b300dcf10d469.ctex"
+uid="uid://bjq7eaqm1gp76"
+path.bptc="res://.godot/imported/barn_barn_ai_normal.png-3767f12bd88c62b22c0b300dcf10d469.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "f8d30e0c85af0e6497aa246917208e4d"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/glenmoor/barn_barn_ai_normal.png"
-dest_files=["res://.godot/imported/barn_barn_ai_normal.png-3767f12bd88c62b22c0b300dcf10d469.ctex"]
+dest_files=["res://.godot/imported/barn_barn_ai_normal.png-3767f12bd88c62b22c0b300dcf10d469.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

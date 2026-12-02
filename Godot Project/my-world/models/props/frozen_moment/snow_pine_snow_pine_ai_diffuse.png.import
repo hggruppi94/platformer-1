@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bb3rh6vbou0so"
-path="res://.godot/imported/snow_pine_snow_pine_ai_diffuse.png-17a452bf11dba072d1a2ca9b264906db.ctex"
+path.s3tc="res://.godot/imported/snow_pine_snow_pine_ai_diffuse.png-17a452bf11dba072d1a2ca9b264906db.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "0e5cbd5cfea79acf24a718328f7292b8"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/frozen_moment/snow_pine_snow_pine_ai_diffuse.png"
-dest_files=["res://.godot/imported/snow_pine_snow_pine_ai_diffuse.png-17a452bf11dba072d1a2ca9b264906db.ctex"]
+dest_files=["res://.godot/imported/snow_pine_snow_pine_ai_diffuse.png-17a452bf11dba072d1a2ca9b264906db.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

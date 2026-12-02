@@ -1,8 +1,11 @@
 extends CanvasLayer
 
 # Autoload "PauseMenu": Esc / P / Start pauses the game.
-#   Paused:   Resume · (a way home) · Settings · New Game · Quit
-#   Settings: Audio · Controls · Display · Accessibility · Assist   (all saved by scripts/settings.gd)
+#   Paused:   a big Resume, (a way home), then picture tiles: Settings · (Portal worlds) · (Skate lesson) · Menu tour ·
+#             Tips · New game · Quit
+#   (1 Dec 2026, Hayden: "improve the menu UI". A long list of words became a few big colour tiles with pictures, the
+#   game blurred behind them, and the page popping in: scripts/ui_juice.gd.)
+#   Settings: Audio · Controls · Display · Access (accessibility) · Assist   (all saved by scripts/settings.gd)
 # Works with mouse, keyboard (arrows/Tab + Enter) and controller (d-pad/stick + A, B to go back).
 # The player menu's Settings sheet (scripts/player_menu.gd) shows these same settings tabs (settings_into()).
 
@@ -17,6 +20,10 @@ var _rebind_label: Label
 var _suppress_sound := false
 var _host: Control                     # where the settings tabs are: this menu's box, or the player menu's sheet
 
+# The blur behind the menu: the screen read back at a smaller size (a mipmap) mixed with a deep purple
+const BACKDROP := preload("res://scripts/menu_backdrop.gdshader")
+var _blur: ShaderMaterial
+
 
 
 func _ready() -> void:
@@ -26,9 +33,17 @@ func _ready() -> void:
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root.visible = false
 	add_child(root)
+	# The game behind, softly blurred and tinted purple, so the menu stands out (a dark see-through sheet in high
+	# contrast, and where the screen can't be read back)
 	var dim := ColorRect.new()
+	dim.name = "Backdrop"
 	dim.color = Color(0.05, 0.02, 0.1, 0.6)
 	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	dim.mouse_filter = Control.MOUSE_FILTER_STOP
+	var blur := ShaderMaterial.new()
+	blur.shader = BACKDROP
+	dim.material = blur
+	_blur = blur
 	root.add_child(dim)
 	var center := CenterContainer.new()
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -64,6 +79,7 @@ func open() -> void:
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_show_main()
+	UiJuice.pop_in(panel, 0.86, true)
 	Audio.play("ui_accept", -4.0, 0.0)
 
 
@@ -171,21 +187,34 @@ func _title(text: String) -> Label:
 	return l
 
 
-# A picture for each of the main page's buttons (scripts/ui_icons.gd), so little ones can find Resume without reading
-const ICONS := {"Resume": "resume", "Go ": "home", "Settings": "settings", "How-to tips again": "tips",
-	"Show me the menu": "tour", "New Game": "new_game", "Quit": "quit", "Skate lesson": "lesson", "Stop the skate lesson": "lesson"}
+# A picture for each button (scripts/ui_icons.gd), so little ones can find Resume without reading
+const ICONS := {"Resume": "resume", "Go ": "home", "Settings": "settings", "Tips": "tips",
+	"Menu tour": "tour", "New game": "new_game", "Quit": "quit", "Skate lesson": "lesson", "Stop lesson": "lesson",
+	"Portal worlds": "worlds", "End practice trip": "home", "Restart the race": "resume", "Leave the race": "home"}
+# Each tile's own colour (the alien palette: scripts/ui_style.gd)
+const TILE_COLOURS := {"Settings": Color(0.62, 0.5, 1.0), "Portal worlds": Color(1.0, 0.4, 0.75),
+	"Skate lesson": Color(0.45, 1.0, 0.85), "Stop lesson": Color(0.45, 1.0, 0.85), "Menu tour": Color(0.45, 0.65, 1.0),
+	"Tips": Color(1.0, 0.85, 0.35), "New game": Color(0.62, 0.95, 0.35), "Quit": Color(0.75, 0.55, 0.6)}
+const RESUME_COLOUR := Color(0.45, 1.0, 0.85)
+const HOME_COLOUR := Color(1.0, 0.4, 0.75)
+
+
+func _icon_for(text: String) -> String:
+	for key in ICONS:
+		if text == key or (key.ends_with(" ") and text.begins_with(key)):
+			return ICONS[key]
+	return ""
 
 
 func _button(text: String, cb: Callable, parent: Node = null) -> Button:
 	var b := Button.new()
 	b.text = text
 	b.custom_minimum_size = Vector2(_fs(320), _fs(50))
-	for key in ICONS:
-		if text == key or (key.ends_with(" ") and text.begins_with(key)):
-			b.icon = UiIcons.get_icon(ICONS[key])
-			b.add_theme_constant_override("icon_max_width", _fs(34))
-			b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-			break
+	var kind := _icon_for(text)
+	if kind != "":
+		b.icon = UiIcons.get_icon(kind)
+		b.add_theme_constant_override("icon_max_width", _fs(34))
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.pressed.connect(func():
 		Audio.play("ui_accept", -4.0, 0.0)
 		cb.call())
@@ -194,47 +223,90 @@ func _button(text: String, cb: Callable, parent: Node = null) -> Button:
 	return b
 
 
+func _wide(text: String, cb: Callable, colour: Color, big := false, parent: Node = null) -> Button:
+	# A wide button across the page in its own colour: Resume (big), and a way home
+	var b := _button(text, cb, parent)
+	b.custom_minimum_size = Vector2(_fs(560), _fs(74 if big else 56))
+	b.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	b.add_theme_constant_override("icon_max_width", _fs(48 if big else 36))
+	b.add_theme_font_size_override("font_size", _fs(34 if big else 24))
+	UiStyle.colour_button(b, colour, Settings.text_scale, Settings.high_contrast)
+	return b
+
+
+func _tile(text: String, cb: Callable, parent: Node) -> Button:
+	# A picture tile: a big picture over a word or two
+	var b := _button(text, cb, parent)
+	b.custom_minimum_size = Vector2(_fs(128), _fs(112))
+	b.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	b.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
+	var kind := _icon_for(text)
+	if kind != "":
+		b.icon = UiIcons.get_icon(kind, 96)
+	b.add_theme_constant_override("icon_max_width", _fs(60))
+	b.add_theme_font_size_override("font_size", _fs(20))
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	UiStyle.colour_button(b, TILE_COLOURS.get(text, UiStyle.EDGE), Settings.text_scale, Settings.high_contrast)
+	return b
+
+
 func _show_main() -> void:
 	page = "main"
 	_clear()
-	_title("Paused")
-	var first := _button("Resume", close)
+	var heading := _title("Paused")
+	heading.theme_type_variation = "Heading"
+	heading.add_theme_font_size_override("font_size", _fs(44) if Settings.text_scale < 1.5 else _fs(32))
+	var first := _wide("Resume", close, RESUME_COLOUR, true)
+	var shown: Array = [first]
 	if Races.circuit != "":
 		# On a race circuit (scripts/races.gd): start the race again, or go back to the race gate
-		_button("Restart the race", func():
+		shown.append(_wide("Restart the race", func():
 			close()
-			Races.restart())
-		_button("Leave the race", func():
+			Races.restart(), Color(1.0, 0.85, 0.35)))
+		shown.append(_wide("Leave the race", func():
 			close()
-			Races.leave_circuit())
+			Races.leave_circuit(), HOME_COLOUR))
 	for way in way_home():
-		_button(way[0], func():
+		shown.append(_wide(way[0], func():
 			close()
-			(way[1] as Callable).call())
+			(way[1] as Callable).call(), HOME_COLOUR))
 	if Portals.practice:
-		_button("End practice trip", func():
+		shown.append(_wide("End practice trip", func():
 			close()
-			Portals.end_practice())
-	elif Settings.practice_trips and not Game.on_title():
-		_button("Visit a portal world", _show_worlds)
-	_button("Settings", func(): _tab = 0; _show_settings())
+			Portals.end_practice(), HOME_COLOUR))
+	# The picture tiles, in rows of three or four
+	var tiles: Array = [["Settings", func(): _tab = 0; _show_settings()]]
+	if not Portals.practice and Settings.practice_trips and not Game.on_title():
+		tiles.append(["Portal worlds", _show_worlds])
 	if Game.has_item("skateboard"):
 		# Coach Bruno's skate lesson (scripts/skate_lesson.gd): start it (or carry on), or stop it
-		_button("Stop the skate lesson" if SkateLesson.active else "Skate lesson", func():
+		tiles.append(["Stop lesson" if SkateLesson.active else "Skate lesson", func():
 			close()
 			if SkateLesson.active:
 				SkateLesson.stop()
 			else:
-				SkateLesson.start())
-	_button("Show me the menu", func():
+				SkateLesson.start()])
+	tiles.append(["Menu tour", func():
 		close()
-		PlayerMenu.start_tour())                            # the guided look round the player menu (scripts/menu_tour.gd)
-	_button("How-to tips again", func():
+		PlayerMenu.start_tour()])                           # the guided look round the player menu (scripts/menu_tour.gd)
+	tiles.append(["Tips", func():
 		close()
-		Tips.replay())
-	_button("New Game", _show_confirm)
-	_button("Quit", _quit)
+		Tips.replay()])
+	tiles.append(["New game", _show_confirm])
+	tiles.append(["Quit", _quit])
+	# Four to a row across the Resume button's width, a short last row in the middle
+	var grid := HFlowContainer.new()
+	grid.name = "Tiles"
+	grid.alignment = FlowContainer.ALIGNMENT_CENTER
+	grid.add_theme_constant_override("h_separation", _fs(14))
+	grid.add_theme_constant_override("v_separation", _fs(14))
+	box.add_child(grid)
+	for t in tiles:
+		shown.append(_tile(t[0], t[1], grid))
 	_focus(first)
+	UiJuice.bounce(heading)
+	UiJuice.stagger_in.call_deferred(shown)            # once the containers have laid them out
 
 
 func way_home() -> Array:
@@ -261,9 +333,9 @@ func _show_worlds() -> void:
 	# Practice trips (Settings > Assist > "Practice trips"; scripts/portals.gd): every built portal world, any time
 	page = "worlds"
 	_clear()
-	_title("Visit a portal world")
+	_title("Portal worlds")
 	var l := Label.new()
-	l.text = "A practice trip: no time limit, and nothing\nyou do there is kept. Your game stays just as it is."
+	l.text = "Just practice! Nothing here is kept."
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(l)
 	var first: Control = null
@@ -350,6 +422,12 @@ func _settings_tabs(host: Control, size: Vector2) -> TabContainer:
 	_tab_display(tabs)
 	_tab_access(tabs)
 	_tab_assist(tabs)
+	# A picture on every tab (scripts/ui_icons.gd), so the tabs can be found without reading
+	var pics := ["sound", "controls", "display", "access", "assist"]
+	for i in mini(pics.size(), tabs.get_tab_count()):
+		tabs.set_tab_icon(i, UiIcons.get_icon(pics[i]))
+		tabs.set_tab_icon_max_width(i, _fs(28))
+	tabs.set_tab_title(3, "Access")                      # (shorter, so the five tabs and their pictures fit)
 	tabs.current_tab = _tab
 	tabs.tab_changed.connect(func(i): _tab = i; Audio.play("ui_move", -8.0, 0.0))
 	return tabs
@@ -554,6 +632,7 @@ func _tab_display(tabs: TabContainer) -> void:
 		"How big the stats, clock, to-do list and minimap are while you play")
 	_check(g, "To-do list", "objectives", "A short list of what to do next for your quest, under your stats")
 	_check(g, "Corner minimap", "minimap", "A small map in the bottom-right corner (%s opens the big one)" % Settings.key_name("map"))
+	_check(g, "Minimap turns with you", "minimap_turns", "The corner map turns as you look round, so straight ahead is always up. Off: north stays up")
 	_choice(g, "Clock", "clock_style", [["Watch and words", "both"], ["Just the watch", "watch"], ["Just words", "words"]],
 		"Once you've got a watch, it's the clock at the top. %s holds it up to check it" % Settings.key_name("check_watch"))
 
@@ -588,7 +667,7 @@ func _tab_assist(tabs: TabContainer) -> void:
 	_check(g, "Playtest notes", "playtest",
 		"Notes what happens as you play, in a file in the save folder, for a grown-up to read. Nothing leaves this computer")
 	_check(g, "Practice trips", "practice_trips",
-		"Adds \"Visit a portal world\" to the pause menu: try any world, any time, with no time limit. Nothing done there is kept")
+		"Adds \"Portal worlds\" to the pause menu: try any world, any time, with no time limit. Nothing done there is kept")
 	_check(g, "No damage", "no_damage", "Enemies still bump you, but you never lose HP")
 	_check(g, "Infinite stamina", "infinite_sp", "Rolling never runs out of SP")
 
@@ -614,6 +693,7 @@ func _toast(text: String) -> void:
 
 func _apply_theme() -> void:
 	root.theme = make_theme()
+	(root.get_node("Backdrop") as ColorRect).material = null if Settings.high_contrast else _blur
 	if is_open() and page == "settings":
 		_show_settings.call_deferred()
 

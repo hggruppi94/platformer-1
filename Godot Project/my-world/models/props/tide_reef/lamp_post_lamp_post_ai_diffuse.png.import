@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bwtgmkealk83i"
-path="res://.godot/imported/lamp_post_lamp_post_ai_diffuse.png-f1c2876e5092714a5e684046b0138edf.ctex"
+path.s3tc="res://.godot/imported/lamp_post_lamp_post_ai_diffuse.png-f1c2876e5092714a5e684046b0138edf.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "d8823b79f04229d83aed017baefbae04"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/tide_reef/lamp_post_lamp_post_ai_diffuse.png"
-dest_files=["res://.godot/imported/lamp_post_lamp_post_ai_diffuse.png-f1c2876e5092714a5e684046b0138edf.ctex"]
+dest_files=["res://.godot/imported/lamp_post_lamp_post_ai_diffuse.png-f1c2876e5092714a5e684046b0138edf.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

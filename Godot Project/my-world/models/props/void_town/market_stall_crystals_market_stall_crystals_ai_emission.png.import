@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cbmvyo2ba8vkm"
-path="res://.godot/imported/market_stall_crystals_market_stall_crystals_ai_emission.png-445dcc8152be721124d3f7aacc82f402.ctex"
+path.s3tc="res://.godot/imported/market_stall_crystals_market_stall_crystals_ai_emission.png-445dcc8152be721124d3f7aacc82f402.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "5f72ebb2b8f3fae28764ad741a428fc2"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/void_town/market_stall_crystals_market_stall_crystals_ai_emission.png"
-dest_files=["res://.godot/imported/market_stall_crystals_market_stall_crystals_ai_emission.png-445dcc8152be721124d3f7aacc82f402.ctex"]
+dest_files=["res://.godot/imported/market_stall_crystals_market_stall_crystals_ai_emission.png-445dcc8152be721124d3f7aacc82f402.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

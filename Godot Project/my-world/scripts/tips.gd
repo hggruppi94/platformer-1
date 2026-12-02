@@ -3,7 +3,7 @@ extends CanvasLayer
 # Autoload "Tips": short how-to pop-ups the first time the player does something (walking about, jumping, the map,
 # talking to someone, shopping, getting on a ride). Each shows once, saved as a Dialogue flag "tip_<id>" (so a new
 # game shows them again). One at a time, near the top of the screen: it goes once the player does what it says (or
-# after a while). Settings.tips turns them off, and the pause menu's "How-to tips again" shows the basics again.
+# after a while). Settings.tips turns them off, and the pause menu's "Tips" shows the basics again.
 #
 # The text says the player's own keys, or controller buttons when they're using one ({jump}: Settings.fill).
 
@@ -79,7 +79,7 @@ func current() -> String:
 
 
 func replay() -> void:
-	# The pause menu's "How-to tips again": forget which have been seen, and start with the basics
+	# The pause menu's "Tips": forget which have been seen, and start with the basics
 	for f in Dialogue.flags.keys():
 		if String(f).begins_with("tip_"):
 			Dialogue.flags.erase(f)

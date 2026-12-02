@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dmgovmmsr41b1"
-path="res://.godot/imported/corn_sheaf_corn_sheaf_ai_diffuse.png-476dec6e63da3f41f5d567797be0c6b9.ctex"
+path.s3tc="res://.godot/imported/corn_sheaf_corn_sheaf_ai_diffuse.png-476dec6e63da3f41f5d567797be0c6b9.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "68c7a4b37507a7e3a36043865bbbd6c2"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/stars_hollow/corn_sheaf_corn_sheaf_ai_diffuse.png"
-dest_files=["res://.godot/imported/corn_sheaf_corn_sheaf_ai_diffuse.png-476dec6e63da3f41f5d567797be0c6b9.ctex"]
+dest_files=["res://.godot/imported/corn_sheaf_corn_sheaf_ai_diffuse.png-476dec6e63da3f41f5d567797be0c6b9.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

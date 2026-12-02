@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bqgh5vixspoii"
-path="res://.godot/imported/waystone_waystone_ai_emission.png-b5539a04d85e00d075acde79cdd192d0.ctex"
+path.s3tc="res://.godot/imported/waystone_waystone_ai_emission.png-b5539a04d85e00d075acde79cdd192d0.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "6325a0d68116802a12ade2172a74ff4b"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/skyreach/waystone_waystone_ai_emission.png"
-dest_files=["res://.godot/imported/waystone_waystone_ai_emission.png-b5539a04d85e00d075acde79cdd192d0.ctex"]
+dest_files=["res://.godot/imported/waystone_waystone_ai_emission.png-b5539a04d85e00d075acde79cdd192d0.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

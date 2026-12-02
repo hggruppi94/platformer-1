@@ -10,4 +10,10 @@ _archive/
 
 __pycache__/
 meshy_output/
+<<<<<<< HEAD
 source_art/characters/ai/
+=======
+
+# Full output kept by tools/quiet_run.py
+tools/.quiet_logs/
+>>>>>>> origin/main

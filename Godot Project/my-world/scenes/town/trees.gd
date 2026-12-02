@@ -23,7 +23,7 @@ extends Node3D
 const PlantClearance := preload("res://scripts/plant_clearance.gd")
 
 enum Kind { ORB, SPIRE, PARASOL }
-const TWINKLES_PER_TREE := 8
+const TWINKLES_PER_TREE := 4                    # halved (Hayden: half as many sprites)
 const TWINKLE_SHEET := preload("res://scenes/town/tree_twinkle.png")
 
 # The canopy: its own colour lit a little brighter at the top, a glowing rim, a slow shimmer of light rolling up

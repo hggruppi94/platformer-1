@@ -1,0 +1,44 @@
+# Keeps searches (ripgrep, and Claude Code's Grep/Glob, which use it) out of files that are generated or
+# never read as text. Built scenes are remade by tools/build_*.gd, so search the builder instead; these files
+# are megabytes of node data that flood a search. They can still be opened directly when really needed.
+
+*.import
+*.uid
+
+# Scenes written by the builders (tools/build_*.gd). Regenerate this list if a builder adds a scene.
+Godot Project/my-world/scenes/bosses/arena.tscn
+Godot Project/my-world/scenes/bosses/boulder_canyon.tscn
+Godot Project/my-world/scenes/bosses/clock_tower.tscn
+Godot Project/my-world/scenes/bosses/gloop_kingdom.tscn
+Godot Project/my-world/scenes/bosses/skyreach_trail.tscn
+Godot Project/my-world/scenes/bosses/virtue_trial.tscn
+Godot Project/my-world/scenes/creatures/centipede.tscn
+Godot Project/my-world/scenes/earth/earth.tscn
+Godot Project/my-world/scenes/enemies/crocodillo.tscn
+Godot Project/my-world/scenes/enemies/gloop.tscn
+Godot Project/my-world/scenes/enemies/gloop_king.tscn
+Godot Project/my-world/scenes/enemies/time_goblin.tscn
+Godot Project/my-world/scenes/enemies/time_goblin_boss.tscn
+Godot Project/my-world/scenes/interiors/cafe.tscn
+Godot Project/my-world/scenes/interiors/haunted_house.tscn
+Godot Project/my-world/scenes/items/skateboard.tscn
+Godot Project/my-world/scenes/player/player.tscn
+Godot Project/my-world/scenes/portal_worlds/dark_hollow.tscn
+Godot Project/my-world/scenes/portal_worlds/far_future.tscn
+Godot Project/my-world/scenes/portal_worlds/frozen_moment.tscn
+Godot Project/my-world/scenes/portal_worlds/glenmoor.tscn
+Godot Project/my-world/scenes/portal_worlds/lanternmoor.tscn
+Godot Project/my-world/scenes/portal_worlds/rhythm_springs.tscn
+Godot Project/my-world/scenes/portal_worlds/rootmind.tscn
+Godot Project/my-world/scenes/portal_worlds/shard_isle.tscn
+Godot Project/my-world/scenes/portal_worlds/tide_reef.tscn
+Godot Project/my-world/scenes/scary_world/scary_world.tscn
+Godot Project/my-world/scenes/school/school.tscn
+Godot Project/my-world/scenes/secret_garden/secret_garden.tscn
+Godot Project/my-world/scenes/skate/test_park.tscn
+Godot Project/my-world/scenes/town/characters.tscn
+Godot Project/my-world/scenes/town/town.tscn
+Godot Project/my-world/scenes/vehicles/mothership.tscn
+
+# Generated mesh data (tools/build_gloop.gd): one huge line of numbers.
+Godot Project/my-world/scenes/enemies/gloop_body.tres

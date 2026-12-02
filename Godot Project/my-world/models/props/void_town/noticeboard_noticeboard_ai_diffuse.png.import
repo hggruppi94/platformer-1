@@ -2,10 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ca1oapgmlyjar"
-path="res://.godot/imported/noticeboard_noticeboard_ai_diffuse.png-7d2feb256823b0d0b5f9348c78ffa31b.ctex"
+uid="uid://dbyi26iiqqder"
+path.s3tc="res://.godot/imported/noticeboard_noticeboard_ai_diffuse.png-7d2feb256823b0d0b5f9348c78ffa31b.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "bcada4dd7493ca683ad041f9fa60c100"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/void_town/noticeboard_noticeboard_ai_diffuse.png"
-dest_files=["res://.godot/imported/noticeboard_noticeboard_ai_diffuse.png-7d2feb256823b0d0b5f9348c78ffa31b.ctex"]
+dest_files=["res://.godot/imported/noticeboard_noticeboard_ai_diffuse.png-7d2feb256823b0d0b5f9348c78ffa31b.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

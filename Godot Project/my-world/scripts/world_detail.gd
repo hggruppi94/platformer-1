@@ -17,6 +17,7 @@ const GROUND_SHADER := preload("res://scripts/ground_detail.gdshader")
 const MOUNTAINS := preload("res://scripts/alien_mountains.gd")
 const FALLS := preload("res://scripts/big_falls.gd")
 const FALLS_MUSEUM := preload("res://scripts/falls_museum.gd")
+const VOID_LAND := preload("res://scripts/void_land.gd")
 const DUSK_GATE := preload("res://scripts/dusk_gate.gd")
 const STATIC_BATCH := preload("res://scripts/static_batch.gd")
 const DETAIL_PROPS := preload("res://scripts/detail_props.gd")
@@ -26,6 +27,7 @@ const INSIDES := preload("res://scripts/insides.gd")
 const WORLD_LIGHT := preload("res://scripts/world_light.gd")
 const FIRE := preload("res://scripts/fire_fx.gd")
 const COSMIC := preload("res://scripts/cosmic_dust.gd")
+const WATER := preload("res://scripts/world_water.gd")
 
 const MIN_SPAN := 10.0          # a ground mesh is at least this wide both ways...
 const FLAT := 0.4               # ...and no taller than this much of its narrower side
@@ -43,6 +45,11 @@ var insides := true            # Stars Hollow's plain buildings become rooms you
 var fire := true                # moving pixel flames on every torch, lamp, candle and bonfire (scripts/fire_fx.gd)
 var last_fire := 0              # how many flames the last place got
 var cosmic := true              # cosmic dust floating in the air (scripts/cosmic_dust.gd)
+var water := true               # the Secret Garden's water in every world, in each one's colours (scripts/world_water.gd)
+var last_water := 0             # how many water surfaces the last place got (tests read it)
+var surfaces := true            # real baked surfaces on grassy ground: grass, moss, cobbles, sand, cliffs (ground_surfaces.gd)
+var grass_shells := true        # fluffy zoysia blades standing up on the grass near the camera (grass_shells.gd)
+var last_surface_grounds := 0   # how many grounds the last place got them on
 var occluders := true           # invisible boxes in Stars Hollow's buildings for occlusion culling (town_occluders.gd)
 const SMALL_PLANTS := ["Ferns", "Grass"]   # the plant patches (scenes/town/foliage.gd) whose shadows are left out
 const LATER_BATCH := [1.0, 2.0]          # waits in turn (1 s, then 3 s after it loads) to merge what was put in since
@@ -67,15 +74,20 @@ func _ready() -> void:
 
 
 func _on_added(node: Node) -> void:
-	if fire and enabled and node is Node3D and (node.name == "Flame" or node is MeshInstance3D):
+	if (fire or water) and enabled and node is Node3D and (node.name == "Flame" or node is MeshInstance3D):
 		_fire_later.call_deferred(node.get_instance_id())
 
 
 func _fire_later(id: int) -> void:
 	# By id, since a piece can be freed again before the frame's out.
 	var node := instance_from_id(id) as Node
-	if node:
+	if node and fire:
 		FIRE.check(node)
+	# Water put in after the place was dressed (a sunken pool, the tide coming in) gets the garden water too
+	# (only once the place is dressed: the props find some water by its old material first)
+	if node and water and is_instance_valid(node) and node.is_inside_tree() and dressed_for != null \
+			and dressed_for == get_tree().current_scene:
+		WATER.check(node)
 
 
 func _process(_delta: float) -> void:
@@ -102,6 +114,7 @@ func _dress(scene: Node) -> void:
 		DUSK_GATE.move(scene)
 		FALLS_MUSEUM.place(scene)          # before the falls, so they see it where it ends up
 		FALLS.dress_void(scene)
+		VOID_LAND.dress(scene)
 	elif path == "res://scenes/school/school.tscn":
 		MOUNTAINS.dress(scene)
 	elif path == "res://scenes/earth/earth.tscn":
@@ -160,6 +173,10 @@ func _dress(scene: Node) -> void:
 		_lap("nature")
 		last_surfaces = DETAIL_PROPS.dress_buildings(scene)
 		_lap("surfaces")
+	# After the props: they find some water by its old material's name (the hot springs' pools and grottos)
+	if water:
+		last_water = WATER.dress(scene)
+	_lap("water")
 	if fire:
 		last_fire = FIRE.dress(scene)
 	if cosmic:
@@ -227,11 +244,24 @@ func detail_ground(scene: Node) -> int:
 	# Puts the ground shader on every big flat ground mesh in the scene. Returns how many it changed (tests read it).
 	var alien := _alien(scene)
 	var n := 0
+	var gs: GDScript = load("res://scripts/ground_surfaces.gd")
+	var real: bool = surfaces and gs.ready()
+	var place: String = gs.place_kind(scene)
+	last_surface_grounds = 0
 	for mi in ground_meshes(scene):
 		var src := _source_material(mi)
 		if src == null:
 			continue
-		mi.material_override = _detailed(src, alien)
+		var layer: int = gs.layer_for(mi, src) if real else -2
+		if layer > -2:
+			mi.material_override = gs.material_for(src, layer, place, alien)
+			last_surface_grounds += 1
+			if grass_shells and layer != 1 and gs.zoysia > 0.0:
+				var shells: GDScript = load("res://scripts/grass_shells.gd")
+				if shells.wanted():
+					shells.add(mi, mi.material_override)
+		else:
+			mi.material_override = _detailed(src, alien)
 		mi.set_meta("ground_detail", true)
 		n += 1
 	return n

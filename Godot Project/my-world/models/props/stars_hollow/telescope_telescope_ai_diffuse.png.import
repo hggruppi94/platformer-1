@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ckanch6hshw1h"
-path="res://.godot/imported/telescope_telescope_ai_diffuse.png-23552c795331d6efc06cf9ea55a223a7.ctex"
+path.s3tc="res://.godot/imported/telescope_telescope_ai_diffuse.png-23552c795331d6efc06cf9ea55a223a7.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "078b172c81d8361502e51f46e2edf12c"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/stars_hollow/telescope_telescope_ai_diffuse.png"
-dest_files=["res://.godot/imported/telescope_telescope_ai_diffuse.png-23552c795331d6efc06cf9ea55a223a7.ctex"]
+dest_files=["res://.godot/imported/telescope_telescope_ai_diffuse.png-23552c795331d6efc06cf9ea55a223a7.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ddqk5mbm8a4ue"
-path="res://.godot/imported/standing_stone_standing_stone_ai_normal.png-13aa9438de9618995a42dd5b41251ac9.ctex"
+path.bptc="res://.godot/imported/standing_stone_standing_stone_ai_normal.png-13aa9438de9618995a42dd5b41251ac9.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "5795d85da9b589594f52a2b7f7b00c51"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/glenmoor/standing_stone_standing_stone_ai_normal.png"
-dest_files=["res://.godot/imported/standing_stone_standing_stone_ai_normal.png-13aa9438de9618995a42dd5b41251ac9.ctex"]
+dest_files=["res://.godot/imported/standing_stone_standing_stone_ai_normal.png-13aa9438de9618995a42dd5b41251ac9.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
