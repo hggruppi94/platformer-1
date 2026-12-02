@@ -16,6 +16,7 @@ config/features=PackedStringArray("4.7", "Forward Plus")
 
 [autoload]
 
+SaveGuard="*res://scripts/save_guard.gd"
 Clock="*res://scripts/clock.gd"
 Game="*res://scripts/game.gd"
 Audio="*res://scripts/audio.gd"

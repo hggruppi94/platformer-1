@@ -13,3 +13,6 @@ meshy_output/
 
 # Full output kept by tools/quiet_run.py
 tools/.quiet_logs/
+
+# Godot test profile: user:// for test and capture runs (tools/quiet_run.py)
+.godot_test_profile/
