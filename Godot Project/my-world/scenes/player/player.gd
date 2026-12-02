@@ -67,6 +67,7 @@ const VOID_LOOK := preload("res://scripts/void_look.gd")   # the hero's watch, e
 var _coyote_timer := 0.0
 var _jump_buffer_timer := 0.0
 var _invulnerable_timer := 0.0
+var _tick_pos := Vector3.INF          # where her own physics step left her (Smooth motion: _process below)
 var _stun_timer := 0.0
 var _roll_timer := 0.0
 var _roll_dir := Vector3.ZERO
@@ -152,6 +153,7 @@ const MUSHROOM_BOUNCE := 9.5                # landing on a big mushroom cap boun
 
 
 func _ready() -> void:
+	_setup_smooth_motion.call_deferred()      # (after the spawn below has placed her)
 	add_to_group("player")              # enemies find her through this group
 	var scene_root: Node = owner if owner else get_tree().current_scene   # current_scene isn't set yet during a scene change
 	# Coming through a door: appear at the matching spawn marker in this scene
@@ -515,7 +517,40 @@ func _flap_moth_wings(delta: float) -> void:
 		w.rotation.y = lerp_angle(w.rotation.y, side * want, minf(1.0, delta * 8.0))
 
 
+# Smooth motion (Settings.smooth_motion, physics interpolation; Dec 2026). The game steps 60 times a second but the
+# screen can show more (Hayden's runs at 75), so without it she hops a little on some frames. With it on, the frames
+# in between show her part way between two steps. Only her own body's position is smoothed: everything under her
+# (the model, the camera rig) is "Off", so the mouse turns the camera at once and her model turns like before, while
+# still riding along on the smoothed position (Godot 4.5+ passes it down: the docs' "Advanced physics interpolation",
+# camera rig layout). Anything that moves her outside her own step (doors, warps, the crack's fall, cutscene tweens)
+# snaps her there like before, with no smear across the map: _process and _smooth_check() spot it and reset.
+func _setup_smooth_motion() -> void:
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
+	for c in get_children():
+		c.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	child_entered_tree.connect(func(c: Node) -> void:      # (things hung on her later: the same)
+		if c.get_parent() == self:
+			c.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF)
+	_smooth_check()
+
+
+func _smooth_check() -> void:
+	if global_position != _tick_pos:
+		reset_physics_interpolation()
+		_tick_pos = global_position
+
+
+func _process(_delta: float) -> void:
+	_smooth_check()
+
+
 func _physics_process(delta: float) -> void:
+	_smooth_check()                             # moved by something else since her last step: no smear
+	_physics_step(delta)
+	_tick_pos = global_position
+
+
+func _physics_step(delta: float) -> void:
 	_flap_moth_wings(delta)
 	if _hat and _hat.has_node("Propeller"):
 		(_hat.get_node("Propeller") as Node3D).rotate_y(delta * 14.0)    # the propeller cap spins
