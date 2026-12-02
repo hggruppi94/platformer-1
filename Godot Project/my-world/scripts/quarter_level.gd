@@ -25,6 +25,7 @@ const WORLD_SKY := preload("res://scripts/world_sky.gd")
 const CROSSING := preload("res://scripts/crossing.gd")
 const USE_SPOT := preload("res://scripts/use_spot.gd")
 const DETAIL := preload("res://scripts/detail_props.gd")
+const QUARTER_LAND := preload("res://scripts/quarter_land.gd")
 
 const WALL_R := 100.0                          # an unseen wall round the quarter
 const IN_Z := 84.0                             # the Crossing back to the Void (+Z, the town side)
@@ -133,6 +134,12 @@ func ground_y() -> float:
 	return 0.0
 
 
+func land_y(x: float, z: float) -> float:
+	# The height of the quarter's land at a spot (0 on a flat quarter, and on the flat places of one with a landform:
+	# scripts/quarter_land.gd)
+	return QUARTER_LAND.at(quarter_id, x, z)
+
+
 # -----------------------------------------------------------------------------
 # Little helpers
 # -----------------------------------------------------------------------------
@@ -207,7 +214,7 @@ func prop(path: String, kind: String, at: Vector3, yaw := 0.0, height := 0.0, so
 	var holder := Node3D.new()
 	holder.name = kind.capitalize()
 	add_child(holder)
-	holder.position = at
+	holder.position = at + Vector3(0, land_y(at.x, at.z), 0)
 	holder.rotation.y = yaw
 	var m := ps.instantiate() as Node3D
 	m.name = "Model"
@@ -272,6 +279,8 @@ func scatter(path: String, kind: String, centre: Vector3, r_min: float, r_max: f
 		var ok := absf(at.x) > 5.0 or at.z < 4.0          # off the path in
 		if embedded and absf(at.x) < 11.0 and at.z > MOONPASS_FROM - 2.0:
 			ok = false                                     # out of the pass's gorge
+		if land_y(at.x, at.z) < -0.4:
+			ok = false                                     # not down in a hollow of the land (Midnight's frozen tarn)
 		for c in keep_clear:
 			if Vector2(at.x, at.z).distance_to(Vector2(c.x, c.z)) < c.y:
 				ok = false
@@ -300,7 +309,7 @@ func _lamp(at: Vector3, c: Color, energy := 2.0, reach := 9.0) -> OmniLight3D:
 	l.light_color = c
 	l.light_energy = energy
 	l.omni_range = reach
-	l.position = at
+	l.position = at + Vector3(0, land_y(at.x, at.z), 0)
 	add_child(l)
 	return l
 
@@ -349,7 +358,15 @@ func _ground() -> void:
 	add_child(g)
 	# Embedded, the ground stops where the Void's begins (just past the town's wall) and the path runs on out to it
 	var near_edge := WALL_R + 4.0 if embedded else 160.0
-	if embedded:
+	if QUARTER_LAND.has_land(quarter_id):
+		# A landform of its own (scripts/quarter_land.gd), out to just past the wall, with the far ground lower under
+		# the skyline's hills (a different depth for each quarter, so two grounds side by side never flicker)
+		QUARTER_LAND.build(g, quarter_id, h.grass)
+		var far := 160.0 + WALL_R - 8.0 if embedded else 320.0
+		_box(g, "Quarter Far Ground", Vector3(320, 1.0, far),
+			Vector3(0, -2.0 - ground_index * 0.15, (WALL_R - 8.0 - 160.0) / 2.0 if embedded else 0.0),
+			_mat("Quarter Grass", h.grass, 0.95), false)
+	elif embedded:
 		# A round floor out to just past the wall, and far ground under the hills a little lower, a different depth
 		# for each quarter: two quarters side by side overlap out there, and two grounds at one height would flicker
 		var disc := MeshInstance3D.new()
@@ -693,7 +710,7 @@ void fragment() {
 func _dress() -> void:
 	# The plain surfaces wear baked tiling patches (in world space, so they join up)
 	DETAIL.dress_place(self, [["Quarter Path", "stone", 1.0], ["Quarter Stage", "floorboards", 1.0],
-		["Quarter Hall Floor", "stone", 1.0]])
+		["Quarter Hall Floor", "stone", 1.0], ["Mesa Arch", "rock", 1.0]])
 
 
 # -----------------------------------------------------------------------------
