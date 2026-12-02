@@ -77,6 +77,9 @@ var fullscreen := false
 var fov := 75.0
 var lighting := "nice"                 # "simple" (the old look), "nice" (soft shadows where things meet, a haze the sun
                                       # and lamps light up) or "best" (plus bounced light and softer sun shadows): scripts/world_light.gd
+var smooth_motion := true             # physics interpolation: the frames between the game's 60 steps a second show
+                                      # her part way between two steps, so she glides on screens faster than 60 Hz
+                                      # (scenes/player/player.gd). Not motion blur: every frame stays sharp
 var render_quality := "native"         # how many pixels the 3D world is drawn at, then sharpened back up to the screen
                                       # with AMD FSR 2 (like big games do): "native" (every pixel, the old look), "ultra",
                                       # "quality", "balanced", "performance" (RENDER_SCALES). Fewer pixels, less work for the card
@@ -134,7 +137,7 @@ func _ready() -> void:
 
 func _props() -> Array[String]:
 	return ["master_volume", "music_volume", "sfx_volume", "voice_volume", "mouse_sensitivity", "stick_sensitivity",
-		"invert_y", "invert_x", "fullscreen", "fov", "lighting", "render_quality", "minimap", "minimap_turns", "map_hide", "clock_style", "text_scale", "hud_size", "talk_speed", "talk_caps", "objectives", "high_contrast", "reduce_flashing",
+		"invert_y", "invert_x", "fullscreen", "fov", "lighting", "smooth_motion", "render_quality", "minimap", "minimap_turns", "map_hide", "clock_style", "text_scale", "hud_size", "talk_speed", "talk_caps", "objectives", "high_contrast", "reduce_flashing",
 		"reduce_motion", "captions", "game_speed", "no_damage", "infinite_mp", "infinite_sp", "control_style", "tips",
 		"skate_assist", "screen_shake", "rumble", "rumble_strength", "bumps", "boss_warn_early", "camera_follow", "playtest", "race_intros", "practice_trips"]
 
@@ -161,6 +164,16 @@ func apply_render_quality(vp: Viewport) -> void:
 		vp.scaling_3d_scale = k
 
 
+func apply_smooth_motion(tree: SceneTree) -> void:
+	# Only the hero is smoothed (she switches herself on: scenes/player/player.gd); the rest of the world stays
+	# "Off", since lots of it moves every frame on its own and is already smooth.
+	tree.root.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	if tree.physics_interpolation != smooth_motion:
+		tree.physics_interpolation = smooth_motion
+		for p in tree.get_nodes_in_group("player"):
+			(p as Node).reset_physics_interpolation()
+
+
 func hud(px: float) -> int:
 	# A size on the playing screen (the HUD): text size times the HUD size
 	return roundi(px * text_scale * hud_size)
@@ -185,6 +198,7 @@ func apply() -> void:
 			DisplayServer.window_set_mode(want)
 	if is_inside_tree():
 		apply_render_quality(get_tree().root)
+		apply_smooth_motion(get_tree())
 	for action in bindings:
 		_bind(action, bindings[action])
 	for action in pad_bindings:

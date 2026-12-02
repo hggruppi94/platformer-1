@@ -628,6 +628,7 @@ func _tab_display(tabs: TabContainer) -> void:
 	_choice(g, "Render quality", "render_quality", [["Every pixel", "native"], ["Ultra", "ultra"], ["Quality", "quality"],
 		["Balanced", "balanced"], ["Performance", "performance"]],
 		"Draws the world with fewer pixels and sharpens it back up (AMD FSR 2), so the graphics card does less. Every pixel looks sharpest")
+	_check(g, "Smooth motion", "smooth_motion", "Fills in the frames between the game's steps so your hero glides on fast screens. Not motion blur: every frame stays sharp")
 	_choice(g, "Screen stuff size", "hud_size", [["Small", 0.8], ["Medium", 1.0], ["Big", 1.2]],
 		"How big the stats, clock, to-do list and minimap are while you play")
 	_check(g, "To-do list", "objectives", "A short list of what to do next for your quest, under your stats")
