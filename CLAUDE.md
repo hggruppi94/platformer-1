@@ -64,10 +64,15 @@ Read this first in every session so each iteration builds on the last one and do
     other test.
   - A test that passes on one run and fails the next usually depends on Hayden's save (tests start from whatever
     time it holds). Find the cause rather than re-running it.
-- **Previews:** run `godot --path ... --script res://tools/capture_<x>.gd -- <folder>`. This needs a window, so no
-  `--headless`. Look at the shots, then copy them into `previews/<feature>/`.
-- **Hayden's save** (`%APPDATA%\Godot\app_userdata\MyWorld\save.json`) must never be lost. Tests and capture tools
-  put it aside and restore it. New tools must do the same (copy the backup pattern from an existing one).
+- **Previews:** run `python tools/quiet_run.py -- godot --path ... --script res://tools/capture_<x>.gd -- <folder>`.
+  This needs a window, so no `--headless`. The shots are in the test profile folder it prints. Look at them, then
+  copy them into `previews/<feature>/`.
+- **Hayden's save** (`%APPDATA%\Godot\app_userdata\MyWorld\save.json`) and settings must never be lost. Since
+  2 Dec 2026 every test, capture, playthrough, survey or profile run goes through `tools/quiet_run.py`, which gives
+  it its own test profile (`.godot_test_profile/main/`, git-ignored: Godot's APPDATA / XDG_DATA_HOME moved there, so
+  user:// and the screenshots live there). `scripts/save_guard.gd` stops any of those tools started without it.
+  Builders, make_/dump_ tools and playtest_report still see the real folder. Tools still put the save aside and back
+  as before (harmless in the profile).
 - **Git:** commit and push straight to `main`. LFS handles png/jpg/blend/glb. Write commit messages in plain
   language for a kid's game. Don't commit the editor's `project.godot` section shuffle or stray `.uid` files from
   other work.
