@@ -76,6 +76,8 @@ func try_make() -> bool:
 
 func make() -> Node3D:
 	cooldown = COOLDOWN
+	if player.has_method("act"):
+		player.call("act", "cast", {"mask": "upper"})
 	var on_floor := player.is_on_floor()
 	var kind := "bridge" if on_floor else "step"
 	if not on_floor:

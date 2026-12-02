@@ -61,6 +61,11 @@ var shots := 0                            # every bubble she's blown (tests read
 var _cooldown := 0.0
 var _held := 0.0                          # how long Shoot has been held
 var _raise := 0.0                         # her arm comes up for a moment after a shot from the hip
+var _throwing := 0.0                      # seconds left of a throw, a drop or a send: her arm's busy, not pointing
+# How hard each gadget kicks back when it fires (radians her arm flips up; StarPopper.PopperArm.recoil()). Thrown,
+# dropped and sent ones don't kick: she throws, drops or sends them instead (her action clips).
+const RECOIL := {"popper": 0.16, "plush": 0.32, "rainbow": 0.05}
+const RECOIL_BIG := 0.5                   # a charged big bubble
 var _shot_dir := Vector3.FORWARD          # ...pointing where that shot went
 var _arm: PopperArm
 var _prop: Node3D                         # the popper itself, in her hand
@@ -163,6 +168,7 @@ func _physics_process(delta: float) -> void:
 	player.spring_arm.aim = aim_blend * aim_blend * (3.0 - 2.0 * aim_blend)      # eased
 	_cooldown -= delta
 	_raise = maxf(_raise - delta, 0.0)
+	_throwing = maxf(_throwing - delta, 0.0)
 	if not ok:
 		_held = 0.0
 		charge = 0.0
@@ -207,6 +213,8 @@ func _physics_process(delta: float) -> void:
 		var arm_on := clampf(maxf(aim_blend, minf(_raise / PopperArm.EASE, 1.0) if _raise > 0.0 else 0.0), 0.0, 1.0)
 		if charge > 0.0:
 			arm_on = 1.0
+		if _throwing > 0.0:
+			arm_on = 0.0                           # her throwing arm is doing the throw
 		_arm.influence = move_toward(_arm.influence, arm_on, delta / PopperArm.EASE)
 
 
@@ -235,8 +243,9 @@ func shoot(charged: bool) -> Node3D:
 		to = throw_point(from)
 		dir = (to - from).normalized()
 	_shot_dir = dir
+	var thrown := id in ["fizz", "disco", "jelly", "buzz"]
 	if not aiming:
-		_raise = SHOW_AFTER_SHOT
+		_raise = SHOW_AFTER_SHOT if not thrown else 0.0
 		# From the hip she turns to face the shot (not on the board: the board goes where it's going)
 		if not Game.riding:
 			player.visual.rotation.y = atan2(dir.x, dir.z)
@@ -308,6 +317,18 @@ func shoot(charged: bool) -> Node3D:
 			Juice.kick(Vector2.UP, 0.5 if charged else 0.15)
 	if _arm:
 		_arm.kick(charged)                         # her body kicks back a little (PopperArm, on a ride)
+		if not thrown:
+			# The springy recoil: her arm flips up and settles, the elbow giving a little
+			_arm.recoil(RECOIL_BIG if charged else float(RECOIL.get(id, 0.16)))
+	if not thrown and not aiming and not charged and not Game.riding:
+		Juice.kick(Vector2.UP, 0.1 if id == "popper" else 0.25)   # a little nudge of the camera from the hip too
+	if thrown and player.has_method("act"):
+		# Fizz bombs and disco balls are thrown overarm, a jelly mine is crouched down and set on the ground, and
+		# buzz bots are sent off with a flick of both hands (her action clips, scripts/action_layer.gd)
+		var clip: String = {"fizz": "throw", "disco": "throw", "jelly": "pickup", "buzz": "cast"}[id]
+		var opts := {"mask": "upper", "speed": 1.4} if clip == "throw" else ({"length": 0.6} if clip == "pickup"
+			else {"mask": "upper"})
+		_throwing = player.act(clip, opts)
 	if charged and not Settings.reduce_motion:
 		player.spring_arm.fov_kick = 4.0
 	return b
@@ -325,6 +346,8 @@ func shine(delta: float) -> void:
 					% Arsenal.gadget_name("rainbow"))
 			return
 		_ray_drain = float(Arsenal.stat("rainbow", "cooldown"))
+		if _arm:
+			_arm.recoil(float(RECOIL.rainbow))      # the ray thrums in her hand
 	if ray == null or not is_instance_valid(ray):
 		ray = RainbowRay.new()
 		ray.shooter = player
@@ -659,10 +682,22 @@ class PopperArm extends SkeletonModifier3D:
 	var _kick := 0.0                      # 1 straight after a shot, down to 0 over KICK_TIME
 	var _kick_size := 1.0
 	var _was_off := true                  # it wasn't showing last time: start the arm where it should point
+	# Recoil, a spring the way Gilbert's procedural recoil does it (AceSpectre/GodotProceduralRecoil, MIT, read for
+	# the idea): each shot adds to a target that eases back to rest, and the arm chases the target quickly, so
+	# quick shots stack up a little and a big one flips the arm high and settles.
+	const RECOIL_SNAP := 22.0             # how fast the arm chases the recoil target (per second)
+	const RECOIL_RETURN := 9.0            # how fast the target eases back to rest (per second)
+	var recoil_now := 0.0                 # radians the arm's flipped up right now (tests read it)
+	var _recoil_to := 0.0
+	var _recoil_side := 0.0
 
 	func kick(big: bool) -> void:
 		_kick = 1.0
 		_kick_size = 2.0 if big else 1.0
+
+	func recoil(size: float) -> void:
+		_recoil_to = minf(_recoil_to + size * randf_range(0.85, 1.15), 0.9)
+		_recoil_side = randf_range(-0.25, 0.25) * size
 
 	func _process_modification_with_delta(delta: float) -> void:
 		var skel := get_skeleton()
@@ -674,6 +709,9 @@ class PopperArm extends SkeletonModifier3D:
 		if ua < 0 or fa < 0 or hand < 0:
 			return
 		_kick = maxf(_kick - delta / KICK_TIME, 0.0)
+		_recoil_to = lerpf(_recoil_to, 0.0, 1.0 - exp(-RECOIL_RETURN * delta))
+		_recoil_side = lerpf(_recoil_side, 0.0, 1.0 - exp(-RECOIL_RETURN * delta))
+		recoil_now = lerpf(recoil_now, _recoil_to, 1.0 - exp(-RECOIL_SNAP * delta))
 		var riding: bool = Game.riding and popper.player.skate.can_shoot()
 		ride_weight = move_toward(ride_weight, 1.0 if riding else 0.0, delta / EASE)
 		# Ease the arm round to where it should point, so a new target or a turn mid-flip doesn't snap it
@@ -691,12 +729,19 @@ class PopperArm extends SkeletonModifier3D:
 			_ride_pose(skel, d, kick)
 		else:
 			twist = 0.0
-		# The arm lifts a touch with the kick
+		# The arm lifts a touch with the kick, and flips up with the recoil (a little sideways too)
 		d = (d + Vector3.UP * 0.12 * kick).normalized()
+		if recoil_now > 0.001:
+			var across := d.cross(Vector3.UP)
+			if across.length() > 0.05:
+				d = (Basis(across.normalized(), recoil_now) * d).normalized()
+				d = (Basis(Vector3.UP, _recoil_side) * d).normalized()
 		# The forearm and hand go straight on from the upper arm, as they are in the model's rest pose
 		skel.set_bone_pose_rotation(fa, skel.get_bone_rest(fa).basis.get_rotation_quaternion())
 		skel.set_bone_pose_rotation(hand, skel.get_bone_rest(hand).basis.get_rotation_quaternion())
 		_point(skel, ua, hand, d)
+		if recoil_now > 0.001:
+			_recoil_body(skel, d)
 		var hand_g := skel.get_bone_global_pose(hand)
 		hand_at = skel.global_transform * hand_g.origin
 		points = (hand_at - skel.global_transform * skel.get_bone_global_pose(ua).origin).normalized()
@@ -749,6 +794,22 @@ class PopperArm extends SkeletonModifier3D:
 		_point(skel, ual, hl, out)
 		skel.set_bone_pose_rotation(ual, before.slerp(skel.get_bone_pose_rotation(ual), ride_weight))
 		left_arm_turned = before.angle_to(skel.get_bone_pose_rotation(ual))
+
+	func _recoil_body(skel: Skeleton3D, d: Vector3) -> void:
+		# The rest of her takes the recoil too: the elbow gives, the chest rocks back and the head nods with it.
+		# On a ride the ride pose's own kick does the chest, so only the elbow and head there.
+		var flat := Vector3(d.x, 0.0, d.z)
+		var across := (flat.normalized() if flat.length() > 0.05 else Vector3.BACK).cross(Vector3.UP).normalized()
+		var fa := skel.find_bone("forearm.R")
+		if fa >= 0:
+			_turn(skel, fa, Quaternion(across, recoil_now * 0.6))
+		var on_foot := 1.0 - ride_weight
+		var chest := skel.find_bone("chest")
+		if chest >= 0 and on_foot > 0.0:
+			_turn(skel, chest, Quaternion(across, recoil_now * 0.3 * on_foot))
+		var head := skel.find_bone("head")
+		if head >= 0:
+			_turn(skel, head, Quaternion(across, recoil_now * 0.2))
 
 	func _turn(skel: Skeleton3D, bone: int, q: Quaternion) -> void:
 		# Turns a bone by q, given in the skeleton's space (its children go with it)

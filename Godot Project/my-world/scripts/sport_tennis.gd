@@ -131,6 +131,9 @@ func hit() -> void:
 	# You swing and it goes back over the net to Volley
 	hits += 1
 	_swing = 1.0
+	if p.has_method("act"):
+		# A big forehand: the sword-swing clip, quick, the top half only so she can still run to the next ball
+		p.call("act", "swing", {"length": 0.55, "mask": "upper"})
 	marker.visible = false
 	sports.shout(str(hits), Color(0.5, 1.0, 0.6), 0.35)
 	Juice.blip("pop", 0.9 + minf(hits, 12) * 0.04, -2.0)

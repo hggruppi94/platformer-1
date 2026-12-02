@@ -127,7 +127,10 @@ func _unhandled_input(event: InputEvent) -> void:
 # Conversations
 # -----------------------------------------------------------------------------
 func talk_to(talker: Node3D) -> void:
+	var hero := get_tree().get_first_node_in_group("player")
 	if talker.has_method("use"):
+		if hero and hero.has_method("act"):
+			hero.call("act", "interact", {"length": 0.9})     # she reaches out and uses it
 		talker.call("use")                           # not someone to talk to: a quest spot (scripts/quest_spot.gd)
 		return
 	var id: String = talker.get("character_id")
@@ -148,6 +151,8 @@ func talk_to(talker: Node3D) -> void:
 	if _nearest:
 		_nearest.call("set_prompt", false)
 	_set_player_locked(true)
+	if hero and hero.has_method("act") and (talks[id] == 1 or randf() < 0.35):
+		hero.call("act", "wave", {"length": 1.0})       # a wave hello (every first talk, and now and then after)
 	talker.call("begin_talk")
 	_lines_in_convo = 0
 	_panel.visible = true

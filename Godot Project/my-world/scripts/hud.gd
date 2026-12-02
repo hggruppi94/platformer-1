@@ -558,6 +558,9 @@ func _process(delta: float) -> void:
 		captions_box.offset_bottom = -20 - lift
 	if InputMap.has_action("check_watch") and Input.is_action_just_pressed("check_watch") and _can_check_watch():
 		check_watch()
+		var hero := get_parent()
+		if hero and hero.has_method("act"):
+			hero.call("act", "watch", {"mask": "arms" if not hero.call("is_on_floor") else "auto"})   # wrist up
 	if _glance_t > 0.0:
 		_glance_t -= delta
 		if Engine.get_process_frames() % 30 == 0:
