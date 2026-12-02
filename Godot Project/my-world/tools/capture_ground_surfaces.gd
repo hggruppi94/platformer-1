@@ -6,7 +6,8 @@ extends SceneTree
 #
 #   godot --path "Godot Project/my-world" --script res://tools/capture_ground_surfaces.gd -- <output folder> [--old] [shots]
 #
-# --old takes the same views with the old ground (WorldDetail.surfaces off), for before and after. Your own save and
+# --old takes the same views with the old ground (WorldDetail.surfaces off), for before and after; --no-zoysia keeps the
+# surfaces but leaves the turf flat, without the zoysia cushions (2 Dec 2026). Your own save and
 # settings are put aside and put back afterwards.
 
 const SAVE := "user://save.json"
@@ -26,6 +27,9 @@ func _initialize() -> void:
 	var args := Array(OS.get_cmdline_user_args())
 	var old := args.has("--old")
 	args.erase("--old")
+	if args.has("--no-zoysia"):
+		args.erase("--no-zoysia")
+		load("res://scripts/ground_surfaces.gd").zoysia = 0.0
 	if args.size() > 0:
 		out_dir = args[0]
 	if args.size() > 1:
@@ -59,6 +63,13 @@ func _run() -> void:
 	_new_cam()
 	await _view("01_void_meadow", _at(20, 70, 1.7), _at(32, 50, 0.0), 14)
 	await _view("02_void_meadow_close", _at(24, 62, 0.9), _at(27, 57, 0.0))
+	await _view("02b_void_grass_low", _at(22, 66, 0.45), _at(26, 60, 0.0))
+	# The wind rolling over the grass: a run of frames for a moving picture (wind_00.png onwards)
+	if want("20_wind"):
+		cam.global_position = _at(22, 66, 0.6)
+		cam.look_at(_at(27, 58, 0.0))
+		for i in 40:
+			await _shot("20_wind_%02d" % i, 3)
 	await _view("03_void_market_path", _at(-40, 60, 1.7), _at(-52, 44, 0.0))
 	await _view("04_void_castle_slope", _at(0, -55, 2.0), _at(10, -80, 0.0))
 	await _view("05_void_shore", _at(30, 10, 2.0), _at(14, -4, 0.0))
@@ -78,6 +89,7 @@ func _run() -> void:
 	_new_cam()
 	var pp := player.global_position
 	await _view("10_earth_ground", pp + Vector3(0, 1.7, 0), pp + Vector3(8, 0, -12), 14)
+	await _view("10b_earth_grass_low", pp + Vector3(1, 0.45, 0), pp + Vector3(4, 0, -5))
 	await _view("11_earth_ground_wide", pp + Vector3(0, 6, 0), pp + Vector3(30, 0, -40))
 	await _view("12_earth_green", _at(0, 30, 3.0), _at(0, 0, 0.0))
 	clock.set_earth_time(23 * 60.0, true)
