@@ -117,6 +117,10 @@ func _finish(job: Dictionary) -> void:
 	for u in job.users:
 		if is_instance_valid(u) and u.mesh == old:
 			u.mesh = out
+			# The zoysia blade layers on a grass ground draw the same mesh (scripts/grass_shells.gd): they follow
+			var shells := u.get_node_or_null("GrassShells") as MultiMeshInstance3D
+			if shells:
+				shells.multimesh.mesh = out
 	done += 1
 	saved += _tris(old)
 

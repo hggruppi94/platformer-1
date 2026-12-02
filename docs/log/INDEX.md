@@ -3,6 +3,7 @@
 One line per log entry: date, what changed, [file in this folder; main scripts it touched].
 Search this file (or grep docs/log/) for a place, character or script name, then read that entry.
 
+- 2026-12-02: The grass grows like Korean zoysia: lumpy cushions, combed swirls, fluffy blades and wind [2026-12_01-07.md; ground_surface.gdshader, zoysia.gdshaderinc, grass_shells.gd]
 - 2026-12-02: 42 props remade with the new AI pipeline in a mystical, whimsical style [2026-12_01-07.md; prop_remesh.py, assets.csv]
 - 2026-12-02: The Void stands in a bowl of real landforms: the land past its walls rises into each quarter's country, rock towers stand inside, and huge islands... [2026-12_01-07.md; void_land.gd, world_detail.gd, quarter_land.gd, land_whimsy.gd] Parts: The rim; Inside the walls; Floating islands
 - 2026-12-02: The ground gets real surfaces, and each quarter its own land: frosty highlands, terraces, mesas and a bog, with floating islands [2026-12_01-07.md; build_prop_surfaces.py, ground_surface.gd, ground_surfaces.gd, compress_textures.py] Parts: Surfaces; Each quarter's land; Storybook bits

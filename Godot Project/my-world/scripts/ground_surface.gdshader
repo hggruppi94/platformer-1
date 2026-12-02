@@ -39,6 +39,17 @@ uniform float texture_gain = 1.25;               // the patches are baked pale: 
 uniform vec3 glow_colour : source_color = vec3(0.45, 0.95, 0.85);
 uniform float mystic = 1.0;                      // 0: no glowing threads or fairy rings
 
+// Zoysia (2 Dec 2026, Hayden: "make the grass texture more like Korean zoysia grass ... with some movement or even the
+// uniquely fluffy, cushiony, and lumpy texture"). Unmowed zoysia grows in soft round cushions with creases between
+// them, its fine blades combed over in swirls, and the wind rolls bright waves across it. So the turf gets: cushions
+// (cellular lumps, each one rounded, shaded darker down in the creases and lighter on top), blades combed outward and
+// round each cushion like a cowlick, a sheen that depends on which way the blades lean against where you look from
+// (that's what makes real lawns look striped and soft), and gusts that lean every blade the same way as they pass.
+uniform float zoysia = 1.0;                      // 0: the plain turf as before
+uniform float lump_height = 0.13;                // how strongly the cushions bend the light
+uniform float wind = 1.0;                        // 0: still (Reduce motion turns it down)
+uniform vec2 wind_dir = vec2(0.8, 0.6);
+
 varying vec3 wpos;
 varying vec3 wnorm;
 varying vec3 vcol;
@@ -54,18 +65,7 @@ void vertex() {
 	}
 }
 
-float hash(vec2 p) {
-	p = fract(p * vec2(123.34, 456.21));
-	p += dot(p, p + 45.32);
-	return fract(p.x * p.y);
-}
-
-float vnoise(vec2 p) {
-	vec2 i = floor(p);
-	vec2 f = fract(p);
-	vec2 u = f * f * (3.0 - 2.0 * f);
-	return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);
-}
+#include "res://scripts/zoysia.gdshaderinc"
 
 // An old carved rune in a square cell (uv 0..1): a few straight strokes picked by the seed from a ring and a cross of
 // lines, so each rune is different. 1 on a stroke, 0 off it.
@@ -89,17 +89,6 @@ float rune(vec2 uv, float seed) {
 	v = max(v, seg(uv, vec2(0.5, 0.12), vec2(0.5, 0.88), 0.06) * step(0.5, fract(seed * 19.1)));
 	v = max(v, (1.0 - smoothstep(0.04, 0.07, abs(length(uv - 0.5) - 0.22))) * step(0.6, fract(seed * 5.3)));
 	return v;
-}
-
-float fbm(vec2 p) {
-	float v = 0.0;
-	float a = 0.5;
-	for (int k = 0; k < 4; k++) {
-		v += vnoise(p) * a;
-		p = p * 2.03 + vec2(17.1, 9.2);
-		a *= 0.5;
-	}
-	return v / 0.9375;
 }
 
 // One surface read from above, twice (turned and shifted the second time) and mixed by slow noise so it doesn't
@@ -183,6 +172,55 @@ void fragment() {
 	vec3 tnY = vec3(tn.xy + N.xz, abs(tn.z) * N.y);
 	vec3 n_world = normalize(tnY.xzy);
 
+	// Zoysia: cushions, combed blades, sheen and wind on the turf (see the uniforms)
+	float tw = zoysia * w.x * (1.0 - cliff);
+	float z_ao = 1.0;
+	if (tw > 0.01) {
+		float lfade = 1.0 - smoothstep(35.0, 75.0, dist);
+		vec2 cid;
+		vec2 mid;
+		float h = cushion(p, cid, mid);
+		// mid is in cell units, pointing from here to the cushion's middle
+		vec2 out_dir = -mid;
+		float r = length(out_dir);
+		// The cushions' slopes bend the ground's normal (finite differences, a few centimetres apart)
+		float e = 0.03;
+		float gx = (cushion_h(p + vec2(e, 0.0)) - h) / e;
+		float gz = (cushion_h(p + vec2(0.0, e)) - h) / e;
+		n_world = normalize(n_world - vec3(gx, 0.0, gz) * lump_height * tw * lfade);
+
+		// Blades comb out from each cushion's crown and swirl round it, each cushion its own way
+		float twist = (hash(cid + 11.0) - 0.5) * 2.4;
+		float ang = atan(out_dir.y, out_dir.x);
+		vec2 comb = normalize(out_dir + 0.0001);
+		comb = mat2(vec2(cos(twist), sin(twist)), vec2(-sin(twist), cos(twist))) * comb;
+		// Wind: slow gusts roll across, and every blade under one leans with it
+		vec2 wd = normalize(wind_dir);
+		float gust = fbm(p * 0.07 - wd * TIME * 0.9 * wind) * 1.6 - 0.45;
+		gust = clamp(gust, 0.0, 1.0) * wind;
+		float ripple = 0.5 + 0.5 * sin(dot(p, wd) * 1.7 - TIME * 3.1 * wind + fbm(p * 0.4) * 4.0);
+		vec2 lean = normalize(comb * (0.6 + 0.4 * r) + wd * (gust * 1.4 + ripple * 0.25 * wind));
+		// Fine blade streaks along the combing (only up close, where they can be seen)
+		float sfade = 1.0 - smoothstep(8.0, 22.0, dist);
+		float phase = ang * 40.0 - r * twist * 26.0 + fbm(p * 3.0 + cid) * 6.0
+			+ sin(TIME * 2.3 * wind + p.x * 2.0) * gust * 0.8;
+		float streak = 0.5 + 0.5 * sin(phase);
+		streak = mix(streak, vnoise(vec2(phase * 0.7, r * 9.0)), 0.5);
+		// Sheen: blades leaning away from you show their pale sides, toward you their dark tips
+		vec3 to_cam = CAMERA_POSITION_WORLD - wpos;
+		vec2 look = normalize(to_cam.xz + 0.0001);
+		float sheen = dot(lean, -look);
+		// Put it together: dark creases, sunlit puffy tops, streaks, sheen, the gust's silvery flash
+		float shade = mix(0.78, 1.1, h);
+		shade *= 1.0 + sheen * 0.16 + gust * 0.12;
+		shade *= mix(1.0, 0.86 + 0.28 * streak, sfade);
+		vec3 tint = mix(vec3(0.86, 0.95, 0.9), vec3(1.07, 1.05, 0.9), h);
+		albedo = mix(albedo, albedo * shade * tint, tw * mix(0.55, 1.0, lfade));
+		z_ao = mix(1.0, mix(0.7, 1.0, h), tw * lfade);
+		// The streaks and the lean tilt the normal a little too, so the light slides along the blades
+		n_world = normalize(n_world + vec3(lean.x, 0.0, lean.y) * (streak - 0.5) * 0.25 * tw * sfade);
+	}
+
 	// Steep ground: cliff strata read from the two sides (triplanar without the top), so the bands run level
 	if (cliff > 0.01) {
 		vec3 bw = abs(N);
@@ -213,7 +251,7 @@ void fragment() {
 	col = mix(col, col * vec3(1.08, 1.04, 0.86), smoothstep(0.45, 0.2, hue) * 0.5 * patches);
 
 	ALBEDO = clamp(col * albedo * texture_gain, vec3(0.0), vec3(1.0));
-	AO = orm.r;
+	AO = orm.r * z_ao;
 	AO_LIGHT_AFFECT = 0.4;
 	// A soft moonlit sheen at grazing angles, stronger on stone than on grass
 	RIM = mystic > 0.0 ? 0.25 + 0.35 * (w.z + cliff) : 0.0;
