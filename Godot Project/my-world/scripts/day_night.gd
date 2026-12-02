@@ -25,12 +25,12 @@ const SHIFT_GLOW := Color(0.55, 0.2, 0.85)   # violet tint on the night sky duri
 # The Noon Quarter's blazing high noon. The Void's own day is already fully lit from 8 AM to 5:30 PM, so pulling the sky
 # to 12:00 alone barely shows (Hayden: "noon doesnt change"). Walking into Noon the sky bleaches to a hot gold-white,
 # the sun stands straight up, bigger and brighter, and the air goes warm and hazy.
-const NOON_TOP := Color(1.0, 0.93, 0.62)
-const NOON_HORIZON := Color(1.0, 0.98, 0.86)
+const NOON_TOP := Color(0.2, 0.45, 0.95)
+const NOON_HORIZON := Color(0.72, 0.87, 1.0)
 const NOON_SUN := Color(1.0, 0.94, 0.72)
 const NOON_FOG := Color(1.0, 0.86, 0.55)
-const NOON_SUN_BOOST := 0.45         # extra sun energy (times the scene's own) at full glare
-const NOON_AMBIENT_BOOST := 0.2
+const NOON_SUN_BOOST := 0.15         # extra sun energy (times the scene's own) at full glare
+const NOON_AMBIENT_BOOST := 0.0
 # Material name -> emission energy at night (the day value is whatever it was built with)
 const NIGHT_GLOW := {"Lamp": 4.0, "Window": 1.6, "Castle Window": 2.6, "Haunted Window": 1.8, "Castle Door Glow": 2.2,
 	"Castle Rose Window": 3.2}
@@ -127,7 +127,7 @@ func _update(delta: float) -> void:
 	if _env:
 		_env.ambient_light_energy = lerpf(NIGHT_AMBIENT, _day.get("ambient", 1.0), day) * (1.0 + NOON_AMBIENT_BOOST * glare)
 		if _day.has("fog_color"):
-			_env.fog_light_color = (_day["fog_color"] as Color).lerp(NIGHT_SKY.horizon, night * 0.8).lerp(NOON_FOG, glare * 0.8)
+			_env.fog_light_color = (_day["fog_color"] as Color).lerp(NIGHT_SKY.horizon, night * 0.8).lerp(NOON_FOG, glare * 0.25)
 	if _sky:
 		var night_top: Color = NIGHT_SKY.top.lerp(SHIFT_GLOW * 0.45, _shift)
 		var night_horizon: Color = NIGHT_SKY.horizon.lerp(SHIFT_GLOW, _shift * 0.7)

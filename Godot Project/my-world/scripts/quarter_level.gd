@@ -41,7 +41,7 @@ const HOURS := {
 		"fog": Color(1.0, 0.8, 0.7), "fog_density": 0.002, "grass": Color(0.55, 0.72, 0.38), "path": Color(0.86, 0.76, 0.62)},
 	"noon": {"top": Color(0.2, 0.45, 0.95), "horizon": Color(0.72, 0.87, 1.0), "ground": Color(0.35, 0.4, 0.35),
 		"sun": Color(1.0, 0.98, 0.92), "energy": 1.25, "pitch": -75.0, "yaw": 20.0, "ambient": 0.55,
-		"fog": Color(0.75, 0.88, 1.0), "fog_density": 0.0012, "grass": Color(0.3, 0.68, 0.25), "path": Color(0.9, 0.84, 0.7)},
+		"fog": Color(0.75, 0.88, 1.0), "fog_density": 0.0012, "grass": Color(0.3, 0.68, 0.25), "path": Color(0.76, 0.58, 0.4)},
 	"dusk": {"top": Color(0.22, 0.14, 0.4), "horizon": Color(1.0, 0.52, 0.32), "ground": Color(0.25, 0.15, 0.2),
 		"sun": Color(1.0, 0.6, 0.35), "energy": 0.7, "pitch": -8.0, "yaw": 90.0, "ambient": 0.55,
 		"fog": Color(0.7, 0.42, 0.45), "grass": Color(0.4, 0.42, 0.3), "path": Color(0.7, 0.55, 0.5)},

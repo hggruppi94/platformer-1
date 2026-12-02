@@ -112,6 +112,9 @@ For the full skill list, invoke `godot-prompter:using-godot-prompter`.
   now lerps the sky to `NOON_TOP`/`NOON_HORIZON`, stands the sun at 84 degrees, brighter (`NOON_SUN_BOOST`) and warmer,
   widens its glow, warms the fog and lifts the ambient light a little. New `tools/capture_quarter_gif.gd -- <folder>
   <quarter>` records a walk into any quarter as frames for a GIF. quarters, layout and walk_through pass.
+  - Toned down the same day (Hayden: "Is it too bright though?"): the gold-white sky washed everything out, so the sky
+    now turns to the Noon Quarter's own deep blue (`NOON_TOP`/`NOON_HORIZON` match `quarter_level.gd HOURS.noon`), the
+    sun boost is small (0.15), no ambient boost, a lighter warm haze, and the Noon path is sandstone (was near white).
 
 - 2026-12-01: **The pause menu is big picture tiles now, over the game blurred, and every button springs** (Hayden:
   "improving the menu UI. Can you research some projects on github and work on it?"). Built and tested in the cloud (own
