@@ -1,0 +1,725 @@
+name,group,location,how_made,file_or_script,remade,method,notes
+Glow crystals (cave),Props,Caves,code-built mesh,scripts/glow_crystal.gd; cave_kit.gd,no,texture-only repaint,Wake with Pip's glow
+Rail post,Props,Clockwork Tower,.glb (baked),models/props/clock_tower/rail_post.glb,no,texture-only repaint,"Kit/tiling piece or tiny part: keep the shape, repaint the texture"
+Clock case,Props,Clockwork Tower; The Void town,.glb (baked),models/props/shared/clock_case.glb,no,AI image-to-3D,
+Clock hood,Props,Clockwork Tower; The Void town,.glb (baked),models/props/shared/clock_hood.glb,no,AI image-to-3D,
+Moon lamp,Props,Dark Hollow,AI .glb,models/props/dark_hollow/moon_lamp.glb,yes,keep (already done),Remade in PR #275 (42 props)
+Path stone,Props,Dusk's Embrace,.glb (baked),models/props/dusks_embrace/path_stone.glb,no,texture-only repaint,"Kit/tiling piece or tiny part: keep the shape, repaint the texture"
+Ammo crate,Props,Everywhere,AI .glb,models/props/shared/ammo_crate.glb,yes,keep (already done),Remade in PR #275 (42 props)
+Crate,Props,Everywhere,.glb (baked),models/props/shared/Crate.glb,no,AI image-to-3D,
+Hover bench,Props,Far Future,.glb (baked),models/props/far_future/hover_bench.glb,no,AI image-to-3D,
+Time cores and Fading Plaza,Props,Far Future,code-built mesh,scripts/far_future.gd,no,AI image-to-3D,
+Glitch crystals (Agent's clock shields),Props,Final fight,code-built mesh,scripts/chaos_crystal.gd,no,AI image-to-3D,
+"Frozen moments (leaping fish, snowball fight, snowbird in ice)",Props,Frozen Moment,code-built mesh,scripts/frozen_moment.gd,no,AI image-to-3D,
+Chest box,Props,Gloop Kingdom,.glb (baked),models/props/gloop_kingdom/chest_box.glb,no,AI image-to-3D,
+Chest lid,Props,Gloop Kingdom,.glb (baked),models/props/gloop_kingdom/chest_lid.glb,no,AI image-to-3D,
+Goo lantern,Props,Gloop Kingdom,AI .glb,models/props/gloop_kingdom/goo_lantern.glb,yes,keep (already done),Remade in PR #275 (42 props)
+Beacon,Props,Lanternmoor,.glb (baked),models/props/lanternmoor/beacon.glb,no,AI image-to-3D,
+Lantern post,Props,Lanternmoor,AI .glb,models/props/lanternmoor/lantern_post.glb,yes,keep (already done),Remade in PR #275 (42 props)
+Lanterns and lantern stones (lit/unlit),Props,"Lanternmoor, final fight",code-built mesh,chaos_lantern.gd; lanternmoor.gd; flame_flicker.gd,no,AI image-to-3D,
+Sinker Stones (crumbling),Props,Poison Mire,code-built mesh,scripts/swamp.gd; stone_crack.gd,no,texture-only repaint,Baked stone; crack is an effect
+"Race Star Boxes and power-ups (Goo Bomb, Bubble Seeker, Zap Ring, Bubble Shield)",Props,Race circuits,code-built mesh,scripts/race_attacks.gd; races.gd,no,AI image-to-3D,Box plus 4 power-up looks
+Race board,Props,Race circuits,.glb (baked),models/props/race/race_board.glb,no,AI image-to-3D,
+"Race life (crowds, flags, things happening round the track)",Props,Race circuits,code-built mesh,scripts/race_life.gd,no,AI image-to-3D,For show only
+"Race obstacles (bumpers, sweepers, zappers, ramps)",Props,Race circuits,code-built mesh,scripts/race_attacks.gd; race_track.gd,no,AI image-to-3D,
+Run clock,Props,Race circuits,.glb (baked),models/props/race/run_clock.glb,no,AI image-to-3D,
+Tune up,Props,Race circuits,.glb (baked),models/props/race/tune_up.glb,no,AI image-to-3D,
+Speed coins and S-K-A-T-E letters,Props,"Races, skate parks",code-built mesh,scripts/races.gd; skate_goals.gd,no,AI image-to-3D,
+Grove lantern,Props,Rhythm Springs,AI .glb,models/props/rhythm_springs/grove_lantern.glb,yes,keep (already done),Remade in PR #275 (42 props)
+Hum Heads (5 stone heads),Props,Rhythm Springs,code-built mesh,scripts/stone_heads.gd,no,AI image-to-3D,Island-statue style
+Tiki torch,Props,Rhythm Springs,AI .glb,models/props/rhythm_springs/tiki_torch.glb,yes,keep (already done),Remade in PR #275 (42 props)
+Arrow,Props,Secret Garden,.glb (baked),models/props/garden_folk/arrow.glb,no,AI image-to-3D,
+Baluster,Props,Secret Garden,.glb (baked),models/props/estate/baluster.glb,no,texture-only repaint,"Kit/tiling piece or tiny part: keep the shape, repaint the texture"
+Burrow,Props,Secret Garden,.glb (baked),models/props/garden_folk/burrow.glb,no,AI image-to-3D,
+Garden bench,Props,Secret Garden,.glb (baked),models/props/secret_garden/garden_bench.glb,no,AI image-to-3D,
+Sundial,Props,Secret Garden,.glb (baked),models/props/secret_garden/sundial.glb,no,AI image-to-3D,
+Urn,Props,Secret Garden,AI .glb,models/props/estate/urn.glb,yes,keep (already done),Remade in PR #275 (42 props)
+Window light,Props,Secret Garden,.glb (baked),models/props/estate/window_light.glb,no,texture-only repaint,"Kit/tiling piece or tiny part: keep the shape, repaint the texture"
+Stepping stone,Props,Shard Isle,.glb (baked),models/props/shard_isle/stepping_stone.glb,no,texture-only repaint,"Kit/tiling piece or tiny part: keep the shape, repaint the texture"
+Chest box,Props,Skyreach Trail,.glb (baked),models/props/skyreach/chest_box.glb,no,AI image-to-3D,
+Kerb stone,Props,Skyreach Trail,.glb (baked),models/props/skyreach/kerb_stone.glb,no,texture-only repaint,"Kit/tiling piece or tiny part: keep the shape, repaint the texture"
+Prayer flag,Props,Skyreach Trail,.glb (baked),models/props/skyreach/prayer_flag.glb,no,AI image-to-3D,
+Waystones' virtue trial pieces,Props,Skyreach Trail,code-built mesh,scripts/virtue_trial.gd,no,shader/effect restyle,Heavenly platforms
+Round board,Props,Star Arena,.glb (baked),models/props/star_arena/round_board.glb,no,AI image-to-3D,
+Fence post,Props,Stars Hollow (Earth),.glb (baked),models/props/stars_hollow/fence_post.glb,no,AI image-to-3D,
+Festival stalls and fair bits (4 season fairs),Props,Stars Hollow (Earth),code-built mesh,scripts/festival.gd; festival_green.gd; apple_bobbing.gd,no,AI image-to-3D,Saturday fairs on the green
+"Halloween dressing (cobwebs, witch hat, jack-o-lanterns on doors)",Props,Stars Hollow (Earth),code-built mesh,tools/build_earth.gd _halloween; hallows_eve.gd,no,AI image-to-3D,Seasonal
+Jack o lantern,Props,Stars Hollow (Earth),.glb (baked),models/props/stars_hollow/jack_o_lantern.glb,no,AI image-to-3D,
+"Job props (leaf piles, glowing pumpkin)",Props,Stars Hollow (Earth),code-built mesh,scripts/earth_job_prop.gd,no,AI image-to-3D,Notice-board jobs
+Mailbox,Props,Stars Hollow (Earth),.glb (baked),models/props/stars_hollow/mailbox.glb,no,AI image-to-3D,
+Mum planter,Props,Stars Hollow (Earth),.glb (baked),models/props/stars_hollow/mum_planter.glb,no,AI image-to-3D,
+Park bench,Props,Stars Hollow (Earth),AI .glb,models/props/stars_hollow/park_bench.glb,yes,keep (already done),Remade in PR #275 (42 props)
+Picket,Props,Stars Hollow (Earth),.glb (baked),models/props/stars_hollow/picket.glb,no,texture-only repaint,"Kit/tiling piece or tiny part: keep the shape, repaint the texture"
+Sandbox,Props,Stars Hollow (Earth),.glb (baked),models/props/stars_hollow/sandbox.glb,no,AI image-to-3D,
+"Seasonal quest props (snowmen, splash pool, duck pond bits, pumpkin night)",Props,Stars Hollow (Earth),code-built mesh,first_snow.gd; summer_splash.gd; duckling_day.gd; pumpkin_night.gd,no,AI image-to-3D,One per season
+Slide tower,Props,Stars Hollow (Earth),.glb (baked),models/props/stars_hollow/slide_tower.glb,no,AI image-to-3D,
+Street lamps and string lights (Earth),Props,Stars Hollow (Earth),code-built mesh,tools/build_earth.gd _lamps/_strings_and_bunting,partial,texture-only repaint,Street lamp .glb already AI-made; string lights and bunting are shapes
+Swing set,Props,Stars Hollow (Earth),.glb (baked),models/props/stars_hollow/swing_set.glb,no,AI image-to-3D,
+Telescope,Props,Stars Hollow (Earth),AI .glb,models/props/stars_hollow/telescope.glb,yes,keep (already done),Remade in PR #275 (42 props)
+"Workplace props (ladder, book cart, kneading table, sawhorse, held tools)",Props,Stars Hollow and the Void,code-built mesh,scripts/work_props.gd,no,AI image-to-3D,About a dozen small pieces; batch as one kit
+"Skate yard ramps, rails and quarter pipes",Props,"Stars Hollow, the Void skate park, skate test park",code-built mesh,tools/skate_kit.gd; grind_rail.gd,no,shader/effect restyle,"Exact shapes matter for skating: restyle materials, don't remesh"
+Chest box dusk,Props,Swamps,.glb (baked),models/props/swamp/chest_box_dusk.glb,no,AI image-to-3D,
+Chest box lanternmoor,Props,Swamps,.glb (baked),models/props/swamp/chest_box_lanternmoor.glb,no,AI image-to-3D,
+Chest lid dusk,Props,Swamps,.glb (baked),models/props/swamp/chest_lid_dusk.glb,no,AI image-to-3D,
+Chest lid lanternmoor,Props,Swamps,.glb (baked),models/props/swamp/chest_lid_lanternmoor.glb,no,AI image-to-3D,
+Plank dusk,Props,Swamps,.glb (baked),models/props/swamp/plank_dusk.glb,no,texture-only repaint,"Kit/tiling piece or tiny part: keep the shape, repaint the texture"
+Plank lanternmoor,Props,Swamps,.glb (baked),models/props/swamp/plank_lanternmoor.glb,no,texture-only repaint,"Kit/tiling piece or tiny part: keep the shape, repaint the texture"
+Stone dusk,Props,Swamps,.glb (baked),models/props/swamp/stone_dusk.glb,no,texture-only repaint,"Kit/tiling piece or tiny part: keep the shape, repaint the texture"
+"Swamp traps (Snap Traps, Muck Mimic chests, fib signs)",Props,Swamps,code-built mesh,scripts/swamp_dangers.gd,no,AI image-to-3D,
+Mr. Palmer's trunk and tea cup,Props,The Void,code-built mesh,scripts/palmer_trunk.gd,no,AI image-to-3D,
+"Sports courts and pitches (hoops, tennis, soccer, rock wall)",Props,The Void,code-built mesh,scripts/sports.gd; sport_*.gd,partial,shader/effect restyle,Hoop/goal/net .glbs listed separately; court lines restyle
+Zipline (tree house),Props,The Void,code-built mesh,scripts/zipline.gd,no,AI image-to-3D,
+Escalators and lesson pad,Props,"The Void (school, skate park)",code-built mesh,escalator.gd; lesson_pad.gd,no,texture-only repaint,
+Lily Pond (Hermez and Rolo's),Props,The Void (south meadow),code-built mesh,scripts/pond_friends.gd,partial,shader/effect restyle,Water is done
+Booster pads and speed rings,Props,"The Void and Stars Hollow, races",code-built mesh,scripts/boosters.gd,no,shader/effect restyle,Glowing pads; effect look
+Basketball hoop,Props,The Void town,.glb (baked),models/props/void_town/basketball_hoop.glb,no,AI image-to-3D,
+Gadget stall,Props,The Void town,AI .glb,models/props/void_town/gadget_stall.glb,yes,keep (already done),Remade in PR #275 (42 props)
+Lab kit,Props,The Void town,.glb (baked),models/props/void_town/lab_kit.glb,no,AI image-to-3D,
+Lantern post,Props,The Void town,.glb (baked),models/props/void_town/lantern_post.glb,no,AI image-to-3D,
+Market stall crystals,Props,The Void town,AI .glb,models/props/void_town/market_stall_crystals.glb,yes,keep (already done),Remade in PR #275 (42 props)
+Market stall flowers,Props,The Void town,AI .glb,models/props/void_town/market_stall_flowers.glb,yes,keep (already done),Remade in PR #275 (42 props)
+Market stall fruit,Props,The Void town,AI .glb,models/props/void_town/market_stall_fruit.glb,yes,keep (already done),Remade in PR #275 (42 props)
+Market stall records,Props,The Void town,AI .glb,models/props/void_town/market_stall_records.glb,yes,keep (already done),Remade in PR #275 (42 props)
+Market stall sweets,Props,The Void town,AI .glb,models/props/void_town/market_stall_sweets.glb,yes,keep (already done),Remade in PR #275 (42 props)
+Market stall toys,Props,The Void town,AI .glb,models/props/void_town/market_stall_toys.glb,yes,keep (already done),Remade in PR #275 (42 props)
+Noticeboard,Props,The Void town,AI .glb,models/props/void_town/noticeboard.glb,yes,keep (already done),Remade in PR #275 (42 props)
+Old slide,Props,The Void town,.glb (baked),models/props/void_town/old_slide.glb,no,AI image-to-3D,
+Picnic basket,Props,The Void town,.glb (baked),models/props/void_town/picnic_basket.glb,no,AI image-to-3D,
+Request board,Props,The Void town,AI .glb,models/props/void_town/request_board.glb,yes,keep (already done),Remade in PR #275 (42 props)
+Rock wall,Props,The Void town,.glb (baked),models/props/void_town/rock_wall.glb,no,texture-only repaint,"Kit/tiling piece or tiny part: keep the shape, repaint the texture"
+Sign post,Props,The Void town,.glb (baked),models/props/void_town/sign_post.glb,no,AI image-to-3D,
+Soccer goal,Props,The Void town,.glb (baked),models/props/void_town/soccer_goal.glb,no,AI image-to-3D,
+Tennis net,Props,The Void town,.glb (baked),models/props/void_town/tennis_net.glb,no,AI image-to-3D,
+Void lamp,Props,The Void town,AI .glb,models/props/void_town/void_lamp.glb,yes,keep (already done),Remade in PR #275 (42 props)
+Workbench,Props,The Void town,.glb (baked),models/props/void_town/workbench.glb,no,AI image-to-3D,
+Clam Vault and bubble ramps,Props,Tide Reef,code-built mesh,scripts/tide_reef.gd,no,AI image-to-3D,
+Coral trim,Props,Tide Reef,.glb (baked),models/props/tide_reef/coral_trim.glb,no,AI image-to-3D,
+Lamp post,Props,Tide Reef,AI .glb,models/props/tide_reef/lamp_post.glb,yes,keep (already done),Remade in PR #275 (42 props)
+Arch slab,Buildings & insides,Boulder Canyon,.glb (baked),models/props/boulder_canyon/arch_slab.glb,no,AI image-to-3D,
+Boulder Canyon: code-built level pieces,Buildings & insides,Boulder Canyon,code-built mesh,tools/build_boss_lairs.gd,partial,shader/effect restyle,"Walls, platforms and paths from shapes; its .glb props are their own rows. Shapes stay (gameplay), materials restyled"
+Rock throne,Buildings & insides,Boulder Canyon,.glb (baked),models/props/boulder_canyon/rock_throne.glb,no,AI image-to-3D,
+"Castle school inside (3 floors, atrium, rooms)",Buildings & insides,Castle school,code-built mesh,tools/build_school.gd,no,shader/effect restyle,From Sofi's floor plans; furniture .glbs separate
+Greenhouse and vegetable beds (school Entrance Garden),Buildings & insides,Castle school,code-built mesh,tools/build_school.gd,no,shader/effect restyle,
+Clock quarters: code-built level pieces,Buildings & insides,Clock quarters,code-built mesh,scripts/quarter_level.gd; quarter_stream.gd,partial,shader/effect restyle,"Walls, platforms and paths from shapes; its .glb props are their own rows. Shapes stay (gameplay), materials restyled"
+Big clock,Buildings & insides,Clockwork Tower,.glb (baked),models/props/clock_tower/big_clock.glb,no,AI image-to-3D,
+Clockwork Tower: code-built level pieces,Buildings & insides,Clockwork Tower,code-built mesh,tools/build_boss_lairs.gd,partial,shader/effect restyle,"Walls, platforms and paths from shapes; its .glb props are their own rows. Shapes stay (gameplay), materials restyled"
+Cog gate,Buildings & insides,Clockwork Tower,.glb (baked),models/props/clock_tower/cog_gate.glb,no,AI image-to-3D,
+Cuckoo house,Buildings & insides,Clockwork Tower,.glb (baked),models/props/clock_tower/cuckoo_house.glb,no,AI image-to-3D,
+Gear wall,Buildings & insides,Clockwork Tower,.glb (baked),models/props/clock_tower/gear_wall.glb,no,texture-only repaint,"Kit/tiling piece or tiny part: keep the shape, repaint the texture"
+Pendulum,Buildings & insides,Clockwork Tower,.glb (baked),models/props/clock_tower/pendulum.glb,no,AI image-to-3D,
+Pendulum frame,Buildings & insides,Clockwork Tower,.glb (baked),models/props/clock_tower/pendulum_frame.glb,no,AI image-to-3D,
+Tock dais,Buildings & insides,Clockwork Tower,.glb (baked),models/props/clock_tower/tock_dais.glb,no,AI image-to-3D,
+Tower bay,Buildings & insides,Clockwork Tower,.glb (baked),models/props/clock_tower/tower_bay.glb,no,texture-only repaint,"Kit/tiling piece or tiny part: keep the shape, repaint the texture"
+Tower door,Buildings & insides,Clockwork Tower,.glb (baked),models/props/clock_tower/tower_door.glb,no,AI image-to-3D,
+Tower gear,Buildings & insides,Clockwork Tower,.glb (baked),models/props/clock_tower/tower_gear.glb,no,AI image-to-3D,
+Dark Hollow: code-built level pieces,Buildings & insides,Dark Hollow,code-built mesh,tools/build_dark_hollow.gd,partial,shader/effect restyle,"Walls, platforms and paths from shapes; its .glb props are their own rows. Shapes stay (gameplay), materials restyled"
+Dusk's Embrace: code-built level pieces,Buildings & insides,Dusk's Embrace,code-built mesh,tools/build_scary_world.gd,partial,shader/effect restyle,"Walls, platforms and paths from shapes; its .glb props are their own rows. Shapes stay (gameplay), materials restyled"
+Old gate,Buildings & insides,Dusk's Embrace,.glb (baked),models/props/dusks_embrace/old_gate.glb,no,AI image-to-3D,
+Beds (player's and Void homes),Buildings & insides,"Earth home, Void homes",code-built mesh,scripts/bed.gd; build_interiors.gd,no,AI image-to-3D,
+Void spire,Buildings & insides,Everywhere,.glb (baked),models/props/nature/void_spire.glb,no,AI image-to-3D,
+Clock spire,Buildings & insides,Far Future,.glb (baked),models/props/far_future/clock_spire.glb,no,AI image-to-3D,
+Far Future: code-built level pieces,Buildings & insides,Far Future,code-built mesh,tools/build_far_future.gd,partial,shader/effect restyle,"Walls, platforms and paths from shapes; its .glb props are their own rows. Shapes stay (gameplay), materials restyled"
+Holo fountain,Buildings & insides,Far Future,.glb (baked),models/props/far_future/holo_fountain.glb,no,AI image-to-3D,
+Frost throne,Buildings & insides,Frozen Moment,.glb (baked),models/props/frozen_moment/frost_throne.glb,no,AI image-to-3D,
+Frozen Moment: code-built level pieces,Buildings & insides,Frozen Moment,code-built mesh,tools/build_frozen_moment.gd,partial,shader/effect restyle,"Walls, platforms and paths from shapes; its .glb props are their own rows. Shapes stay (gameplay), materials restyled"
+Barn,Buildings & insides,Glenmoor,AI .glb,models/props/glenmoor/barn.glb,yes,keep (already done),Remade in PR #275 (42 props)
+Croft,Buildings & insides,Glenmoor,AI .glb,models/props/glenmoor/croft.glb,yes,keep (already done),Remade in PR #275 (42 props)
+Glenmoor: code-built level pieces,Buildings & insides,Glenmoor,code-built mesh,tools/build_glenmoor.gd,partial,shader/effect restyle,"Walls, platforms and paths from shapes; its .glb props are their own rows. Shapes stay (gameplay), materials restyled"
+Standing stone,Buildings & insides,Glenmoor,AI .glb,models/props/glenmoor/standing_stone.glb,yes,keep (already done),Remade in PR #275 (42 props)
+Court stand,Buildings & insides,Gloop Kingdom,.glb (baked),models/props/gloop_kingdom/court_stand.glb,no,texture-only repaint,"Kit/tiling piece or tiny part: keep the shape, repaint the texture"
+Court wall,Buildings & insides,Gloop Kingdom,.glb (baked),models/props/gloop_kingdom/court_wall.glb,no,texture-only repaint,"Kit/tiling piece or tiny part: keep the shape, repaint the texture"
+Gate arch,Buildings & insides,Gloop Kingdom,.glb (baked),models/props/gloop_kingdom/gate_arch.glb,no,AI image-to-3D,
+Gate tower,Buildings & insides,Gloop Kingdom,.glb (baked),models/props/gloop_kingdom/gate_tower.glb,no,AI image-to-3D,
+Gloop Kingdom: code-built level pieces,Buildings & insides,Gloop Kingdom,code-built mesh,tools/build_gloop_kingdom.gd,partial,shader/effect restyle,"Walls, platforms and paths from shapes; its .glb props are their own rows. Shapes stay (gameplay), materials restyled"
+Goo spire,Buildings & insides,Gloop Kingdom,.glb (baked),models/props/gloop_kingdom/goo_spire.glb,no,AI image-to-3D,
+Throne,Buildings & insides,Gloop Kingdom,.glb (baked),models/props/gloop_kingdom/throne.glb,no,AI image-to-3D,
+Throne dais,Buildings & insides,Gloop Kingdom,.glb (baked),models/props/gloop_kingdom/throne_dais.glb,no,AI image-to-3D,
+Armchair,Buildings & insides,Insides,AI .glb,models/props/furniture/armchair.glb,yes,keep (already done),Remade in PR #275 (42 props)
+Bookshelf,Buildings & insides,Insides,AI .glb,models/props/furniture/bookshelf.glb,yes,keep (already done),Remade in PR #275 (42 props)
+Diner booth,Buildings & insides,Insides,.glb (baked),models/props/furniture/diner_booth.glb,no,AI image-to-3D,
+Diner stool,Buildings & insides,Insides,.glb (baked),models/props/furniture/diner_stool.glb,no,AI image-to-3D,
+Mayor desk,Buildings & insides,Insides,.glb (baked),models/props/furniture/mayor_desk.glb,no,AI image-to-3D,
+School desk,Buildings & insides,Insides,.glb (baked),models/props/furniture/school_desk.glb,no,AI image-to-3D,
+Lanternmoor: code-built level pieces,Buildings & insides,Lanternmoor,code-built mesh,tools/build_lanternmoor.gd; glimmer_caves.gd; cave_kit.gd,partial,shader/effect restyle,"Walls, platforms and paths from shapes; its .glb props are their own rows. Shapes stay (gameplay), materials restyled"
+"Home decor pieces (plant, bookshelf, fish tank, rugs)",Buildings & insides,Player's house,code-built mesh,scripts/home_decor.gd,no,AI image-to-3D,Picked by the player
+Arch banner,Buildings & insides,Race circuits,.glb (baked),models/props/race/arch_banner.glb,no,AI image-to-3D,
+Arch tower,Buildings & insides,Race circuits,.glb (baked),models/props/race/arch_tower.glb,no,AI image-to-3D,
+Mill sails,Buildings & insides,Race circuits,.glb (baked),models/props/race/mill_sails.glb,no,AI image-to-3D,
+Observatory,Buildings & insides,Race circuits,.glb (baked),models/props/race/observatory.glb,no,AI image-to-3D,
+Race circuits: code-built level pieces,Buildings & insides,Race circuits,code-built mesh,tools/build_race_circuits.gd,partial,shader/effect restyle,"Walls, platforms and paths from shapes; its .glb props are their own rows. Shapes stay (gameplay), materials restyled"
+Silo,Buildings & insides,Race circuits,.glb (baked),models/props/race/silo.glb,no,AI image-to-3D,
+Stand earth,Buildings & insides,Race circuits,.glb (baked),models/props/race/stand_earth.glb,no,AI image-to-3D,
+Stand void,Buildings & insides,Race circuits,.glb (baked),models/props/race/stand_void.glb,no,AI image-to-3D,
+Windmill,Buildings & insides,Race circuits,.glb (baked),models/props/race/windmill.glb,no,AI image-to-3D,
+Rhythm Springs: code-built level pieces,Buildings & insides,Rhythm Springs,code-built mesh,tools/build_rhythm_springs.gd; volcano_depths.gd,partial,shader/effect restyle,"Walls, platforms and paths from shapes; its .glb props are their own rows. Shapes stay (gameplay), materials restyled"
+Springs gate,Buildings & insides,Rhythm Springs,.glb (baked),models/props/rhythm_springs/springs_gate.glb,no,AI image-to-3D,
+Root arch,Buildings & insides,Rootmind,.glb (baked),models/props/rootmind/root_arch.glb,no,AI image-to-3D,
+Rootmind: code-built level pieces,Buildings & insides,Rootmind,code-built mesh,tools/build_rootmind.gd,partial,shader/effect restyle,"Walls, platforms and paths from shapes; its .glb props are their own rows. Shapes stay (gameplay), materials restyled"
+Fountain,Buildings & insides,Secret Garden,.glb (baked),models/props/secret_garden/fountain.glb,no,AI image-to-3D,
+Ivy wall,Buildings & insides,Secret Garden,.glb (baked),models/props/secret_garden/ivy_wall.glb,no,texture-only repaint,"Kit/tiling piece or tiny part: keep the shape, repaint the texture"
+Rose arch,Buildings & insides,Secret Garden,.glb (baked),models/props/secret_garden/rose_arch.glb,no,AI image-to-3D,
+Secret Garden: code-built level pieces,Buildings & insides,Secret Garden,code-built mesh,tools/build_secret_garden.gd; secret_garden*.gd,partial,shader/effect restyle,"Walls, platforms and paths from shapes; its .glb props are their own rows. Shapes stay (gameplay), materials restyled"
+Summerhouse,Buildings & insides,Secret Garden,.glb (baked),models/props/secret_garden/summerhouse.glb,no,AI image-to-3D,
+Tiered fountain,Buildings & insides,Secret Garden,.glb (baked),models/props/estate/tiered_fountain.glb,no,AI image-to-3D,
+Secret Garden caves and Undergardens: code-built level pieces,Buildings & insides,Secret Garden caves and Undergardens,code-built mesh,scripts/garden_caves.gd; cave_kit.gd,partial,shader/effect restyle,"Walls, platforms and paths from shapes; its .glb props are their own rows. Shapes stay (gameplay), materials restyled"
+Echo stand,Buildings & insides,Shard Isle,AI .glb,models/props/shard_isle/echo_stand.glb,yes,keep (already done),Remade in PR #275 (42 props)
+Heart plinth,Buildings & insides,Shard Isle,.glb (baked),models/props/shard_isle/heart_plinth.glb,no,AI image-to-3D,
+Shard Isle: code-built level pieces,Buildings & insides,Shard Isle,code-built mesh,tools/build_shard_isle.gd,partial,shader/effect restyle,"Walls, platforms and paths from shapes; its .glb props are their own rows. Shapes stay (gameplay), materials restyled"
+Skate test park: code-built level pieces,Buildings & insides,Skate test park,code-built mesh,tools/build_skate_test.gd,partial,shader/effect restyle,"Walls, platforms and paths from shapes; its .glb props are their own rows. Shapes stay (gameplay), materials restyled"
+Skyreach Trail: code-built level pieces,Buildings & insides,Skyreach Trail,code-built mesh,tools/build_boss_lairs.gd; virtue_trial.gd,partial,shader/effect restyle,"Walls, platforms and paths from shapes; its .glb props are their own rows. Shapes stay (gameplay), materials restyled"
+Arena hatch,Buildings & insides,Star Arena,.glb (baked),models/props/star_arena/arena_hatch.glb,no,AI image-to-3D,
+Arena tunnel,Buildings & insides,Star Arena,.glb (baked),models/props/star_arena/arena_tunnel.glb,no,AI image-to-3D,
+Arena wall,Buildings & insides,Star Arena,.glb (baked),models/props/star_arena/arena_wall.glb,no,texture-only repaint,"Kit/tiling piece or tiny part: keep the shape, repaint the texture"
+Blip podium,Buildings & insides,Star Arena,.glb (baked),models/props/star_arena/blip_podium.glb,no,AI image-to-3D,
+Spotlight tower,Buildings & insides,Star Arena,.glb (baked),models/props/star_arena/spotlight_tower.glb,no,AI image-to-3D,
+Stand step,Buildings & insides,Star Arena,.glb (baked),models/props/star_arena/stand_step.glb,no,texture-only repaint,"Kit/tiling piece or tiny part: keep the shape, repaint the texture"
+Star Arena: code-built level pieces,Buildings & insides,Star Arena,code-built mesh,tools/build_arena.gd,partial,shader/effect restyle,"Walls, platforms and paths from shapes; its .glb props are their own rows. Shapes stay (gameplay), materials restyled"
+Bakery,Buildings & insides,Stars Hollow (Earth),code-built mesh,tools/build_earth.gd,no,shader/effect restyle,"Walk-in; walk-in shape must stay: new materials/trim, not a new mesh"
+"Blastoffs' house (Nina, Prue, Bruno)",Buildings & insides,Stars Hollow (Earth),code-built mesh,tools/build_earth.gd,no,shader/effect restyle,"Walk-in; three bedrooms; walk-in shape must stay: new materials/trim, not a new mesh"
+Bookshop,Buildings & insides,Stars Hollow (Earth),code-built mesh,tools/build_earth.gd,no,AI image-to-3D,exterior shell only; collision box stays
+Corner Market,Buildings & insides,Stars Hollow (Earth),code-built mesh,tools/build_earth.gd,no,AI image-to-3D,exterior shell only; collision box stays
+Covered bridge,Buildings & insides,Stars Hollow (Earth),.glb (baked),models/props/stars_hollow/covered_bridge.glb,no,AI image-to-3D,
+Dance Studio (old red barn),Buildings & insides,Stars Hollow (Earth),code-built mesh,tools/build_earth.gd,no,shader/effect restyle,"Walk-in; Madame Celeste; walk-in shape must stay: new materials/trim, not a new mesh"
+Dock,Buildings & insides,Stars Hollow (Earth),.glb (baked),models/props/stars_hollow/dock.glb,no,AI image-to-3D,
+Earth Town Hall (steeple),Buildings & insides,Stars Hollow (Earth),code-built mesh,tools/build_earth.gd,no,shader/effect restyle,"Walk-in; walk-in shape must stay: new materials/trim, not a new mesh"
+Fire Station No. 1,Buildings & insides,Stars Hollow (Earth),code-built mesh,tools/build_earth.gd,no,AI image-to-3D,exterior shell only; collision box stays
+Footbridge,Buildings & insides,Stars Hollow (Earth),.glb (baked),models/props/stars_hollow/footbridge.glb,no,AI image-to-3D,
+Gazebo,Buildings & insides,Stars Hollow (Earth),.glb (baked),models/props/stars_hollow/gazebo.glb,no,AI image-to-3D,
+Green-side homes (4),Buildings & insides,Stars Hollow (Earth),code-built mesh,tools/build_earth.gd,no,AI image-to-3D,"Same shell, 4 colours; exterior shell only; collision box stays"
+Hollow Diner,Buildings & insides,Stars Hollow (Earth),code-built mesh,tools/build_earth.gd,no,AI image-to-3D,exterior shell only; collision box stays
+Lantern Hill Library,Buildings & insides,Stars Hollow (Earth),code-built mesh,tools/build_earth.gd,no,shader/effect restyle,"Walk-in, grind rails on steps; walk-in shape must stay: new materials/trim, not a new mesh"
+Maple Inn,Buildings & insides,Stars Hollow (Earth),code-built mesh,tools/build_earth.gd,no,AI image-to-3D,exterior shell only; collision box stays
+"Maple Lane houses (6, porch and fence)",Buildings & insides,Stars Hollow (Earth),code-built mesh,tools/build_earth.gd,no,AI image-to-3D,"One shell, 6 families; porch/mailbox/picket are .glb rows; exterior shell only; collision box stays"
+My Home (player's house),Buildings & insides,Stars Hollow (Earth),code-built mesh,tools/build_earth.gd,no,shader/effect restyle,"Walk-in; bed, rooms; walk-in shape must stay: new materials/trim, not a new mesh"
+Nuts & Bolts Hardware,Buildings & insides,Stars Hollow (Earth),code-built mesh,tools/build_earth.gd,no,AI image-to-3D,exterior shell only; collision box stays
+Old Oak Elementary,Buildings & insides,Stars Hollow (Earth),code-built mesh,tools/build_earth.gd,no,AI image-to-3D,exterior shell only; collision box stays
+Porch,Buildings & insides,Stars Hollow (Earth),.glb (baked),models/props/stars_hollow/porch.glb,no,AI image-to-3D,
+Porch roof,Buildings & insides,Stars Hollow (Earth),.glb (baked),models/props/stars_hollow/porch_roof.glb,no,AI image-to-3D,
+"Stars Hollow: rest of the level (streets, green, paths, falls, hills)",Buildings & insides,Stars Hollow (Earth),code-built mesh,tools/build_earth.gd,no,shader/effect restyle,"Kerbs, street, lookout hill, skate yard, water edges; ground itself is the map thread"
+Toy Shop,Buildings & insides,Stars Hollow (Earth),code-built mesh,tools/build_earth.gd,no,shader/effect restyle,"Walk-in; walk-in shape must stay: new materials/trim, not a new mesh"
+Hut lanternmoor,Buildings & insides,Swamps,.glb (baked),models/props/swamp/hut_lanternmoor.glb,no,AI image-to-3D,
+Lookout dusk,Buildings & insides,Swamps,.glb (baked),models/props/swamp/lookout_dusk.glb,no,AI image-to-3D,
+Lookout lanternmoor,Buildings & insides,Swamps,.glb (baked),models/props/swamp/lookout_lanternmoor.glb,no,AI image-to-3D,
+Swamps: code-built level pieces,Buildings & insides,Swamps,code-built mesh,scripts/swamp.gd,partial,shader/effect restyle,"Walls, platforms and paths from shapes; its .glb props are their own rows. Shapes stay (gameplay), materials restyled"
+"Castle school, Bojnice (outside)",Buildings & insides,The Void,code-built mesh,tools/build_town.gd,no,shader/effect restyle,Real-size OSM footprint; too big and walked round for AI 3D
+Cloud Nest (two cloud rooms),Buildings & insides,The Void,code-built mesh,tools/build_town.gd,no,shader/effect restyle,Walk-in clouds
+Cloud slide and bubble bath,Buildings & insides,The Void,code-built mesh,tools/build_town.gd,no,shader/effect restyle,Soft zones
+Domed shops and homes (shared dome shell),Buildings & insides,The Void,code-built mesh,tools/build_town.gd,no,AI image-to-3D,"About 16 domes, tinted; dome door .glb is AI-made; one model, many tints"
+Haunted house,Buildings & insides,The Void,code-built mesh,tools/build_town.gd,no,AI image-to-3D,Pilot cliffhanger
+Lab (Rex's),Buildings & insides,The Void,code-built mesh,scripts/lab.gd,partial,texture-only repaint,Lab shed/kit .glbs listed separately
+"Market Square (plaza, ring, fountain stone)",Buildings & insides,The Void,code-built mesh,tools/build_town.gd,no,shader/effect restyle,Stalls themselves are done
+Nina's house and Dash's house,Buildings & insides,The Void,code-built mesh,tools/build_town.gd,no,AI image-to-3D,Two homes
+Observatory (dome and telescope),Buildings & insides,The Void,code-built mesh,tools/build_town.gd,no,AI image-to-3D,The Seer's home
+Old Scary World gate (in the Void),Buildings & insides,The Void,code-built mesh,tools/build_town.gd,no,AI image-to-3D,Way to Dusk's Embrace; Old gate .glb row covers the Dusk side
+Portal ring to Earth,Buildings & insides,The Void,code-built mesh,tools/build_town.gd,no,AI image-to-3D,portal.gd swirl is an effect row
+Potion Shop (bottle on the roof),Buildings & insides,The Void,code-built mesh,tools/build_town.gd,no,AI image-to-3D,
+"The Void: rest of the level (boardwalks, courts, plateau, walls)",Buildings & insides,The Void,code-built mesh,tools/build_town.gd,no,shader/effect restyle,Landforms and ground are the map thread
+Town Hall (dome and clock tower),Buildings & insides,The Void,code-built mesh,tools/build_town.gd,no,AI image-to-3D,Mr. Palmer's office
+Inside: Aquarium,Buildings & insides,The Void (insides),code-built mesh,tools/build_interiors.gd,no,shader/effect restyle,Domed room shell; furniture .glbs listed separately
+Inside: Book Store,Buildings & insides,The Void (insides),code-built mesh,tools/build_interiors.gd,no,shader/effect restyle,Domed room shell; furniture .glbs listed separately
+Inside: Cafe,Buildings & insides,The Void (insides),code-built mesh,tools/build_interiors.gd,no,shader/effect restyle,Domed room shell; furniture .glbs listed separately
+Inside: Clothing Boutique,Buildings & insides,The Void (insides),code-built mesh,tools/build_interiors.gd,no,shader/effect restyle,Domed room shell; furniture .glbs listed separately
+Inside: Dash's House,Buildings & insides,The Void (insides),code-built mesh,tools/build_interiors.gd,no,shader/effect restyle,Domed room shell; furniture .glbs listed separately
+Inside: Empty Home 2,Buildings & insides,The Void (insides),code-built mesh,tools/build_interiors.gd,no,shader/effect restyle,Domed room shell; furniture .glbs listed separately
+Inside: Gaming Station,Buildings & insides,The Void (insides),code-built mesh,tools/build_interiors.gd,no,shader/effect restyle,Domed room shell; furniture .glbs listed separately
+Inside: Haunted House,Buildings & insides,The Void (insides),code-built mesh,tools/build_interiors.gd,no,shader/effect restyle,Domed room shell; furniture .glbs listed separately
+Inside: Library,Buildings & insides,The Void (insides),code-built mesh,tools/build_interiors.gd,no,shader/effect restyle,Domed room shell; furniture .glbs listed separately
+Inside: Melanie's House,Buildings & insides,The Void (insides),code-built mesh,tools/build_interiors.gd,no,shader/effect restyle,Domed room shell; furniture .glbs listed separately
+Inside: Museum,Buildings & insides,The Void (insides),code-built mesh,tools/build_interiors.gd,no,shader/effect restyle,Domed room shell; furniture .glbs listed separately
+Inside: My House (Void),Buildings & insides,The Void (insides),code-built mesh,tools/build_interiors.gd,no,shader/effect restyle,Domed room shell; furniture .glbs listed separately
+Inside: Nina's House,Buildings & insides,The Void (insides),code-built mesh,tools/build_interiors.gd,no,shader/effect restyle,Domed room shell; furniture .glbs listed separately
+Inside: Observatory (inside),Buildings & insides,The Void (insides),code-built mesh,tools/build_interiors.gd,no,shader/effect restyle,Domed room shell; furniture .glbs listed separately
+Inside: Pet Shop,Buildings & insides,The Void (insides),code-built mesh,tools/build_interiors.gd,no,shader/effect restyle,Domed room shell; furniture .glbs listed separately
+Inside: Potion Shop,Buildings & insides,The Void (insides),code-built mesh,tools/build_interiors.gd,no,shader/effect restyle,Domed room shell; furniture .glbs listed separately
+Inside: Restaurant & Cafe,Buildings & insides,The Void (insides),code-built mesh,tools/build_interiors.gd,no,shader/effect restyle,Domed room shell; furniture .glbs listed separately
+Inside: Town Hall (inside),Buildings & insides,The Void (insides),code-built mesh,tools/build_interiors.gd,no,shader/effect restyle,Domed room shell; furniture .glbs listed separately
+Inside: Toy Store,Buildings & insides,The Void (insides),code-built mesh,tools/build_interiors.gd,no,shader/effect restyle,Domed room shell; furniture .glbs listed separately
+Goblin Clockyard (ring of grandfather clocks),Buildings & insides,The Void (northeast),code-built mesh,scripts/bosses.gd,partial,texture-only repaint,Uses clock case/hood .glbs
+Boulder Hollow ring and Gloop Gate,Buildings & insides,"The Void (northwest, west)",code-built mesh,scripts/bosses.gd,no,AI image-to-3D,
+Boardwalk,Buildings & insides,The Void town,.glb (baked),models/props/void_town/boardwalk.glb,no,texture-only repaint,"Kit/tiling piece or tiny part: keep the shape, repaint the texture"
+Boardwalk pile,Buildings & insides,The Void town,.glb (baked),models/props/void_town/boardwalk_pile.glb,no,texture-only repaint,"Kit/tiling piece or tiny part: keep the shape, repaint the texture"
+Dome door,Buildings & insides,The Void town,AI .glb,models/props/void_town/dome_door.glb,yes,keep (already done),Remade in PR #275 (42 props)
+Lab shed,Buildings & insides,The Void town,.glb (baked),models/props/void_town/lab_shed.glb,no,AI image-to-3D,
+Mothership pad,Buildings & insides,The Void town,.glb (baked),models/props/void_town/mothership_pad.glb,no,AI image-to-3D,
+Pool lip,Buildings & insides,The Void town,.glb (baked),models/props/void_town/pool_lip.glb,no,AI image-to-3D,
+Pool wall,Buildings & insides,The Void town,.glb (baked),models/props/void_town/pool_wall.glb,no,texture-only repaint,"Kit/tiling piece or tiny part: keep the shape, repaint the texture"
+Spring cave,Buildings & insides,The Void town,.glb (baked),models/props/void_town/spring_cave.glb,no,AI image-to-3D,
+Spring rim,Buildings & insides,The Void town,.glb (baked),models/props/void_town/spring_rim.glb,no,AI image-to-3D,
+Void fountain,Buildings & insides,The Void town,AI .glb,models/props/void_town/void_fountain.glb,yes,keep (already done),Remade in PR #275 (42 props)
+Coral dome,Buildings & insides,Tide Reef,.glb (baked),models/props/tide_reef/coral_dome.glb,no,AI image-to-3D,
+Tide Reef: code-built level pieces,Buildings & insides,Tide Reef,code-built mesh,tools/build_tide_reef.gd,partial,shader/effect restyle,"Walls, platforms and paths from shapes; its .glb props are their own rows. Shapes stay (gameplay), materials restyled"
+Crooked tree,Plants & trees,Dark Hollow,AI .glb,models/props/dark_hollow/crooked_tree.glb,yes,keep (already done),Remade in PR #275 (42 props)
+Glow mushrooms,Plants & trees,Dark Hollow,.glb (baked),models/props/dark_hollow/glow_mushrooms.glb,no,AI image-to-3D,
+Hollow log,Plants & trees,Dark Hollow,.glb (baked),models/props/dark_hollow/hollow_log.glb,no,AI image-to-3D,
+Bark limb,Plants & trees,Everywhere,.glb (baked),models/props/nature/bark_limb.glb,no,texture-only repaint,"Kit/tiling piece or tiny part: keep the shape, repaint the texture"
+Bark trunk,Plants & trees,Everywhere,.glb (baked),models/props/nature/bark_trunk.glb,no,AI image-to-3D,
+Giant leaf,Plants & trees,Everywhere,.glb (baked),models/props/nature/giant_leaf.glb,no,texture-only repaint,"Kit/tiling piece or tiny part: keep the shape, repaint the texture"
+Leaf ball,Plants & trees,Everywhere,.glb (baked),models/props/nature/leaf_ball.glb,no,texture-only repaint,"Kit/tiling piece or tiny part: keep the shape, repaint the texture"
+Mushroom cap,Plants & trees,Everywhere,.glb (baked),models/props/nature/mushroom_cap.glb,no,AI image-to-3D,
+Mushroom stem,Plants & trees,Everywhere,.glb (baked),models/props/nature/mushroom_stem.glb,no,AI image-to-3D,
+Void orb,Plants & trees,Everywhere,.glb (baked),models/props/nature/void_orb.glb,no,texture-only repaint,"Kit/tiling piece or tiny part: keep the shape, repaint the texture"
+Void stalk,Plants & trees,Everywhere,.glb (baked),models/props/nature/void_stalk.glb,no,AI image-to-3D,
+Street post,Plants & trees,Far Future,.glb (baked),models/props/far_future/street_post.glb,no,AI image-to-3D,
+Snow pine,Plants & trees,Frozen Moment,AI .glb,models/props/frozen_moment/snow_pine.glb,yes,keep (already done),Remade in PR #275 (42 props)
+Hay bale,Plants & trees,Glenmoor; Race circuits; Stars Hollow (Earth),AI .glb,models/props/shared/hay_bale.glb,yes,keep (already done),Remade in PR #275 (42 props)
+Lantern tree,Plants & trees,Lanternmoor,.glb (baked),models/props/lanternmoor/lantern_tree.glb,no,AI image-to-3D,
+Pumpkin,Plants & trees,Race circuits; Stars Hollow (Earth),.glb (baked),models/props/shared/pumpkin.glb,no,AI image-to-3D,
+Palm,Plants & trees,Rhythm Springs,AI .glb,models/props/rhythm_springs/palm.glb,yes,keep (already done),Remade in PR #275 (42 props)
+Giant bloom,Plants & trees,Rootmind,.glb (baked),models/props/rootmind/giant_bloom.glb,no,AI image-to-3D,
+Giant bud,Plants & trees,Rootmind,.glb (baked),models/props/rootmind/giant_bud.glb,no,AI image-to-3D,
+Giant leaf,Plants & trees,Rootmind,.glb (baked),models/props/rootmind/giant_leaf.glb,no,texture-only repaint,"Kit/tiling piece or tiny part: keep the shape, repaint the texture"
+Giant stem,Plants & trees,Rootmind,.glb (baked),models/props/rootmind/giant_stem.glb,no,AI image-to-3D,
+Step leaf,Plants & trees,Rootmind,.glb (baked),models/props/rootmind/step_leaf.glb,no,AI image-to-3D,
+Acorn,Plants & trees,Secret Garden,.glb (baked),models/props/garden_folk/acorn.glb,no,AI image-to-3D,
+Flower head,Plants & trees,Secret Garden,.glb (baked),models/props/secret_garden/flower_head.glb,no,texture-only repaint,"Kit/tiling piece or tiny part: keep the shape, repaint the texture"
+Flower middle,Plants & trees,Secret Garden,.glb (baked),models/props/secret_garden/flower_middle.glb,no,texture-only repaint,"Kit/tiling piece or tiny part: keep the shape, repaint the texture"
+Flower stem,Plants & trees,Secret Garden,.glb (baked),models/props/secret_garden/flower_stem.glb,no,texture-only repaint,"Kit/tiling piece or tiny part: keep the shape, repaint the texture"
+Great tree,Plants & trees,Secret Garden,.glb (baked),models/props/secret_garden/great_tree.glb,no,AI image-to-3D,
+Hedge,Plants & trees,Secret Garden,.glb (baked),models/props/secret_garden/hedge.glb,no,texture-only repaint,"Kit/tiling piece or tiny part: keep the shape, repaint the texture"
+Ivy clump,Plants & trees,Secret Garden,.glb (baked),models/props/estate/ivy_clump.glb,no,AI image-to-3D,
+Posy,Plants & trees,Secret Garden,.glb (baked),models/props/garden_folk/posy.glb,no,AI image-to-3D,
+Rose bush,Plants & trees,Secret Garden,AI .glb,models/props/estate/rose_bush.glb,yes,keep (already done),Remade in PR #275 (42 props)
+Supertree canopy,Plants & trees,Secret Garden,.glb (baked),models/props/estate/supertree_canopy.glb,no,AI image-to-3D,
+Supertree trunk,Plants & trees,Secret Garden,.glb (baked),models/props/estate/supertree_trunk.glb,no,AI image-to-3D,
+"Farm plot and crops (Blinkberry, Peekaroot, Goggle Gourd, Glowcap, Remnant Sprout)",Plants & trees,Secret Gardens hill (the Void),code-built mesh,scripts/farm.gd,no,AI image-to-3D,"5 crops, growth stages"
+Star bloom,Plants & trees,Skyreach Trail,.glb (baked),models/props/skyreach/star_bloom.glb,no,AI image-to-3D,
+Trail pine,Plants & trees,Skyreach Trail,.glb (baked),models/props/skyreach/trail_pine.glb,no,AI image-to-3D,
+Autumn trees and bare trees (Stars Hollow),Plants & trees,Stars Hollow (Earth),code-built mesh,tools/build_earth.gd _autumn_tree/_bare_tree,no,AI image-to-3D,A few variants scattered round town
+Corn sheaf,Plants & trees,Stars Hollow (Earth),AI .glb,models/props/stars_hollow/corn_sheaf.glb,yes,keep (already done),Remade in PR #275 (42 props)
+"Old oak (the portal tree, hollow, runes, roots)",Plants & trees,Stars Hollow (Earth),code-built mesh,tools/build_earth.gd _portal; humming_oak.gd,no,AI image-to-3D,Story landmark; runes glow
+Scarecrow,Plants & trees,Stars Hollow (Earth),AI .glb,models/props/stars_hollow/scarecrow.glb,yes,keep (already done),Remade in PR #275 (42 props)
+Street lamp,Plants & trees,Stars Hollow (Earth),AI .glb,models/props/stars_hollow/street_lamp.glb,yes,keep (already done),Remade in PR #275 (42 props)
+Log dusk,Plants & trees,Swamps,.glb (baked),models/props/swamp/log_dusk.glb,no,AI image-to-3D,
+Swamp tree dusk,Plants & trees,Swamps,.glb (baked),models/props/swamp/swamp_tree_dusk.glb,no,AI image-to-3D,
+Swamp tree lanternmoor,Plants & trees,Swamps,.glb (baked),models/props/swamp/swamp_tree_lanternmoor.glb,no,AI image-to-3D,
+"Void flowers, flower beds and window boxes",Plants & trees,The Void,code-built mesh,tools/build_town.gd _flowers/_window_box,no,AI image-to-3D,
+Void trees (bark trunk + leaf balls),Plants & trees,The Void,code-built from .glb parts,tools/build_town.gd _trees; models/props/nature,no,AI image-to-3D,Made of the bark/leaf parts listed separately; a whole-tree AI model could replace the kit
+Tree house,Plants & trees,The Void town,.glb (baked),models/props/void_town/tree_house.glb,no,AI image-to-3D,
+Canyon boulder,Rocks & terrain bits,Boulder Canyon,AI .glb,models/props/boulder_canyon/canyon_boulder.glb,yes,keep (already done),Remade in PR #275 (42 props)
+Canyon wall,Rocks & terrain bits,Boulder Canyon,.glb (baked),models/props/boulder_canyon/canyon_wall.glb,no,texture-only repaint,"Kit/tiling piece or tiny part: keep the shape, repaint the texture"
+Geode base,Rocks & terrain bits,Boulder Canyon,.glb (baked),models/props/boulder_canyon/geode_base.glb,no,AI image-to-3D,
+Geode lid,Rocks & terrain bits,Boulder Canyon,.glb (baked),models/props/boulder_canyon/geode_lid.glb,no,AI image-to-3D,
+Rock pillar,Rocks & terrain bits,Boulder Canyon,.glb (baked),models/props/boulder_canyon/rock_pillar.glb,no,AI image-to-3D,
+Boulder,Rocks & terrain bits,Boulder Canyon; The Void town,AI .glb,models/props/shared/boulder.glb,yes,keep (already done),Remade in PR #275 (42 props)
+Ice crag,Rocks & terrain bits,Frozen Moment,AI .glb,models/props/frozen_moment/ice_crag.glb,yes,keep (already done),Remade in PR #275 (42 props)
+Cairn,Rocks & terrain bits,Glenmoor,AI .glb,models/props/glenmoor/cairn.glb,yes,keep (already done),Remade in PR #275 (42 props)
+Summit cairn,Rocks & terrain bits,Glenmoor,.glb (baked),models/props/glenmoor/summit_cairn.glb,no,AI image-to-3D,
+Vein crystals,Rocks & terrain bits,Portal worlds,.glb (baked),models/props/shared/vein_crystals.glb,no,AI image-to-3D,
+Vein rock,Rocks & terrain bits,Portal worlds,.glb (baked),models/props/shared/vein_rock.glb,no,AI image-to-3D,
+Vein stubs,Rocks & terrain bits,Portal worlds,.glb (baked),models/props/shared/vein_stubs.glb,no,AI image-to-3D,
+Clock pillar,Rocks & terrain bits,Race circuits,.glb (baked),models/props/race/clock_pillar.glb,no,AI image-to-3D,
+Crystal,Rocks & terrain bits,Race circuits; Shard Isle; Skyreach Trail; The Void town,.glb (baked),models/props/shared/crystal.glb,no,AI image-to-3D,
+Shiny stone,Rocks & terrain bits,Secret Garden,.glb (baked),models/props/garden_folk/shiny_stone.glb,no,AI image-to-3D,
+Cluster base,Rocks & terrain bits,Shard Isle,.glb (baked),models/props/shard_isle/cluster_base.glb,no,AI image-to-3D,
+Island rock,Rocks & terrain bits,Shard Isle,.glb (baked),models/props/shard_isle/island_rock.glb,no,AI image-to-3D,
+Ring rock,Rocks & terrain bits,Skyreach Trail,.glb (baked),models/props/skyreach/ring_rock.glb,no,AI image-to-3D,
+Waystone,Rocks & terrain bits,Skyreach Trail,AI .glb,models/props/skyreach/waystone.glb,yes,keep (already done),Remade in PR #275 (42 props)
+Island dusk,Rocks & terrain bits,Swamps,.glb (baked),models/props/swamp/island_dusk.glb,no,AI image-to-3D,
+Island lanternmoor,Rocks & terrain bits,Swamps,.glb (baked),models/props/swamp/island_lanternmoor.glb,no,AI image-to-3D,
+Sinker dusk,Rocks & terrain bits,Swamps,.glb (baked),models/props/swamp/sinker_dusk.glb,no,AI image-to-3D,
+Alien mountains,Rocks & terrain bits,The Void,code-built mesh,scripts/alien_mountains.gd; build_town.gd _mountains,no,map thread,Landforms belong to the map thread
+Void crystals (town clusters),Rocks & terrain bits,The Void,code-built mesh,tools/build_town.gd _crystals,partial,texture-only repaint,Crystal .glb exists too
+"Landforms, rock towers and floating islands",Rocks & terrain bits,The Void and quarters,code-built mesh,void_land.gd; quarter_land.gd; land_whimsy.gd; world_detail.gd,yes,map thread,Done Dec 2 (map thread)
+BMX (Dash),Vehicles & rides,Everywhere,code-built mesh,scripts/rides.gd,no,AI image-to-3D,Code-built ride kit (ride_kit.gd)
+Flying Saucer,Vehicles & rides,Everywhere,code-built mesh,scripts/ride_upgrades.gd,no,AI image-to-3D,Code-built ride kit (ride_kit.gd)
+Four-Paw Skates (Rook),Vehicles & rides,Everywhere,code-built mesh,scripts/rides.gd,no,AI image-to-3D,Code-built ride kit (ride_kit.gd)
+Hover Bike,Vehicles & rides,Everywhere,code-built mesh,scripts/ride_upgrades.gd,no,AI image-to-3D,Code-built ride kit (ride_kit.gd)
+Hover Wings (Pip),Vehicles & rides,Everywhere,code-built mesh,scripts/rides.gd,no,AI image-to-3D,Code-built ride kit (ride_kit.gd)
+Leaf Board (Green Man),Vehicles & rides,Everywhere,code-built mesh,scripts/rides.gd,no,AI image-to-3D,Code-built ride kit (ride_kit.gd)
+Mayor-mobile (Mr. Palmer),Vehicles & rides,Everywhere,code-built mesh,scripts/rides.gd,no,AI image-to-3D,Code-built ride kit (ride_kit.gd)
+Overboard,Vehicles & rides,Everywhere,code-built mesh,scripts/ride_upgrades.gd,no,AI image-to-3D,Code-built ride kit (ride_kit.gd)
+Paw Skates (Rex),Vehicles & rides,Everywhere,code-built mesh,scripts/rides.gd,no,AI image-to-3D,Code-built ride kit (ride_kit.gd)
+Rocket Bike,Vehicles & rides,Everywhere,code-built mesh,scripts/ride_upgrades.gd,no,AI image-to-3D,Code-built ride kit (ride_kit.gd)
+Rocket Board,Vehicles & rides,Everywhere,code-built mesh,scripts/ride_upgrades.gd,no,AI image-to-3D,Code-built ride kit (ride_kit.gd)
+SK8 Deck (Bruno),Vehicles & rides,Everywhere,code-built mesh,scripts/rides.gd,no,AI image-to-3D,Code-built ride kit (ride_kit.gd)
+Scooter (Heather),Vehicles & rides,Everywhere,code-built mesh,scripts/rides.gd,no,AI image-to-3D,Code-built ride kit (ride_kit.gd)
+Skateboard,Vehicles & rides,Everywhere,code-built mesh,scripts/rides.gd,no,AI image-to-3D,Code-built ride kit (ride_kit.gd)
+Fire truck,Vehicles & rides,Stars Hollow (Earth),.glb (baked),models/props/stars_hollow/fire_truck.glb,no,AI image-to-3D,
+Rowing boat,Vehicles & rides,Stars Hollow (Earth),.glb (baked),models/props/stars_hollow/rowing_boat.glb,no,AI image-to-3D,
+Mothership,Vehicles & rides,The Void sky,code-built mesh,tools/build_mothership.gd,no,design picks first,"Machine: design pictures, then AI 3D (no rig)"
+Antique car,Vehicles & rides,The Void town,AI .glb,models/props/void_town/antique_car.glb,yes,keep (already done),Remade in PR #275
+Bike,Vehicles & rides,The Void town,.glb (baked),models/props/shared/bike.glb,no,AI image-to-3D,
+Mini saucers,Vehicles & rides,The Void town,code-built mesh,scripts/mini_saucer.gd,no,design picks first,"Machine: design pictures, then AI 3D (no rig)"
+Sailboat,Vehicles & rides,The Void town,.glb (baked),models/props/void_town/sailboat.glb,no,AI image-to-3D,
+Boat,Vehicles & rides,Tide Reef,.glb (baked),models/props/tide_reef/boat.glb,no,AI image-to-3D,
+Star bubble (Star Popper shot),Gadgets & weapons,Player,code-built mesh,scripts/star_bubble.gd,no,shader/effect restyle,Shiny bubble with a gold star
+Buzz Bots,Gadgets & weapons,Player (everywhere),code-built mesh,scripts/buzz_bots.gd,no,AI image-to-3D,Held toy and its shots; projectile/effect parts may stay code-built
+Disco Ball,Gadgets & weapons,Player (everywhere),code-built mesh,scripts/disco_ball.gd,no,AI image-to-3D,Held toy and its shots; projectile/effect parts may stay code-built
+Fizz Flinger,Gadgets & weapons,Player (everywhere),code-built mesh,scripts/fizz_bomb.gd,no,AI image-to-3D,Held toy and its shots; projectile/effect parts may stay code-built
+Jelly Mines,Gadgets & weapons,Player (everywhere),code-built mesh,scripts/jelly_mine.gd,no,AI image-to-3D,Held toy and its shots; projectile/effect parts may stay code-built
+Plushinator,Gadgets & weapons,Player (everywhere),code-built mesh,scripts/plush_bolt.gd,no,AI image-to-3D,Held toy and its shots; projectile/effect parts may stay code-built
+Rainbow Ray,Gadgets & weapons,Player (everywhere),code-built mesh,scripts/rainbow_ray.gd,no,AI image-to-3D,Held toy and its shots; projectile/effect parts may stay code-built
+Spray can,Gadgets & weapons,Player (everywhere),code-built mesh,scripts/spray_can.gd,no,AI image-to-3D,Held toy and its shots; projectile/effect parts may stay code-built
+Star Popper,Gadgets & weapons,Player (everywhere),code-built mesh,scripts/star_popper.gd,no,AI image-to-3D,Held toy and its shots; projectile/effect parts may stay code-built
+Cog,Pickups & items,Clockwork Tower; The Void town,.glb (baked),models/props/shared/cog.glb,no,AI image-to-3D,
+Ammo bubbles (7 gadget colours),Pickups & items,Everywhere,code-built mesh,scripts/ammo_drop.gd,no,shader/effect restyle,Glowing bubble with a star
+Quest stars over heads and quest spots,Pickups & items,Everywhere,code-built mesh,scripts/quest_spot.gd,no,shader/effect restyle,Marker
+Remnants (rare money),Pickups & items,Everywhere,code-built mesh,scripts/remnants.gd,no,AI image-to-3D,
+Request parcels,Pickups & items,Everywhere,code-built mesh,scripts/request_parcel.gd,no,AI image-to-3D,
+Schematics (blueprints),Pickups & items,Everywhere,code-built mesh,scripts/schematic_pickup.gd,no,AI image-to-3D,Drawing on it is per gadget
+Skateboard pickup,Pickups & items,Everywhere,code-built mesh,scenes/items/skateboard.tscn; pickup.gd,no,AI image-to-3D,Same as the Skateboard ride
+Sparkles (money),Pickups & items,Everywhere,code-built mesh,scripts/sparkle.gd,no,AI image-to-3D,Seen everywhere
+Sunken secrets (16 keepsakes + the Seer's bottles),Pickups & items,Everywhere,code-built mesh,scripts/sunken_secrets.gd; sunken_pickup.gd,no,AI image-to-3D,"Pod Two's nameplate, Rook's ball, the First Watch, ..."
+Teacup,Pickups & items,Secret Garden,.glb (baked),models/props/garden_folk/teacup.glb,no,AI image-to-3D,
+Lost watch: Backwards Watch,Pickups & items,"The Void, school, Dusk's Embrace",code-built mesh,scripts/watches.gd; watch_pickup.gd,no,AI image-to-3D,Also shown as a turning icon in the Bag
+Lost watch: Bead Calendar,Pickups & items,"The Void, school, Dusk's Embrace",code-built mesh,scripts/watches.gd; watch_pickup.gd,no,AI image-to-3D,Also shown as a turning icon in the Bag
+Lost watch: Beep Band,Pickups & items,"The Void, school, Dusk's Embrace",code-built mesh,scripts/watches.gd; watch_pickup.gd,no,AI image-to-3D,Also shown as a turning icon in the Bag
+Lost watch: Bolt Watch,Pickups & items,"The Void, school, Dusk's Embrace",code-built mesh,scripts/watches.gd; watch_pickup.gd,no,AI image-to-3D,Also shown as a turning icon in the Bag
+Lost watch: Candle Clock,Pickups & items,"The Void, school, Dusk's Embrace",code-built mesh,scripts/watches.gd; watch_pickup.gd,no,AI image-to-3D,Also shown as a turning icon in the Bag
+Lost watch: Chef's Egg Timer,Pickups & items,"The Void, school, Dusk's Embrace",code-built mesh,scripts/watches.gd; watch_pickup.gd,no,AI image-to-3D,Also shown as a turning icon in the Bag
+Lost watch: Cuckoo Locket,Pickups & items,"The Void, school, Dusk's Embrace",code-built mesh,scripts/watches.gd; watch_pickup.gd,no,AI image-to-3D,Also shown as a turning icon in the Bag
+Lost watch: Drip Clock,Pickups & items,"The Void, school, Dusk's Embrace",code-built mesh,scripts/watches.gd; watch_pickup.gd,no,AI image-to-3D,Also shown as a turning icon in the Bag
+Lost watch: Flower Clock,Pickups & items,"The Void, school, Dusk's Embrace",code-built mesh,scripts/watches.gd; watch_pickup.gd,no,AI image-to-3D,Also shown as a turning icon in the Bag
+Lost watch: Glow-Worm Lantern,Pickups & items,"The Void, school, Dusk's Embrace",code-built mesh,scripts/watches.gd; watch_pickup.gd,no,AI image-to-3D,Also shown as a turning icon in the Bag
+Lost watch: Hourglass Charm,Pickups & items,"The Void, school, Dusk's Embrace",code-built mesh,scripts/watches.gd; watch_pickup.gd,no,AI image-to-3D,Also shown as a turning icon in the Bag
+Lost watch: Humming Crystal Ring,Pickups & items,"The Void, school, Dusk's Embrace",code-built mesh,scripts/watches.gd; watch_pickup.gd,no,AI image-to-3D,Also shown as a turning icon in the Bag
+Lost watch: Moon-Nap Dial,Pickups & items,"The Void, school, Dusk's Embrace",code-built mesh,scripts/watches.gd; watch_pickup.gd,no,AI image-to-3D,Also shown as a turning icon in the Bag
+Lost watch: Orrery Charm,Pickups & items,"The Void, school, Dusk's Embrace",code-built mesh,scripts/watches.gd; watch_pickup.gd,no,AI image-to-3D,Also shown as a turning icon in the Bag
+Lost watch: Railway Pocket Watch,Pickups & items,"The Void, school, Dusk's Embrace",code-built mesh,scripts/watches.gd; watch_pickup.gd,no,AI image-to-3D,Also shown as a turning icon in the Bag
+Lost watch: Spiral Galaxy Watch,Pickups & items,"The Void, school, Dusk's Embrace",code-built mesh,scripts/watches.gd; watch_pickup.gd,no,AI image-to-3D,Also shown as a turning icon in the Bag
+Lost watch: Star-Chart Dial,Pickups & items,"The Void, school, Dusk's Embrace",code-built mesh,scripts/watches.gd; watch_pickup.gd,no,AI image-to-3D,Also shown as a turning icon in the Bag
+Lost watch: Sundial Pendant,Pickups & items,"The Void, school, Dusk's Embrace",code-built mesh,scripts/watches.gd; watch_pickup.gd,no,AI image-to-3D,Also shown as a turning icon in the Bag
+Lost watch: Tide Shell,Pickups & items,"The Void, school, Dusk's Embrace",code-built mesh,scripts/watches.gd; watch_pickup.gd,no,AI image-to-3D,Also shown as a turning icon in the Bag
+Lost watch: Watch of Many Hands,Pickups & items,"The Void, school, Dusk's Embrace",code-built mesh,scripts/watches.gd; watch_pickup.gd,no,AI image-to-3D,Also shown as a turning icon in the Bag
+Shadow ghost,Enemies,Dark Hollow,code-built mesh,scripts/shadow_ghost.gd,no,design picks first,
+Cyber gorilla,Enemies,Far Future,.glb (baked),models/characters/cyber_gorilla.glb,no,design picks first,
+"Swamp giants (Old Mossback, the Gulper)",Enemies,"Mothmire, Poison Mire",code-built mesh,scripts/swamp_dangers.gd,no,design picks first,Chase you; two looks
+Peeper,Enemies,Portal worlds,code-built mesh,scripts/peeper.gd,no,design picks first,Shy critter in portal worlds
+Bog Wailer,Enemies,Swamps,code-built mesh,scripts/bog_wailer.gd,no,design picks first,Big-headed siren of the swamps
+"Mucklings (Bog Wailer's horde, mimic chests, lurkers)",Enemies,Swamps,code-built mesh,scripts/bog_wailer.gd; swamp_dangers.gd,no,design picks first,Note: chaos fight and Big Buzz summon existing enemies (no new looks)
+Crocodillo,Enemies,The Void town,code-built mesh,scripts/crocodillo.gd,no,design picks first,
+Fizzler,Enemies,The Void town,code-built mesh,scripts/fizzler.gd,no,design picks first,
+Gloop,Enemies,The Void town,code-built mesh,scripts/gloop.gd,no,design picks first,Includes Big Gloop variants; gloop_goo.gdshader skin
+Glorp,Enemies,The Void town,code-built mesh,scripts/glorp.gd,no,design picks first,
+Time Goblin,Enemies,The Void town (clockyard),code-built mesh,scripts/time_goblin.gd,no,design picks first,Clockyard and Clockwork Tower; snipers too
+Boulderdillo,Bosses,Boulder Canyon,code-built mesh,scripts/crocodillo_boss.gd,partial,awaiting design picks,AI test model boulder_ai.glb exists (swapped in by _ai_swap); waiting on Hayden's pick
+Grandfather Tock,Bosses,Clockwork Tower,code-built mesh,scripts/time_goblin_boss.gd,partial,awaiting design picks,AI test model tock_ai.glb exists (swapped in by _ai_swap); waiting on Hayden's pick
+The Hush,Bosses,Dark Hollow,code-built mesh,scripts/the_hush.gd,no,design picks first,Code-built from shapes (boss_parts.gd); Time Goblin snipers in the Clockwork Tower are Time Goblins
+Centipede (boss fight),Bosses,Dusk's Embrace,code-built mesh,scripts/centipede_boss.gd,no,design picks first,Same body as the centipede friend; no extra GPU once she is designed
+Captain Glitch,Bosses,Far Future,code-built mesh,scripts/captain_glitch.gd,no,design picks first,Code-built from shapes (boss_parts.gd); Time Goblin snipers in the Clockwork Tower are Time Goblins
+Tuskwinter,Bosses,Frozen Moment,AI .glb,models/characters/tusk_ai.glb,yes,keep (already done),AI-made like the friends
+Stormram,Bosses,Glenmoor,code-built mesh,scripts/stormram.gd,partial,awaiting design picks,AI test model stormram_ai.glb exists (swapped in by _ai_swap); waiting on Hayden's pick
+Gloop King,Bosses,Gloop Kingdom,code-built mesh,scripts/gloop_king.gd,partial,awaiting design picks,AI test model king_ai.glb exists (swapped in by _ai_swap); waiting on Hayden's pick
+King crown,Bosses,Gloop Kingdom,.glb (baked),models/props/bosses/king_crown.glb,partial,awaiting design picks,Part of the Gloop King; king_ai.glb includes the crown
+Dawn Snatcher,Bosses,Lanternmoor,code-built mesh,scripts/dawn_snatcher.gd,partial,awaiting design picks,AI test model snatcher_ai.glb exists (swapped in by _ai_swap); waiting on Hayden's pick
+The Off-Beat,Bosses,Rhythm Springs,code-built mesh,scripts/off_beat.gd,no,design picks first,Code-built from shapes (boss_parts.gd); Time Goblin snipers in the Clockwork Tower are Time Goblins
+Old Ember,Bosses,Rhythm Springs (volcano),code-built mesh,scripts/old_ember.gd,partial,awaiting design picks,AI test model ember_ai.glb exists (swapped in by _ai_swap); waiting on Hayden's pick
+Thornknot,Bosses,Rootmind,code-built mesh,scripts/thorn_knot.gd,no,design picks first,Code-built from shapes (boss_parts.gd); Time Goblin snipers in the Clockwork Tower are Time Goblins
+Thornknot's knots and hive,Bosses,Rootmind,code-built mesh,scripts/thorn_knot.gd; rootmind.gd,no,design picks first,Part of the Thornknot boss
+Seraph crown,Bosses,Skyreach Trail,.glb (baked),models/props/seraph/seraph_crown.glb,no,design picks first,Part of the Seraph; folded into the Seraph's design (no extra GPU)
+Seraph eye,Bosses,Skyreach Trail,.glb (baked),models/props/seraph/seraph_eye.glb,no,design picks first,Part of the Seraph; folded into the Seraph's design (no extra GPU)
+Seraph feather,Bosses,Skyreach Trail,.glb (baked),models/props/seraph/seraph_feather.glb,no,design picks first,Part of the Seraph; folded into the Seraph's design (no extra GPU)
+Seraph glory,Bosses,Skyreach Trail,.glb (baked),models/props/seraph/seraph_glory.glb,no,design picks first,Part of the Seraph; folded into the Seraph's design (no extra GPU)
+Seraph wheel,Bosses,Skyreach Trail,.glb (baked),models/props/seraph/seraph_wheel.glb,no,design picks first,Part of the Seraph; folded into the Seraph's design (no extra GPU)
+The Seraph (Starhorn),Bosses,Skyreach Trail,code-built mesh,scripts/starhorn.gd,no,design picks first,Code-built from shapes (boss_parts.gd); Time Goblin snipers in the Clockwork Tower are Time Goblins
+Big Buzz,Bosses,Star Arena,code-built mesh,scripts/big_buzz.gd,no,design picks first,Code-built from shapes (boss_parts.gd); Time Goblin snipers in the Clockwork Tower are Time Goblins
+Mama Glorp,Bosses,Star Arena,code-built mesh,scripts/glorp_mother.gd,no,design picks first,Code-built from shapes (boss_parts.gd); Time Goblin snipers in the Clockwork Tower are Time Goblins
+The Gloam,Bosses,Star Arena,code-built mesh,scripts/the_gloam.gd,no,design picks first,Code-built from shapes (boss_parts.gd); Time Goblin snipers in the Clockwork Tower are Time Goblins
+Agent of Chaos,Bosses,The Void (northeast) and final fight,.glb (baked),models/characters/chaos_giant.glb,no,design picks first,Final boss. A Hunyuan pilot sits in previews/rebuild_all/pilot/chaos_giant (not in game).
+Glimmerwing,Bosses,The Void town (hidden),code-built mesh,scripts/guardian.gd,partial,awaiting design picks,AI test model glimmer_ai.glb exists (swapped in by _ai_swap); waiting on Hayden's pick
+Old Bubblebeard,Bosses,The Void town (hidden),code-built mesh,scripts/guardian.gd,partial,awaiting design picks,AI test model bubblebeard_ai.glb exists (swapped in by _ai_swap); waiting on Hayden's pick
+Ribbontail,Bosses,The Void town (hidden),code-built mesh,scripts/guardian.gd,no,design picks first,Code-built from shapes (boss_parts.gd); Time Goblin snipers in the Clockwork Tower are Time Goblins
+Grumblefin,Bosses,Tide Reef,code-built mesh,scripts/riptide_gloop.gd,partial,awaiting design picks,AI test model grumble_ai.glb exists (swapped in by _ai_swap); waiting on Hayden's pick
+The Wizard Lizard (principal),NPCs & townsfolk,Castle school,code-built (body kit + extras),scripts/episodes.gd; council.gd; glenmoor.gd; townsfolk.gd,no,character recipe (AI design + 3D + rig),Dino body kit
+Leo,NPCs & townsfolk,Episodes (the Void),code-built (body kit + extras),scripts/episodes.gd; council.gd; glenmoor.gd; townsfolk.gd,no,character recipe (AI design + 3D + rig),Bunny body kit
+Melanie,NPCs & townsfolk,Episodes (the Void),code-built (body kit + extras),scripts/episodes.gd; council.gd; glenmoor.gd; townsfolk.gd,no,character recipe (AI design + 3D + rig),Cat body kit
+Mr. Goldwhistle,NPCs & townsfolk,Episodes (the Void),code-built (body kit + extras),scripts/episodes.gd; council.gd; glenmoor.gd; townsfolk.gd,no,character recipe (AI design + 3D + rig),Body kit
+Other Nina,NPCs & townsfolk,Episodes (the Void),code-built (body kit + extras),scripts/episodes.gd; council.gd; glenmoor.gd; townsfolk.gd,no,character recipe (AI design + 3D + rig),Body kit
+Isla (Heather's best friend),NPCs & townsfolk,Glenmoor,code-built (body kit + extras),scripts/episodes.gd; council.gd; glenmoor.gd; townsfolk.gd,no,character recipe (AI design + 3D + rig),Cow body kit
+The Seer,NPCs & townsfolk,Observatory (the Void),code-built (body kit + extras),scripts/episodes.gd; council.gd; glenmoor.gd; townsfolk.gd,no,character recipe (AI design + 3D + rig),Built on a body kit
+Sir Squiggle,NPCs & townsfolk,Rootmind,.glb (not baked),models/characters/top_hat_worm.glb,no,character recipe (AI design + 3D + rig),
+Granny Purl,NPCs & townsfolk,School palace,.glb (not baked),models/characters/yarn_granny.glb,no,character recipe (AI design + 3D + rig),
+Tuftling: Bluebell,NPCs & townsfolk,Secret Garden,AI .glb,models/characters/bluebell_ai.glb,yes,keep (already done),AI-made like the friends
+Tuftling: Bracken,NPCs & townsfolk,Secret Garden,AI .glb,models/characters/bracken_ai.glb,yes,keep (already done),AI-made like the friends
+Tuftling: Clem,NPCs & townsfolk,Secret Garden,AI .glb,models/characters/clem_ai.glb,yes,keep (already done),AI-made like the friends
+Tuftling: Fennick,NPCs & townsfolk,Secret Garden,AI .glb,models/characters/fennick_ai.glb,yes,keep (already done),AI-made like the friends
+Tuftling: Moss,NPCs & townsfolk,Secret Garden,AI .glb,models/characters/moss_ai.glb,yes,keep (already done),AI-made like the friends
+Tuftling: Rosehip,NPCs & townsfolk,Secret Garden,AI .glb,models/characters/rosehip_ai.glb,yes,keep (already done),AI-made like the friends
+Tuftling: Thistle,NPCs & townsfolk,Secret Garden,AI .glb,models/characters/thistle_ai.glb,yes,keep (already done),AI-made like the friends
+Tuftling: Tumble,NPCs & townsfolk,Secret Garden,AI .glb,models/characters/tumble_ai.glb,yes,keep (already done),AI-made like the friends
+Old Taproot,NPCs & townsfolk,Secret Garden caves,code-built mesh,scripts/garden_caves.gd; taproot_waker.gd,no,design picks first,Giant root with eyes
+Barnaby Quill,NPCs & townsfolk,Stars Hollow (Earth),code-built (hero body + extras),tools/build_earth.gd; scripts/townsfolk.gd,no,character recipe (AI design + 3D + rig),Now the hero body dressed by Hero.apply with shape extras
+"Bruno (Earth, human)",NPCs & townsfolk,Stars Hollow (Earth),code-built (hero body + extras),tools/build_earth.gd; scripts/townsfolk.gd,no,character recipe (AI design + 3D + rig),"The Void's Bruno is done, this one is not. Now the hero body dressed by Hero.apply with shape extras"
+Dottie Pennywhistle,NPCs & townsfolk,Stars Hollow (Earth),code-built (hero body + extras),tools/build_earth.gd; scripts/townsfolk.gd,no,character recipe (AI design + 3D + rig),Now the hero body dressed by Hero.apply with shape extras
+Gus,NPCs & townsfolk,Stars Hollow (Earth),code-built (hero body + extras),tools/build_earth.gd; scripts/townsfolk.gd,no,character recipe (AI design + 3D + rig),Now the hero body dressed by Hero.apply with shape extras
+Hank,NPCs & townsfolk,Stars Hollow (Earth),code-built (hero body + extras),tools/build_earth.gd; scripts/townsfolk.gd,no,character recipe (AI design + 3D + rig),Now the hero body dressed by Hero.apply with shape extras
+Juniper,NPCs & townsfolk,Stars Hollow (Earth),code-built (hero body + extras),tools/build_earth.gd; scripts/townsfolk.gd,no,character recipe (AI design + 3D + rig),Now the hero body dressed by Hero.apply with shape extras
+Kip,NPCs & townsfolk,Stars Hollow (Earth),code-built (hero body + extras),tools/build_earth.gd; scripts/townsfolk.gd,no,character recipe (AI design + 3D + rig),Now the hero body dressed by Hero.apply with shape extras
+Madame Celeste,NPCs & townsfolk,Stars Hollow (Earth),code-built (hero body + extras),tools/build_earth.gd; scripts/townsfolk.gd,no,character recipe (AI design + 3D + rig),Dance studio. Now the hero body dressed by Hero.apply with shape extras
+Miss Ivy,NPCs & townsfolk,Stars Hollow (Earth),code-built (hero body + extras),tools/build_earth.gd; scripts/townsfolk.gd,no,character recipe (AI design + 3D + rig),Now the hero body dressed by Hero.apply with shape extras
+Miss Marigold,NPCs & townsfolk,Stars Hollow (Earth),code-built (hero body + extras),tools/build_earth.gd; scripts/townsfolk.gd,no,character recipe (AI design + 3D + rig),Now the hero body dressed by Hero.apply with shape extras
+Mr. Gumdrop (Otis),NPCs & townsfolk,Stars Hollow (Earth),code-built (hero body + extras),tools/build_earth.gd; scripts/townsfolk.gd,no,character recipe (AI design + 3D + rig),Now the hero body dressed by Hero.apply with shape extras
+Mr. Page (Lionel),NPCs & townsfolk,Stars Hollow (Earth),code-built (hero body + extras),tools/build_earth.gd; scripts/townsfolk.gd,no,character recipe (AI design + 3D + rig),Now the hero body dressed by Hero.apply with shape extras
+Mr. Palmer (Earth),NPCs & townsfolk,Stars Hollow (Earth),.glb (not baked),models/characters/mr_palmer.glb,no,character recipe (AI design + 3D + rig),
+Mrs. Wren,NPCs & townsfolk,Stars Hollow (Earth),code-built (hero body + extras),tools/build_earth.gd; scripts/townsfolk.gd,no,character recipe (AI design + 3D + rig),Now the hero body dressed by Hero.apply with shape extras
+"Nina (Earth, human)",NPCs & townsfolk,Stars Hollow (Earth),code-built (hero body + extras),tools/build_earth.gd; scripts/townsfolk.gd,no,character recipe (AI design + 3D + rig),"From Hayden's picture (Nov 7); the Void's Nina is done, this one is not. Now the hero body dressed by Hero.apply with shape extras"
+Ozzie,NPCs & townsfolk,Stars Hollow (Earth),code-built (hero body + extras),tools/build_earth.gd; scripts/townsfolk.gd,no,character recipe (AI design + 3D + rig),Now the hero body dressed by Hero.apply with shape extras
+Poppy Crumb,NPCs & townsfolk,Stars Hollow (Earth),code-built (hero body + extras),tools/build_earth.gd; scripts/townsfolk.gd,no,character recipe (AI design + 3D + rig),Now the hero body dressed by Hero.apply with shape extras
+Prue,NPCs & townsfolk,Stars Hollow (Earth),code-built (hero body + extras),tools/build_earth.gd; scripts/townsfolk.gd,no,character recipe (AI design + 3D + rig),"Placeholder look, no drawing yet. Now the hero body dressed by Hero.apply with shape extras"
+Theo,NPCs & townsfolk,Stars Hollow (Earth),code-built (hero body + extras),tools/build_earth.gd; scripts/townsfolk.gd,no,character recipe (AI design + 3D + rig),Now the hero body dressed by Hero.apply with shape extras
+Astronaut,NPCs & townsfolk,The Void town,.glb (not baked),models/characters/astronaut.glb,no,character recipe (AI design + 3D + rig),
+Hermez,NPCs & townsfolk,The Void town,.glb (baked),models/characters/hermez.glb,no,character recipe (AI design + 3D + rig),
+Mr. Palmer (Void),NPCs & townsfolk,The Void town,.glb (not baked),models/characters/mr_palmer_alien.glb,no,character recipe (AI design + 3D + rig),
+Rolo,NPCs & townsfolk,The Void town,AI .glb,models/characters/rolo.glb,yes,keep (already done),AI-made like the friends
+Townsfolk body: Bunny,NPCs & townsfolk,"Visitors and folk built on it (episodes, Far Future, Glenmoor, Flurry)",.glb (not baked),models/characters/bunny.glb,no,character recipe (AI design + 3D + rig),Old char_kit body still used by Townsfolk/Hero.BODIES for visitors and crowd folk (and as the clothes fit reference for nina.glb). Remaking it refreshes every folk made from it.
+Townsfolk body: Cat,NPCs & townsfolk,"Visitors and folk built on it (episodes, Far Future, Glenmoor, Flurry)",.glb (not baked),models/characters/cat.glb,no,character recipe (AI design + 3D + rig),Old char_kit body still used by Townsfolk/Hero.BODIES for visitors and crowd folk (and as the clothes fit reference for nina.glb). Remaking it refreshes every folk made from it.
+Townsfolk body: Cow (old Heather model),NPCs & townsfolk,"Visitors and folk built on it (episodes, Far Future, Glenmoor, Flurry)",.glb (baked),models/characters/cattle_girl.glb,no,character recipe (AI design + 3D + rig),Old char_kit body still used by Townsfolk/Hero.BODIES for visitors and crowd folk (and as the clothes fit reference for nina.glb). Remaking it refreshes every folk made from it.
+Townsfolk body: Dino,NPCs & townsfolk,"Visitors and folk built on it (episodes, Far Future, Glenmoor, Flurry)",.glb (not baked),models/characters/dino.glb,no,character recipe (AI design + 3D + rig),Old char_kit body still used by Townsfolk/Hero.BODIES for visitors and crowd folk (and as the clothes fit reference for nina.glb). Remaking it refreshes every folk made from it.
+Townsfolk body: Dog-kid (old Rook model),NPCs & townsfolk,"Visitors and folk built on it (episodes, Far Future, Glenmoor, Flurry)",.glb (not baked),models/characters/rook.glb,no,character recipe (AI design + 3D + rig),Old char_kit body still used by Townsfolk/Hero.BODIES for visitors and crowd folk (and as the clothes fit reference for nina.glb). Remaking it refreshes every folk made from it.
+Townsfolk body: Earth kid,NPCs & townsfolk,"Visitors and folk built on it (episodes, Far Future, Glenmoor, Flurry)",.glb (not baked),models/characters/earth_kid.glb,no,character recipe (AI design + 3D + rig),Old char_kit body still used by Townsfolk/Hero.BODIES for visitors and crowd folk (and as the clothes fit reference for nina.glb). Remaking it refreshes every folk made from it.
+Townsfolk body: Hippo (old Nina model),NPCs & townsfolk,"Visitors and folk built on it (episodes, Far Future, Glenmoor, Flurry)",.glb (baked),models/characters/nina.glb,no,character recipe (AI design + 3D + rig),Old char_kit body still used by Townsfolk/Hero.BODIES for visitors and crowd folk (and as the clothes fit reference for nina.glb). Remaking it refreshes every folk made from it.
+Townsfolk body: Kid (old Dash model),NPCs & townsfolk,"Visitors and folk built on it (episodes, Far Future, Glenmoor, Flurry)",.glb (baked),models/characters/bike_boy.glb,no,character recipe (AI design + 3D + rig),Old char_kit body still used by Townsfolk/Hero.BODIES for visitors and crowd folk (and as the clothes fit reference for nina.glb). Remaking it refreshes every folk made from it.
+Townsfolk body: Moth (old Pip model),NPCs & townsfolk,"Visitors and folk built on it (episodes, Far Future, Glenmoor, Flurry)",.glb (baked),models/characters/moth_kid.glb,no,character recipe (AI design + 3D + rig),Old char_kit body still used by Townsfolk/Hero.BODIES for visitors and crowd folk (and as the clothes fit reference for nina.glb). Remaking it refreshes every folk made from it.
+"Far Future folk (Juno, Pixel, Grandpa Gizmo, Vega, Bleep, Orla)",Crowd & little aliens,Far Future,code-built (body kits),scripts/far_future.gd FOLK,no,character recipe (AI design + 3D + rig),Ride on the body-kit remakes; no extra GPU unless each gets its own design
+Time-faded people and visitors through cracks,Crowd & little aliens,"Far Future, the Void",code-built (body kits),far_future.gd; visitor_crack.gd,no,character recipe (AI design + 3D + rig),Ride on the body-kit remakes
+Sunfolk and Moonfolk,Crowd & little aliens,Glenmoor,code-built (body kits + scarves),scripts/glenmoor.gd,no,character recipe (AI design + 3D + rig),Ride on the body-kit remakes
+Race rivals (friends on rides),Crowd & little aliens,Race circuits,AI .glb + code rides,scripts/race_rival.gd,partial,keep (already done),Friends are done; their rides are the ride rows
+Little alien blue,Crowd & little aliens,Race circuits; Star Arena; The Void town,.glb (not baked),models/characters/little_alien_blue.glb,partial,awaiting design picks,AI test model little_alien_blue_ai.glb exists on the test branch (little_aliens.gd swaps it in when present); waiting on Hayden's pick. Also the sports hosts and Tally.
+Little alien orange,Crowd & little aliens,Race circuits; Star Arena; The Void town,.glb (not baked),models/characters/little_alien_orange.glb,partial,awaiting design picks,AI test model little_alien_orange_ai.glb exists on the test branch (little_aliens.gd swaps it in when present); waiting on Hayden's pick. Also the sports hosts and Tally.
+Little alien pink,Crowd & little aliens,Race circuits; Star Arena; The Void town,.glb (not baked),models/characters/little_alien_pink.glb,partial,awaiting design picks,AI test model little_alien_pink_ai.glb exists on the test branch (little_aliens.gd swaps it in when present); waiting on Hayden's pick. Also the sports hosts and Tally.
+Tuftling crowd,Crowd & little aliens,Secret Garden,AI .glb,scripts/garden_folk.gd,yes,keep (already done),Wears the eight named Tuftlings
+Little alien green,Crowd & little aliens,Star Arena; The Void town,.glb (not baked),models/characters/little_alien_green.glb,partial,awaiting design picks,AI test model little_alien_green_ai.glb exists on the test branch (little_aliens.gd swaps it in when present); waiting on Hayden's pick. Also the sports hosts and Tally.
+Little alien purple,Crowd & little aliens,Star Arena; The Void town,.glb (not baked),models/characters/little_alien_purple.glb,partial,awaiting design picks,AI test model little_alien_purple_ai.glb exists on the test branch (little_aliens.gd swaps it in when present); waiting on Hayden's pick. Also the sports hosts and Tally.
+Little alien red,Crowd & little aliens,Star Arena; The Void town,.glb (not baked),models/characters/little_alien_red.glb,partial,awaiting design picks,AI test model little_alien_red_ai.glb exists on the test branch (little_aliens.gd swaps it in when present); waiting on Hayden's pick. Also the sports hosts and Tally.
+Little alien yellow,Crowd & little aliens,Star Arena; The Void town,.glb (not baked),models/characters/little_alien_yellow.glb,partial,awaiting design picks,AI test model little_alien_yellow_ai.glb exists on the test branch (little_aliens.gd swaps it in when present); waiting on Hayden's pick. Also the sports hosts and Tally.
+Aquarium tanks and school fish,Animals & critters,Aquarium (the Void),code-built mesh,scripts/fish_school.gd; build_interiors.gd,no,AI image-to-3D,Generic fish
+Cuckoo and birds,Animals & critters,"Clockwork Tower, Frozen Moment, Secret Garden",code-built mesh,clock_tower.gd; frozen_moment.gd; secret_garden_way.gd,no,AI image-to-3D,
+Fluffkins (5 highland calves),Animals & critters,Glenmoor,code-built mesh,scripts/glenmoor.gd,no,design picks first,Herded for the Sun Charm
+Hermez (crane) and Rolo (rhino),Animals & critters,Lily Pond (the Void),.glb,models/characters/hermez.glb; rolo.glb,partial,keep (already done),Rolo is AI-made (done); Hermez has its own character row
+"Rare fish (Wishfin, Pond Prince, Crystal Guppy, Leafy Minnow, Frostfin, Glowbelly, Bopfish, Rainbow Puffer)",Animals & critters,"Portal worlds, then the Aquarium",code-built mesh,scripts/rare_fish.gd,no,AI image-to-3D,8 fish to collect
+Butterflies on giant flowers,Animals & critters,Rhythm Springs,code-built mesh,tools/build_rhythm_springs.gd,no,AI image-to-3D,
+Ducks and ducklings,Animals & critters,Stars Hollow,code-built mesh,scripts/duckling_day.gd,no,AI image-to-3D,
+Lost Halloween cat,Animals & critters,Stars Hollow,code-built mesh,scripts/earth_job_prop.gd,no,AI image-to-3D,
+Snappy (Bramble's flytrap),Animals & critters,The Void town,code-built mesh,scripts/snappy.gd,no,design picks first,Rides with Bramble (done); Snappy is still shapes
+Glowing jellyfish (sky and reef),Animals & critters,Tide Reef,code-built mesh,world_sky.gd; tide_reef.gd,no,AI image-to-3D,
+Crabs,Animals & critters,"Tide Reef, Rhythm Springs",code-built mesh,tide_reef.gd; build_rhythm_springs.gd,no,AI image-to-3D,Rhythm Springs beach crabs (look only)
+The lonely centipede (friend),Friends & characters,"Dusk's Embrace, school corner, Dark Hollow",code-built mesh,scripts/centipede_friend.gd; centipede_walker.gd; build_centipede.gd,no,design picks first,Same body is used for her boss fight (own row)
+Bramble,Friends & characters,Everywhere (friends),AI .glb,models/characters/bramble_ai.glb,yes,keep (already done),AI-made like the friends
+Bruno (the Void),Friends & characters,Everywhere (friends),AI .glb,models/characters/bruno_ai.glb,yes,keep (already done),AI-made like the friends
+Dash,Friends & characters,Everywhere (friends),AI .glb,models/characters/dash_ai.glb,yes,keep (already done),AI-made like the friends
+Green Man,Friends & characters,Everywhere (friends),.glb (not baked),models/characters/green_man.glb,no,character recipe (AI design + 3D + rig),
+Heather,Friends & characters,Everywhere (friends),AI .glb,models/characters/heather_ai.glb,yes,keep (already done),AI-made like the friends
+Melody,Friends & characters,Everywhere (friends),AI .glb,models/characters/melody_ai.glb,yes,keep (already done),AI-made like the friends
+Pip,Friends & characters,Everywhere (friends),AI .glb,models/characters/pip_ai.glb,yes,keep (already done),AI-made like the friends
+Rex,Friends & characters,Everywhere (friends),AI .glb,models/characters/rex_ai.glb,yes,keep (already done),AI-made like the friends
+Rook,Friends & characters,Everywhere (friends),AI .glb,models/characters/rook_ai.glb,yes,keep (already done),AI-made like the friends
+"Flurry (arctic fox kid, friend)",Friends & characters,"Frozen Moment, party",code-built (cat body + fox tail),scripts/frozen_moment.gd flurry_model,no,design picks first,No drawing yet; code-built creature
+Hero body: boy (player and Earth townsfolk),Friends & characters,Player,.glb (baked),models/characters/human_boy.glb,no,player character thread,Hero bodies also carry every Earth townsfolk (Townsfolk uses Hero.apply); owned by the Rework the player character model thread (Dec 2)
+Hero body: girl (player and Earth townsfolk),Friends & characters,Player,.glb (baked),models/characters/human_girl.glb,no,player character thread,Hero bodies also carry every Earth townsfolk (Townsfolk uses Hero.apply); owned by the Rework the player character model thread (Dec 2)
+Nina (the Void),Friends & characters,The Void town,AI .glb,models/characters/nina_ai.glb,yes,keep (already done),AI-made like the friends
+"Otto (octopus, friend)",Friends & characters,"Tide Reef, party",code-built mesh,scripts/tide_reef.gd otto_model,no,design picks first,No drawing yet
+Hairstyle: Afro,Clothes & hats,Hero creator and townsfolk,code-built mesh,scripts/hair_kit.gd; hairstyles.gd,no,player character thread,Must sit on CROWN of both hero bodies; best done after the hero bodies are remade; owned by the Rework the player character model thread (Dec 2)
+Hairstyle: Afro puffs,Clothes & hats,Hero creator and townsfolk,code-built mesh,scripts/hair_kit.gd; hairstyles.gd,no,player character thread,Must sit on CROWN of both hero bodies; best done after the hero bodies are remade; owned by the Rework the player character model thread (Dec 2)
+Hairstyle: Big curls,Clothes & hats,Hero creator and townsfolk,code-built mesh,scripts/hair_kit.gd; hairstyles.gd,no,player character thread,Must sit on CROWN of both hero bodies; best done after the hero bodies are remade; owned by the Rework the player character model thread (Dec 2)
+Hairstyle: Bob with bangs,Clothes & hats,Hero creator and townsfolk,code-built mesh,scripts/hair_kit.gd; hairstyles.gd,no,player character thread,Must sit on CROWN of both hero bodies; best done after the hero bodies are remade; owned by the Rework the player character model thread (Dec 2)
+Hairstyle: Buzz cut,Clothes & hats,Hero creator and townsfolk,code-built mesh,scripts/hair_kit.gd; hairstyles.gd,no,player character thread,Must sit on CROWN of both hero bodies; best done after the hero bodies are remade; owned by the Rework the player character model thread (Dec 2)
+Hairstyle: Curly top,Clothes & hats,Hero creator and townsfolk,code-built mesh,scripts/hair_kit.gd; hairstyles.gd,no,player character thread,Must sit on CROWN of both hero bodies; best done after the hero bodies are remade; owned by the Rework the player character model thread (Dec 2)
+Hairstyle: Faux-hawk,Clothes & hats,Hero creator and townsfolk,code-built mesh,scripts/hair_kit.gd; hairstyles.gd,no,player character thread,Must sit on CROWN of both hero bodies; best done after the hero bodies are remade; owned by the Rework the player character model thread (Dec 2)
+Hairstyle: Hero spikes,Clothes & hats,Hero creator and townsfolk,code-built mesh,scripts/hair_kit.gd; hairstyles.gd,no,player character thread,Must sit on CROWN of both hero bodies; best done after the hero bodies are remade; owned by the Rework the player character model thread (Dec 2)
+Hairstyle: High ponytail,Clothes & hats,Hero creator and townsfolk,code-built mesh,scripts/hair_kit.gd; hairstyles.gd,no,player character thread,Must sit on CROWN of both hero bodies; best done after the hero bodies are remade; owned by the Rework the player character model thread (Dec 2)
+Hairstyle: Long and straight,Clothes & hats,Hero creator and townsfolk,code-built mesh,scripts/hair_kit.gd; hairstyles.gd,no,player character thread,Must sit on CROWN of both hero bodies; best done after the hero bodies are remade; owned by the Rework the player character model thread (Dec 2)
+Hairstyle: Long braid,Clothes & hats,Hero creator and townsfolk,code-built mesh,scripts/hair_kit.gd; hairstyles.gd,no,player character thread,Must sit on CROWN of both hero bodies; best done after the hero bodies are remade; owned by the Rework the player character model thread (Dec 2)
+Hairstyle: Messy mop,Clothes & hats,Hero creator and townsfolk,code-built mesh,scripts/hair_kit.gd; hairstyles.gd,no,player character thread,Must sit on CROWN of both hero bodies; best done after the hero bodies are remade; owned by the Rework the player character model thread (Dec 2)
+Hairstyle: Middle part,Clothes & hats,Hero creator and townsfolk,code-built mesh,scripts/hair_kit.gd; hairstyles.gd,no,player character thread,Must sit on CROWN of both hero bodies; best done after the hero bodies are remade; owned by the Rework the player character model thread (Dec 2)
+Hairstyle: Pixie cut,Clothes & hats,Hero creator and townsfolk,code-built mesh,scripts/hair_kit.gd; hairstyles.gd,no,player character thread,Must sit on CROWN of both hero bodies; best done after the hero bodies are remade; owned by the Rework the player character model thread (Dec 2)
+Hairstyle: Quiff,Clothes & hats,Hero creator and townsfolk,code-built mesh,scripts/hair_kit.gd; hairstyles.gd,no,player character thread,Must sit on CROWN of both hero bodies; best done after the hero bodies are remade; owned by the Rework the player character model thread (Dec 2)
+Hairstyle: Side ponytail,Clothes & hats,Hero creator and townsfolk,code-built mesh,scripts/hair_kit.gd; hairstyles.gd,no,player character thread,Must sit on CROWN of both hero bodies; best done after the hero bodies are remade; owned by the Rework the player character model thread (Dec 2)
+Hairstyle: Space buns,Clothes & hats,Hero creator and townsfolk,code-built mesh,scripts/hair_kit.gd; hairstyles.gd,no,player character thread,Must sit on CROWN of both hero bodies; best done after the hero bodies are remade; owned by the Rework the player character model thread (Dec 2)
+Hairstyle: Swoop fringe,Clothes & hats,Hero creator and townsfolk,code-built mesh,scripts/hair_kit.gd; hairstyles.gd,no,player character thread,Must sit on CROWN of both hero bodies; best done after the hero bodies are remade; owned by the Rework the player character model thread (Dec 2)
+Hairstyle: Top knot,Clothes & hats,Hero creator and townsfolk,code-built mesh,scripts/hair_kit.gd; hairstyles.gd,no,player character thread,Must sit on CROWN of both hero bodies; best done after the hero bodies are remade; owned by the Rework the player character model thread (Dec 2)
+Hairstyle: Twin tails,Clothes & hats,Hero creator and townsfolk,code-built mesh,scripts/hair_kit.gd; hairstyles.gd,no,player character thread,Must sit on CROWN of both hero bodies; best done after the hero bodies are remade; owned by the Rework the player character model thread (Dec 2)
+Clothes: Bow Tie,Clothes & hats,Player wardrobe,code-built mesh,scripts/clothes.gd hat_or_piece(),no,player character thread,Fitted to the body by clothes.gd; owned by the Rework the player character model thread (Dec 2)
+Clothes: Butterfly Wings,Clothes & hats,Player wardrobe,code-built mesh,scripts/clothes.gd hat_or_piece(),no,player character thread,Fitted to the body by clothes.gd; owned by the Rework the player character model thread (Dec 2)
+Clothes: Cozy Mittens,Clothes & hats,Player wardrobe,code-built mesh,scripts/clothes.gd hat_or_piece(),no,player character thread,Fitted to the body by clothes.gd; owned by the Rework the player character model thread (Dec 2)
+Clothes: Cozy Scarf,Clothes & hats,Player wardrobe,code-built mesh,scripts/clothes.gd hat_or_piece(),no,player character thread,Fitted to the body by clothes.gd; owned by the Rework the player character model thread (Dec 2)
+Clothes: Crystal Necklace,Clothes & hats,Player wardrobe,code-built mesh,scripts/clothes.gd hat_or_piece(),no,player character thread,Fitted to the body by clothes.gd; owned by the Rework the player character model thread (Dec 2)
+Clothes: Denim Overalls (pattern),Clothes & hats,Player wardrobe,2D texture (code pattern),scripts/clothes.gd RESTYLE/_pattern,no,player character thread,A pattern painted on the body's own top/bottoms/shoes; owned by the Rework the player character model thread (Dec 2)
+Clothes: Galaxy Tee (pattern),Clothes & hats,Player wardrobe,2D texture (code pattern),scripts/clothes.gd RESTYLE/_pattern,no,player character thread,A pattern painted on the body's own top/bottoms/shoes; owned by the Rework the player character model thread (Dec 2)
+Clothes: Garden Gloves,Clothes & hats,Player wardrobe,code-built mesh,scripts/clothes.gd hat_or_piece(),no,player character thread,Fitted to the body by clothes.gd; owned by the Rework the player character model thread (Dec 2)
+Clothes: Heart Shades,Clothes & hats,Player wardrobe,code-built mesh,scripts/clothes.gd hat_or_piece(),no,player character thread,Fitted to the body by clothes.gd; owned by the Rework the player character model thread (Dec 2)
+Clothes: Hero Gloves,Clothes & hats,Player wardrobe,code-built mesh,scripts/clothes.gd hat_or_piece(),no,player character thread,Fitted to the body by clothes.gd; owned by the Rework the player character model thread (Dec 2)
+Clothes: Lab Goggles,Clothes & hats,Player wardrobe,code-built mesh,scripts/clothes.gd hat_or_piece(),no,player character thread,Fitted to the body by clothes.gd; owned by the Rework the player character model thread (Dec 2)
+Clothes: Minty Polka Dots (pattern),Clothes & hats,Player wardrobe,2D texture (code pattern),scripts/clothes.gd RESTYLE/_pattern,no,player character thread,A pattern painted on the body's own top/bottoms/shoes; owned by the Rework the player character model thread (Dec 2)
+Clothes: Moon Boots,Clothes & hats,Player wardrobe,code-built mesh,scripts/clothes.gd hat_or_piece(),no,player character thread,Fitted to the body by clothes.gd; owned by the Rework the player character model thread (Dec 2)
+Clothes: Pip's Moth Wings,Clothes & hats,Player wardrobe,code-built mesh,scripts/clothes.gd hat_or_piece(),no,player character thread,Fitted to the body by clothes.gd; owned by the Rework the player character model thread (Dec 2)
+Clothes: Rainbow Sneakers (pattern),Clothes & hats,Player wardrobe,2D texture (code pattern),scripts/clothes.gd RESTYLE/_pattern,no,player character thread,A pattern painted on the body's own top/bottoms/shoes; owned by the Rework the player character model thread (Dec 2)
+Clothes: Shift Watch,Clothes & hats,Player wardrobe,code-built mesh,scripts/clothes.gd hat_or_piece(),no,player character thread,Fitted to the body by clothes.gd; owned by the Rework the player character model thread (Dec 2)
+Clothes: Space Goggles,Clothes & hats,Player wardrobe,code-built mesh,scripts/clothes.gd hat_or_piece(),no,player character thread,Fitted to the body by clothes.gd; owned by the Rework the player character model thread (Dec 2)
+Clothes: Sparkle Slippers (pattern),Clothes & hats,Player wardrobe,2D texture (code pattern),scripts/clothes.gd RESTYLE/_pattern,no,player character thread,A pattern painted on the body's own top/bottoms/shoes; owned by the Rework the player character model thread (Dec 2)
+Clothes: Star Glasses,Clothes & hats,Player wardrobe,code-built mesh,scripts/clothes.gd hat_or_piece(),no,player character thread,Fitted to the body by clothes.gd; owned by the Rework the player character model thread (Dec 2)
+Clothes: Stripy Shirt (pattern),Clothes & hats,Player wardrobe,2D texture (code pattern),scripts/clothes.gd RESTYLE/_pattern,no,player character thread,A pattern painted on the body's own top/bottoms/shoes; owned by the Rework the player character model thread (Dec 2)
+Clothes: Sunshine Shirt (pattern),Clothes & hats,Player wardrobe,2D texture (code pattern),scripts/clothes.gd RESTYLE/_pattern,no,player character thread,A pattern painted on the body's own top/bottoms/shoes; owned by the Rework the player character model thread (Dec 2)
+Clothes: Super Cape,Clothes & hats,Player wardrobe,code-built mesh,scripts/clothes.gd hat_or_piece(),no,player character thread,Fitted to the body by clothes.gd _tailor; cape is shaped in code; owned by the Rework the player character model thread (Dec 2)
+Clothes: Time Keeper Pendant,Clothes & hats,Player wardrobe,code-built mesh,scripts/clothes.gd hat_or_piece(),no,player character thread,Fitted to the body by clothes.gd; owned by the Rework the player character model thread (Dec 2)
+Clothes: Time Keeper Watch,Clothes & hats,Player wardrobe,code-built mesh,scripts/clothes.gd hat_or_piece(),no,player character thread,Fitted to the body by clothes.gd; owned by the Rework the player character model thread (Dec 2)
+Clothes: Toy Jetpack,Clothes & hats,Player wardrobe,code-built mesh,scripts/clothes.gd hat_or_piece(),no,player character thread,Fitted to the body by clothes.gd; owned by the Rework the player character model thread (Dec 2)
+Clothes: Turtle Shell,Clothes & hats,Player wardrobe,code-built mesh,scripts/clothes.gd hat_or_piece(),no,player character thread,Fitted to the body by clothes.gd; owned by the Rework the player character model thread (Dec 2)
+Clothes: Twirly Tutu,Clothes & hats,Player wardrobe,code-built mesh,scripts/clothes.gd hat_or_piece(),no,player character thread,Fitted to the body by clothes.gd; owned by the Rework the player character model thread (Dec 2)
+Skin colour set: Champion Gold,Clothes & hats,Player wardrobe,colour set,scripts/skins.gd,no,player character thread,Colours only; check against the new bodies; owned by the Rework the player character model thread (Dec 2)
+Skin colour set: Checkered Flag,Clothes & hats,Player wardrobe,colour set,scripts/skins.gd,no,player character thread,Colours only; check against the new bodies; owned by the Rework the player character model thread (Dec 2)
+Skin colour set: Clockwork Brass,Clothes & hats,Player wardrobe,colour set,scripts/skins.gd,no,player character thread,Colours only; check against the new bodies; owned by the Rework the player character model thread (Dec 2)
+Skin colour set: Comet Tail,Clothes & hats,Player wardrobe,colour set,scripts/skins.gd,no,player character thread,Colours only; check against the new bodies; owned by the Rework the player character model thread (Dec 2)
+Skin colour set: Midnight Hour,Clothes & hats,Player wardrobe,colour set,scripts/skins.gd,no,player character thread,Colours only; check against the new bodies; owned by the Rework the player character model thread (Dec 2)
+Skin colour set: Starlight,Clothes & hats,Player wardrobe,colour set,scripts/skins.gd,no,player character thread,Colours only; check against the new bodies; owned by the Rework the player character model thread (Dec 2)
+Hat: Acorn cap,Clothes & hats,"Player wardrobe (shop, rewards)",code-built mesh,scripts/cosmetics.gd hat(),no,player character thread,Must fit HAT_Y on every hero head; keep the pivot; owned by the Rework the player character model thread (Dec 2)
+Hat: Aviator cap,Clothes & hats,"Player wardrobe (shop, rewards)",code-built mesh,scripts/cosmetics.gd hat(),no,player character thread,Must fit HAT_Y on every hero head; keep the pivot; owned by the Rework the player character model thread (Dec 2)
+Hat: Champion cup,Clothes & hats,"Player wardrobe (shop, rewards)",code-built mesh,scripts/cosmetics.gd hat(),no,player character thread,Must fit HAT_Y on every hero head; keep the pivot; owned by the Rework the player character model thread (Dec 2)
+Hat: Champion sweatband,Clothes & hats,"Player wardrobe (shop, rewards)",code-built mesh,scripts/cosmetics.gd hat(),no,player character thread,Must fit HAT_Y on every hero head; keep the pivot; owned by the Rework the player character model thread (Dec 2)
+Hat: Crystal tiara,Clothes & hats,"Player wardrobe (shop, rewards)",code-built mesh,scripts/cosmetics.gd hat(),no,player character thread,Must fit HAT_Y on every hero head; keep the pivot; owned by the Rework the player character model thread (Dec 2)
+Hat: Dash cap,Clothes & hats,"Player wardrobe (shop, rewards)",code-built mesh,scripts/cosmetics.gd hat(),no,player character thread,Must fit HAT_Y on every hero head; keep the pivot; owned by the Rework the player character model thread (Dec 2)
+Hat: Ember frills,Clothes & hats,"Player wardrobe (shop, rewards)",code-built mesh,scripts/cosmetics.gd hat(),no,player character thread,Must fit HAT_Y on every hero head; keep the pivot; owned by the Rework the player character model thread (Dec 2)
+Hat: Flower crown,Clothes & hats,"Player wardrobe (shop, rewards)",code-built mesh,scripts/cosmetics.gd hat(),no,player character thread,Must fit HAT_Y on every hero head; keep the pivot; owned by the Rework the player character model thread (Dec 2)
+Hat: Friendship circlet,Clothes & hats,"Player wardrobe (shop, rewards)",code-built mesh,scripts/cosmetics.gd hat(),no,player character thread,Must fit HAT_Y on every hero head; keep the pivot; owned by the Rework the player character model thread (Dec 2)
+Hat: Glimmer antennae,Clothes & hats,"Player wardrobe (shop, rewards)",code-built mesh,scripts/cosmetics.gd hat(),no,player character thread,Must fit HAT_Y on every hero head; keep the pivot; owned by the Rework the player character model thread (Dec 2)
+Hat: Gloop crown,Clothes & hats,"Player wardrobe (shop, rewards)",code-built mesh,scripts/cosmetics.gd hat(),no,player character thread,Must fit HAT_Y on every hero head; keep the pivot; owned by the Rework the player character model thread (Dec 2)
+Hat: Headphones (starry headphones),Clothes & hats,"Player wardrobe (shop, rewards)",code-built mesh,scripts/cosmetics.gd hat(),no,player character thread,Must fit HAT_Y on every hero head; keep the pivot; owned by the Rework the player character model thread (Dec 2)
+Hat: Kite hat,Clothes & hats,"Player wardrobe (shop, rewards)",code-built mesh,scripts/cosmetics.gd hat(),no,player character thread,Must fit HAT_Y on every hero head; keep the pivot; owned by the Rework the player character model thread (Dec 2)
+Hat: Lantern hat,Clothes & hats,"Player wardrobe (shop, rewards)",code-built mesh,scripts/cosmetics.gd hat(),no,player character thread,Must fit HAT_Y on every hero head; keep the pivot; owned by the Rework the player character model thread (Dec 2)
+Hat: Lily pad hat,Clothes & hats,"Player wardrobe (shop, rewards)",code-built mesh,scripts/cosmetics.gd hat(),no,player character thread,Must fit HAT_Y on every hero head; keep the pivot; owned by the Rework the player character model thread (Dec 2)
+Hat: Propeller cap,Clothes & hats,"Player wardrobe (shop, rewards)",code-built mesh,scripts/cosmetics.gd hat(),no,player character thread,Must fit HAT_Y on every hero head; keep the pivot; owned by the Rework the player character model thread (Dec 2)
+Hat: Pumpkin hat,Clothes & hats,"Player wardrobe (shop, rewards)",code-built mesh,scripts/cosmetics.gd hat(),no,player character thread,Must fit HAT_Y on every hero head; keep the pivot; owned by the Rework the player character model thread (Dec 2)
+Hat: Racing helmet (champion's helmet),Clothes & hats,"Player wardrobe (shop, rewards)",code-built mesh,scripts/cosmetics.gd hat(),no,player character thread,Must fit HAT_Y on every hero head; keep the pivot; owned by the Rework the player character model thread (Dec 2)
+Hat: Rocket helmet,Clothes & hats,"Player wardrobe (shop, rewards)",code-built mesh,scripts/cosmetics.gd hat(),no,player character thread,Must fit HAT_Y on every hero head; keep the pivot; owned by the Rework the player character model thread (Dec 2)
+Hat: Shell crown,Clothes & hats,"Player wardrobe (shop, rewards)",code-built mesh,scripts/cosmetics.gd hat(),no,player character thread,Must fit HAT_Y on every hero head; keep the pivot; owned by the Rework the player character model thread (Dec 2)
+Hat: Sk8 beanie,Clothes & hats,"Player wardrobe (shop, rewards)",code-built mesh,scripts/clothes.gd (Bruno's beanie piece),no,player character thread,Must fit HAT_Y on every hero head; keep the pivot; owned by the Rework the player character model thread (Dec 2)
+Hat: Starfinder hat,Clothes & hats,"Player wardrobe (shop, rewards)",code-built mesh,scripts/cosmetics.gd hat(),no,player character thread,Must fit HAT_Y on every hero head; keep the pivot; owned by the Rework the player character model thread (Dec 2)
+Hat: Starhorn antlers / seraph halo,Clothes & hats,"Player wardrobe (shop, rewards)",code-built mesh,scripts/cosmetics.gd hat(),no,player character thread,Must fit HAT_Y on every hero head; keep the pivot; owned by the Rework the player character model thread (Dec 2)
+Hat: Virtue laurel,Clothes & hats,"Player wardrobe (shop, rewards)",code-built mesh,scripts/cosmetics.gd hat(),no,player character thread,Must fit HAT_Y on every hero head; keep the pivot; owned by the Rework the player character model thread (Dec 2)
+Hat: Wanderer hat,Clothes & hats,"Player wardrobe (shop, rewards)",code-built mesh,scripts/cosmetics.gd hat(),no,player character thread,Must fit HAT_Y on every hero head; keep the pivot; owned by the Rework the player character model thread (Dec 2)
+Hat: Witch hat,Clothes & hats,"Player wardrobe (shop, rewards)",code-built mesh,scripts/cosmetics.gd hat(),no,player character thread,Must fit HAT_Y on every hero head; keep the pivot; owned by the Rework the player character model thread (Dec 2)
+"Townsfolk extras (apron, guitar, chef hat, pearls, fire helmet, book, moustache... 28 pieces)",Clothes & hats,Stars Hollow townsfolk,code-built mesh,scripts/townsfolk.gd EXTRAS,no,player character thread,Fold into each townsfolk's character design; no separate GPU; owned by the Rework the player character model thread (Dec 2)
+Big map and corner minimap,UI & HUD,Screens,code-built UI,scripts/map_screen.gd,no,shader/effect restyle,"Drawn in code from the shared theme; restyle the theme, no GPU"
+Boss health bar and intro cards,UI & HUD,Screens,code-built UI,scripts/boss_hud.gd; place_intro.gd,no,shader/effect restyle,"Drawn in code from the shared theme; restyle the theme, no GPU"
+Boss name meter over bosses,UI & HUD,Screens,code-built UI,scripts/boss_bar.gd,no,shader/effect restyle,"Drawn in code from the shared theme; restyle the theme, no GPU"
+Character creator,UI & HUD,Screens,code-built UI,scripts/creator.gd; face_sculpt.gd,no,shader/effect restyle,"Drawn in code from the shared theme; restyle the theme, no GPU"
+Dialogue box and talk prompts,UI & HUD,Screens,code-built UI,scripts/dialogue.gd,no,shader/effect restyle,"Drawn in code from the shared theme; restyle the theme, no GPU"
+Earth map picture,UI & HUD,Screens,code-built UI,ui/earth_map.json; map_screen.gd,no,2D redraw (Qwen image),Painted background/picture
+Friend wheel and friend face,UI & HUD,Screens,code-built UI,scripts/friend_wheel.gd; friend_face.gd,no,shader/effect restyle,"Drawn in code from the shared theme; restyle the theme, no GPU"
+Gadget wheel and readout,UI & HUD,Screens,code-built UI,scripts/gadget_wheel.gd,no,shader/effect restyle,"Drawn in code from the shared theme; restyle the theme, no GPU"
+"HUD (stats, clock, messages, captions, Saved note)",UI & HUD,Screens,code-built UI,scripts/hud.gd,no,shader/effect restyle,"Drawn in code from the shared theme; restyle the theme, no GPU"
+Loading screen,UI & HUD,Screens,code-built UI,scripts/loading_screen.gd,no,2D redraw (Qwen image),Painted background/picture
+Outfit wheel,UI & HUD,Screens,code-built UI,scripts/outfit_wheel.gd,no,shader/effect restyle,"Drawn in code from the shared theme; restyle the theme, no GPU"
+Pause menu (picture tiles over blur),UI & HUD,Screens,code-built UI,scripts/pause_menu.gd; menu_backdrop.gdshader,no,shader/effect restyle,"Drawn in code from the shared theme; restyle the theme, no GPU"
+Place intro cutscene cards,UI & HUD,Screens,code-built UI,scripts/place_intro.gd,no,2D redraw (Qwen image),Painted background/picture
+"Player menu sheets (Quests, Goals, Map, Calendar, Hero, Bag, Skate, Settings, Save)",UI & HUD,Screens,code-built UI,scripts/player_menu.gd,no,shader/effect restyle,"Drawn in code from the shared theme; restyle the theme, no GPU"
+Quest cards,UI & HUD,Screens,code-built UI,scripts/quests.gd; quest_picture.gd,no,shader/effect restyle,"Drawn in code from the shared theme; restyle the theme, no GPU"
+"Race HUD (lap, place, power-up, countdown, results)",UI & HUD,Screens,code-built UI,scripts/race_hud.gd,no,shader/effect restyle,"Drawn in code from the shared theme; restyle the theme, no GPU"
+Rider select (Skaters' Corner),UI & HUD,Screens,code-built UI,scripts/rider_select.gd,no,shader/effect restyle,"Drawn in code from the shared theme; restyle the theme, no GPU"
+Season dial,UI & HUD,Screens,code-built UI,scripts/season_dial.gd,no,shader/effect restyle,"Drawn in code from the shared theme; restyle the theme, no GPU"
+Settings screens,UI & HUD,Screens,code-built UI,scripts/settings.gd; pause_menu.gd,no,shader/effect restyle,"Drawn in code from the shared theme; restyle the theme, no GPU"
+"Shared menu theme (panels, buttons, outlines)",UI & HUD,Screens,code-built UI,scripts/ui_style.gd; ui/theme.tres; ui_juice.gd,no,shader/effect restyle,"Drawn in code from the shared theme; restyle the theme, no GPU"
+Shop window and wardrobe,UI & HUD,Screens,code-built UI,scripts/shop.gd,no,shader/effect restyle,"Drawn in code from the shared theme; restyle the theme, no GPU"
+"Skate HUD (combo, balance meter, score)",UI & HUD,Screens,code-built UI,scripts/skate_hud.gd,no,shader/effect restyle,"Drawn in code from the shared theme; restyle the theme, no GPU"
+Sleep picker (bed),UI & HUD,Screens,code-built UI,scripts/bed.gd,no,shader/effect restyle,"Drawn in code from the shared theme; restyle the theme, no GPU"
+Tips pop-ups and menu tour bubble,UI & HUD,Screens,code-built UI,scripts/tips.gd; menu_tour.gd,no,shader/effect restyle,"Drawn in code from the shared theme; restyle the theme, no GPU"
+Title screen,UI & HUD,Screens,code-built UI,scripts/title_screen.gd; scenes/title/title.tscn,no,2D redraw (Qwen image),Painted background/picture
+Town map picture,UI & HUD,Screens,2D texture,ui/town_map.png; ui/town_map.json,no,2D redraw (Qwen image),Painted background/picture
+Watch face clock,UI & HUD,Screens,code-built UI,scripts/watch_face.gd,no,shader/effect restyle,"Drawn in code from the shared theme; restyle the theme, no GPU"
+Gadget wheel icons (7 gadgets),Icons,Menus,code-drawn 2D,scripts/gadget_wheel.gd _icon,no,2D redraw (Qwen image),Drawn from shapes now; Qwen pictures would replace them
+Map legend and pin icons,Icons,Menus,code-drawn 2D,scripts/map_screen.gd _legend_icon,no,2D redraw (Qwen image),Drawn from shapes now; Qwen pictures would replace them
+"Menu icons (21: access, assist, bag, calendar, clock, close, controls, display, goals, hero, home, map, new game, quests, quit, resume, save, settings, sound, tips, tour, worlds)",Icons,Menus,code-drawn 2D,scripts/ui_icons.gd,no,2D redraw (Qwen image),Drawn from shapes now; Qwen pictures would replace them
+Quest giver badges,Icons,Menus,code-drawn 2D,scripts/quest_picture.gd,no,2D redraw (Qwen image),Drawn from shapes now; Qwen pictures would replace them
+"Quarter skies (Dawn, Noon blaze, Dusk, Midnight)",Skies & clouds,Clock quarters,shader,day_night.gd; quarter_level.gd,no,shader/effect restyle,
+Dream skies and haze,Skies & clouds,Dream scenes,shader,dream_sky.gdshader; world_dream_sky.gdshader; dream_haze.gdshader,no,shader/effect restyle,
+"Portal world skies (one per world: bubbles, jellyfish, auroras...)",Skies & clouds,Portal worlds,shader,scripts/world_sky.gd,no,shader/effect restyle,
+Shard Isle sky,Skies & clouds,Shard Isle,shader,scripts/shard_sky.gd,no,shader/effect restyle,
+"Earth's sky (day, night, stars, moon, clouds)",Skies & clouds,Stars Hollow,shader,scripts/earth_world.gd; build_earth.gd _sky,no,shader/effect restyle,
+Far hills and backdrops (Earth),Skies & clouds,Stars Hollow,code-built mesh,tools/build_earth.gd _far_hills,no,map thread,Ground/landform pass owns backdrops
+Ringed planet and sky objects,Skies & clouds,The Void,code-built mesh,tools/build_town.gd _sky_objects,no,AI image-to-3D,
+"The Void's sky (green with cream streaks, sun, lamps day/night)",Skies & clouds,The Void,shader,scripts/day_night.gd,no,shader/effect restyle,
+Void clouds (walk-on and sky clouds),Skies & clouds,The Void,code-built mesh,tools/build_town.gd _clouds,no,AI image-to-3D,
+Boss tells (warning marks),Effects & particles,Boss fights,shader/particles,scripts/boss_tell.gd,no,shader/effect restyle,
+"Boss thrown bits (goo, gears, notes, rocks, ice, feathers, leaves, cubes, thorns, bubbles)",Effects & particles,Boss fights,code-built mesh,scripts/boss_bits.gd; boss_moves.gd,no,AI image-to-3D,
+Shock rings (boss stomps),Effects & particles,Boss fights,shader/particles,scripts/shock_ring.gd,no,shader/effect restyle,
+Wisps and glow-eyes,Effects & particles,Dusk's Embrace,code-built mesh,scripts/wisp.gd,no,shader/effect restyle,"Glowing wisps and blinking eyes; effect, not a creature"
+Bumps and boinks (collision feedback),Effects & particles,Everywhere,shader/particles,scripts/bumps.gd,no,shader/effect restyle,
+Chaos bursts (glitch cubes),Effects & particles,Everywhere,shader/particles,scripts/chaos_burst.gd,no,shader/effect restyle,
+Cosmic dust motes,Effects & particles,Everywhere,2D texture,scenes/fx/cosmic_mote.png; cosmic_dust.gd,no,2D redraw (Qwen image),Pixel effect sheet (pixelfx style)
+"Cracks between worlds (jump-in crack, opening)",Effects & particles,Everywhere,shader/particles,scripts/crack.gd; crack_opening.gd,no,shader/effect restyle,
+Deja vu fuzz,Effects & particles,Everywhere,shader/particles,scripts/deja_vu.gd,no,shader/effect restyle,
+Enemy pop / bubble-caught effect,Effects & particles,Everywhere,shader/particles,scripts/arsenal.gd; enemy_sleep.gd,no,shader/effect restyle,
+Fireflies,Effects & particles,Everywhere,shader/particles,quarter_level.gd; festival.gd; garden_folk.gd,no,shader/effect restyle,
+Freeze mod frost puff,Effects & particles,Everywhere,shader/particles,scripts/frost_puff.gd,no,shader/effect restyle,
+Game-feel bursts and confetti,Effects & particles,Everywhere,shader/particles,scripts/juice.gd; ui_juice.gd,no,shader/effect restyle,
+Gloop goo skin,Effects & particles,Everywhere,shader/particles,scenes/enemies/gloop_goo.gdshader,no,shader/effect restyle,
+Lantern flame flicker,Effects & particles,Everywhere,shader/particles,scripts/flame_flicker.gd,no,shader/effect restyle,
+"Pixel flame (fires, torches)",Effects & particles,Everywhere,2D texture,scenes/fx/game_flame.png; fire_fx.gd,no,2D redraw (Qwen image),Pixel effect sheet (pixelfx style)
+Portal swirl and sparkles,Effects & particles,Everywhere,shader/particles,scripts/portal.gd,no,shader/effect restyle,
+"Puffs, bubbles, leaves and water ripples",Effects & particles,Everywhere,shader/particles,scripts/fx.gd,no,shader/effect restyle,
+Race flow lines,Effects & particles,Everywhere,shader/particles,scripts/race_flow.gdshader,no,shader/effect restyle,
+Rainbow Ray beam and Disco Ball lights,Effects & particles,Everywhere,shader/particles,scripts/rainbow_ray.gd; disco_ball.gd,no,shader/effect restyle,
+Seer's lantern glow,Effects & particles,Everywhere,shader/particles,scripts/seer_lantern.gdshader,no,shader/effect restyle,
+Seraph sky beams and light splash,Effects & particles,Everywhere,2D texture,scenes/fx/sky_beam.png; light_splash.png; sky_light_fx.gd,no,2D redraw (Qwen image),Pixel effect sheet (pixelfx style)
+Star shawl shimmer,Effects & particles,Everywhere,shader/particles,scripts/star_shawl.gdshader,no,shader/effect restyle,
+Stone crack (Sinker Stones),Effects & particles,Everywhere,shader/particles,scripts/stone_crack.gd,no,shader/effect restyle,
+Swamp mist,Effects & particles,Everywhere,shader/particles,scripts/swamp_mist.gdshader,no,shader/effect restyle,
+"Taught moves' looks (frost breath, Pip's glow, April showers, Spring Step, groove, burrow, kinetic, wall crawl, make)",Effects & particles,Everywhere,shader/particles,frost_breath.gd; pip_glow.gd; showers.gd; spring_step.gd; groove.gd; burrow.gd; kinetic.gd; wall_crawl.gd; make.gd,no,shader/effect restyle,
+Tree twinkle,Effects & particles,Everywhere,2D texture,scenes/town/tree_twinkle.png,no,2D redraw (Qwen image),Pixel effect sheet (pixelfx style)
+Visitor cracks,Effects & particles,Everywhere,shader/particles,scripts/visitor_crack.gd,no,shader/effect restyle,
+Gorilla blaster bolt,Effects & particles,Far Future,code-built mesh,scripts/gorilla_bolt.gd,no,shader/effect restyle,
+Slime flood,Effects & particles,Gloop Kingdom,code-built mesh,scripts/slime_flood.gd,no,shader/effect restyle,Rising goo
+Swamp lurker eyes,Effects & particles,Swamps,code-built mesh,scripts/swamp_dangers.gd,no,shader/effect restyle,Two eyes in the water; a Muckling bursts out
+Sliver (secret slits),Effects & particles,The Void,code-built mesh,scripts/sliver.gd,no,shader/effect restyle,
+Spray paint marks,Decals/signs/posters,Everywhere,2D texture (code),scripts/paint.gd,no,2D redraw (Qwen image),Tags the player sprays
+Sticker: Daisy,Decals/signs/posters,Player's board,code-built mesh,scripts/cosmetics.gd sticker(),no,2D redraw (Qwen image),Flat decal on the skateboard
+Sticker: Music Note,Decals/signs/posters,Player's board,code-built mesh,scripts/cosmetics.gd sticker(),no,2D redraw (Qwen image),Flat decal on the skateboard
+Sticker: Paw Print,Decals/signs/posters,Player's board,code-built mesh,scripts/cosmetics.gd sticker(),no,2D redraw (Qwen image),Flat decal on the skateboard
+Sticker: Star,Decals/signs/posters,Player's board,code-built mesh,scripts/cosmetics.gd sticker(),no,2D redraw (Qwen image),Flat decal on the skateboard
+Sticker: Tick-Tock (watch),Decals/signs/posters,Player's board,code-built mesh,scripts/cosmetics.gd sticker(),no,2D redraw (Qwen image),Flat decal on the skateboard
+Park mural,Decals/signs/posters,The Void,code-built mesh,tools/build_town.gd,no,2D redraw (Qwen image),A painted wall picture
+Welcome sign,Decals/signs/posters,The Void,code-built mesh,tools/build_town.gd,no,AI image-to-3D,
+Bunting and pennants,Decals/signs/posters,The Void and Stars Hollow,code-built mesh,tools/build_earth.gd _bunting,no,2D redraw (Qwen image),
+Prayer flags and banners,Decals/signs/posters,The Void and Stars Hollow,code-built mesh,models/props/skyreach/prayer_flag.glb; race arch banner,no,2D redraw (Qwen image),Cloth pictures only
+Rex's mayor campaign posters,Decals/signs/posters,The Void and Stars Hollow,code-built mesh,tools/build_town.gd _rex_campaign,no,2D redraw (Qwen image),
+Shop and building name signs (Label3D text),Decals/signs/posters,The Void and Stars Hollow,code-built mesh,tools/build_earth.gd; build_town.gd; audit_signs.gd,no,shader/effect restyle,Text in the Kalam font
+Signposts and direction signs (the Void),Decals/signs/posters,The Void and Stars Hollow,code-built mesh,tools/build_town.gd _signposts,no,AI image-to-3D,Sign post .glb row too
+Skate goals board and class board,Decals/signs/posters,The Void and Stars Hollow,code-built mesh,skate_goals.gd; build_earth.gd,no,2D redraw (Qwen image),
+Sports signs,Decals/signs/posters,The Void and Stars Hollow,code-built mesh,tools/build_town.gd _sports_sign,no,2D redraw (Qwen image),
+Kalam Bold (all menus and subtitles),Fonts,Everywhere,font,ui/fonts/Kalam-Bold.ttf,no,keep (already done),OFL font; keep unless a new UI style asks for another
+"Flat water everywhere (lakes, ponds, pools, sea, fountains)",Water,Everywhere,shader,scripts/world_water.gd; garden_water.gdshader,yes,keep (already done),Done Dec 2
+Swamp water,Water,Everywhere,shader,scripts/swamp_water.gdshader,partial,keep (already done),Check whether world_water.gd covers the swamps
+Tarn ice,Water,Everywhere,shader,scripts/tarn_ice.gdshader,yes,map thread,Quarter land
+Underwater view,Water,Everywhere,shader,scripts/underwater.gdshader,partial,keep (already done),"Check: swimming view, not a surface"
+Waterfalls,Water,Everywhere,shader,scenes/town/waterfall.gdshader,partial,keep (already done),Check: not named in the world_water pass
+Boss chitin (boss skin),Ground & surfaces,Bosses (tiling skin),.glb (baked),models/props/bosses/boss_chitin.glb,no,texture-only repaint,Tiling detail on code-built bosses; may be dropped as bosses are remade
+Boss crust (boss skin),Ground & surfaces,Bosses (tiling skin),.glb (baked),models/props/bosses/boss_crust.glb,no,texture-only repaint,Tiling detail on code-built bosses; may be dropped as bosses are remade
+Boss feathers (boss skin),Ground & surfaces,Bosses (tiling skin),.glb (baked),models/props/bosses/boss_feathers.glb,no,texture-only repaint,Tiling detail on code-built bosses; may be dropped as bosses are remade
+Boss fleece (boss skin),Ground & surfaces,Bosses (tiling skin),.glb (baked),models/props/bosses/boss_fleece.glb,no,texture-only repaint,Tiling detail on code-built bosses; may be dropped as bosses are remade
+Boss fuzz (boss skin),Ground & surfaces,Bosses (tiling skin),.glb (baked),models/props/bosses/boss_fuzz.glb,no,texture-only repaint,Tiling detail on code-built bosses; may be dropped as bosses are remade
+Boss hide (boss skin),Ground & surfaces,Bosses (tiling skin),.glb (baked),models/props/bosses/boss_hide.glb,no,texture-only repaint,Tiling detail on code-built bosses; may be dropped as bosses are remade
+Boss scales (boss skin),Ground & surfaces,Bosses (tiling skin),.glb (baked),models/props/bosses/boss_scales.glb,no,texture-only repaint,Tiling detail on code-built bosses; may be dropped as bosses are remade
+Boss warts (boss skin),Ground & surfaces,Bosses (tiling skin),.glb (baked),models/props/bosses/boss_warts.glb,no,texture-only repaint,Tiling detail on code-built bosses; may be dropped as bosses are remade
+Ground detail shader,Ground & surfaces,Everywhere,shader / terrain,scripts/ground_detail.gdshader,partial,map thread,Map thread
+"Ground surfaces (turf, moss, cobble, sand, cliff strata shader)",Ground & surfaces,Everywhere,shader / terrain,scripts/ground_surfaces.gd; ground_surface.gdshader,yes,map thread,Map thread
+"Terrain (the Void, castle, garden .res)",Ground & surfaces,Everywhere,shader / terrain,tools/build_town.gd,partial,map thread,Map thread
+Zoysia grass shells,Ground & surfaces,Everywhere,shader / terrain,scripts/grass_shells.gd; zoysia.gdshaderinc,yes,map thread,Map thread
+Cliff Strata (ground layer),Ground & surfaces,Everywhere (ground),.glb (baked),models/props/surfaces/cliff_strata.glb,yes,map thread,Ground surfaces thread (ground_surfaces.gd)
+Cobble Path (ground layer),Ground & surfaces,Everywhere (ground),.glb (baked),models/props/surfaces/cobble_path.glb,yes,map thread,Ground surfaces thread (ground_surfaces.gd)
+Moss Ground (ground layer),Ground & surfaces,Everywhere (ground),.glb (baked),models/props/surfaces/moss_ground.glb,yes,map thread,Ground surfaces thread (ground_surfaces.gd)
+Sand (ground layer),Ground & surfaces,Everywhere (ground),.glb (baked),models/props/surfaces/sand.glb,yes,map thread,Ground surfaces thread (ground_surfaces.gd)
+Turf (ground layer),Ground & surfaces,Everywhere (ground),.glb (baked),models/props/surfaces/turf.glb,yes,map thread,Ground surfaces thread (ground_surfaces.gd)
+Bark (surface patch),Ground & surfaces,Everywhere (tiling on buildings and props),.glb (baked),models/props/surfaces/bark.glb,no,texture-only repaint,Tiling detail patch used by detail_props.gd on code-built walls/props
+Barn boards (surface patch),Ground & surfaces,Everywhere (tiling on buildings and props),.glb (baked),models/props/surfaces/barn_boards.glb,no,texture-only repaint,Tiling detail patch used by detail_props.gd on code-built walls/props
+Brick (surface patch),Ground & surfaces,Everywhere (tiling on buildings and props),.glb (baked),models/props/surfaces/brick.glb,no,texture-only repaint,Tiling detail patch used by detail_props.gd on code-built walls/props
+Brushed metal (surface patch),Ground & surfaces,Everywhere (tiling on buildings and props),.glb (baked),models/props/surfaces/brushed_metal.glb,no,texture-only repaint,Tiling detail patch used by detail_props.gd on code-built walls/props
+Clapboard (surface patch),Ground & surfaces,Everywhere (tiling on buildings and props),.glb (baked),models/props/surfaces/clapboard.glb,no,texture-only repaint,Tiling detail patch used by detail_props.gd on code-built walls/props
+Coral (surface patch),Ground & surfaces,Everywhere (tiling on buildings and props),.glb (baked),models/props/surfaces/coral.glb,no,texture-only repaint,Tiling detail patch used by detail_props.gd on code-built walls/props
+Dome scales (surface patch),Ground & surfaces,Everywhere (tiling on buildings and props),.glb (baked),models/props/surfaces/dome_scales.glb,no,texture-only repaint,Tiling detail patch used by detail_props.gd on code-built walls/props
+Drystone (surface patch),Ground & surfaces,Everywhere (tiling on buildings and props),.glb (baked),models/props/surfaces/drystone.glb,no,texture-only repaint,Tiling detail patch used by detail_props.gd on code-built walls/props
+Floor tiles (surface patch),Ground & surfaces,Everywhere (tiling on buildings and props),.glb (baked),models/props/surfaces/floor_tiles.glb,no,texture-only repaint,Tiling detail patch used by detail_props.gd on code-built walls/props
+Floorboards (surface patch),Ground & surfaces,Everywhere (tiling on buildings and props),.glb (baked),models/props/surfaces/floorboards.glb,no,texture-only repaint,Tiling detail patch used by detail_props.gd on code-built walls/props
+Glass facade (surface patch),Ground & surfaces,Everywhere (tiling on buildings and props),.glb (baked),models/props/surfaces/glass_facade.glb,no,texture-only repaint,Tiling detail patch used by detail_props.gd on code-built walls/props
+Goblin skin (surface patch),Ground & surfaces,Everywhere (tiling on buildings and props),.glb (baked),models/props/surfaces/goblin_skin.glb,no,texture-only repaint,Tiling detail patch used by detail_props.gd on code-built walls/props
+Grip tape (surface patch),Ground & surfaces,Everywhere (tiling on buildings and props),.glb (baked),models/props/surfaces/grip_tape.glb,no,texture-only repaint,Tiling detail patch used by detail_props.gd on code-built walls/props
+Ice (surface patch),Ground & surfaces,Everywhere (tiling on buildings and props),.glb (baked),models/props/surfaces/ice.glb,no,texture-only repaint,Tiling detail patch used by detail_props.gd on code-built walls/props
+Leaf skin (surface patch),Ground & surfaces,Everywhere (tiling on buildings and props),.glb (baked),models/props/surfaces/leaf_skin.glb,no,texture-only repaint,Tiling detail patch used by detail_props.gd on code-built walls/props
+Maple (surface patch),Ground & surfaces,Everywhere (tiling on buildings and props),.glb (baked),models/props/surfaces/maple.glb,no,texture-only repaint,Tiling detail patch used by detail_props.gd on code-built walls/props
+Metal panel (surface patch),Ground & surfaces,Everywhere (tiling on buildings and props),.glb (baked),models/props/surfaces/metal_panel.glb,no,texture-only repaint,Tiling detail patch used by detail_props.gd on code-built walls/props
+Plaster (surface patch),Ground & surfaces,Everywhere (tiling on buildings and props),.glb (baked),models/props/surfaces/plaster.glb,no,texture-only repaint,Tiling detail patch used by detail_props.gd on code-built walls/props
+Reptile scales (surface patch),Ground & surfaces,Everywhere (tiling on buildings and props),.glb (baked),models/props/surfaces/reptile_scales.glb,no,texture-only repaint,Tiling detail patch used by detail_props.gd on code-built walls/props
+Rock (surface patch),Ground & surfaces,Everywhere (tiling on buildings and props),.glb (baked),models/props/surfaces/rock.glb,no,texture-only repaint,Tiling detail patch used by detail_props.gd on code-built walls/props
+Shingles (surface patch),Ground & surfaces,Everywhere (tiling on buildings and props),.glb (baked),models/props/surfaces/shingles.glb,no,texture-only repaint,Tiling detail patch used by detail_props.gd on code-built walls/props
+Snow (surface patch),Ground & surfaces,Everywhere (tiling on buildings and props),.glb (baked),models/props/surfaces/snow.glb,no,texture-only repaint,Tiling detail patch used by detail_props.gd on code-built walls/props
+Stone (surface patch),Ground & surfaces,Everywhere (tiling on buildings and props),.glb (baked),models/props/surfaces/stone.glb,no,texture-only repaint,Tiling detail patch used by detail_props.gd on code-built walls/props
+Tread (surface patch),Ground & surfaces,Everywhere (tiling on buildings and props),.glb (baked),models/props/surfaces/tread.glb,no,texture-only repaint,Tiling detail patch used by detail_props.gd on code-built walls/props
+Tweed (surface patch),Ground & surfaces,Everywhere (tiling on buildings and props),.glb (baked),models/props/surfaces/tweed.glb,no,texture-only repaint,Tiling detail patch used by detail_props.gd on code-built walls/props

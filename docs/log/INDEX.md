@@ -3,6 +3,7 @@
 One line per log entry: date, what changed, [file in this folder; main scripts it touched].
 Search this file (or grep docs/log/) for a place, character or script name, then read that entry.
 
+- 2026-12-02: Batch 5 of the art redo: 13 props repainted in the storybook style on their old shapes [2026-12_01-07.md; texture_remake.py, view_check.py, qwen_edit.py]
 - 2026-12-02: Tests and screenshot tools run in their own test profile, so they can never touch the real save or settings [2026-12_01-07.md; quiet_run.py, save_guard.gd, project.godot]
 - 2026-12-02: The grass grows like Korean zoysia: lumpy cushions, combed swirls, fluffy blades and wind [2026-12_01-07.md; ground_surface.gdshader, zoysia.gdshaderinc, grass_shells.gd]
 - 2026-12-02: The Secret Garden's water in every world, in each world's own colours [2026-12_01-07.md; world_water.gd, garden_water.gdshader, world_detail.gd, seasons.gd]
