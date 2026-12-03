@@ -6,15 +6,15 @@ domain), and it gets a line here with where it came from.
 
 ## Music (`audio/music/*.ogg`)
 
-Written as data and synthesized from scratch by `tools/make_soundscape.py` (numpy + ffmpeg). Change a number in its
+Most are written as data and synthesized from scratch by `tools/make_soundscape.py` (numpy + ffmpeg). Change a number in its
 `SONGS` table and run it again; the same seed always makes the same track.
 
 | Track | Where it plays | Made by |
 |---|---|---|
 | `earth_day.ogg` | Stars Hollow from 6:30 AM to 7:30 PM | `tools/make_soundscape.py` |
 | `earth_night.ogg` | Stars Hollow at night | `tools/make_soundscape.py` |
-| `town_day.ogg` | the Void in daylight | `tools/make_soundscape.py` |
-| `town_night.ogg` | the Void at night | `tools/make_soundscape.py` |
+| `town_day.ogg` | the Void in daylight | ACE-Step 1.5, 3 Dec 2026 (see below) |
+| `town_night.ogg` | the Void at night | ACE-Step 1.5, 3 Dec 2026 (see below) |
 | `skate_park.ogg` | the Void's Skate Park and the Hollow Skate Yard | `tools/make_soundscape.py` |
 | `race.ogg` | Any race | `tools/make_soundscape.py` |
 | `gloop_king.ogg` | When the Gloop King's after you | `tools/make_soundscape.py` |
@@ -22,6 +22,12 @@ Written as data and synthesized from scratch by `tools/make_soundscape.py` (nump
 | `festival.ogg` | The Autumn Festival on the green | `tools/make_soundscape.py` |
 | `barn_dance.ogg` | Madame Celeste's barn dance studio | `tools/make_soundscape.py` |
 | `placeholder/*.ogg` | Interiors, the school, behind the Slivers | `tools/make_placeholder_audio.py` |
+
+The Void's day and night songs were picked by Hayden on 3 Dec 2026 ("I like both of the songs, can we use both")
+from two songs generated for this game with ACE-Step 1.5 (MIT licence, outputs OK for commercial use), run on our own
+computer. Each was trimmed before its fade-out, its last 2 s folded over its start so it loops seamlessly, and
+volume-matched to the synth track it replaced (44.1 kHz stereo Ogg Vorbis). `tools/make_soundscape.py` skips these two
+so a run can't write over them.
 
 ## Ambience (`audio/ambience/*.ogg`)
 

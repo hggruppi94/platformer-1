@@ -22,7 +22,8 @@ No code changes, no editor setup; the game picks up `<name>.ogg` (or `.mp3` / `.
 
 `scripts/soundscape.gd` picks which one plays (a race, then the Gloop King, the festival, a music zone, the Scary
 World, the skate parks, then the world and its time of day) and `scripts/audio.gd` crossfades to it. The first ten
-are made by `tools/make_soundscape.py`, which also makes the ambience loops in `../ambience/`. Every sound's source is
+were made by `tools/make_soundscape.py`, except `town_day` and `town_night`, which are ACE-Step 1.5 songs Hayden picked
+(3 Dec 2026), so the script skips those two. It also makes the ambience loops in `../ambience/`. Every sound's source is
 in `../CREDITS.md`.
 
 Tips for loops:
