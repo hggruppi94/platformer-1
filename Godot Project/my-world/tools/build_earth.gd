@@ -326,7 +326,8 @@ func _ground_and_street() -> void:
 	land.name = "Land"
 	land.set_script(load("res://scripts/earth_land.gd"))
 	g.add_child(land)
-	# (The countryside past the walls, rolling up into hills, is made by the land too: EarthLand._build_country().)
+	# (The countryside past the walls, the real valley and hills round Washington, Connecticut, is made by the land
+	# too: EarthLand._build_country(). It replaced the ring of round "Far Hills" on Dec 3, 2026.)
 	mesh_at(cyl(GREEN_R, GREEN_R, 0.06, 48), mat("Town Green", Color(0.38, 0.55, 0.28), 0.95), Vector3(0, 0.02, 0), g)
 	var road := mat("Street", Color(0.22, 0.22, 0.25), 0.9)
 	var walk := mat("Sidewalk", Color(0.72, 0.68, 0.62), 0.9)
@@ -361,7 +362,6 @@ func _ground_and_street() -> void:
 	for wall in [[Vector3(r.get_center().x, 7, r.position.y), Vector3(r.size.x, 14, 1)], [Vector3(r.get_center().x, 7, r.end.y), Vector3(r.size.x, 14, 1)],
 			[Vector3(r.position.x, 7, r.get_center().y), Vector3(1, 14, r.size.y)], [Vector3(r.end.x, 7, r.get_center().y), Vector3(1, 14, r.size.y)]]:
 		solid_box(wall[1], wall[0], edge)                          # (tall enough for the hill and big air)
-	_far_hills()
 
 
 func _street(g: Node3D, a: Vector2, b: Vector2, street_name: String, walk_from := INF) -> void:
@@ -397,19 +397,16 @@ func _street(g: Node3D, a: Vector2, b: Vector2, street_name: String, walk_from :
 	label(post, street_name, Vector3(0, 2.6, -0.04), 28).rotation.y = PI
 
 
-func _far_hills() -> void:
-	# A ring of soft autumn hills on the horizon, so the town sits in a valley
-	var g := group("Far Hills")
-	var cols := [Color(0.72, 0.36, 0.14), Color(0.6, 0.25, 0.14), Color(0.75, 0.55, 0.2), Color(0.42, 0.4, 0.2)]
-	var hill_rng := RandomNumberGenerator.new()                # its own, so the town's trees stay where they were
-	hill_rng.seed = 31
-	for k in 26:
-		var a := k * TAU / 26 + hill_rng.randf_range(-0.08, 0.08)
-		var dist := hill_rng.randf_range(330.0, 420.0)
-		var r := hill_rng.randf_range(70.0, 120.0)
-		var h := mesh_at(ball(1.0, 16), mat("Far Hill %d" % (k % 4), cols[k % 4], 0.95), Vector3(cos(a) * dist - 30, -r * 0.55, sin(a) * dist - 25), g)
-		h.scale = Vector3(r, r * hill_rng.randf_range(0.75, 0.95), r)
-		h.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+func _rises() -> Array:
+	# Where the real ground swells up in the open (EarthLand.rolls()), as soft humps for the map: x, z, radius, height
+	var out := []
+	# (only the higher swells, a few metres apart, or the map turns into polka dots)
+	for z in range(int(EarthLand.Z0) + 12, int(EarthLand.Z1), 26):
+		for x in range(int(EarthLand.X0) + 12, int(EarthLand.X1), 26):
+			var h := EarthLand.rolls(x, z)
+			if h > 3.5:
+				out.append([float(x), float(z), 8.0 + h, snappedf(h, 0.1)])
+	return out
 
 
 func _clear(p: Vector2, r: float, roads_too := true) -> bool:
@@ -2652,7 +2649,7 @@ func _write_map() -> void:
 		"creek_width": EarthLand.CREEK_HALF * 2.0,
 		"pool": [EarthLand.FALLS_POOL.x, EarthLand.FALLS_POOL.z, 5.0],
 		"hill": [EarthLand.HILL.x, EarthLand.HILL.y, EarthLand.HILL_FLAT, EarthLand.HILL_FLAT + EarthLand.HILL_SLOPE],
-		"rolls": EarthLand.ROLLS.map(func(r: Vector4) -> Array: return [r.x, r.y, r.z, r.w]),
+		"rolls": _rises(),
 		"portal": [PORTAL_AT.x, PORTAL_AT.z],
 		"labels": labels,
 	}
