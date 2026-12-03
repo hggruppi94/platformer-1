@@ -5,6 +5,11 @@ extends Node3D
 # now, about 280 m wide and 320 m deep: you come in at the bottom through the old ivy door (z 0) and climb about 24 m to
 # the Old House at the top (the north, +z). Plan: /mnt/project-files (the "Secret Garden, rebuilt" doc).
 #
+# Since Dec 3, 2026 the hill itself is real: Greystone's hillside in Beverly Hills (the Doheny estate the garden
+# was based on), from terrain/secret_garden_relief.json (tools/make_garden_relief.py, USGS elevation), squeezed to
+# climb the same ~22 m door to house, with the real hills running on past the walls. Everything below sits on it as
+# before.
+#
 # Like scripts/rhythm_land.gd, this builds its own mesh and height map when the garden loads, and the one height() below
 # is what the garden, its pieces and the tests all stand things on. The ground is:
 #   - a gentle slope (base()), flat round the lakes at the bottom and rising to the top, never steeper than about 1 in 6;
@@ -109,15 +114,40 @@ static func ss(a: float, b: float, x: float) -> float:
 	return t * t * (3.0 - 2.0 * t)
 
 
+const RELIEF := "res://terrain/secret_garden_relief.json"
+static var _relief := {}
+
+
+static func _base_grid() -> Dictionary:
+	if _relief.is_empty():
+		var f := FileAccess.open(RELIEF, FileAccess.READ)
+		var g: Dictionary = (JSON.parse_string(f.get_as_text()) as Dictionary).get("base", {}) if f else {}
+		if g.is_empty():
+			push_error("SecretGardenLand: no %s; run tools/make_garden_relief.py" % RELIEF)
+			g = {"x0": 0.0, "z0": 0.0, "step": 1.0, "w": 1, "d": 1, "data": "AAA="}
+		var bytes := Marshalls.base64_to_raw(g.data)
+		var hs := PackedFloat32Array()
+		hs.resize(int(g.w) * int(g.d))
+		for i in hs.size():
+			hs[i] = bytes.decode_u16(i * 2) / 100.0 - 200.0
+		_relief = {"x0": float(g.x0), "z0": float(g.z0), "step": float(g.step), "w": int(g.w), "d": int(g.d), "h": hs}
+	return _relief
+
+
 static func base(x: float, z: float) -> float:
-	# The hill: level by the lakes, rising to about 22 m at the top, with a gentle roll; outside the walls it rises on
-	# into wooded hills (you see them over the walls, you can't get there)
-	var h := 22.0 * ss(95.0, 300.0, z)
-	h += 0.6 * sin(x * 0.047 + 0.8) * cos(z * 0.039) * ss(60.0, 140.0, z)
-	var out := maxf(maxf(absf(x) - X_HALF, z - Z_MAX), -z)
-	if out > 0.0:
-		h += out * 0.45 + 2.5 * sin(x * 0.06 + z * 0.03) * ss(0.0, 30.0, out)
-	return h
+	# The hill: Greystone's real hillside, level by the lakes, rising to about 22 m at the top; outside the walls the
+	# real hills run on, always rising (you see them over the walls, you can't get there). Bilinear on its 2 m grid.
+	var g := _base_grid()
+	var w: int = g.w
+	var d: int = g.d
+	var fx := clampf((x - g.x0) / g.step, 0.0, w - 1.001)
+	var fz := clampf((z - g.z0) / g.step, 0.0, d - 1.001)
+	var i := int(fx)
+	var j := int(fz)
+	var hs: PackedFloat32Array = g.h
+	var a := lerpf(hs[j * w + i], hs[j * w + i + 1], fx - i)
+	var b := lerpf(hs[(j + 1) * w + i], hs[(j + 1) * w + i + 1], fx - i)
+	return lerpf(a, b, fz - j)
 
 
 static func pad_in(p: Array, x: float, z: float) -> float:
@@ -305,8 +335,9 @@ static var _kept: ArrayMesh
 
 
 func _source_key() -> String:
+	# (the real hill's data too, so a re-run of tools/make_garden_relief.py makes the mesh again)
 	var code := (get_script() as Script).source_code
-	return "" if code == "" else "%s-%s" % [code.hash(), Engine.get_version_info().string]
+	return "" if code == "" else "%s-%s-%s" % [code.hash(), FileAccess.get_md5(RELIEF), Engine.get_version_info().string]
 
 
 func _cached_mesh() -> ArrayMesh:
