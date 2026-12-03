@@ -314,5 +314,38 @@
   "keys": {},
   "view": "side",
   "label": "Side"
+ },
+ "Lashes_Long": {
+  "parts": [
+   "Eyes Plain",
+   "Brows",
+   "Mouth Smile",
+   "Lashes Long"
+  ],
+  "keys": {},
+  "label": "Lashes Long"
+ },
+ "Plaster_Knee": {
+  "parts": [
+   "Plaster Knee"
+  ],
+  "keys": {},
+  "label": "Plaster Knee",
+  "tz": 0.2,
+  "span": 0.32,
+  "view": "three"
+ },
+ "Plaster_Knee_step": {
+  "parts": [
+   "Plaster Knee"
+  ],
+  "keys": {
+   "girl": 1,
+   "build": 1
+  },
+  "label": "Plaster Knee, girl+build",
+  "tz": 0.2,
+  "span": 0.32,
+  "view": "three"
  }
 }

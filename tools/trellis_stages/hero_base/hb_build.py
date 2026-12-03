@@ -20,6 +20,8 @@ G = ["root", "hips", "spine", "thigh.L", "thigh.R", "shin.L", "shin.R"]
 W0 = L.get_w(ob, G); mask = (co[:, 2] > 0.12) & (co[:, 2] < 0.56) & ~ARM
 W = L.smooth_field(W0, mask, ia, ib, deg, 400); W[mask] /= np.maximum(W[mask].sum(1, keepdims=True), 1e-6)
 L.set_w(ob, G, W, mask)
+from hb_legclean import clean          # each leg follows only itself below the crotch
+clean(ob)
 
 
 def taubin(P, m, iters, lam=0.5, mu=-0.53):

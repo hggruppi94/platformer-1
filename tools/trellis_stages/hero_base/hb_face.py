@@ -115,7 +115,7 @@ def eye_layer(kind, style):
                 big = (cx - 0.007 * S, cz + 0.008 * S)
                 small = (cx + 0.006 * S, cz - 0.008 * S)
                 if style == "Star":
-                    pts, f = join(star(big[0], big[1], 0.0095 * S), star(small[0], small[1], 0.0045 * S))
+                    pts, f = join(star(big[0], big[1], 0.0135 * S), star(small[0], small[1], 0.0065 * S))
                 else:
                     pts, f = join(ellipse(big[0], big[1], 0.0058 * S, 0.0062 * S, rings=2, segs=20),
                                   ellipse(small[0], small[1], 0.0026 * S, 0.0028 * S, rings=1, segs=12))
@@ -124,14 +124,15 @@ def eye_layer(kind, style):
     return fn
 
 
-def lashes(p):
+def lashes(p, long=False):
     out = []
     for sgn in (1, -1):
         cx, cz, S = eye_frame(sgn, p)
         rx, rz = 0.027 * S, 0.031 * S
         def arc(t, grow):
             th = math.radians(20 + 140 * t)
-            r = 1.0 + grow * (0.09 + 0.12 * (t if sgn < 0 else 1 - t) ** 3)      # thicker at the outer corner
+            r = 1.0 + grow * ((0.16 + 0.3 * (t if sgn < 0 else 1 - t) ** 2) if long else
+                              (0.09 + 0.12 * (t if sgn < 0 else 1 - t) ** 3))      # thicker at the outer corner
             return (cx + rx * r * math.cos(th), cz + rz * r * math.sin(th))
         pts, f = strip(lambda t: arc(t, 0.0), lambda t: arc(t, 1.0), n=28, m=1)
         out.append((lids(pts, cz, S, p), f))
@@ -224,8 +225,8 @@ def crescent(p):
     cx, cz = EYE_X, 0.865
     def arc(t, inner):
         th = math.radians(205 + 130 * t)
-        r = 0.013 - (0.0055 * math.sin(math.pi * t) if inner else 0)
-        return (cx + r * math.cos(th), cz + 0.006 + r * math.sin(th))
+        r = 0.0163 - (0.0069 * math.sin(math.pi * t) if inner else 0)
+        return (cx + r * math.cos(th), cz + 0.008 + r * math.sin(th))
     return strip(lambda t: arc(t, False), lambda t: arc(t, True), n=20, m=1)
 
 
@@ -235,6 +236,17 @@ def plaster(p):
         x, z = (u - 0.5) * 0.03, (v - 0.5) * 0.014
         return (cx + x * math.cos(a) - z * math.sin(a), cz + x * math.sin(a) + z * math.cos(a))
     return strip(lambda t: P(t, 0), lambda t: P(t, 1), n=8, m=3)
+
+
+def plaster_knee(p):
+    # on the left knee, a little below the kneecap's middle (the knee is where thigh.L meets shin.L)
+    kx, kz = KNEE[0] + 0.004, KNEE[1] - 0.006
+    def P(u, v):
+        return (kx + (u - 0.5) * 0.034, kz + (v - 0.5) * 0.016)
+    return strip(lambda t: P(t, 0), lambda t: P(t, 1), n=10, m=4)
+
+
+KNEE = (rig.data.bones["shin.L"].head_local.x, rig.data.bones["shin.L"].head_local.z)
 
 
 # ---------------------------------------------------------------- materials
@@ -272,7 +284,7 @@ px = np.zeros((N, N, 4), np.float32)
 yy, xx = np.mgrid[0:N, 0:N]
 r = np.hypot((xx + 0.5) / N - 0.5, (yy + 0.5) / N - 0.5) * 2
 px[..., :3] = 1
-px[..., 3] = np.clip(1 - r, 0, 1) ** 1.1 * 0.9
+px[..., 3] = np.clip(1 - r, 0, 1) ** 0.8 * 0.95
 img.pixels.foreach_set(px.ravel())
 img.pack()
 
@@ -290,13 +302,13 @@ M = {
     "Freckles": mat("Freckles", (0.5, 0.27, 0.16)),
     "Crescent Mark": mat("Crescent Mark", (0.2, 0.95, 0.85), emit=2.0),
     "Plaster": mat("Plaster", (0.93, 0.8, 0.64)),
-    "Blush": mat("Blush", (0.95, 0.45, 0.5), alpha_img=img),
+    "Blush": mat("Blush", (0.93, 0.33, 0.42), alpha_img=img),
     "Glow Blush": mat("Glow Blush", (1.0, 0.4, 0.6), emit=2.0, alpha_img=img),
 }
 
 
 # ---------------------------------------------------------------- onto the head
-def project(pts2d, off):
+def project(pts2d, off, track_head=True):
     """each flat point onto the face along +y (front is -y), lifted `off` along the skin's normal; returns points, the
     face it landed on and the weights of that face's corners (for copying the body's keys)"""
     P, hit = [], []
@@ -307,14 +319,17 @@ def project(pts2d, off):
         poly = me.polygons[fi]
         vs = list(poly.vertices)
         w = poly_3d_calc([Vector(basis[i]) for i in vs], loc)
-        worst_head[0] = min(worst_head[0], float(sum(headw[i] * wi for i, wi in zip(vs, w))))
+        if track_head:
+            worst_head[0] = min(worst_head[0], float(sum(headw[i] * wi for i, wi in zip(vs, w))))
         P.append(np.array(loc + nrm.normalized() * off))
         hit.append((vs, np.array(w)))
     return np.array(P), hit
 
 
-def build(name, layers):
-    """layers: (material name, shape function of the sliders, layer number); one object, every slider key and body key"""
+def build(name, layers, skin="head"):
+    """layers: (material name, shape function of the sliders, layer number); one object, every slider key and body key.
+    skin "head": all on the head bone; "sample": the bone weights of the skin under each point (for a knee)"""
+    track = skin == "head"
     allp, faces, mats, uvs, layer_of = [], [], [], [], []
     for li, (mn, fn, lay) in enumerate(layers):
         p2, f = fn(ZERO)
@@ -334,7 +349,7 @@ def build(name, layers):
             flat += fn(p)[0]
         out, hit = [], []
         for q, off in zip(flat, offs):
-            P, h = project([q], off)
+            P, h = project([q], off, track)
             out.append(P[0]); hit.append(h[0])
         return np.array(out), hit
 
@@ -353,8 +368,24 @@ def build(name, layers):
     for poly in m.polygons:
         for li in poly.loop_indices:
             uvl.data[li].uv = uvs[m.loops[li].vertex_index]
-    g = ob.vertex_groups.new(name="head")
-    g.add(list(range(len(base))), 1.0, "REPLACE")
+    if skin == "head":
+        g = ob.vertex_groups.new(name="head")
+        g.add(list(range(len(base))), 1.0, "REPLACE")
+    else:
+        groups = {}
+        for vi, (vs, ws) in enumerate(hit):
+            acc = {}
+            for i, w in zip(vs, ws):
+                for gr in me.vertices[i].groups:
+                    nm = body.vertex_groups[gr.group].name
+                    acc[nm] = acc.get(nm, 0.0) + w * gr.weight
+            tot = sum(acc.values()) or 1.0
+            for nm, w in acc.items():
+                if w / tot > 1e-3:
+                    if nm not in groups:
+                        groups[nm] = ob.vertex_groups.new(name=nm)
+                    groups[nm].add([vi], w / tot, "REPLACE")
+        print("FACE part", name, "follows", sorted(groups))
     ob.parent = rig
     mod = ob.modifiers.new("Armature", "ARMATURE")
     mod.object = rig
@@ -381,6 +412,7 @@ eyes = lambda style: [("Eye White", eye_layer("white", style), 0),
 for st in ("Plain", "Star", "Shimmer"):
     build("Eyes " + st, eyes(st))
 build("Lashes", [("Lashes", lashes, 4)])
+build("Lashes Long", [("Lashes", lambda p: lashes(p, True), 4)])
 build("Brows", [("Brow", brows, 0)])
 build("Mouth Smile", [("Mouth", smile_line, 0)])
 build("Mouth Grin", [("Mouth", grin, 0)])
@@ -390,6 +422,7 @@ build("Tongue", [("Tongue", tongue, 1)])
 build("Freckles", [("Freckles", freckles, 0)])
 build("Crescent Mark", [("Crescent Mark", crescent, 0)])
 build("Plaster", [("Plaster", plaster, 0)])
+build("Plaster Knee", [("Plaster", plaster_knee, 0)], skin="sample")
 build("Blush", [("Blush", blush, 0)])
 build("Glow Blush", [("Glow Blush", blush, 1)])
 print("FACE head weight under the parts, lowest", round(worst_head[0], 3))
