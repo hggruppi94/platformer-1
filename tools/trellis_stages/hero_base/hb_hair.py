@@ -93,9 +93,6 @@ red = (col[:, 0] > 0.45) & (col[:, 1] < 0.25) & (col[:, 0] > 1.8 * col[:, 2])
 grey = S < 0.18
 # hair against skin (measured on the pilot's two models: skin brightness 0.83 and blue/red 0.65, hair 0.52 and 0.22..0.54)
 hairc = (V < 0.68) & (col[:, 2] < 0.62 * np.maximum(col[:, 0], 1e-3)) & ~grey & ~red
-# the shadows between strands of dark hair are nearly black and grey: they're hair too (long straight's back came out
-# full of holes where they counted as not-hair); nothing else on the bust is that dark (skin 0.67, the tee 0.8)
-hairc |= (V < 0.3) & ~red
 
 
 def outline(path):
@@ -165,8 +162,21 @@ src.select_set(True)
 # out as lace. Argument 9 thickens the sheet inwards first (metres, e.g. 0.008; default 0, as the earlier styles were made)
 THICK = float(a[8]) if len(a) > 8 and a[8] else 0.0
 if THICK > 0:
-    so = src.modifiers.new("Thick", "SOLIDIFY"); so.thickness = THICK; so.offset = -1.0; so.use_even_offset = True
-    bpy.ops.object.modifier_apply(modifier=so.name)
+    # copies of the sheet, stepped inwards along its normals 2 mm apart (closer than the voxels, so the voxel skin
+    # below fuses them into one solid). Blender's Solidify and Decimate both crashed on Pixal3D's full model.
+    bm0 = bmesh.new(); bm0.from_mesh(sm); bm0.verts.ensure_lookup_table()
+    orig = list(bm0.verts); geom = orig + list(bm0.edges) + list(bm0.faces)
+    # only the hair standing off the body: this model's darker skin reads as hair-coloured, and its copies poked out
+    # through the face and the tee as specks
+    off = (~skinlike) & (d > 0.004)
+    nrm = [v.normal.copy() * float(off[i_]) for i_, v in enumerate(orig)]
+    steps = max(1, math.ceil(THICK / 0.002))
+    for k in range(1, steps + 1):
+        vmap = bmesh.ops.duplicate(bm0, geom=geom)["vert_map"]
+        for i_, v in enumerate(orig):
+            vmap[v].co = v.co - nrm[i_] * (THICK * k / steps)
+    bm0.to_mesh(sm); bm0.free(); sm.update()
+    print("HAIR sheet thickened:", steps, "copies,", len(sm.polygons), "faces", flush=True)
 rm = src.modifiers.new("Solid", "REMESH"); rm.mode = "VOXEL"; rm.voxel_size = VOX
 bpy.ops.object.modifier_apply(modifier=rm.name)
 # hero_base's skin lifted GAP along its normals, as the cutter
