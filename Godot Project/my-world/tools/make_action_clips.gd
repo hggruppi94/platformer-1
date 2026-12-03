@@ -359,6 +359,18 @@ func _hand_made() -> Dictionary:
 	hang_b["shin.R"] = [[BX, 0.5]]
 	clips["hang"] = {"loop": true, "keys": [[0.0, hang_a], [0.8, hang_b], [1.6, hang_a]]}
 
+	# A kung-fu spin kick: chamber the right knee, then the leg shoots out sideways at hip height while the player
+	# script turns her whole body once round (scripts/melee.gd); fists up on guard
+	var guard := {"upper_arm.L": [[BX, -0.8], [BY, 0.2]], "upper_arm.R": [[BX, -0.8], [BY, -0.2]],
+		"forearm.L": [[BX, -1.7]], "forearm.R": [[BX, -1.7]]}
+	var chamber := guard.duplicate()
+	chamber.merge({"thigh.R": [[BX, -1.2]], "shin.R": [[BX, 1.6]], "thigh.L": [[BX, -0.1]], "shin.L": [[BX, 0.25]]})
+	var out := guard.duplicate()
+	out.merge({"thigh.R": [[BY, 1.35], [BX, -0.2]], "shin.R": [[BX, 0.1]], "foot.R": [[BX, 0.5]],
+		"thigh.L": [[BX, -0.05]], "shin.L": [[BX, 0.2]], "spine": [[BY, -0.35]], "head": [[BY, 0.25]]})
+	clips["spin_kick"] = {"keys": [[0.0, stand], [0.15, chamber, Vector3(0, -0.03, 0)], [0.3, out, Vector3(0, 0.02, 0)],
+		[0.45, out, Vector3(0, 0.02, 0)], [0.6, chamber], [0.75, stand]]}
+
 	# Lifting the left wrist to look at the watch
 	var look := {"upper_arm.L": [[BX, -0.75], [BY, 0.15]], "forearm.L": [[BX, -1.6], [BZ, -0.7]],
 		"head": [[BX, 0.4], [BZ, 0.25]], "spine": [[BZ, 0.1]]}
