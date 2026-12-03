@@ -1,0 +1,176 @@
+{
+ "G1": {
+  "parts": [
+   "Eyes Plain",
+   "Brows",
+   "Lashes",
+   "Mouth Grin",
+   "Teeth Gap",
+   "Tongue",
+   "Blush"
+  ],
+  "keys": {
+   "girl": 1,
+   "eye_size": 0.4,
+   "nose": -0.5,
+   "cheeks": 0.6,
+   "smile": 0.6
+  },
+  "skin": [
+   245,
+   205,
+   180
+  ],
+  "iris": [
+   0.2,
+   0.09,
+   0.03
+  ],
+  "brow": [
+   0.25,
+   0.13,
+   0.06
+  ]
+ },
+ "G2": {
+  "parts": [
+   "Eyes Star",
+   "Brows",
+   "Lashes",
+   "Mouth Smile",
+   "Freckles"
+  ],
+  "keys": {
+   "girl": 1,
+   "eye_size": 1,
+   "smile": 0.3,
+   "cheeks": 0.3
+  },
+  "skin": [
+   250,
+   222,
+   205
+  ],
+  "iris": [
+   0.2,
+   0.1,
+   0.04
+  ],
+  "brow": [
+   0.22,
+   0.12,
+   0.06
+  ]
+ },
+ "G4": {
+  "parts": [
+   "Eyes Plain",
+   "Brows",
+   "Lashes",
+   "Mouth Smile"
+  ],
+  "keys": {
+   "girl": 1,
+   "eye_lids": 0.75,
+   "smile": -0.4,
+   "cheeks": 0.3
+  },
+  "skin": [
+   215,
+   175,
+   135
+  ],
+  "iris": [
+   0.15,
+   0.08,
+   0.03
+  ],
+  "brow": [
+   0.12,
+   0.07,
+   0.04
+  ]
+ },
+ "G5": {
+  "parts": [
+   "Eyes Plain",
+   "Brows",
+   "Lashes",
+   "Mouth Smile",
+   "Crescent Mark"
+  ],
+  "keys": {
+   "girl": 1,
+   "eye_size": 0.6,
+   "brow_raise": 0.7,
+   "smile": -0.2
+  },
+  "skin": [
+   165,
+   110,
+   75
+  ],
+  "iris": [
+   0.15,
+   0.08,
+   0.03
+  ],
+  "brow": [
+   0.1,
+   0.06,
+   0.03
+  ]
+ },
+ "B3": {
+  "parts": [
+   "Eyes Plain",
+   "Brows",
+   "Mouth Grin",
+   "Teeth",
+   "Tongue"
+  ],
+  "keys": {
+   "brow_thick": 1,
+   "smile": 0.4,
+   "lopsided": 0.8,
+   "jaw": -0.3
+  },
+  "skin": [
+   215,
+   175,
+   135
+  ],
+  "iris": [
+   0.18,
+   0.09,
+   0.03
+  ],
+  "brow": [
+   0.2,
+   0.11,
+   0.05
+  ]
+ },
+ "B8": {
+  "parts": [
+   "Eyes Shimmer",
+   "Brows",
+   "Mouth Smile",
+   "Glow Blush"
+  ],
+  "keys": {
+   "smile": 0.3,
+   "cheeks": 0.4
+  },
+  "skin": [
+   95,
+   60,
+   40
+  ],
+  "brow": [
+   0.05,
+   0.03,
+   0.02
+  ]
+ }
+}

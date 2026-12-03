@@ -1,0 +1,318 @@
+{
+ "Eyes_Plain": {
+  "parts": [
+   "Eyes Plain",
+   "Brows",
+   "Mouth Smile"
+  ],
+  "keys": {},
+  "label": "Eyes Plain"
+ },
+ "Eyes_Star": {
+  "parts": [
+   "Eyes Star",
+   "Brows",
+   "Mouth Smile"
+  ],
+  "keys": {},
+  "label": "Eyes Star"
+ },
+ "Eyes_Shimmer": {
+  "parts": [
+   "Eyes Shimmer",
+   "Brows",
+   "Mouth Smile"
+  ],
+  "keys": {},
+  "label": "Eyes Shimmer"
+ },
+ "Lashes": {
+  "parts": [
+   "Eyes Plain",
+   "Brows",
+   "Mouth Smile",
+   "Lashes"
+  ],
+  "keys": {},
+  "label": "Lashes"
+ },
+ "eye_size_p1": {
+  "parts": [
+   "Eyes Plain",
+   "Brows",
+   "Mouth Smile"
+  ],
+  "keys": {
+   "eye_size": 1
+  },
+  "label": "eye_size +1"
+ },
+ "eye_size_m1": {
+  "parts": [
+   "Eyes Plain",
+   "Brows",
+   "Mouth Smile"
+  ],
+  "keys": {
+   "eye_size": -1
+  },
+  "label": "eye_size -1"
+ },
+ "eye_lids_1": {
+  "parts": [
+   "Eyes Plain",
+   "Brows",
+   "Mouth Smile",
+   "Lashes"
+  ],
+  "keys": {
+   "eye_lids": 1
+  },
+  "label": "eye_lids 1"
+ },
+ "eye_spacing_p1": {
+  "parts": [
+   "Eyes Plain",
+   "Brows",
+   "Mouth Smile"
+  ],
+  "keys": {
+   "eye_spacing": 1
+  },
+  "label": "eye_spacing +1"
+ },
+ "eye_spacing_m1": {
+  "parts": [
+   "Eyes Plain",
+   "Brows",
+   "Mouth Smile"
+  ],
+  "keys": {
+   "eye_spacing": -1
+  },
+  "label": "eye_spacing -1"
+ },
+ "brow_raise_p1": {
+  "parts": [
+   "Eyes Plain",
+   "Brows",
+   "Mouth Smile"
+  ],
+  "keys": {
+   "brow_raise": 1
+  },
+  "label": "brow_raise +1"
+ },
+ "brow_raise_m1": {
+  "parts": [
+   "Eyes Plain",
+   "Brows",
+   "Mouth Smile"
+  ],
+  "keys": {
+   "brow_raise": -1
+  },
+  "label": "brow_raise -1"
+ },
+ "brow_thick_1": {
+  "parts": [
+   "Eyes Plain",
+   "Brows",
+   "Mouth Smile"
+  ],
+  "keys": {
+   "brow_thick": 1
+  },
+  "label": "brow_thick 1"
+ },
+ "Mouth_Smile_smile_m1": {
+  "parts": [
+   "Eyes Plain",
+   "Brows",
+   "Mouth Smile"
+  ],
+  "keys": {
+   "smile": -1
+  },
+  "label": "Mouth Smile, smile -1"
+ },
+ "Mouth_Smile_smile_p1": {
+  "parts": [
+   "Eyes Plain",
+   "Brows",
+   "Mouth Smile"
+  ],
+  "keys": {
+   "smile": 1
+  },
+  "label": "Mouth Smile, smile +1"
+ },
+ "Mouth_Grin_p_Teeth": {
+  "parts": [
+   "Eyes Plain",
+   "Brows",
+   "Mouth Grin",
+   "Teeth",
+   "Tongue"
+  ],
+  "keys": {},
+  "label": "Mouth Grin + Teeth"
+ },
+ "Teeth_Gap": {
+  "parts": [
+   "Eyes Plain",
+   "Brows",
+   "Mouth Grin",
+   "Teeth Gap",
+   "Tongue"
+  ],
+  "keys": {},
+  "label": "Teeth Gap"
+ },
+ "Teeth_Missing": {
+  "parts": [
+   "Eyes Plain",
+   "Brows",
+   "Mouth Grin",
+   "Teeth Missing",
+   "Tongue"
+  ],
+  "keys": {},
+  "label": "Teeth Missing"
+ },
+ "Grin_smile_p1": {
+  "parts": [
+   "Eyes Plain",
+   "Brows",
+   "Mouth Grin",
+   "Teeth",
+   "Tongue"
+  ],
+  "keys": {
+   "smile": 1
+  },
+  "label": "Grin, smile +1"
+ },
+ "Grin_lopsided_1": {
+  "parts": [
+   "Eyes Plain",
+   "Brows",
+   "Mouth Grin",
+   "Teeth",
+   "Tongue"
+  ],
+  "keys": {
+   "lopsided": 1
+  },
+  "label": "Grin, lopsided 1"
+ },
+ "Freckles": {
+  "parts": [
+   "Eyes Plain",
+   "Brows",
+   "Mouth Smile",
+   "Freckles"
+  ],
+  "keys": {},
+  "label": "Freckles"
+ },
+ "Crescent_Mark": {
+  "parts": [
+   "Eyes Plain",
+   "Brows",
+   "Mouth Smile",
+   "Crescent Mark"
+  ],
+  "keys": {},
+  "label": "Crescent Mark"
+ },
+ "Plaster": {
+  "parts": [
+   "Eyes Plain",
+   "Brows",
+   "Mouth Smile",
+   "Plaster"
+  ],
+  "keys": {},
+  "label": "Plaster"
+ },
+ "Blush": {
+  "parts": [
+   "Eyes Plain",
+   "Brows",
+   "Mouth Smile",
+   "Blush"
+  ],
+  "keys": {},
+  "label": "Blush"
+ },
+ "Glow_Blush": {
+  "parts": [
+   "Eyes Plain",
+   "Brows",
+   "Mouth Smile",
+   "Glow Blush"
+  ],
+  "keys": {},
+  "label": "Glow Blush"
+ },
+ "Body_keys_at_full": {
+  "parts": [
+   "Eyes Plain",
+   "Brows",
+   "Mouth Smile",
+   "Lashes",
+   "Blush"
+  ],
+  "keys": {
+   "cheeks": 1,
+   "jaw": 1,
+   "nose": 1,
+   "chin": 1,
+   "girl": 1,
+   "build": 1
+  },
+  "label": "Body keys at full"
+ },
+ "Body_keys_at_m1": {
+  "parts": [
+   "Eyes Plain",
+   "Brows",
+   "Mouth Smile",
+   "Lashes"
+  ],
+  "keys": {
+   "cheeks": -1,
+   "jaw": -1,
+   "nose": -1,
+   "chin": -1,
+   "build": -1
+  },
+  "label": "Body keys at -1"
+ },
+ "Threemquarter": {
+  "parts": [
+   "Eyes Plain",
+   "Brows",
+   "Mouth Smile",
+   "Lashes",
+   "Blush"
+  ],
+  "keys": {},
+  "view": "three",
+  "label": "Three-quarter"
+ },
+ "Side": {
+  "parts": [
+   "Eyes Plain",
+   "Brows",
+   "Mouth Smile",
+   "Lashes",
+   "Mouth Grin",
+   "Teeth"
+  ],
+  "keys": {},
+  "view": "side",
+  "label": "Side"
+ }
+}
