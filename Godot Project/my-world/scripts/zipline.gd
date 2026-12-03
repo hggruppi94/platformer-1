@@ -78,6 +78,8 @@ func ride(player: CharacterBody3D) -> void:
 	var anim := _player.get("anim") as AnimationPlayer
 	if anim and anim.has_animation("fall"):
 		anim.play("fall")
+	if _player.has_method("act"):
+		_player.call("act", "hang", {"mask": "full", "fade_in": 0.15})   # both hands up on the handle
 	Audio.play("zipline")
 
 
@@ -109,6 +111,8 @@ func _let_go(dir: Vector3) -> void:
 	# Off at the bottom: drop to the ground with a bit of the ride's speed still in her
 	_riding = false
 	_player.set("carried", false)
+	if _player.has_method("stop_act"):
+		_player.call("stop_act", "hang", 0.2)
 	_player.velocity = Vector3(dir.x, 0, dir.z).normalized() * 3.0 + Vector3.UP * 1.5
 	get_tree().create_timer(0.3).timeout.connect(func() -> void:
 		if is_instance_valid(_player):

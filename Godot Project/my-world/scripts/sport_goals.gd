@@ -118,6 +118,8 @@ func kick_at(z: float) -> void:
 	phase = "fly"
 	target.visible = false
 	kick += 1
+	if p.has_method("act"):
+		p.call("act", "kick", {"mask": "full", "speed": 1.3})     # her right foot swings through the ball
 	_keeper_to = clampf(_shot_z, -POSTS + 0.4, POSTS - 0.4)
 	if rng.randf() < guess_wrong:
 		_keeper_to = -signf(_shot_z if absf(_shot_z) > 0.1 else 1.0) * 1.4   # dives the wrong way

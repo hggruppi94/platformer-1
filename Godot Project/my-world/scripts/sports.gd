@@ -387,6 +387,8 @@ func over(score: float, headline: String) -> void:
 			text += "\n○ %s: %s" % [m[0], need]
 	if now > had:
 		medals[game_id] = now
+	if now > 0 and p and p.has_method("act"):
+		p.call("act", "cheer", {"mask": "full"})            # arms up: a medal!
 	if pay > 0:
 		Game.add_sparkles(pay, "%s medal!" % str(g.medals[now - 1][0]))
 		Juice.blip("sparkle")

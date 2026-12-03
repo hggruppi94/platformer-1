@@ -401,3 +401,4 @@ Moss Ground,Godot Project/my-world/models/props/surfaces/moss_ground.glb,Detail 
 Cobble Path,Godot Project/my-world/models/props/surfaces/cobble_path.glb,Detail surfaces,Ground surfaces (terrain layers),Everywhere (ground),"Blender script, baked high→low (bake_kit)",build_prop_surfaces.py,Baked,In game,2
 Sand,Godot Project/my-world/models/props/surfaces/sand.glb,Detail surfaces,Ground surfaces (terrain layers),Everywhere (ground),"Blender script, baked high→low (bake_kit)",build_prop_surfaces.py,Baked,In game,2
 Cliff Strata,Godot Project/my-world/models/props/surfaces/cliff_strata.glb,Detail surfaces,Ground surfaces (terrain layers),Everywhere (ground),"Blender script, baked high→low (bake_kit)",build_prop_surfaces.py,Baked,In game,2
+Hero action clips,Godot Project/my-world/models/characters/hero_actions.tres,Animations,Hero actions,Everywhere (hero),Retargeted Quaternius UAL + hand-keyed,make_action_clips.gd,Not needed (animation),In game,0

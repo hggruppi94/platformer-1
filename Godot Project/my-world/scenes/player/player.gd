@@ -62,7 +62,9 @@ const MAKE := preload("res://scripts/make.gd")
 const PIP_GLOW := preload("res://scripts/pip_glow.gd")
 const SWIM := preload("res://scripts/swim.gd")
 const WALL_CRAWL := preload("res://scripts/wall_crawl.gd")
-const VOID_LOOK := preload("res://scripts/void_look.gd")   # the hero's watch, eye glow and alien feature in the Void
+const VOID_LOOK := preload("res://scripts/void_look.gd")
+const ACTION_LAYER := preload("res://scripts/action_layer.gd")
+const MELEE := preload("res://scripts/melee.gd")           # kung-fu on a tap of Melee, the Pillow Bonker on a hold   # her one-off moves: throw, kick, roll, wave...   # the hero's watch, eye glow and alien feature in the Void
 
 var _coyote_timer := 0.0
 var _jump_buffer_timer := 0.0
@@ -109,6 +111,8 @@ var input_locked: bool:
 var carried := false                        # riding something that moves her itself (scripts/zipline.gd): no physics
 var skate: Skate                            # takes over her physics while she's on the board (scenes/player/skate.gd)
 var popper: StarPopper                      # her bubble blaster: aiming and shooting (scripts/star_popper.gd)
+var actions: Node                           # ActionLayer on her skeleton (scripts/action_layer.gd): act() plays a move
+var melee: Node                             # her melee moves (scripts/melee.gd)
 var spray: SprayCan                         # her spray paint cans (scripts/spray_can.gd, the paint: scripts/paint.gd)
 var burrow: Node                            # Bramble's burrow, once the Rootmind is mended (scripts/burrow.gd)
 var frost_breath: Node                      # Flurry's frost breath, once the Frozen Moment's mended (scripts/frost_breath.gd)
@@ -235,6 +239,10 @@ func _ready() -> void:
 	wall_crawl.name = "WallCrawl"
 	add_child(wall_crawl)
 	wall_crawl.setup(self)
+	melee = MELEE.new()
+	melee.name = "Melee"
+	add_child(melee)
+	melee.setup(self)
 	set_rider("hero", false)                    # the player's own character (scripts/hero.gd) takes the stand-in's place
 	Game.equipment_changed.connect(_on_equipment_changed)
 	_on_equipment_changed()
@@ -296,6 +304,7 @@ func set_rider(id: String, hop_on := true) -> void:
 	if id == "hero":
 		_add_sash()
 	skate.set_ride(r, RideKit.build(r.kit, board, model))
+	_attach_actions()
 	if popper:
 		popper.attach(model)
 	_show_npc(id, false)
@@ -458,6 +467,7 @@ func hurt(amount: int, from: Vector3) -> void:
 		away = -visual.global_transform.basis.z
 	velocity = away.normalized() * knockback + Vector3.UP * knockback_up
 	_roll_timer = 0.0
+	act("hurt" if randf() < 0.6 else "hurt_head", {"mask": "upper", "fade_in": 0.03})
 	Audio.play("hurt")
 	Juice.shake(0.35)
 	Juice.rumble(0.4, 0.2, 0.3)
@@ -635,6 +645,7 @@ func _physics_step(delta: float) -> void:
 		_jump_buffer_timer = 0
 		_end_roll()
 		_spin(flip_time, 0.25, false)
+		act("tuck", {"length": flip_time, "mask": "full", "fade_in": 0.05, "fade_out": 0.08})   # curled up for it
 		Audio.play("double_jump", -3.0, 0.05)
 		Juice.burst(get_parent(), global_position + Vector3(0, 0.3, 0), Color(0.85, 0.8, 1.0, 0.8), 8, 0.07, 2.0, 0.4)
 
@@ -758,7 +769,10 @@ func _try_roll(direction: Vector3) -> void:
 	_roll_dir.y = 0.0
 	_roll_dir = _roll_dir.normalized()
 	_roll_timer = roll_time
-	_spin(roll_time, 0.5, true)
+	# The roll animation (a real forward roll, tucked up and back on her feet) when her body has it; otherwise
+	# the old somersault: the whole model turned round her middle
+	if act("roll", {"length": roll_time + 0.2, "mask": "full", "fade_in": 0.04, "fade_out": 0.12}) <= 0.0:
+		_spin(roll_time, 0.5, true)
 	Audio.play("roll", -2.0, 0.08)
 	Juice.burst(get_parent(), global_position + Vector3(0, 0.1, 0), Color(0.9, 0.85, 0.75, 0.7), 8, 0.08, 1.5, 0.5)
 	Juice.rumble(0.2, 0.08)
@@ -769,6 +783,8 @@ func _try_roll(direction: Vector3) -> void:
 func _end_roll() -> void:
 	if _roll_timer > 0.0:
 		_roll_timer = 0.0
+		if actions and actions.playing("roll"):
+			actions.stop(0.1)
 		_spin_timer = 0.0                    # the spin eases back upright from wherever it was
 
 
@@ -870,6 +886,39 @@ func _zone_min(prop: String, default: float) -> float:
 		if is_instance_valid(z):
 			v = minf(v, float(z.get(prop)))
 	return v
+
+
+func _attach_actions() -> void:
+	# Her one-off moves go on the new model's skeleton, first in its modifiers so the popper's aiming arm still wins
+	if actions and is_instance_valid(actions):
+		actions.queue_free()
+	actions = null
+	var skels := model.find_children("*", "Skeleton3D", true, false)
+	if skels.is_empty():
+		return
+	var skel := skels[0] as Skeleton3D
+	if skel.find_bone("upper_arm.R") < 0:
+		return
+	actions = ACTION_LAYER.new()
+	actions.name = "Actions"
+	actions.player = self
+	skel.add_child(actions)
+	skel.move_child(actions, 0)
+
+
+func act(clip: String, opts := {}) -> float:
+	# Plays one of her action clips (ActionLayer, models/characters/hero_actions.tres) over what she's doing:
+	# "throw", "kick", "wave", "cheer", "cast", "interact", "pickup", "shoot_hoop", "swing", "watch", "hang"...
+	# See ActionLayer.play() for opts. Returns how long it takes (0 if her body can't do it).
+	if actions == null or not is_instance_valid(actions):
+		return 0.0
+	return actions.play(clip, opts)
+
+
+func stop_act(clip := "", fade := 0.15) -> void:
+	# Eases out of the clip playing (only if it's `clip`, when one's named): for the looping ones like "hang"
+	if actions and is_instance_valid(actions) and actions.playing(clip):
+		actions.stop(fade)
 
 
 func _update_animation(horizontal_speed: float) -> void:

@@ -132,6 +132,9 @@ func shoot(good: bool) -> void:
 		side.y = 0.0
 		to = _rim + side.normalized() * 0.3 + Vector3(0, 0.05, 0)    # the near side of the rim
 	_start(b.global_position, to, 1.6 + dist * 0.12, 0.8 + dist * 0.035, "shot")
+	if p.has_method("act"):
+		# Both hands up and flick it off the fingertips; in the air on a board, just the top half
+		p.call("act", "shoot_hoop", {"length": 0.6, "mask": "auto"})
 	Juice.blip("whoosh", 1.4, -10.0)
 
 

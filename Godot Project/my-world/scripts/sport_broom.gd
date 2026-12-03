@@ -326,6 +326,8 @@ func action() -> void:
 	_throw_t = 0.0
 	holder = null
 	_grace = 0.5
+	if p.has_method("act"):
+		p.call("act", "throw", {"mask": "upper", "speed": 1.3})     # overarm off the board
 	Juice.blip("whoosh", 1.1)
 
 
