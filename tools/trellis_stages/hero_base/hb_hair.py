@@ -2,6 +2,7 @@
 # onto hero_base's own scalp as a separate, recolourable mesh skinned to the head (and the "hair" bone for a ponytail).
 #   blender -b <hero_base_face.blend or a hair blend> --python hb_hair.py -- <style dir> <object name> <out.blend>
 #       [triangles, default 6000] [swing chain prefix(es), e.g. hair_tail, or -] [trim boxes, e.g. absx>0.07,y<0.06,z<0.87]
+#       [voxel size, default 0.005] [smoothing rounds, default 6]
 # <style dir> holds trellis.glb (Pixal3D on front/side/back from hair_pictures.py), front.png and side.png, drawn on
 # hb_bust.py's renders: an orthographic camera 0.62 m across, centred on (0, 0.01, 0.9), 1024 px, side seen from +X.
 #   1. Pixal3D's model, turned to face -y, sized and placed from the pictures' outlines, then fine-fitted to
@@ -45,6 +46,9 @@ TRIM = parse_trim(a[5]) if len(a) > 5 else []
 SPAN, TG, PX = 0.62, (0.0, 0.01, 0.9), 1024
 K = SPAN / PX
 
+# running a style again replaces it (an older one of the same name, or its ".001" copies, go first)
+for o in [o for o in bpy.data.objects if o.name == NAME or o.name.startswith(NAME + ".")]:
+    bpy.data.objects.remove(o)
 body = bpy.data.objects["hero_base"]
 rig = next(o for o in bpy.data.objects if o.type == "ARMATURE")
 me = body.data
@@ -212,9 +216,13 @@ ob.data.materials.clear()
 # ---------------------------------------------------------------- 3. a clean skin at a game size
 # a closing pass: a 5 mm voxel skin fills small holes and slits (the pilot spikes' nape), then the fit below puts the
 # inside back onto the scalp
-rm = ob.modifiers.new("Skin", "REMESH"); rm.mode = "VOXEL"; rm.voxel_size = 0.005
+# curly styles come out of Pixal3D pitted like a sponge (the curls are too small to keep): a bigger voxel and more
+# smoothing make them one soft, bumpy mass instead (arguments 7 and 8)
+VOXEL = float(a[6]) if len(a) > 6 and a[6] else 0.005
+SMOOTH = int(a[7]) if len(a) > 7 and a[7] else 6
+rm = ob.modifiers.new("Skin", "REMESH"); rm.mode = "VOXEL"; rm.voxel_size = VOXEL
 bpy.ops.object.modifier_apply(modifier=rm.name)
-cs = ob.modifiers.new("Smooth", "CORRECTIVE_SMOOTH"); cs.iterations = 6; cs.use_only_smooth = True
+cs = ob.modifiers.new("Smooth", "CORRECTIVE_SMOOTH"); cs.iterations = SMOOTH; cs.use_only_smooth = True
 bpy.ops.object.modifier_apply(modifier=cs.name)
 bpy.ops.object.mode_set(mode="EDIT"); bpy.ops.mesh.select_all(action="SELECT"); bpy.ops.mesh.quads_convert_to_tris()
 bpy.ops.object.mode_set(mode="OBJECT")
