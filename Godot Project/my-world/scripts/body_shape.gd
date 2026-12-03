@@ -7,6 +7,7 @@ extends SkeletonModifier3D
 
 @export var head := 1.0                # head size (1 = as drawn)
 @export var build := 1.0               # how wide the body is (1 = as drawn)
+@export var legs := 1.0                # how long the legs are (hero_base's Legs slider; Hero lifts the model to match)
 
 
 func _process_modification() -> void:
@@ -17,6 +18,8 @@ func _process_modification() -> void:
 	# widens the whole body. The head then undoes that width, so its own size is just "head".
 	_scale(skel, "hips", Vector3(build, 1.0, build))
 	_scale(skel, "head", Vector3(head / build, head, head / build))
+	_scale(skel, "thigh.L", Vector3(legs, legs, legs))
+	_scale(skel, "thigh.R", Vector3(legs, legs, legs))
 
 
 func _scale(skel: Skeleton3D, bone_name: String, s: Vector3) -> void:

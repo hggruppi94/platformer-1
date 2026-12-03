@@ -241,6 +241,13 @@ func _run() -> void:
 	f.close()
 	game.load_game()
 	check(game.saved_outfits.size() == 6 and qo.count() == 0, "an old save (no saved outfits) loads with six empty places")
+	# The test's own talk above holds the controls for 0.15 s after it ends (scripts/dialogue.gd), and the wheel only
+	# counts a press it sees start while it can be used: wait until it can, and a few frames more, before pressing
+	for i in 20:
+		if qo.can_use():
+			break
+		await create_timer(0.05, true, false, true).timeout
+	await _frames(3)
 	Input.action_press("outfit_wheel")
 	await create_timer(0.35, true, false, true).timeout
 	await _frames(2)

@@ -163,14 +163,14 @@ func _run() -> void:
 	model = p.get("model") as Node3D
 	check(model.find_children("Clothes *", "BoneAttachment3D", true, false).size() == holders.size(), "...and the hero has theirs back")
 
-	# --- Their looks: a hair colour from the creator recolours their own hair ---
+	# --- Their looks: a hair colour from the creator recolours their hair (hero_base's hairstyle mesh, since Dec 3) ---
 	game.hero["colors"] = {"hair": 3}
-	game.hero["hairstyle"] = 0                       # their body's own hair
+	game.hero["hairstyle"] = Hairstyles.GIRL_STYLES[0]
 	game.equipment_changed.emit()
 	await _frames(2)
 	model = p.get("model") as Node3D
-	var body2 := Clothes._body(model)
-	var hairs := Clothes._surfaces(body2, ["Hair"])
+	var body2 := model.find_child(str(Hero.MODEL_HAIR[Hairstyles.GIRL_STYLES[0]]), true, false) as MeshInstance3D
+	var hairs := Clothes._surfaces(body2, ["Hair"]) if body2 else []
 	var hair := body2.get_surface_override_material(hairs[0]) as StandardMaterial3D if not hairs.is_empty() else null
 	check(hair != null and hair.albedo_color.is_equal_approx(Hero.SWATCHES[2]), "the creator's hair colour recolours their hair")
 	game.hero["colors"] = {}
