@@ -1,8 +1,8 @@
 name,group,location,how_made,file_or_script,remade,method,notes
 Glow crystals (cave),Props,Caves,code-built mesh,scripts/glow_crystal.gd; cave_kit.gd,no,texture-only repaint,Wake with Pip's glow
 Rail post,Props,Clockwork Tower,.glb (baked),models/props/clock_tower/rail_post.glb,no,texture-only repaint,"Kit/tiling piece or tiny part: keep the shape, repaint the texture"
-Clock case,Props,Clockwork Tower; The Void town,.glb (baked),models/props/shared/clock_case.glb,no,AI image-to-3D,
-Clock hood,Props,Clockwork Tower; The Void town,.glb (baked),models/props/shared/clock_hood.glb,no,AI image-to-3D,
+Clock case,Props,Clockwork Tower; The Void town,.glb (baked),models/props/shared/clock_case.glb,yes,texture-only repaint,
+Clock hood,Props,Clockwork Tower; The Void town,.glb (baked),models/props/shared/clock_hood.glb,yes,texture-only repaint,
 Moon lamp,Props,Dark Hollow,AI .glb,models/props/dark_hollow/moon_lamp.glb,yes,keep (already done),Remade in PR #275 (42 props)
 Path stone,Props,Dusk's Embrace,.glb (baked),models/props/dusks_embrace/path_stone.glb,no,texture-only repaint,"Kit/tiling piece or tiny part: keep the shape, repaint the texture"
 Ammo crate,Props,Everywhere,AI .glb,models/props/shared/ammo_crate.glb,yes,keep (already done),Remade in PR #275 (42 props)
@@ -41,20 +41,20 @@ Kerb stone,Props,Skyreach Trail,.glb (baked),models/props/skyreach/kerb_stone.gl
 Prayer flag,Props,Skyreach Trail,.glb (baked),models/props/skyreach/prayer_flag.glb,no,AI image-to-3D,
 Waystones' virtue trial pieces,Props,Skyreach Trail,code-built mesh,scripts/virtue_trial.gd,no,shader/effect restyle,Heavenly platforms
 Round board,Props,Star Arena,.glb (baked),models/props/star_arena/round_board.glb,no,AI image-to-3D,
-Fence post,Props,Stars Hollow (Earth),.glb (baked),models/props/stars_hollow/fence_post.glb,no,AI image-to-3D,
+Fence post,Props,Stars Hollow (Earth),.glb (baked),models/props/stars_hollow/fence_post.glb,skipped,AI image-to-3D,"Repaint barely changed it (Dec 2); kept the old look, as Hayden asked. Next try: a design pick and a 3D rebuild"
 Festival stalls and fair bits (4 season fairs),Props,Stars Hollow (Earth),code-built mesh,scripts/festival.gd; festival_green.gd; apple_bobbing.gd,no,AI image-to-3D,Saturday fairs on the green
 "Halloween dressing (cobwebs, witch hat, jack-o-lanterns on doors)",Props,Stars Hollow (Earth),code-built mesh,tools/build_earth.gd _halloween; hallows_eve.gd,no,AI image-to-3D,Seasonal
-Jack o lantern,Props,Stars Hollow (Earth),.glb (baked),models/props/stars_hollow/jack_o_lantern.glb,no,AI image-to-3D,
+Jack o lantern,Props,Stars Hollow (Earth),.glb (baked),models/props/stars_hollow/jack_o_lantern.glb,yes,texture-only repaint,
 "Job props (leaf piles, glowing pumpkin)",Props,Stars Hollow (Earth),code-built mesh,scripts/earth_job_prop.gd,no,AI image-to-3D,Notice-board jobs
-Mailbox,Props,Stars Hollow (Earth),.glb (baked),models/props/stars_hollow/mailbox.glb,no,AI image-to-3D,
-Mum planter,Props,Stars Hollow (Earth),.glb (baked),models/props/stars_hollow/mum_planter.glb,no,AI image-to-3D,
+Mailbox,Props,Stars Hollow (Earth),.glb (baked),models/props/stars_hollow/mailbox.glb,yes,texture-only repaint,
+Mum planter,Props,Stars Hollow (Earth),.glb (baked),models/props/stars_hollow/mum_planter.glb,yes,texture-only repaint,
 Park bench,Props,Stars Hollow (Earth),AI .glb,models/props/stars_hollow/park_bench.glb,yes,keep (already done),Remade in PR #275 (42 props)
-Picket,Props,Stars Hollow (Earth),.glb (baked),models/props/stars_hollow/picket.glb,no,texture-only repaint,"Kit/tiling piece or tiny part: keep the shape, repaint the texture"
-Sandbox,Props,Stars Hollow (Earth),.glb (baked),models/props/stars_hollow/sandbox.glb,no,AI image-to-3D,
+Picket,Props,Stars Hollow (Earth),.glb (baked),models/props/stars_hollow/picket.glb,yes,texture-only repaint,"Kit/tiling piece or tiny part: keep the shape, repaint the texture"
+Sandbox,Props,Stars Hollow (Earth),.glb (baked),models/props/stars_hollow/sandbox.glb,yes,texture-only repaint,
 "Seasonal quest props (snowmen, splash pool, duck pond bits, pumpkin night)",Props,Stars Hollow (Earth),code-built mesh,first_snow.gd; summer_splash.gd; duckling_day.gd; pumpkin_night.gd,no,AI image-to-3D,One per season
-Slide tower,Props,Stars Hollow (Earth),.glb (baked),models/props/stars_hollow/slide_tower.glb,no,AI image-to-3D,
+Slide tower,Props,Stars Hollow (Earth),.glb (baked),models/props/stars_hollow/slide_tower.glb,yes,texture-only repaint,
 Street lamps and string lights (Earth),Props,Stars Hollow (Earth),code-built mesh,tools/build_earth.gd _lamps/_strings_and_bunting,partial,texture-only repaint,Street lamp .glb already AI-made; string lights and bunting are shapes
-Swing set,Props,Stars Hollow (Earth),.glb (baked),models/props/stars_hollow/swing_set.glb,no,AI image-to-3D,
+Swing set,Props,Stars Hollow (Earth),.glb (baked),models/props/stars_hollow/swing_set.glb,yes,texture-only repaint,
 Telescope,Props,Stars Hollow (Earth),AI .glb,models/props/stars_hollow/telescope.glb,yes,keep (already done),Remade in PR #275 (42 props)
 "Workplace props (ladder, book cart, kneading table, sawhorse, held tools)",Props,Stars Hollow and the Void,code-built mesh,scripts/work_props.gd,no,AI image-to-3D,About a dozen small pieces; batch as one kit
 "Skate yard ramps, rails and quarter pipes",Props,"Stars Hollow, the Void skate park, skate test park",code-built mesh,tools/skate_kit.gd; grind_rail.gd,no,shader/effect restyle,"Exact shapes matter for skating: restyle materials, don't remesh"
@@ -72,10 +72,10 @@ Zipline (tree house),Props,The Void,code-built mesh,scripts/zipline.gd,no,AI ima
 Escalators and lesson pad,Props,"The Void (school, skate park)",code-built mesh,escalator.gd; lesson_pad.gd,no,texture-only repaint,
 Lily Pond (Hermez and Rolo's),Props,The Void (south meadow),code-built mesh,scripts/pond_friends.gd,partial,shader/effect restyle,Water is done
 Booster pads and speed rings,Props,"The Void and Stars Hollow, races",code-built mesh,scripts/boosters.gd,no,shader/effect restyle,Glowing pads; effect look
-Basketball hoop,Props,The Void town,.glb (baked),models/props/void_town/basketball_hoop.glb,no,AI image-to-3D,
+Basketball hoop,Props,The Void town,.glb (baked),models/props/void_town/basketball_hoop.glb,skipped,AI image-to-3D,"Repaint barely changed it (Dec 2); kept the old look, as Hayden asked. Next try: a design pick and a 3D rebuild"
 Gadget stall,Props,The Void town,AI .glb,models/props/void_town/gadget_stall.glb,yes,keep (already done),Remade in PR #275 (42 props)
 Lab kit,Props,The Void town,.glb (baked),models/props/void_town/lab_kit.glb,no,AI image-to-3D,
-Lantern post,Props,The Void town,.glb (baked),models/props/void_town/lantern_post.glb,no,AI image-to-3D,
+Lantern post,Props,The Void town,.glb (baked),models/props/void_town/lantern_post.glb,yes,texture-only repaint,
 Market stall crystals,Props,The Void town,AI .glb,models/props/void_town/market_stall_crystals.glb,yes,keep (already done),Remade in PR #275 (42 props)
 Market stall flowers,Props,The Void town,AI .glb,models/props/void_town/market_stall_flowers.glb,yes,keep (already done),Remade in PR #275 (42 props)
 Market stall fruit,Props,The Void town,AI .glb,models/props/void_town/market_stall_fruit.glb,yes,keep (already done),Remade in PR #275 (42 props)
@@ -83,15 +83,15 @@ Market stall records,Props,The Void town,AI .glb,models/props/void_town/market_s
 Market stall sweets,Props,The Void town,AI .glb,models/props/void_town/market_stall_sweets.glb,yes,keep (already done),Remade in PR #275 (42 props)
 Market stall toys,Props,The Void town,AI .glb,models/props/void_town/market_stall_toys.glb,yes,keep (already done),Remade in PR #275 (42 props)
 Noticeboard,Props,The Void town,AI .glb,models/props/void_town/noticeboard.glb,yes,keep (already done),Remade in PR #275 (42 props)
-Old slide,Props,The Void town,.glb (baked),models/props/void_town/old_slide.glb,no,AI image-to-3D,
-Picnic basket,Props,The Void town,.glb (baked),models/props/void_town/picnic_basket.glb,no,AI image-to-3D,
+Old slide,Props,The Void town,.glb (baked),models/props/void_town/old_slide.glb,skipped,AI image-to-3D,"Repaint barely changed it (Dec 2); kept the old look, as Hayden asked. Next try: a design pick and a 3D rebuild"
+Picnic basket,Props,The Void town,.glb (baked),models/props/void_town/picnic_basket.glb,yes,texture-only repaint,
 Request board,Props,The Void town,AI .glb,models/props/void_town/request_board.glb,yes,keep (already done),Remade in PR #275 (42 props)
-Rock wall,Props,The Void town,.glb (baked),models/props/void_town/rock_wall.glb,no,texture-only repaint,"Kit/tiling piece or tiny part: keep the shape, repaint the texture"
+Rock wall,Props,The Void town,.glb (baked),models/props/void_town/rock_wall.glb,skipped,texture-only repaint,"Kit/tiling piece or tiny part: keep the shape, repaint the texture; Repaint barely changed it (Dec 2); kept the old look, as Hayden asked. Next try: a design pick and a 3D rebuild"
 Sign post,Props,The Void town,.glb (baked),models/props/void_town/sign_post.glb,no,AI image-to-3D,
-Soccer goal,Props,The Void town,.glb (baked),models/props/void_town/soccer_goal.glb,no,AI image-to-3D,
-Tennis net,Props,The Void town,.glb (baked),models/props/void_town/tennis_net.glb,no,AI image-to-3D,
+Soccer goal,Props,The Void town,.glb (baked),models/props/void_town/soccer_goal.glb,skipped,AI image-to-3D,"Repaint barely changed it (Dec 2); kept the old look, as Hayden asked. Next try: a design pick and a 3D rebuild"
+Tennis net,Props,The Void town,.glb (baked),models/props/void_town/tennis_net.glb,skipped,AI image-to-3D,"Repaint barely changed it (Dec 2); kept the old look, as Hayden asked. Next try: a design pick and a 3D rebuild"
 Void lamp,Props,The Void town,AI .glb,models/props/void_town/void_lamp.glb,yes,keep (already done),Remade in PR #275 (42 props)
-Workbench,Props,The Void town,.glb (baked),models/props/void_town/workbench.glb,no,AI image-to-3D,
+Workbench,Props,The Void town,.glb (baked),models/props/void_town/workbench.glb,yes,texture-only repaint,
 Clam Vault and bubble ramps,Props,Tide Reef,code-built mesh,scripts/tide_reef.gd,no,AI image-to-3D,
 Coral trim,Props,Tide Reef,.glb (baked),models/props/tide_reef/coral_trim.glb,no,AI image-to-3D,
 Lamp post,Props,Tide Reef,AI .glb,models/props/tide_reef/lamp_post.glb,yes,keep (already done),Remade in PR #275 (42 props)
@@ -136,10 +136,10 @@ Throne,Buildings & insides,Gloop Kingdom,.glb (baked),models/props/gloop_kingdom
 Throne dais,Buildings & insides,Gloop Kingdom,.glb (baked),models/props/gloop_kingdom/throne_dais.glb,no,AI image-to-3D,
 Armchair,Buildings & insides,Insides,AI .glb,models/props/furniture/armchair.glb,yes,keep (already done),Remade in PR #275 (42 props)
 Bookshelf,Buildings & insides,Insides,AI .glb,models/props/furniture/bookshelf.glb,yes,keep (already done),Remade in PR #275 (42 props)
-Diner booth,Buildings & insides,Insides,.glb (baked),models/props/furniture/diner_booth.glb,no,AI image-to-3D,
+Diner booth,Buildings & insides,Insides,.glb (baked),models/props/furniture/diner_booth.glb,yes,texture-only repaint,
 Diner stool,Buildings & insides,Insides,.glb (baked),models/props/furniture/diner_stool.glb,no,AI image-to-3D,
 Mayor desk,Buildings & insides,Insides,.glb (baked),models/props/furniture/mayor_desk.glb,no,AI image-to-3D,
-School desk,Buildings & insides,Insides,.glb (baked),models/props/furniture/school_desk.glb,no,AI image-to-3D,
+School desk,Buildings & insides,Insides,.glb (baked),models/props/furniture/school_desk.glb,yes,texture-only repaint,
 Lanternmoor: code-built level pieces,Buildings & insides,Lanternmoor,code-built mesh,tools/build_lanternmoor.gd; glimmer_caves.gd; cave_kit.gd,partial,shader/effect restyle,"Walls, platforms and paths from shapes; its .glb props are their own rows. Shapes stay (gameplay), materials restyled"
 "Home decor pieces (plant, bookshelf, fish tank, rugs)",Buildings & insides,Player's house,code-built mesh,scripts/home_decor.gd,no,AI image-to-3D,Picked by the player
 Arch banner,Buildings & insides,Race circuits,.glb (baked),models/props/race/arch_banner.glb,no,AI image-to-3D,
@@ -178,13 +178,13 @@ Bakery,Buildings & insides,Stars Hollow (Earth),code-built mesh,tools/build_eart
 "Blastoffs' house (Nina, Prue, Bruno)",Buildings & insides,Stars Hollow (Earth),code-built mesh,tools/build_earth.gd,no,shader/effect restyle,"Walk-in; three bedrooms; walk-in shape must stay: new materials/trim, not a new mesh"
 Bookshop,Buildings & insides,Stars Hollow (Earth),code-built mesh,tools/build_earth.gd,no,AI image-to-3D,exterior shell only; collision box stays
 Corner Market,Buildings & insides,Stars Hollow (Earth),code-built mesh,tools/build_earth.gd,no,AI image-to-3D,exterior shell only; collision box stays
-Covered bridge,Buildings & insides,Stars Hollow (Earth),.glb (baked),models/props/stars_hollow/covered_bridge.glb,no,AI image-to-3D,
+Covered bridge,Buildings & insides,Stars Hollow (Earth),.glb (baked),models/props/stars_hollow/covered_bridge.glb,skipped,AI image-to-3D,"Repaint barely changed it (Dec 2); kept the old look, as Hayden asked. Next try: a design pick and a 3D rebuild"
 Dance Studio (old red barn),Buildings & insides,Stars Hollow (Earth),code-built mesh,tools/build_earth.gd,no,shader/effect restyle,"Walk-in; Madame Celeste; walk-in shape must stay: new materials/trim, not a new mesh"
-Dock,Buildings & insides,Stars Hollow (Earth),.glb (baked),models/props/stars_hollow/dock.glb,no,AI image-to-3D,
+Dock,Buildings & insides,Stars Hollow (Earth),.glb (baked),models/props/stars_hollow/dock.glb,skipped,AI image-to-3D,"Repaint barely changed it (Dec 2); kept the old look, as Hayden asked. Next try: a design pick and a 3D rebuild"
 Earth Town Hall (steeple),Buildings & insides,Stars Hollow (Earth),code-built mesh,tools/build_earth.gd,no,shader/effect restyle,"Walk-in; walk-in shape must stay: new materials/trim, not a new mesh"
 Fire Station No. 1,Buildings & insides,Stars Hollow (Earth),code-built mesh,tools/build_earth.gd,no,AI image-to-3D,exterior shell only; collision box stays
-Footbridge,Buildings & insides,Stars Hollow (Earth),.glb (baked),models/props/stars_hollow/footbridge.glb,no,AI image-to-3D,
-Gazebo,Buildings & insides,Stars Hollow (Earth),.glb (baked),models/props/stars_hollow/gazebo.glb,no,AI image-to-3D,
+Footbridge,Buildings & insides,Stars Hollow (Earth),.glb (baked),models/props/stars_hollow/footbridge.glb,skipped,AI image-to-3D,"Repaint barely changed it (Dec 2); kept the old look, as Hayden asked. Next try: a design pick and a 3D rebuild"
+Gazebo,Buildings & insides,Stars Hollow (Earth),.glb (baked),models/props/stars_hollow/gazebo.glb,skipped,AI image-to-3D,"Repaint barely changed it (Dec 2); kept the old look, as Hayden asked. Next try: a design pick and a 3D rebuild"
 Green-side homes (4),Buildings & insides,Stars Hollow (Earth),code-built mesh,tools/build_earth.gd,no,AI image-to-3D,"Same shell, 4 colours; exterior shell only; collision box stays"
 Hollow Diner,Buildings & insides,Stars Hollow (Earth),code-built mesh,tools/build_earth.gd,no,AI image-to-3D,exterior shell only; collision box stays
 Lantern Hill Library,Buildings & insides,Stars Hollow (Earth),code-built mesh,tools/build_earth.gd,no,shader/effect restyle,"Walk-in, grind rails on steps; walk-in shape must stay: new materials/trim, not a new mesh"
@@ -193,7 +193,7 @@ Maple Inn,Buildings & insides,Stars Hollow (Earth),code-built mesh,tools/build_e
 My Home (player's house),Buildings & insides,Stars Hollow (Earth),code-built mesh,tools/build_earth.gd,no,shader/effect restyle,"Walk-in; bed, rooms; walk-in shape must stay: new materials/trim, not a new mesh"
 Nuts & Bolts Hardware,Buildings & insides,Stars Hollow (Earth),code-built mesh,tools/build_earth.gd,no,AI image-to-3D,exterior shell only; collision box stays
 Old Oak Elementary,Buildings & insides,Stars Hollow (Earth),code-built mesh,tools/build_earth.gd,no,AI image-to-3D,exterior shell only; collision box stays
-Porch,Buildings & insides,Stars Hollow (Earth),.glb (baked),models/props/stars_hollow/porch.glb,no,AI image-to-3D,
+Porch,Buildings & insides,Stars Hollow (Earth),.glb (baked),models/props/stars_hollow/porch.glb,skipped,AI image-to-3D,"Repaint barely changed it (Dec 2); kept the old look, as Hayden asked. Next try: a design pick and a 3D rebuild"
 Porch roof,Buildings & insides,Stars Hollow (Earth),.glb (baked),models/props/stars_hollow/porch_roof.glb,no,AI image-to-3D,
 "Stars Hollow: rest of the level (streets, green, paths, falls, hills)",Buildings & insides,Stars Hollow (Earth),code-built mesh,tools/build_earth.gd,no,shader/effect restyle,"Kerbs, street, lookout hill, skate yard, water edges; ground itself is the map thread"
 Toy Shop,Buildings & insides,Stars Hollow (Earth),code-built mesh,tools/build_earth.gd,no,shader/effect restyle,"Walk-in; walk-in shape must stay: new materials/trim, not a new mesh"
@@ -236,15 +236,15 @@ Inside: Town Hall (inside),Buildings & insides,The Void (insides),code-built mes
 Inside: Toy Store,Buildings & insides,The Void (insides),code-built mesh,tools/build_interiors.gd,no,shader/effect restyle,Domed room shell; furniture .glbs listed separately
 Goblin Clockyard (ring of grandfather clocks),Buildings & insides,The Void (northeast),code-built mesh,scripts/bosses.gd,partial,texture-only repaint,Uses clock case/hood .glbs
 Boulder Hollow ring and Gloop Gate,Buildings & insides,"The Void (northwest, west)",code-built mesh,scripts/bosses.gd,no,AI image-to-3D,
-Boardwalk,Buildings & insides,The Void town,.glb (baked),models/props/void_town/boardwalk.glb,no,texture-only repaint,"Kit/tiling piece or tiny part: keep the shape, repaint the texture"
-Boardwalk pile,Buildings & insides,The Void town,.glb (baked),models/props/void_town/boardwalk_pile.glb,no,texture-only repaint,"Kit/tiling piece or tiny part: keep the shape, repaint the texture"
+Boardwalk,Buildings & insides,The Void town,.glb (baked),models/props/void_town/boardwalk.glb,skipped,texture-only repaint,"Kit/tiling piece or tiny part: keep the shape, repaint the texture; Repaint barely changed it (Dec 2); kept the old look, as Hayden asked. Next try: a design pick and a 3D rebuild"
+Boardwalk pile,Buildings & insides,The Void town,.glb (baked),models/props/void_town/boardwalk_pile.glb,skipped,texture-only repaint,"Kit/tiling piece or tiny part: keep the shape, repaint the texture; Repaint barely changed it (Dec 2); kept the old look, as Hayden asked. Next try: a design pick and a 3D rebuild"
 Dome door,Buildings & insides,The Void town,AI .glb,models/props/void_town/dome_door.glb,yes,keep (already done),Remade in PR #275 (42 props)
-Lab shed,Buildings & insides,The Void town,.glb (baked),models/props/void_town/lab_shed.glb,no,AI image-to-3D,
-Mothership pad,Buildings & insides,The Void town,.glb (baked),models/props/void_town/mothership_pad.glb,no,AI image-to-3D,
+Lab shed,Buildings & insides,The Void town,.glb (baked),models/props/void_town/lab_shed.glb,skipped,AI image-to-3D,"Repaint barely changed it (Dec 2); kept the old look, as Hayden asked. Next try: a design pick and a 3D rebuild"
+Mothership pad,Buildings & insides,The Void town,.glb (baked),models/props/void_town/mothership_pad.glb,skipped,AI image-to-3D,"Repaint barely changed it (Dec 2); kept the old look, as Hayden asked. Next try: a design pick and a 3D rebuild"
 Pool lip,Buildings & insides,The Void town,.glb (baked),models/props/void_town/pool_lip.glb,no,AI image-to-3D,
 Pool wall,Buildings & insides,The Void town,.glb (baked),models/props/void_town/pool_wall.glb,no,texture-only repaint,"Kit/tiling piece or tiny part: keep the shape, repaint the texture"
-Spring cave,Buildings & insides,The Void town,.glb (baked),models/props/void_town/spring_cave.glb,no,AI image-to-3D,
-Spring rim,Buildings & insides,The Void town,.glb (baked),models/props/void_town/spring_rim.glb,no,AI image-to-3D,
+Spring cave,Buildings & insides,The Void town,.glb (baked),models/props/void_town/spring_cave.glb,yes,AI image-to-3D,
+Spring rim,Buildings & insides,The Void town,.glb (baked),models/props/void_town/spring_rim.glb,skipped,AI image-to-3D,"Repaint barely changed it (Dec 2); kept the old look, as Hayden asked. Next try: a design pick and a 3D rebuild"
 Void fountain,Buildings & insides,The Void town,AI .glb,models/props/void_town/void_fountain.glb,yes,keep (already done),Remade in PR #275 (42 props)
 Coral dome,Buildings & insides,Tide Reef,.glb (baked),models/props/tide_reef/coral_dome.glb,no,AI image-to-3D,
 Tide Reef: code-built level pieces,Buildings & insides,Tide Reef,code-built mesh,tools/build_tide_reef.gd,partial,shader/effect restyle,"Walls, platforms and paths from shapes; its .glb props are their own rows. Shapes stay (gameplay), materials restyled"
@@ -263,7 +263,7 @@ Street post,Plants & trees,Far Future,.glb (baked),models/props/far_future/stree
 Snow pine,Plants & trees,Frozen Moment,AI .glb,models/props/frozen_moment/snow_pine.glb,yes,keep (already done),Remade in PR #275 (42 props)
 Hay bale,Plants & trees,Glenmoor; Race circuits; Stars Hollow (Earth),AI .glb,models/props/shared/hay_bale.glb,yes,keep (already done),Remade in PR #275 (42 props)
 Lantern tree,Plants & trees,Lanternmoor,.glb (baked),models/props/lanternmoor/lantern_tree.glb,no,AI image-to-3D,
-Pumpkin,Plants & trees,Race circuits; Stars Hollow (Earth),.glb (baked),models/props/shared/pumpkin.glb,no,AI image-to-3D,
+Pumpkin,Plants & trees,Race circuits; Stars Hollow (Earth),.glb (baked),models/props/shared/pumpkin.glb,yes,texture-only repaint,
 Palm,Plants & trees,Rhythm Springs,AI .glb,models/props/rhythm_springs/palm.glb,yes,keep (already done),Remade in PR #275 (42 props)
 Giant bloom,Plants & trees,Rootmind,.glb (baked),models/props/rootmind/giant_bloom.glb,no,AI image-to-3D,
 Giant bud,Plants & trees,Rootmind,.glb (baked),models/props/rootmind/giant_bud.glb,no,AI image-to-3D,
@@ -294,7 +294,7 @@ Swamp tree dusk,Plants & trees,Swamps,.glb (baked),models/props/swamp/swamp_tree
 Swamp tree lanternmoor,Plants & trees,Swamps,.glb (baked),models/props/swamp/swamp_tree_lanternmoor.glb,no,AI image-to-3D,
 "Void flowers, flower beds and window boxes",Plants & trees,The Void,code-built mesh,tools/build_town.gd _flowers/_window_box,no,AI image-to-3D,
 Void trees (bark trunk + leaf balls),Plants & trees,The Void,code-built from .glb parts,tools/build_town.gd _trees; models/props/nature,no,AI image-to-3D,Made of the bark/leaf parts listed separately; a whole-tree AI model could replace the kit
-Tree house,Plants & trees,The Void town,.glb (baked),models/props/void_town/tree_house.glb,no,AI image-to-3D,
+Tree house,Plants & trees,The Void town,.glb (baked),models/props/void_town/tree_house.glb,skipped,AI image-to-3D,"Repaint barely changed it (Dec 2); kept the old look, as Hayden asked. Next try: a design pick and a 3D rebuild"
 Canyon boulder,Rocks & terrain bits,Boulder Canyon,AI .glb,models/props/boulder_canyon/canyon_boulder.glb,yes,keep (already done),Remade in PR #275 (42 props)
 Canyon wall,Rocks & terrain bits,Boulder Canyon,.glb (baked),models/props/boulder_canyon/canyon_wall.glb,no,texture-only repaint,"Kit/tiling piece or tiny part: keep the shape, repaint the texture"
 Geode base,Rocks & terrain bits,Boulder Canyon,.glb (baked),models/props/boulder_canyon/geode_base.glb,no,AI image-to-3D,
@@ -334,8 +334,8 @@ Rocket Board,Vehicles & rides,Everywhere,code-built mesh,scripts/ride_upgrades.g
 SK8 Deck (Bruno),Vehicles & rides,Everywhere,code-built mesh,scripts/rides.gd,no,AI image-to-3D,Code-built ride kit (ride_kit.gd)
 Scooter (Heather),Vehicles & rides,Everywhere,code-built mesh,scripts/rides.gd,no,AI image-to-3D,Code-built ride kit (ride_kit.gd)
 Skateboard,Vehicles & rides,Everywhere,code-built mesh,scripts/rides.gd,no,AI image-to-3D,Code-built ride kit (ride_kit.gd)
-Fire truck,Vehicles & rides,Stars Hollow (Earth),.glb (baked),models/props/stars_hollow/fire_truck.glb,no,AI image-to-3D,
-Rowing boat,Vehicles & rides,Stars Hollow (Earth),.glb (baked),models/props/stars_hollow/rowing_boat.glb,no,AI image-to-3D,
+Fire truck,Vehicles & rides,Stars Hollow (Earth),.glb (baked),models/props/stars_hollow/fire_truck.glb,yes,texture-only repaint,
+Rowing boat,Vehicles & rides,Stars Hollow (Earth),.glb (baked),models/props/stars_hollow/rowing_boat.glb,yes,texture-only repaint,
 Mothership,Vehicles & rides,The Void sky,code-built mesh,tools/build_mothership.gd,no,design picks first,"Machine: design pictures, then AI 3D (no rig)"
 Antique car,Vehicles & rides,The Void town,AI .glb,models/props/void_town/antique_car.glb,yes,keep (already done),Remade in PR #275
 Bike,Vehicles & rides,The Void town,.glb (baked),models/props/shared/bike.glb,no,AI image-to-3D,
