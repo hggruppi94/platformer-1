@@ -1,7 +1,7 @@
 # The one runner for the hairstyles (Dec 3 2026). It replaces hair_batch.sh, whose bash loops outlived the session
 # that started them and kept starting Pixal3D twice over. That took the graphics card from the other threads all night.
 #   python hair_run.py fronts <style>...          Qwen fronts, seeds 1 and 2 (starts ComfyUI if it's stopped)
-#   python hair_run.py views <style>:<seed>...    the picked front, then its side and back (seed 1), mirrored side
+#   python hair_run.py views <style>:<seed>[:<views seed>]...   the picked front, its side and back, mirrored side
 #   python hair_run.py pixal <style>...           stops ComfyUI, then Pixal3D multi-view on each
 #   python hair_run.py fit <style>...             hb_hair.py: the hair cut out, fitted, skinned, into hero_base_hair.blend
 #   python hair_run.py stop                       stops ComfyUI if this runner started it (end of a batch)
@@ -35,7 +35,11 @@ CHAIN = {"twin_tails": "hair_twin_L+hair_twin_R", "long_straight": "hair_back", 
 FIT = {"afro": ["", "0.009", "20"], "curly_top": ["", "0.009", "20"], "big_curls": ["", "0.009", "20"],
        "afro_puffs": ["", "0.009", "20"], "long_straight": ["", "", "", "0.008"],
        # the braid: finer voxels and less smoothing keep its plaits; the pilot ponytail's front had temple wisps
-       "long_braid": ["", "0.003", "2"], "ponytail": ["absx>0.07,y<0.05,z<0.92"]}
+       "long_braid": ["", "0.003", "2"], "ponytail": ["absx>0.07,y<0.05,z<0.92"],
+       # the bob and the pixie hang free in thin grooved sheets too, like long straight hair
+       "bob_bangs": ["", "", "", "0.008"], "pixie": ["", "", "", "0.008"],
+       # a buzz cut is all scalp cap (its hair is too short and patchy to cut out of Pixal3D's model)
+       "buzz_cut": ["", "", "", "", "", "all"]}
 # the card counts as busy above these: idle it sits at about 0% and 600 MB (the desktop and browsers)
 BUSY_UTIL, BUSY_MB = 25, 2500
 
@@ -54,10 +58,18 @@ def lock_write(**kw):
 
 
 def card():
-    r = subprocess.run(["nvidia-smi", "--query-gpu=utilization.gpu,memory.used", "--format=csv,noheader,nounits"],
-                       capture_output=True, text=True)
-    u, m = (int(x) for x in r.stdout.strip().splitlines()[0].split(","))
-    return u, m
+    # (nvidia-smi now and then answers with nothing: that crashed the batch before buzz cut on Dec 3. Ask again, and
+    # if it still won't say, count the card as busy so the runner waits rather than guessing)
+    for _ in range(5):
+        r = subprocess.run(["nvidia-smi", "--query-gpu=utilization.gpu,memory.used", "--format=csv,noheader,nounits"],
+                           capture_output=True, text=True)
+        lines = r.stdout.strip().splitlines()
+        try:
+            u, m = (int(x) for x in lines[0].split(","))
+            return u, m
+        except (IndexError, ValueError):
+            time.sleep(2)
+    return 100, 99999
 
 
 def comfy_pid():
@@ -154,12 +166,14 @@ def main():
     elif stage == "views":
         comfy_up()
         for ss in styles:
-            s, sd = ss.split(":")
+            # <style>:<front seed>[:<views seed>] (a second views seed when the first side or back didn't match)
+            s, sd, vs = (ss.split(":") + ["1"])[:3]
             b = HH / s
             (b / "front.png").write_bytes((b / f"front_s{sd}.png").read_bytes())
-            print(run([py, str(HB / "hair_pictures.py"), str(HH), s, "views", "1"], gpu=f"Qwen views {s}").strip())
+            print(run([py, str(HB / "hair_pictures.py"), str(HH), s, "views", vs], gpu=f"Qwen views {s}").strip())
             from PIL import Image, ImageOps
-            for src, dst in (("side_s1", "side"), ("back_s1", "back"), ("side_s1", "side_persp"), ("back_s1", "back_persp")):
+            for src, dst in ((f"side_s{vs}", "side"), (f"back_s{vs}", "back"), (f"side_s{vs}", "side_persp"),
+                             (f"back_s{vs}", "back_persp")):
                 (b / f"{dst}.png").write_bytes((b / f"{src}.png").read_bytes())
             ImageOps.mirror(Image.open(b / "side.png")).save(b / "side2.png")
     elif stage == "pixal":

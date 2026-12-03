@@ -2,7 +2,7 @@
 # onto hero_base's own scalp as a separate, recolourable mesh skinned to the head (and the "hair" bone for a ponytail).
 #   blender -b <hero_base_face.blend or a hair blend> --python hb_hair.py -- <style dir> <object name> <out.blend>
 #       [triangles, default 6000] [swing chain prefix(es), e.g. hair_tail, or -] [trim boxes, e.g. absx>0.07,y<0.06,z<0.87]
-#       [voxel size, default 0.005] [smoothing rounds, default 6] [sheet thickness, default 0]
+#       [voxel size, default 0.005] [smoothing rounds, default 6] [sheet thickness, default 0] [hair lift, default 0] [cap: all]
 # <style dir> holds trellis.glb (Pixal3D on front/side/back from hair_pictures.py), front.png and side.png, drawn on
 # hb_bust.py's renders: an orthographic camera 0.62 m across, centred on (0, 0.01, 0.9), 1024 px, side seen from +X.
 #   1. Pixal3D's model, turned to face -y, sized and placed from the pictures' outlines, then fine-fitted to
@@ -149,6 +149,13 @@ for box in TRIM:
     print("HAIR trim", box, int(m.sum()), "points left out")
 loc = X - n * d[:, None]                              # the nearest point on the skin
 X2 = np.where(skinlike[:, None], loc - n * 0.005, X)
+# slicked-down hair (space buns' smooth top) can sit closer to hero_base's skin than the cut takes away, and vanished,
+# leaving a bald head: argument 10 lifts hair-coloured points to at least that far off the skin (metres, e.g. 0.006)
+LIFT = float(a[9]) if len(a) > 9 and a[9] else 0.0
+if LIFT > 0:
+    low = (~skinlike) & (d < LIFT) & (d > -0.02) & (X[:, 2] > 0.86)
+    X2 = np.where(low[:, None], loc + n * LIFT, X2)
+    print("HAIR lifted", int(low.sum()), "hair points to", LIFT * 1000, "mm off the skin")
 # shoulders and tee: in too, but not hair-coloured points (long hair lies on the back within 3 cm of the tee, and
 # sinking it shredded long straight's back into lace)
 X2 = np.where(((X2[:, 2] < 0.70) & (d < 0.03) & ~hairc)[:, None], loc - n * 0.005, X2)
@@ -271,7 +278,8 @@ print("HAIR fitted:", int((d < GAP).sum()), "points pushed out of the skin,", in
 # ---------------------------------------------------------------- 4b. a scalp cap under the gaps
 # Qwen draws partings as dark lines and they're cut out as "not hair", leaving strips of bare scalp (twin tails' back
 # parting, long straight's front parting and crown). hero_base's own scalp, in the hair colour, fills them: the head's
-# skin that the hair covers (a ray out along its normal meets the hair within 2 cm: further, and a braid hanging behind the gap hid it), closed over gaps up to about
+# skin that the hair covers (a ray out along its normal meets the hair within 2 cm: further, and a braid hanging behind the gap hid it;
+# or the model's hair is painted on it there), closed over gaps up to about
 # 2 x CLOSE rings of the skin wide, 1 mm under the hair's inside. Only the top and back of the head: never the face or
 # the ears.
 CLOSE = 9
@@ -282,11 +290,19 @@ bn = np.array([v.normal[:] for v in me.vertices])
 # (the forehead, whose skin faces forwards, only for narrow slots: closed as widely as the rest, the cap stuck out
 # under the braid's ragged hairline as dark patches; and down the back to the nape, where its parting ran out)
 front = bn[:, 1] <= -0.45
-cand = (headw > 0.5) & ((basis[:, 2] > 0.99) | ((basis[:, 1] > 0.05) & (basis[:, 2] > 0.82)))
+# (the sides above the ears too, for slicked-back hair, but not the ears: they stick out past 0.145 m, the skull doesn't)
+cand = (headw > 0.5) & ((basis[:, 2] > 0.99) | ((basis[:, 1] > 0.05) & (basis[:, 2] > 0.82))
+                        | (~front & (basis[:, 2] > 0.9) & (np.abs(basis[:, 0]) < 0.145)))
 cov = np.zeros(len(basis), bool)
 for i in np.nonzero(cand)[0]:
     hit = hbvh.ray_cast(Vector(basis[i] + bn[i] * 0.0005), Vector(bn[i]), 0.02)
     cov[i] = hit[0] is not None
+# ...or Pixal3D's model has hair painted there, lying flat on the head: slicked-down hair (space buns' smooth top)
+# hugs the scalp closer than the cut takes away, so it vanished and left a bald head; the cap is that hair now
+PAINT = 0.02
+for i in np.nonzero(cand & ~cov)[0]:
+    _co, k_, dist_ = kd.find(Vector(basis[i]))
+    cov[i] = dist_ < PAINT and bool(hairc[k_])
 BE = np.array([e.vertices[:] for e in me.edges])
 
 
@@ -298,6 +314,10 @@ def grow(m, rings):
 
 
 # the forehead closes only narrow slots (2 rings): a front parting, not the ragged edge of a hairline
+# argument 11 "all": the cap is the whole scalp (the candidates above), for a buzz cut: its hair is too short and
+# patchy in Pixal3D's model to cut out or paint from
+if len(a) > 10 and a[10] == "all":
+    cov = cand.copy()
 closed = np.where(front, ~grow(~grow(cov, 2), 2), ~grow(~grow(cov, CLOSE), CLOSE)) & cand
 bare = closed & ~cov
 # the whole scalp under the hair, not just the bare points: a slot narrower than the skin's own spacing (long braid's
@@ -337,7 +357,10 @@ for nm, rgb, rough in (("Hair", (0.11, 0.05, 0.025), 0.55), ("Hair Tie", (0.85, 
     bs.inputs["Base Color"].default_value = (*rgb, 1); bs.inputs["Roughness"].default_value = rough
     hm.materials.append(m)
 tie_pts = tie_pts[:: max(1, len(tie_pts) // 20000)]
-if red.sum() > 1000:              # a real tie (the ponytail's had 6,679 red points; a few stray reddish ones aren't one)
+# a real tie: the style asked Qwen for one (the faux-hawk's reddish tips came out as tie-red specks) and there are
+# plenty of red points (the ponytail's had 6,679; a few stray reddish ones aren't one)
+ASKED_TIE = "hair tie" in ((D / "prompts.json").read_text(encoding="utf-8") if (D / "prompts.json").exists() else "")
+if ASKED_TIE and red.sum() > 1000:
     from mathutils.kdtree import KDTree
     kd = KDTree(len(tie_pts))
     for i, p in enumerate(tie_pts):
