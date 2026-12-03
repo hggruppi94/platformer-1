@@ -350,27 +350,40 @@ func _town_layout() -> void:
 	check(absf(_ground_y(space, Vector3(7, 0, 7)) - 0.0) < 0.2, "the green's flat ground is there")
 	check(_ground_y(space, Vector3(EarthLand.POND.x, 0, EarthLand.POND.y)) < -1.4, "Willow Pond is a bowl in the ground")
 	check(absf(_ground_y(space, Vector3(EarthLand.HILL.x, 0, EarthLand.HILL.y)) - EarthLand.HILL_TOP) < 0.3, "Lookout Hill rises %.1f m" % EarthLand.HILL_TOP)
-	# The rolling hills: each one's top is really there to ride over, none is too steep for a board, and nothing built
-	# (a building, street, fence, lamp, rail...) sits on one; only the trees and fallen leaves, which follow the ground
-	var low := []
-	for r: Vector4 in EarthLand.ROLLS:
-		if absf(_ground_y(space, Vector3(r.x, 0, r.y)) - EarthLand.height(r.x, r.y)) > 0.2 or EarthLand.height(r.x, r.y) < r.w - 0.05:
-			low.append(Vector2(r.x, r.y))
+	# The real ground of Washington, Connecticut (since Dec 3, 2026): it really rises in the open ground, none of it
+	# too steep for a board, and nothing built (a building, street, fence, lamp, rail...) sits on it; only the trees
+	# and fallen leaves, which follow the ground
 	var steepest := 0.0
+	var top := Vector3.ZERO
 	for x in range(int(EarthLand.X0), int(EarthLand.X1)):
 		for z in range(int(EarthLand.Z0), int(EarthLand.Z1)):
-			if EarthLand.rolls(x, z) > 0.0:
+			var r := EarthLand.rolls(x, z)
+			if r > 0.0:
 				var g := Vector2(EarthLand.rolls(x + 0.5, z) - EarthLand.rolls(x - 0.5, z), EarthLand.rolls(x, z + 0.5) - EarthLand.rolls(x, z - 0.5))
 				steepest = maxf(steepest, rad_to_deg(atan(g.length())))
+				if r > top.y:
+					top = Vector3(x, r, z)
+	var stands := absf(_ground_y(space, Vector3(top.x, 0, top.z)) - EarthLand.height(top.x, top.z)) < 0.2
 	var on_rolls := []
 	_on_rolls(s, on_rolls)
-	check(EarthLand.ROLLS.size() >= 12 and low.is_empty() and steepest < 26.0 and on_rolls.is_empty(),
-		"%d rolling hills (low: %s, steepest %.0f degrees, built on: %s)" % [EarthLand.ROLLS.size(), low, steepest, on_rolls.slice(0, 5)])
-	# ...and past the walls the countryside rolls up into hills, meeting the town's ground where both are flat
+	check(top.y > 3.0 and stands and steepest < 26.0 and on_rolls.is_empty(),
+		"the real ground rises %.1f m in the open (steepest %.0f degrees, stands on it: %s, built on: %s)" % [top.y, steepest, stands, on_rolls.slice(0, 5)])
+	# ...and past the walls the real valley and hills, meeting the town's ground at its edge
 	var country := s.find_child("Countryside", true, false) as MeshInstance3D
-	var edge_flat := absf(EarthLand.country(EarthLand.X0 - 0.5, 0.0)) < 0.05 and absf(EarthLand.country(0.0, EarthLand.Z1 + 0.5)) < 0.05
-	var far_up := EarthLand.country(EarthLand.X1 + 200.0, -40.0)
-	check(country != null and country.mesh != null and edge_flat and far_up > 8.0, "the countryside rolls up past the walls (%.0f m high 200 m out)" % far_up)
+	var seam := 0.0
+	for k in range(int(EarthLand.Z0), int(EarthLand.Z1), 10):
+		seam = maxf(seam, absf(EarthLand.country(EarthLand.X0 - 0.01, k) - EarthLand.height(EarthLand.X0, k)))
+		seam = maxf(seam, absf(EarthLand.country(EarthLand.X1 + 0.01, k) - EarthLand.height(EarthLand.X1, k)))
+		seam = maxf(seam, absf(EarthLand.country(EarthLand.X1, k) - EarthLand.height(EarthLand.X1, k)))
+	for k in range(int(EarthLand.X0), int(EarthLand.X1), 10):
+		if EarthLand.creek_distance(k, EarthLand.Z1) > 8.0:            # (the creek runs out under the south wall)
+			seam = maxf(seam, absf(EarthLand.country(k, EarthLand.Z1) - EarthLand.height(k, EarthLand.Z1)))
+			seam = maxf(seam, absf(EarthLand.country(k, EarthLand.Z0) - EarthLand.height(k, EarthLand.Z0)))
+	var ridge := 0.0
+	for k in 36:
+		ridge = maxf(ridge, EarthLand.country(cos(k * TAU / 36) * 600.0, sin(k * TAU / 36) * 600.0))
+	check(country != null and country.mesh != null and seam < 0.3 and ridge > 25.0,
+		"the real hills rise past the walls (%.0f m high 600 m out, seam %.2f m)" % [ridge, seam])
 
 	# A way in to every walk-in building: nothing between just outside the door and the middle of the room, and a floor
 	for n in INSIDES:

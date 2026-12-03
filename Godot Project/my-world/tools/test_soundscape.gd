@@ -62,7 +62,10 @@ func _run() -> void:
 		check(path == "res://audio/music/%s.ogg" % t, "music: %s is in the project" % t)
 		check(credits.contains("%s.ogg" % t), "...and in audio/CREDITS.md")
 		if path != "":
-			check(_size(path) < 400_000, "...and small (%d KB)" % (_size(path) / 1024))
+			# The two real songs (ACE-Step, 3 Dec 2026) are full-quality recordings, so they get a bigger cap than
+			# the little synth loops.
+			var cap := 2_500_000 if t in ["town_day", "town_night"] else 400_000
+			check(_size(path) < cap, "...and small (%d KB)" % (_size(path) / 1024))
 	for a in AMBIENCE:
 		var path := "res://audio/ambience/%s.ogg" % a
 		check(ResourceLoader.exists(path) and credits.contains("`%s`" % a), "ambience: %s is in the project and the credits" % a)

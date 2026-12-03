@@ -396,12 +396,20 @@ def write_ogg(path, x):
     os.remove(tmp)
 
 
+# These songs were replaced by real tracks (ACE-Step 1.5, 3 Dec 2026, see audio/CREDITS.md), so a run must never
+# write over them. Their recipes stay in SONGS in case we ever want the old synth versions back.
+RECORDED = {"town_day", "town_night"}
+
+
 def main():
     only = sys.argv[1:]
     os.makedirs(MUSIC_DIR, exist_ok=True)
     os.makedirs(AMB_DIR, exist_ok=True)
     for name, spec in SONGS.items():
         if only and name not in only:
+            continue
+        if name in RECORDED:
+            print("music %-12s skipped (a real recording lives there now)" % name)
             continue
         x = song(spec)
         write_ogg(os.path.join(MUSIC_DIR, name + ".ogg"), x)

@@ -4,6 +4,8 @@ One line per log entry: date, what changed, [file in this folder; main scripts i
 Search this file (or grep docs/log/) for a place, character or script name, then read that entry.
 
 - 2026-12-03: The hero is one body, hero_base, slid from girl to boy, with a new face and 20 model hairstyles; a baked-detail test on it [2026-12_01-07.md; hero.gd, creator.gd, clothes.gd, export_hero_base.py, bake_hero_base_detail.py]
+- 2026-12-03: Stars Hollow stands on the real land of Washington, Connecticut: real hills in the open ground and past the walls, flat under everything built [2026-12_01-07.md; earth_land.gd, make_earth_relief.py, dump_earth_built.gd, build_earth.gd, test_earth.gd]
+- 2026-12-03: The Void gets two real songs (ACE-Step 1.5): V1 by day, V2 by night, looped and volume-matched [2026-12_01-07.md; town_day.ogg, town_night.ogg, make_soundscape.py, test_soundscape.gd, CREDITS.md]
 - 2026-12-02: Every hero action gets its own animation (throws, kicks, roll, wave, sports moves...), and the gadgets kick back; melee: tap for kung-fu, hold for the Pillow Bonker [2026-12_01-07.md; action_layer.gd, melee.gd, make_action_clips.gd, hero_actions.tres, star_popper.gd, player.gd]
 - 2026-12-02: Batches 6 to 8 of the art redo: five props in, seventeen skipped, and the repaint route dropped [2026-12_01-07.md; texture_remake.py, view_check.py, everything_inventory.csv]
 - 2026-12-02: Smooth motion: a Display switch that fills in frames between steps so the hero glides on fast screens [2026-12_01-07.md; player.gd, settings.gd, pause_menu.gd, test_smooth_motion.gd]

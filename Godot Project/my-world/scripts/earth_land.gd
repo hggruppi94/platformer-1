@@ -8,11 +8,15 @@ extends StaticBody3D
 # - Whisper Creek, from the foot of Mossy Falls down into the pond and out again, south under the covered bridge,
 # - Lookout Hill in the northwest, a broad round hill with gentle slopes to ride down, and a rocky cliff on its pond
 #   side where the falls come over,
-# - rolling hills (ROLLS, since Oct 31, 2026) in the open ground the town hasn't built on: the east fields, the
-#   meadows north of the creek path, west of the creek and past the back gardens of Maple Lane. Gentle round humps
-#   to roll and pump over on a board, never on a street, path, building or yard,
-# - and past the walls, the countryside (country()): flat at the town's edge, then rolling up into fields and wooded
-#   hills, so the town sits in a valley. That part is only to look at, so it has a mesh and no collision.
+# - the real land of Washington, Connecticut (since Dec 3, 2026: Stars Hollow was based on Washington Depot), from
+#   terrain/earth_relief.json (tools/make_earth_relief.py, USGS elevation). Whisper Creek runs where the real Bee
+#   Brook does. Inside the walls (rolls()) the real ground swells up in the open ground the town hasn't built on, the
+#   east fields rising toward the real ridge, smoothed for a board and never more than a few metres; under anything
+#   built (buildings, streets, yards, fences, lamps: tools/dump_earth_built.gd) it stays flat, so nothing had to move.
+#   Before that, the open ground had made-up round humps (ROLLS, Oct 31 to Dec 3).
+# - and past the walls, the countryside (country()): the real valley and hills at their real size, out for miles,
+#   with the Shepaug River looping round to the south and east. That part is only to look at, so it has a mesh and
+#   no collision.
 # Water sits at WATER_Y; scripts/water.gd (wading, splashes) gets the pond and the creek as circles and ellipses.
 
 const X0 := -160.0                       # the ground covers x X0..X1 and z Z0..Z1, one metre a step
@@ -35,25 +39,15 @@ const HILL_FLAT := 16.0                  # the flat top's radius
 const HILL_SLOPE := 28.0                 # how far the gentle slopes run out from the top's edge
 const CLIFF := 3.0                       # ...and how far the cliff does, on the falls side
 
-# The rolling hills: x, z, radius, height. Each is a smooth round hump (a cosine bump) and they add up where they
-# overlap, so neighbours run together into a roll of hills. Each one stays inside open ground (test_earth checks
-# nothing built sits on one), and their slopes stay under about 25 degrees, so a board rolls up and over them.
-const ROLLS := [
-	# The east fields, past the Corner Market and the skate yard, up to the wall
-	Vector4(72, -134, 15, 4.2), Vector4(70, -104, 17, 4.8), Vector4(76, -76, 14, 3.9), Vector4(70, -50, 15, 4.2),
-	Vector4(76, -24, 13, 3.5), Vector4(78, 0, 11, 2.5), Vector4(56, -60, 9, 2),
-	# South of the dance studio, east of Maple Lane's last house
-	Vector4(72, 36, 14, 3.5),
-	# The meadow north of the creek path, between Lookout Hill's run-out and Main Street's back lots
-	Vector4(-46, -138, 12, 3.4), Vector4(-48, -66, 11, 3),
-	# West of the creek: between the hill and the pumpkin patch, and past Maple Lane's west end
-	Vector4(-136, -30, 13, 3.6), Vector4(-140, -2, 9, 2.5), Vector4(-133, 84, 14, 3.9),
-	# Behind Maple Lane's back gardens, by the south wall
-	Vector4(-62, 95, 11, 3), Vector4(-6, 96, 10, 2.5), Vector4(40, 92, 13, 3.5), Vector4(74, 84, 14, 3.9),
-]
-const COUNTRY := 420.0                   # how far past the town's ground the countryside runs
-const COUNTRY_STEP := 6.0                # its mesh's grid, in metres
-const SKIRT := 3000.0                    # ...plus one last wide ring out to here, so from up high there's no edge
+# The real land (tools/make_earth_relief.py): "town" a metre a step inside the walls, already flat under what's built;
+# "near" a 4 m grid of the real valley out to 700 m from the green; "far" a 40 m grid of the hills out to 4 km
+const RELIEF := "res://terrain/earth_relief.json"
+const COUNTRY := 600.0                   # how far past the town's ground the countryside's fine grid runs
+const COUNTRY_STEP := 8.0                # its mesh's grid, in metres
+const SKIRT := 3000.0                    # ...then a coarser ring out to here, so from up high there's no edge
+const SKIRT_STEP := 60.0
+const COUNTRY_BLEND := 90.0              # past the walls, how far the town's edge takes to become the real land
+const RIVER_Y := -1.6                    # real ground lower than this, out in the country, is the Shepaug's water
 
 const GRASS := Color(0.47, 0.5, 0.25)
 const MUD := Color(0.32, 0.28, 0.2)
@@ -70,6 +64,7 @@ const SEASON_GRASS := {
 }
 
 static var season := "autumn"            # which season the ground is coloured for
+static var _grids := {}                  # the real land's grids, read from RELIEF the first time they're needed
 
 
 static func _ss(a: float, b: float, x: float) -> float:
@@ -94,24 +89,65 @@ static func hill(x: float, z: float) -> float:
 	return HILL_TOP * _ss(HILL_FLAT + reach, HILL_FLAT, d)
 
 
+static func _grid(name: String) -> Dictionary:
+	if _grids.is_empty():
+		var f := FileAccess.open(RELIEF, FileAccess.READ)
+		var all: Dictionary = JSON.parse_string(f.get_as_text()) if f else {}
+		for k in ["town", "near", "far"]:
+			var g: Dictionary = all.get(k, {})
+			if g.is_empty():
+				push_error("EarthLand: %s has no %s grid; run tools/make_earth_relief.py" % [RELIEF, k])
+				g = {"x0": 0.0, "z0": 0.0, "step": 1.0, "w": 1, "d": 1, "data": "AAA="}
+			var bytes := Marshalls.base64_to_raw(g.data)
+			var hs := PackedFloat32Array()
+			hs.resize(int(g.w) * int(g.d))
+			for i in hs.size():
+				hs[i] = bytes.decode_u16(i * 2) / 100.0 - 200.0
+			_grids[k] = {"x0": float(g.x0), "z0": float(g.z0), "step": float(g.step), "w": int(g.w), "d": int(g.d), "h": hs}
+	return _grids[name]
+
+
+static func _sample(name: String, x: float, z: float) -> float:
+	# Bilinear, held at the grid's edges
+	var g := _grid(name)
+	var w: int = g.w
+	var d: int = g.d
+	var fx := clampf((x - g.x0) / g.step, 0.0, w - 1.001)
+	var fz := clampf((z - g.z0) / g.step, 0.0, d - 1.001)
+	var i := int(fx)
+	var j := int(fz)
+	var tx := fx - i
+	var tz := fz - j
+	var hs: PackedFloat32Array = g.h
+	var i1 := mini(i + 1, w - 1)
+	var j1 := mini(j + 1, d - 1)
+	return lerpf(lerpf(hs[j * w + i], hs[j * w + i1], tx), lerpf(hs[j1 * w + i], hs[j1 * w + i1], tx), tz)
+
+
 static func rolls(x: float, z: float) -> float:
-	var h := 0.0
-	for r: Vector4 in ROLLS:
-		var d := Vector2(x - r.x, z - r.y).length()
-		if d < r.z:
-			h += r.w * 0.5 * (1.0 + cos(PI * d / r.z))
-	return h
+	# The real ground's swell inside the walls: 0 under everything built, up to a few metres in the open ground
+	# (held at the walls' line outside them, where country() takes over from it)
+	return _sample("town", clampf(x, X0, X1), clampf(z, Z0, Z1))
+
+
+static func real(x: float, z: float) -> float:
+	# The real land, metres above Bee Brook (Whisper Creek), anywhere: the fine grid near town, the coarse one beyond
+	var near := _grid("near")
+	var reach: float = near.x0 * -1.0
+	var far_k := _ss(reach - 120.0, reach - 20.0, maxf(absf(x), absf(z)))
+	if far_k >= 1.0:
+		return _sample("far", x, z)
+	var h := _sample("near", x, z)
+	return h if far_k <= 0.0 else lerpf(h, _sample("far", x, z), far_k)
 
 
 static func country(x: float, z: float) -> float:
-	# The countryside past the town's ground: 0 at its edge, then rolling fields and hills, higher further out
+	# The countryside past the town's ground: the town's edge where it starts, turning into the real land further out
 	var out := maxf(maxf(X0 - x, x - X1), maxf(Z0 - z, z - Z1))
+	var edge := rolls(clampf(x, X0, X1), clampf(z, Z0, Z1))
 	if out <= 0.0:
-		return 0.0
-	var rise := _ss(0.0, 70.0, out)
-	var roll := 0.5 + 0.22 * sin(x * 0.021 + 1.3) * cos(z * 0.017 - 0.4) + 0.18 * sin((x - z) * 0.013 + 2.1) \
-		+ 0.1 * cos((x + 2.0 * z) * 0.031) + 0.06 * sin(x * 0.067) * sin(z * 0.059)
-	return rise * (4.0 + 26.0 * _ss(20.0, 260.0, out)) * roll
+		return edge                                           # (the ring's inner edge, on the walls' line)
+	return lerpf(edge, real(x, z), _ss(0.0, COUNTRY_BLEND, out))
 
 
 static func creek_distance(x: float, z: float) -> float:
@@ -190,7 +226,10 @@ static func country_color(x: float, z: float, h: float) -> Color:
 		"winter":                                    # snow on everything, the woods dark under it
 			field = SNOW.lerp(Color(0.78, 0.82, 0.9), 0.15 * pick)
 			woods = Color(0.42, 0.4, 0.42).lerp(SNOW, 0.45 + 0.2 * sin(x * 0.05 + z * 0.04))
-	return grass.lerp(field, _ss(4.0, 30.0, maxf(maxf(X0 - x, x - X1), maxf(Z0 - z, z - Z1)))).lerp(woods, _ss(12.0, 20.0, h))
+	var out := maxf(maxf(X0 - x, x - X1), maxf(Z0 - z, z - Z1))
+	if out > COUNTRY_BLEND and h < RIVER_Y:                 # the Shepaug, down in its valley (ice in winter)
+		return Color(0.72, 0.8, 0.9) if season == "winter" else Color(0.24, 0.36, 0.42)
+	return grass.lerp(field, _ss(4.0, 30.0, out)).lerp(woods, _ss(12.0, 20.0, h))
 
 
 func _ready() -> void:
@@ -303,8 +342,12 @@ func _build_country(m: Material) -> void:
 	# The countryside round the town's ground, one mesh in a square ring (the middle, where the town's ground is,
 	# left out), on a coarser grid. Its inner edge lands on the ground's edge, where both are flat.
 	var n := int(ceil(COUNTRY / COUNTRY_STEP))
-	var xs := PackedFloat32Array([X0 - SKIRT])
-	var zs := PackedFloat32Array([Z0 - SKIRT])
+	var far_n := int(ceil((SKIRT - COUNTRY) / SKIRT_STEP))
+	var xs := PackedFloat32Array()
+	var zs := PackedFloat32Array()
+	for i in range(far_n, 0, -1):
+		xs.append(X0 - COUNTRY - i * SKIRT_STEP)
+		zs.append(Z0 - COUNTRY - i * SKIRT_STEP)
 	for i in range(-n, 0):
 		xs.append(X0 + i * COUNTRY_STEP)
 		zs.append(Z0 + i * COUNTRY_STEP)
@@ -317,8 +360,9 @@ func _build_country(m: Material) -> void:
 	for i in range(1, n + 1):
 		xs.append(X1 + i * COUNTRY_STEP)
 		zs.append(Z1 + i * COUNTRY_STEP)
-	xs.append(X1 + SKIRT)
-	zs.append(Z1 + SKIRT)
+	for i in range(1, far_n + 1):
+		xs.append(X1 + COUNTRY + i * SKIRT_STEP)
+		zs.append(Z1 + COUNTRY + i * SKIRT_STEP)
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var w := xs.size()
