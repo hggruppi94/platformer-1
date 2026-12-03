@@ -139,6 +139,7 @@ func _process_modification_with_delta(delta: float) -> void:
 		current = ""
 		weight = 0.0
 		_clip = null
+		_mask = "auto"                  # back to the default, so asking which half a clip would take reads true again
 		return
 	var mask := _mask_now()
 	var t := minf(time, length)
