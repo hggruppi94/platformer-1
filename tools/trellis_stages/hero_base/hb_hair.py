@@ -1,7 +1,7 @@
 # Hair pilot, step 2 (Dec 3 2026): the hair out of a Pixal3D model of hero_base's head wearing a hairstyle, fitted back
 # onto hero_base's own scalp as a separate, recolourable mesh skinned to the head (and the "hair" bone for a ponytail).
 #   blender -b <hero_base_face.blend or a hair blend> --python hb_hair.py -- <style dir> <object name> <out.blend>
-#       [triangles, default 6000] [swing: 1 if the hair below the head's back follows the "hair" bone]
+#       [triangles, default 6000] [swing chain prefix(es), e.g. hair_tail, or -] [trim boxes, e.g. absx>0.07,y<0.06,z<0.87]
 # <style dir> holds trellis.glb (Pixal3D on front/side/back from hair_pictures.py), front.png and side.png, drawn on
 # hb_bust.py's renders: an orthographic camera 0.62 m across, centred on (0, 0.01, 0.9), 1024 px, side seen from +X.
 #   1. Pixal3D's model, turned to face -y, sized and placed from the pictures' outlines, then fine-fitted to
@@ -22,7 +22,26 @@ from mathutils.interpolate import poly_3d_calc
 a = sys.argv[sys.argv.index("--") + 1:]
 D, NAME, OUT = Path(a[0]), a[1], a[2]
 FACES = int(a[3]) if len(a) > 3 else 6000
-SWING = len(a) > 4 and a[4] == "1"
+# the swing chain(s) the hair's hanging parts follow (hb_swing.py): a bone name prefix such as "hair_tail" (several
+# prefixes with "+"), or "-" for none
+CHAIN = a[4] if len(a) > 4 and a[4] not in ("-", "0", "") else ""
+
+
+def parse_trim(spec):
+    """hair to leave out, as boxes "absx>0.07,y<0.06,z<0.87" (several with ";")"""
+    boxes = []
+    for box in filter(None, spec.split(";")):
+        conds = []
+        for c in box.split(","):
+            op = "<" if "<" in c else ">"
+            ax, val = c.split(op)
+            conds.append((ax.strip(), op, float(val)))
+        boxes.append(conds)
+    return boxes
+
+
+# sunk under the skin before the cut (the pilot ponytail's front picture had long temple wisps its side and back didn't)
+TRIM = parse_trim(a[5]) if len(a) > 5 else []
 SPAN, TG, PX = 0.62, (0.0, 0.01, 0.9), 1024
 K = SPAN / PX
 
@@ -116,6 +135,13 @@ GAP, VOX = 0.0015, 0.003
 d, n, f = signed(X)
 print("HAIR check: hair-coloured", int(hairc.sum()), "of", len(X), "; red", int(red.sum()))
 skinlike = ~(hairc | red)
+for box in TRIM:
+    m = np.ones(len(X), bool)
+    for ax, op, val in box:
+        v = np.abs(X[:, 0]) if ax == "absx" else X[:, "xyz".index(ax)]
+        m &= (v < val) if op == "<" else (v > val)
+    skinlike |= m
+    print("HAIR trim", box, int(m.sum()), "points left out")
 loc = X - n * d[:, None]                              # the nearest point on the skin
 X2 = np.where(skinlike[:, None], loc - n * 0.005, X)
 X2 = np.where((X2[:, 2] < 0.70)[:, None] & (d < 0.03)[:, None], loc - n * 0.005, X2)   # shoulders and tee: in too
@@ -184,7 +210,9 @@ ob.data.name = NAME
 ob.data.materials.clear()
 
 # ---------------------------------------------------------------- 3. a clean skin at a game size
-rm = ob.modifiers.new("Skin", "REMESH"); rm.mode = "VOXEL"; rm.voxel_size = 0.0035
+# a closing pass: a 5 mm voxel skin fills small holes and slits (the pilot spikes' nape), then the fit below puts the
+# inside back onto the scalp
+rm = ob.modifiers.new("Skin", "REMESH"); rm.mode = "VOXEL"; rm.voxel_size = 0.005
 bpy.ops.object.modifier_apply(modifier=rm.name)
 cs = ob.modifiers.new("Smooth", "CORRECTIVE_SMOOTH"); cs.iterations = 6; cs.use_only_smooth = True
 bpy.ops.object.modifier_apply(modifier=cs.name)
@@ -234,16 +262,35 @@ for poly in hm.polygons:
 d, n, f = signed(P)
 ob.vertex_groups.clear()          # the boolean brings the cutter's (hero_base's) groups along; start clean
 gh = ob.vertex_groups.new(name="head")
-gs = ob.vertex_groups.new(name="hair") if SWING else None
-hb = rig.data.bones["hair"].head_local
-for i, p in enumerate(P):
-    w = 0.0
-    if SWING and p[1] > hb.y - 0.01:
-        t_ = min(1.0, max(0.0, (d[i] - 0.02) / 0.05))
-        w = t_ * t_ * (3 - 2 * t_)
-    gh.add([i], 1.0 - w, "REPLACE")
-    if w > 1e-3:
-        gs.add([i], w, "REPLACE")
+# hanging hair follows the nearest bone of its chain(s), more the further it stands off the scalp (2 cm and closer:
+# the head only, 6 cm and more: the chain only), smoothed along the mesh so no seam shows where bones meet
+bones = [b for b in rig.data.bones if CHAIN and any(b.name.startswith(c + "_") for c in CHAIN.split("+"))]
+W = np.zeros((len(P), 1 + len(bones)))
+W[:, 0] = 1.0
+if bones:
+    H = np.array([b.head_local[:] for b in bones]); Tl = np.array([b.tail_local[:] for b in bones])
+    seg = Tl - H; L2 = (seg * seg).sum(1)
+    for i, p in enumerate(P):
+        t_ = np.clip(((p - H) * seg).sum(1) / L2, 0, 1)
+        dist = np.linalg.norm(H + seg * t_[:, None] - p, axis=1)
+        k = int(np.argmin(dist))
+        if dist[k] > 0.09:
+            continue
+        s_ = min(1.0, max(0.0, (d[i] - 0.02) / 0.04))
+        w = s_ * s_ * (3 - 2 * s_)
+        W[i, 0], W[i, 1 + k] = 1 - w, w
+    E = np.array([e.vertices[:] for e in hm.edges]); ia = np.concatenate([E[:, 0], E[:, 1]]); ib = np.concatenate([E[:, 1], E[:, 0]])
+    deg = np.maximum(np.bincount(ia, minlength=len(P)), 1)[:, None]
+    for _ in range(6):
+        W = np.stack([np.bincount(ia, W[ib, j], minlength=len(P)) for j in range(W.shape[1])], 1) / deg * 0.5 + W * 0.5
+    W /= W.sum(1, keepdims=True)
+gb = [gh] + [ob.vertex_groups.new(name=b.name) for b in bones]
+for i in range(len(P)):
+    for j, g in enumerate(gb):
+        if W[i, j] > 1e-3:
+            g.add([i], float(W[i, j]), "REPLACE")
+if bones:
+    print("HAIR swing", {b.name: int((W[:, 1 + j] > 0.5).sum()) for j, b in enumerate(bones)}, "points mostly on each")
 ob.parent = rig
 am = ob.modifiers.new("Armature", "ARMATURE"); am.object = rig
 ob.shape_key_add(name="Basis", from_mix=False)
@@ -259,5 +306,5 @@ for k in BODY_KEYS:
     kb.slider_min = me.shape_keys.key_blocks[k].slider_min
     kb.data.foreach_set("co", (P + np.array(dk)).ravel())
     kb.value = 0.0
-print("HAIR done", NAME, len(hm.polygons), "triangles, swing", SWING)
+print("HAIR done", NAME, len(hm.polygons), "triangles, chain", CHAIN or "-")
 bpy.ops.wm.save_as_mainfile(filepath=OUT)
