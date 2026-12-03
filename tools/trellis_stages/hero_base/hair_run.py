@@ -31,8 +31,11 @@ CHAIN = {"twin_tails": "hair_twin_L+hair_twin_R", "long_straight": "hair_back", 
          "side_ponytail": "hair_twin_L+hair_twin_R", "ponytail": "hair_tail", "big_curls": "hair_back",
          "bob_bangs": "hair_back"}
 # hb_hair.py's later arguments per style: trim boxes, voxel, smoothing, sheet thickness ("" keeps the default)
-FIT = {"afro": ["", "0.008", "12"], "curly_top": ["", "0.008", "12"], "big_curls": ["", "0.008", "12"],
-       "afro_puffs": ["", "0.007", "10"], "long_straight": ["", "", "", "0.008"]}
+# (the four curly styles: the smooth rebuild they were made with, 9 mm voxels and 20 rounds of smoothing)
+FIT = {"afro": ["", "0.009", "20"], "curly_top": ["", "0.009", "20"], "big_curls": ["", "0.009", "20"],
+       "afro_puffs": ["", "0.009", "20"], "long_straight": ["", "", "", "0.008"],
+       # the braid: finer voxels and less smoothing keep its plaits; the pilot ponytail's front had temple wisps
+       "long_braid": ["", "0.003", "2"], "ponytail": ["absx>0.07,y<0.05,z<0.92"]}
 # the card counts as busy above these: idle it sits at about 0% and 600 MB (the desktop and browsers)
 BUSY_UTIL, BUSY_MB = 25, 2500
 
@@ -171,7 +174,7 @@ def main():
             out = run([BL, "-b", str(T / "hero_base_hair.blend"), "--python", str(HB / "hb_hair.py"), "--", str(HH / s),
                        NAME[s], str(T / "hero_base_hair.blend"), "6000", CHAIN.get(s, "-"), *FIT.get(s, [])])
             print("\n".join(l for l in out.splitlines() if l.startswith(("HAIR solid", "HAIR fitted", "HAIR swing",
-                                                                      "HAIR tie", "HAIR done", "Traceback", "Error"))),
+                                                                      "HAIR tie", "HAIR scalp", "HAIR done", "Traceback", "Error"))),
                   flush=True)
     elif stage == "stop":
         comfy_down()

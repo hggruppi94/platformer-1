@@ -89,7 +89,8 @@ col = np.zeros((len(sm.vertices), 3)); cnt = np.zeros(len(sm.vertices))
 np.add.at(col, lv, lc); np.add.at(cnt, lv, 1); col /= np.maximum(cnt, 1)[:, None]
 col = np.where(col <= 0.0031308, col * 12.92, 1.055 * np.power(np.clip(col, 0, 1), 1 / 2.4) - 0.055)   # to sRGB
 V = col.max(1); S = (V - col.min(1)) / np.maximum(V, 1e-6)
-red = (col[:, 0] > 0.45) & (col[:, 1] < 0.25) & (col[:, 0] > 1.8 * col[:, 2])
+# (the braid's tie is a deeper red than the pilot ponytail's: only 4 of its points passed r > 0.45, g < 0.25)
+red = (col[:, 0] > 0.3) & (col[:, 0] > 2.2 * col[:, 1]) & (col[:, 0] > 1.8 * col[:, 2])
 grey = S < 0.18
 # hair against skin (measured on the pilot's two models: skin brightness 0.83 and blue/red 0.65, hair 0.52 and 0.22..0.54)
 hairc = (V < 0.68) & (col[:, 2] < 0.62 * np.maximum(col[:, 0], 1e-3)) & ~grey & ~red
@@ -267,6 +268,67 @@ for i, v in enumerate(hm.vertices):
 print("HAIR fitted:", int((d < GAP).sum()), "points pushed out of the skin,", int((inner & (d < HUG)).sum()),
       "pulled in to hug the scalp,", len(hm.polygons), "faces")
 
+# ---------------------------------------------------------------- 4b. a scalp cap under the gaps
+# Qwen draws partings as dark lines and they're cut out as "not hair", leaving strips of bare scalp (twin tails' back
+# parting, long straight's front parting and crown). hero_base's own scalp, in the hair colour, fills them: the head's
+# skin that the hair covers (a ray out along its normal meets the hair within 2 cm: further, and a braid hanging behind the gap hid it), closed over gaps up to about
+# 2 x CLOSE rings of the skin wide, 1 mm under the hair's inside. Only the top and back of the head: never the face or
+# the ears.
+CLOSE = 9
+hbvh = BVHTree.FromPolygons([tuple(p) for p in P], [tuple(p.vertices) for p in hm.polygons])
+gi = body.vertex_groups["head"].index
+headw = np.array([next((g.weight for g in v.groups if g.group == gi), 0.0) for v in me.vertices])
+bn = np.array([v.normal[:] for v in me.vertices])
+# (the forehead, whose skin faces forwards, only for narrow slots: closed as widely as the rest, the cap stuck out
+# under the braid's ragged hairline as dark patches; and down the back to the nape, where its parting ran out)
+front = bn[:, 1] <= -0.45
+cand = (headw > 0.5) & ((basis[:, 2] > 0.99) | ((basis[:, 1] > 0.05) & (basis[:, 2] > 0.82)))
+cov = np.zeros(len(basis), bool)
+for i in np.nonzero(cand)[0]:
+    hit = hbvh.ray_cast(Vector(basis[i] + bn[i] * 0.0005), Vector(bn[i]), 0.02)
+    cov[i] = hit[0] is not None
+BE = np.array([e.vertices[:] for e in me.edges])
+
+
+def grow(m, rings):
+    m = m.copy()
+    for _ in range(rings):
+        g = m.copy(); g[BE[:, 0]] |= m[BE[:, 1]]; g[BE[:, 1]] |= m[BE[:, 0]]; m = g
+    return m
+
+
+# the forehead closes only narrow slots (2 rings): a front parting, not the ragged edge of a hairline
+closed = np.where(front, ~grow(~grow(cov, 2), 2), ~grow(~grow(cov, CLOSE), CLOSE)) & cand
+bare = closed & ~cov
+# the whole scalp under the hair, not just the bare points: a slot narrower than the skin's own spacing (long braid's
+# back parting) has no bare point in it at all. It's cut down to about CAP_TRIS triangles, which only sinks it a little
+# (on a round head the coarser faces lie inside the finer ones).
+CAP_TRIS = 1200
+capf = [p for p in me.polygons if all(closed[j] for j in p.vertices)]
+ncap = 0
+if capf:
+    vm = {}
+    cv, cf = [], []
+    for p in capf:
+        for j in p.vertices:
+            if j not in vm:
+                vm[j] = len(cv); cv.append(tuple(basis[j] + bn[j] * GAP * 0.6))
+        cf.append([vm[j] for j in p.vertices])
+    cme = bpy.data.meshes.new("cap"); cme.from_pydata(cv, [], cf); cme.update()
+    cob = bpy.data.objects.new("cap", cme); bpy.context.scene.collection.objects.link(cob)
+    tris = sum(len(p.vertices) - 2 for p in cme.polygons)
+    cd = cob.modifiers.new("Less", "DECIMATE"); cd.ratio = min(1.0, CAP_TRIS / max(1, tris))
+    cme2 = cob.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh().copy()
+    bmh = bmesh.new(); bmh.from_mesh(hm); n0 = len(bmh.verts)
+    bmh.from_mesh(cme2)                                  # appends the cap's verts and faces after the hair's
+    bmesh.ops.triangulate(bmh, faces=[f_ for f_ in bmh.faces if len(f_.verts) > 3])
+    bmh.to_mesh(hm); bmh.free(); hm.update()
+    ncap = len(hm.vertices) - n0
+    bpy.data.objects.remove(cob); bpy.data.meshes.remove(cme); bpy.data.meshes.remove(cme2)
+P = np.array([v.co[:] for v in hm.vertices])
+iscap = np.zeros(len(P), bool); iscap[len(P) - ncap:] = True
+print("HAIR scalp cap:", int(bare.sum()), "bare scalp points;", ncap, "cap points under the hair")
+
 # ---------------------------------------------------------------- 5. materials, bones, keys
 for nm, rgb, rough in (("Hair", (0.11, 0.05, 0.025), 0.55), ("Hair Tie", (0.85, 0.08, 0.12), 0.5)):
     m = bpy.data.materials.get(nm) or bpy.data.materials.new(nm)
@@ -282,8 +344,10 @@ if red.sum() > 1000:              # a real tie (the ponytail's had 6,679 red poi
         kd.insert(Vector(p), i)
     kd.balance()
     nt = 0
+    # a tie stands off the head (the hairline's reddish skin edge isn't one)
+    dt, _, _ = signed(np.array([p.center[:] for p in hm.polygons]))
     for poly in hm.polygons:
-        if kd.find(poly.center)[2] < 0.004:
+        if kd.find(poly.center)[2] < 0.004 and dt[poly.index] > 0.015:
             poly.material_index = 1; nt += 1
     print("HAIR tie faces", nt)
 for poly in hm.polygons:
@@ -291,27 +355,67 @@ for poly in hm.polygons:
 d, n, f = signed(P)
 ob.vertex_groups.clear()          # the boolean brings the cutter's (hero_base's) groups along; start clean
 gh = ob.vertex_groups.new(name="head")
-# hanging hair follows the nearest bone of its chain(s), more the further it stands off the scalp (2 cm and closer:
-# the head only, 6 cm and more: the chain only), smoothed along the mesh so no seam shows where bones meet
-bones = [b for b in rig.data.bones if CHAIN and any(b.name.startswith(c + "_") for c in CHAIN.split("+"))]
+# hanging hair spreads along its chain by how far down the chain it hangs: each point is placed along the nearest
+# chain (u = 0 at the chain's root, 1 per bone) and shared between the two bones whose middles it lies between, so the
+# whole length moves, falling off smoothly bone to bone. Near the root it blends into the head; hair lying flat on the
+# head (above the neck, within 2 to 4 cm of the scalp) stays on the head; hair more than 10-16 cm off the chain too.
+# (Before: the nearest bone only, weighted by how far the hair stood off the skin, so long hair lying on the back stayed
+# on the head and the braid's first two bones got nothing.)
+def smooth01(x, a0, a1):
+    t_ = np.clip((x - a0) / (a1 - a0), 0, 1)
+    return t_ * t_ * (3 - 2 * t_)
+
+
+chains = [sorted([b for b in rig.data.bones if b.name.startswith(c + "_")], key=lambda b: b.name)
+          for c in CHAIN.split("+")] if CHAIN else []
+bones = [b for ch in chains for b in ch]
 W = np.zeros((len(P), 1 + len(bones)))
 W[:, 0] = 1.0
 if bones:
-    H = np.array([b.head_local[:] for b in bones]); Tl = np.array([b.tail_local[:] for b in bones])
-    seg = Tl - H; L2 = (seg * seg).sum(1)
-    for i, p in enumerate(P):
-        t_ = np.clip(((p - H) * seg).sum(1) / L2, 0, 1)
-        dist = np.linalg.norm(H + seg * t_[:, None] - p, axis=1)
-        k = int(np.argmin(dist))
-        if dist[k] > 0.09:
-            continue
-        s_ = min(1.0, max(0.0, (d[i] - 0.02) / 0.04))
-        w = s_ * s_ * (3 - 2 * s_)
-        W[i, 0], W[i, 1 + k] = 1 - w, w
+    off = 0
+    best = np.full(len(P), 9.0); U = np.zeros(len(P)); CI = np.zeros(len(P), int)
+    for ci, ch in enumerate(chains):
+        H = np.array([b.head_local[:] for b in ch]); Tl = np.array([b.tail_local[:] for b in ch])
+        seg = Tl - H; L2 = (seg * seg).sum(1)
+        top = np.ones(len(ch)); top[-1] = 6.0          # the last bone runs on past its tail, for hair hanging lower
+        for i, p in enumerate(P):
+            t_ = np.clip(((p - H) * seg).sum(1) / L2, 0, top)
+            dist = np.linalg.norm(H + seg * t_[:, None] - p, axis=1)
+            k = int(np.argmin(dist))
+            if dist[k] < best[i]:
+                best[i], U[i], CI[i] = dist[k], k + t_[k], ci
+    g = (1 - smooth01(best, 0.10, 0.16)) * np.where(P[:, 2] > 0.86, smooth01(d, 0.02, 0.04), 1.0)
+    g[iscap] = 0.0
+    starts = np.cumsum([0] + [len(ch) for ch in chains])
+    # the chains were measured on the pilot ponytail: a braid or long hair hangs past their ends, which put nearly all
+    # of it on the last bone. So the hair's own hanging length is stretched over the whole chain instead.
+    U2 = U.copy()
+    for ci, ch in enumerate(chains):
+        m = (CI == ci) & (g > 0.05)
+        if m.sum() > 20:
+            lo_, hi_ = np.percentile(U[m], 2), np.percentile(U[m], 98)
+            # thick hair on the crown sits apart from the hanging part along the chain (the braid: a cluster at
+            # U < 0.5 high on the head, then nothing until the braid at 1.5): it stays on the head, and the chain is
+            # spread over the hanging part only
+            su = np.sort(U[m]); gaps = np.diff(su); k_ = int(np.argmax(gaps))
+            if gaps[k_] > 0.25 and su[k_] < np.median(su):
+                lo_ = su[k_ + 1]
+                g[(CI == ci) & (U < lo_)] = 0.0
+            U2[CI == ci] = (U[CI == ci] - lo_) / max(hi_ - lo_, 1e-3) * len(ch)
+    wc = g * smooth01(U2, 0.0, 0.6)           # the root of the hanging part blends into the head
+    for i in range(len(P)):
+        nb = len(chains[CI[i]])
+        uu = min(max(U2[i] - 0.5, 0.0), nb - 1.0)
+        k0 = min(int(uu), nb - 1); fr = uu - k0
+        W[i, 0] = 1 - wc[i]
+        W[i, 1 + starts[CI[i]] + k0] += wc[i] * (1 - fr)
+        if k0 + 1 < nb:
+            W[i, 1 + starts[CI[i]] + k0 + 1] += wc[i] * fr
     E = np.array([e.vertices[:] for e in hm.edges]); ia = np.concatenate([E[:, 0], E[:, 1]]); ib = np.concatenate([E[:, 1], E[:, 0]])
     deg = np.maximum(np.bincount(ia, minlength=len(P)), 1)[:, None]
-    for _ in range(6):
+    for _ in range(4):
         W = np.stack([np.bincount(ia, W[ib, j], minlength=len(P)) for j in range(W.shape[1])], 1) / deg * 0.5 + W * 0.5
+    W[iscap] = 0.0; W[iscap, 0] = 1.0
     W /= W.sum(1, keepdims=True)
 gb = [gh] + [ob.vertex_groups.new(name=b.name) for b in bones]
 for i in range(len(P)):
@@ -319,7 +423,7 @@ for i in range(len(P)):
         if W[i, j] > 1e-3:
             g.add([i], float(W[i, j]), "REPLACE")
 if bones:
-    print("HAIR swing", {b.name: int((W[:, 1 + j] > 0.5).sum()) for j, b in enumerate(bones)}, "points mostly on each")
+    print("HAIR swing", {b.name: int((W[:, 1 + j] > 0.25).sum()) for j, b in enumerate(bones)}, "points over 0.25 on each")
 ob.parent = rig
 am = ob.modifiers.new("Armature", "ARMATURE"); am.object = rig
 ob.shape_key_add(name="Basis", from_mix=False)
