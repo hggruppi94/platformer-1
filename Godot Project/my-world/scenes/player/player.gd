@@ -88,6 +88,7 @@ var _spin_time := 1.0
 var _spin_squash := 0.0                     # how much she tucks into a ball mid-spin
 var _spin_grounded := false                 # roll: keep the ball on the floor while it turns
 var _was_on_floor := true
+var _land_t := 0.0                         # the "land" clip plays this much longer after a real landing
 var cave_echo: Node
 var _bump_timer := 0.0                 # bouncing back off a wall (scripts/bumps.gd): steering waits a moment
 var _fall_speed := 0.0
@@ -276,9 +277,24 @@ func input_locks() -> Array:
 	return _input_locks.keys()
 
 
+# The clips that loop (the rest play once): every body's own, and hero_base's (tools/export_hero_base.py)
+const LOOPS := ["idle", "run", "walk", "fall", "skate", "ride", "fly", "sprint", "crouch", "crouch_walk", "swim",
+	"tread", "climb", "ledge_hang", "wall_slide", "glide", "grind", "push", "idle_look", "sleep", "talk", "dance"]
+
+
+func clip(names: Array) -> String:
+	# The first of these clips their body has (hero_base has them all; a friend riding may only have idle, run, jump
+	# and fall), or "" if none
+	if anim:
+		for n in names:
+			if anim.has_animation(n):
+				return n
+	return ""
+
+
 func _loop_animations() -> void:
 	if anim:
-		for loop_name in ["idle", "run", "walk", "fall", "skate", "ride", "fly"]:
+		for loop_name in LOOPS:
 			if anim.has_animation(loop_name):
 				anim.get_animation(loop_name).loop_mode = Animation.LOOP_LINEAR
 
@@ -364,7 +380,8 @@ func _on_equipment_changed() -> void:
 	else:
 		Clothes.dress(model, rider, Game.outfits.get(rider, {}), Game.looks.get(rider, {}))
 	_hat = model.find_child("Hat", true, false) as Node3D
-	model.position.y = MODEL_Y + (float(skate.ride.deck) if Game.riding else 0.0)
+	# (plus hero_base's leg lift: longer legs raise the hips so the feet stay on the ground, scripts/hero.gd)
+	model.position.y = MODEL_Y + (float(skate.ride.deck) if Game.riding else 0.0) + float(model.get_meta("leg_lift", 0.0))
 	model.rotation.y = float(skate.ride.stance) if Game.riding else 0.0
 
 
@@ -823,6 +840,7 @@ func _sounds(delta: float, horizontal_speed: float) -> void:
 			_air_jump_used = false
 			Audio.play("boing", -2.0, 0.1)
 		elif _fall_speed > 3.0:
+			_land_t = 0.22
 			if ground == "cloud":
 				velocity.y = minf(_fall_speed * 0.35, 4.0)   # a soft little bounce on a cloud
 			Audio.play(LAND_SOUNDS.get(ground, "land"), linear_to_db(clampf(_fall_speed / 10.0, 0.3, 1.0)))
@@ -925,16 +943,31 @@ func _update_animation(horizontal_speed: float) -> void:
 	if anim == null:
 		return
 	var target := "idle"
+	_land_t = maxf(_land_t - get_physics_process_delta_time(), 0.0)
+	var stride := speed                     # the speed the clip's stride was made for
 	if _spin_timer > 0.0:
 		target = "fall"                     # arms and legs tucked in for the roll or flip
 	elif not is_on_floor():
-		target = "jump" if velocity.y > 0.0 else "fall"
+		if gliding:
+			target = clip(["glide", "fall"])
+		else:
+			target = "jump" if velocity.y > 0.0 else "fall"
 	elif horizontal_speed > 0.3:
-		target = "run"
+		# Walking, running or sprinting (each falls back to "run" on a body without it)
+		if sprinting:
+			target = clip(["sprint", "run"])
+		elif horizontal_speed < speed * 0.55 and not popper.aiming:
+			target = clip(["walk", "run"])
+			stride = speed * 0.45 if target == "walk" else speed
+		else:
+			target = "run"
+	elif _land_t > 0.0:
+		target = clip(["land", "idle"])
 	# assigned_animation sticks after a one-shot (jump) finishes, so it holds its last pose instead of restarting
 	if anim.assigned_animation != target:
 		anim.play(target, 0.15)
 	# Match the stride to how fast she's actually moving
-	anim.speed_scale = clampf(horizontal_speed / speed, 0.6, 1.8 if sprinting else 1.4) if target == "run" else 1.0
-	if target == "run" and popper.aiming:
+	var moving := target in ["run", "walk", "sprint"]
+	anim.speed_scale = clampf(horizontal_speed / stride, 0.6, 1.8 if sprinting else 1.4) if moving else 1.0
+	if moving and popper.aiming:
 		anim.speed_scale = clampf(horizontal_speed / (speed * popper.AIM_MOVE), 0.6, 1.0)

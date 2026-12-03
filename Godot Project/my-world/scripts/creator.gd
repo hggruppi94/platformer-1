@@ -183,11 +183,14 @@ func step_body(step: int) -> void:
 
 
 func set_girl(girl: bool) -> void:
-	# Girl or boy: the body, the pronouns that go with it (unless they picked they/them) and, if their hairstyle is
-	# one of the other's, the first of theirs
+	# Girl or boy: a starting point (hero_base's girl slider right over to one end, their lashes), the pronouns that
+	# go with it (unless they picked they/them) and, if their hairstyle is one of the other's, the first of theirs
 	if Hero.is_girl(Game.hero) == girl and str(Game.hero.get("body", "")) in Hero.BODY_ORDER:
 		return
-	Game.hero["body"] = "human_girl" if girl else "human_boy"
+	Game.hero["body"] = "hero_base"
+	Game.hero = Hero.migrate(Game.hero)
+	Game.hero.shape["girl"] = 1.0 if girl else 0.0
+	Game.hero.face["lashes"] = "short" if girl else "none"
 	if str(Game.hero.get("pronouns", "they")) != "they":
 		Game.hero["pronouns"] = "she" if girl else "he"
 	if not _all_hair and not int(Game.hero.get("hairstyle", 0)) in Hero.styles_for(Game.hero):
@@ -227,7 +230,7 @@ func surprise() -> void:
 		Game.hero = Hero.random()
 		if Hero.is_girl(Game.hero) == girl:
 			break
-	Game.hero["body"] = "human_girl" if girl else "human_boy"
+	Game.hero.shape["girl"] = 1.0 if girl else 0.0
 	if not int(Game.hero.hairstyle) in Hero.styles_for(Game.hero):
 		var styles := Hero.styles_for(Game.hero)
 		Game.hero["hairstyle"] = styles[randi() % styles.size()]
@@ -388,7 +391,13 @@ func _fill() -> void:
 			_swatches("fur", Hero.SKIN_TONES)
 			_slider("Height", "height", Hero.SIZES.height)
 			_slider("Head size", "head", Hero.SIZES.head)
-			_slider("Build", "build", Hero.SIZES.build)
+			if Hero.sliders(h):
+				for k in ["build", "legs", "girl"]:
+					_slider_in("shape", k, Hero.SHAPE_NAMES[k], Hero.SHAPE[k])
+			else:
+				_slider("Build", "build", Hero.SIZES.build)
+		"Face" when Hero.sliders(h):
+			_face_tab(h)
 		"Face":
 			var face: Dictionary = body.get("face", {})
 			var preset := FaceSculpt.preset_index(h)
@@ -530,6 +539,91 @@ func _slider(what: String, key: String, range_: Array, face := false) -> void:
 		Game.equipment_changed.emit()
 		if face:
 			_face_label())
+	row.add_child(s)
+	_content.add_child(row)
+
+
+func _face_tab(h: Dictionary) -> void:
+	# hero_base's face: which eyes, sliders for the eyes, smile, brows and the face's shape, and picks for the mouth,
+	# teeth, lashes and marks
+	var styles: Array = Hero.EYE_STYLES.keys()
+	_arrows("Eyes", str(Hero.EYE_STYLE_NAMES[str(Hero.face_of(h, "eye_style"))]), func(step: int) -> void:
+		var i := styles.find(str(Hero.face_of(Game.hero, "eye_style")))
+		_set_face("eye_style", styles[posmod(i + step, styles.size())]))
+	for k in ["eye_size", "eye_lids", "eye_spacing", "smile", "brow_raise", "brow_thick", "lopsided"]:
+		_slider_in("face", k, Hero.FACE_NAMES[k], Hero.FACE_SLIDERS[k])
+	for k in ["cheeks", "jaw", "nose", "chin"]:
+		_slider_in("shape", k, Hero.SHAPE_NAMES[k], Hero.SHAPE[k])
+	_picks("Mouth", "mouth", {"smile": "Smile", "grin": "Grin"})
+	_picks("Teeth", "teeth", Hero.TEETH_NAMES)
+	_picks("Lashes", "lashes", {"none": "None", "short": "Short", "long": "Long"})
+	_content.add_child(_label("Marks", 20))
+	var grid := GridContainer.new()
+	grid.name = "Marks"
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 8)
+	grid.add_theme_constant_override("v_separation", 8)
+	var marks: Array = Hero.face_of(h, "marks")
+	for m in Hero.MARKS:
+		var b := _button(Hero.MARK_NAMES[m], _toggle_mark.bind(m), "Mark " + m)
+		b.toggle_mode = true
+		b.button_pressed = m in marks
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		grid.add_child(b)
+	_content.add_child(grid)
+
+
+func _toggle_mark(m: String) -> void:
+	var now: Array = (Hero.face_of(Game.hero, "marks") as Array).duplicate()
+	if m in now:
+		now.erase(m)
+	else:
+		now.append(m)
+	_set_face("marks", now)
+
+
+func _picks(what: String, key: String, names: Dictionary) -> void:
+	# A row of buttons, one lit: which of these face parts they have
+	_content.add_child(_label(what, 20))
+	var row := HBoxContainer.new()
+	row.name = "Pick " + key
+	row.add_theme_constant_override("separation", 8)
+	var now := str(Hero.face_of(Game.hero, key))
+	for id in names:
+		var b := _button(str(names[id]), _set_face.bind(key, id), "%s %s" % [what, id])
+		b.toggle_mode = true
+		b.button_pressed = id == now
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(b)
+	_content.add_child(row)
+
+
+func _set_face(key: String, value: Variant) -> void:
+	if not Game.hero.get("face") is Dictionary:
+		Game.hero["face"] = Hero.blank_face(Hero.is_girl(Game.hero))
+	Game.hero.face[key] = value
+	_changed()
+
+
+func _slider_in(group: String, key: String, label: String, range_: Array) -> void:
+	# A slider for one of hero_base's shape or face values (Game.hero.shape or Game.hero.face)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	var l := _label(label, 20)
+	l.custom_minimum_size.x = 175
+	row.add_child(l)
+	var s := HSlider.new()
+	s.name = "Slider %s %s" % [group, key]
+	s.min_value = float(range_[0])
+	s.max_value = float(range_[1])
+	s.step = 0.05
+	s.value = Hero.shape_of(Game.hero, key) if group == "shape" else float(Hero.face_of(Game.hero, key))
+	s.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	s.value_changed.connect(func(x: float) -> void:
+		if not Game.hero.get(group) is Dictionary:
+			Game.hero[group] = {}
+		Game.hero[group][key] = x
+		Game.equipment_changed.emit())
 	row.add_child(s)
 	_content.add_child(row)
 

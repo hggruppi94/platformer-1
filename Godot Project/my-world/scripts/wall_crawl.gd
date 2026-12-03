@@ -285,10 +285,20 @@ func _look(delta: float) -> void:
 	tumble.position.y = lerpf(tumble.position.y, 0.0, k)
 	var anim: AnimationPlayer = player.anim
 	if anim:
+		# On a wall, a body with climbing clips (hero_base) climbs, slides down, or hangs still; any other (and anyone on
+		# a ceiling, upside down) walks it with its run
 		var target := "run" if going > 0.4 else "idle"
+		if mode == Mode.WALL:
+			if _vel.y < -0.5:
+				target = player.clip(["wall_slide", target])
+			elif going > 0.4:
+				target = player.clip(["climb", target])
+			else:
+				target = player.clip(["ledge_hang", target])
 		if anim.assigned_animation != target:
 			anim.play(target, 0.2)
-		anim.speed_scale = clampf(going / CLIMB, 0.5, 1.4) * 1.3 if target == "run" else 0.8
+		var stepping := target in ["run", "climb"]
+		anim.speed_scale = clampf(going / CLIMB, 0.5, 1.4) * (1.3 if target == "run" else 1.0) if stepping else 0.8
 	_tick -= delta
 	if going > 0.6 and _tick <= 0.0:
 		_tick = TICK_EVERY
