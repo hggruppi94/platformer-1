@@ -1,0 +1,16 @@
+{
+ "front_s1.png": {
+  "prompt": "Give the bald child in image 1 a short pixie cut: short soft layers close to the head and a little side-swept fringe, the ears showing, in a soft painted cute 3D animated film render style with a gentle mystical, whimsical fantasy feel, like a modern animated fairy-tale storybook movie: playful, slightly exaggerated storybook shapes, chunky rounded proportions, smooth satin-matte surfaces with fine detail, soft even studio lighting, crisp clean colours. Keep everything else exactly the same: the same face, eyes, eyebrows, mouth, ears, head shape and size, skin, grey tee, camera, framing and plain white background. Only add the hair. Plain medium brown hair, one even colour, no other accessories. The head stays facing straight at the camera exactly as in image 1. No loose strands, wisps or locks hanging in front of the ears or onto the shoulders unless the hairstyle says so, and no hair on the face, cheeks, chin or jaw.",
+  "seed": 1,
+  "images": [
+   "bald_front.png"
+  ]
+ },
+ "front_s2.png": {
+  "prompt": "Give the bald child in image 1 a short pixie cut: short soft layers close to the head and a little side-swept fringe, the ears showing, in a soft painted cute 3D animated film render style with a gentle mystical, whimsical fantasy feel, like a modern animated fairy-tale storybook movie: playful, slightly exaggerated storybook shapes, chunky rounded proportions, smooth satin-matte surfaces with fine detail, soft even studio lighting, crisp clean colours. Keep everything else exactly the same: the same face, eyes, eyebrows, mouth, ears, head shape and size, skin, grey tee, camera, framing and plain white background. Only add the hair. Plain medium brown hair, one even colour, no other accessories. The head stays facing straight at the camera exactly as in image 1. No loose strands, wisps or locks hanging in front of the ears or onto the shoulders unless the hairstyle says so, and no hair on the face, cheeks, chin or jaw.",
+  "seed": 2,
+  "images": [
+   "bald_front.png"
+  ]
+ }
+}

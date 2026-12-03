@@ -18,7 +18,7 @@ declare -A NAME=( [afro]="Hair Afro" [afro_puffs]="Hair Afro Puffs" [curly_top]=
   [middle_part]="Hair Middle Part" [messy_mop]="Hair Messy Mop" [quiff]="Hair Quiff" [faux_hawk]="Hair Faux Hawk"
   [top_knot]="Hair Top Knot" [buzz_cut]="Hair Buzz Cut" [ponytail]="Hair Ponytail" [spikes]="Hair Spikes" )
 declare -A CHAIN=( [twin_tails]="hair_twin_L+hair_twin_R" [long_straight]="hair_back" [long_braid]="hair_tail"
-  [side_ponytail]="hair_twin_L" [ponytail]="hair_tail" [big_curls]="hair_back" [bob_bangs]="hair_back" )
+  [side_ponytail]="hair_twin_L+hair_twin_R" [ponytail]="hair_tail" [big_curls]="hair_back" [bob_bangs]="hair_back" )
 stage=$1; shift
 comfy_up() {
   curl -s -m 3 http://127.0.0.1:8188/ >/dev/null && return
