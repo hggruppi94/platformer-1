@@ -42,4 +42,19 @@ ffmpeg. The recordings are ours to ship. `audio/mind/lines.txt` is the list they
 
 ## Sound effects (`audio/sfx/*.wav`)
 
-Made for this game by `tools/make_placeholder_audio.py` and earlier work in this repo.
+Made for this game by `tools/make_placeholder_audio.py` and earlier work in this repo, except the 7 below.
+
+These 7 were picked by Hayden on 3 Dec 2026 from sounds generated for this game with Stable Audio 3 Small SFX
+(Stability AI), run on our own computer, then volume-matched to the others (mono, 44.1 kHz). Stable Audio is under the
+Stability AI Community License: free to use while yearly revenue is under $1M; above that an Enterprise licence is
+needed. The prompts are in `C:\Users\hggru\Projects\sound-test\gen_sfx3.py` (on Hayden's PC, outside this repo).
+
+| Sound | Made by |
+|---|---|
+| `land.wav` | Stable Audio 3 Small SFX, 3 Dec 2026 |
+| `pickup.wav` | Stable Audio 3 Small SFX, 3 Dec 2026 |
+| `door.wav` | Stable Audio 3 Small SFX, 3 Dec 2026 |
+| `level_up.wav` | Stable Audio 3 Small SFX, 3 Dec 2026 |
+| `splash.wav` | Stable Audio 3 Small SFX, 3 Dec 2026 |
+| `step_grass.wav` | Stable Audio 3 Small SFX, 3 Dec 2026 |
+| `ui_accept.wav` | Stable Audio 3 Small SFX, 3 Dec 2026 |
