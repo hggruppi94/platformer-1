@@ -7,11 +7,25 @@ OUT, CLIPS = a[0], a[1].split(",")
 girl = float(a[2]) if len(a) > 2 else 0.0
 build = float(a[3]) if len(a) > 3 else 0.0
 sc = bpy.context.scene
-ob = next(o for o in bpy.data.objects if o.type == "MESH")
+ob = bpy.data.objects["hero_base"] if "hero_base" in bpy.data.objects else next(o for o in bpy.data.objects if o.type == "MESH")
 rig = next(o for o in bpy.data.objects if o.type == "ARMATURE")
 kb = ob.data.shape_keys.key_blocks
+# the face and hair parts to show (by object name); without a list every mesh shows
+PARTS = set(a[4].split(",")) if len(a) > 4 and a[4] else None
+for o in bpy.data.objects:
+    if o.type == "MESH" and o is not ob:
+        o.hide_render = PARTS is not None and o.name not in PARTS
+        if o.data.shape_keys:
+            for k in o.data.shape_keys.key_blocks[1:]:
+                k.value = {"girl": girl, "build": build}.get(k.name, 0.0)
 kb["girl"].value = girl
 kb["build"].value = build
+# Workbench shows a material with no texture in its viewport colour: give it the material's own base colour
+for m in bpy.data.materials:
+    if m.use_nodes:
+        bs = next((n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+        if bs and not bs.inputs["Base Color"].links:
+            m.diffuse_color = bs.inputs["Base Color"].default_value
 sc.render.engine = "BLENDER_WORKBENCH"
 sh = sc.display.shading
 sh.light = "STUDIO"; sh.color_type = "TEXTURE"; sh.show_shadows = False; sh.show_cavity = False

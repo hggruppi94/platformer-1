@@ -1,0 +1,46 @@
+{
+ "Hair Ponytail": {
+  "keys 0": {
+   "lowest_mm": -82.14,
+   "where": "dance",
+   "frame": 16,
+   "points_under": 36
+  },
+  "girl+build+cheeks": {
+   "lowest_mm": -118.29,
+   "where": "ollie",
+   "frame": 18,
+   "points_under": 20
+  },
+  "swing 0.5": {
+   "lowest_mm": -1.71,
+   "points_under": 5
+  },
+  "swing -0.5": {
+   "lowest_mm": -24.18,
+   "points_under": 89
+  }
+ },
+ "Hair Spikes": {
+  "keys 0": {
+   "lowest_mm": -28.67,
+   "where": "dive",
+   "frame": 18,
+   "points_under": 15
+  },
+  "girl+build+cheeks": {
+   "lowest_mm": -27.97,
+   "where": "dive",
+   "frame": 18,
+   "points_under": 31
+  },
+  "swing 0.5": {
+   "lowest_mm": 1.5,
+   "points_under": 0
+  },
+  "swing -0.5": {
+   "lowest_mm": 1.5,
+   "points_under": 0
+  }
+ }
+}

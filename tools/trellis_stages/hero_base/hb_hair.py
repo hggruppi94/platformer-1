@@ -1,0 +1,263 @@
+# Hair pilot, step 2 (Dec 3 2026): the hair out of a Pixal3D model of hero_base's head wearing a hairstyle, fitted back
+# onto hero_base's own scalp as a separate, recolourable mesh skinned to the head (and the "hair" bone for a ponytail).
+#   blender -b <hero_base_face.blend or a hair blend> --python hb_hair.py -- <style dir> <object name> <out.blend>
+#       [triangles, default 6000] [swing: 1 if the hair below the head's back follows the "hair" bone]
+# <style dir> holds trellis.glb (Pixal3D on front/side/back from hair_pictures.py), front.png and side.png, drawn on
+# hb_bust.py's renders: an orthographic camera 0.62 m across, centred on (0, 0.01, 0.9), 1024 px, side seen from +X.
+#   1. Pixal3D's model, turned to face -y, sized and placed from the pictures' outlines, then fine-fitted to
+#      hero_base's skin and tee (scale and move, a few rounds of nearest points; the hair left out of the fit).
+#   2. The hair: hair-coloured points standing more than 2.5 mm off the skin, above the shoulders; the hair tie by its
+#      red; small crumbs dropped.
+#   3. Rebuilt as one closed skin (voxel remesh), cut to a game size, smoothed a little.
+#   4. Fitted: nothing under the skin, the inner side pulled in to hug the scalp.
+#   5. Skinned to the head (a ponytail's hanging part to the "hair" bone), the body's keys copied from the skin under
+#      it, materials "Hair" (one plain colour, to recolour in the game) and "Hair Tie".
+import bpy, bmesh, sys, math
+import numpy as np
+from pathlib import Path
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+from mathutils.interpolate import poly_3d_calc
+
+a = sys.argv[sys.argv.index("--") + 1:]
+D, NAME, OUT = Path(a[0]), a[1], a[2]
+FACES = int(a[3]) if len(a) > 3 else 6000
+SWING = len(a) > 4 and a[4] == "1"
+SPAN, TG, PX = 0.62, (0.0, 0.01, 0.9), 1024
+K = SPAN / PX
+
+body = bpy.data.objects["hero_base"]
+rig = next(o for o in bpy.data.objects if o.type == "ARMATURE")
+me = body.data
+basis = np.array([v.co[:] for v in me.vertices])
+BODY_KEYS = [k.name for k in me.shape_keys.key_blocks[1:]]
+kco = {k: np.array([v.co[:] for v in me.shape_keys.key_blocks[k].data]) for k in BODY_KEYS}
+bvh = BVHTree.FromPolygons([tuple(v) for v in basis], [tuple(p.vertices) for p in me.polygons])
+
+
+def signed(P):
+    """distance over hero_base's skin (+ outside), the skin's normal and the face under each point"""
+    d, n, f = np.empty(len(P)), np.empty((len(P), 3)), np.empty(len(P), int)
+    for i, p in enumerate(P):
+        loc, nrm, fi, dist = bvh.find_nearest(Vector(p))
+        s = (Vector(p) - loc).dot(nrm)
+        d[i], n[i], f[i] = math.copysign(dist, s), nrm[:], fi
+    return d, n, f
+
+
+# ---------------------------------------------------------------- 1. the Pixal3D model, in place
+before = set(bpy.data.objects)
+bpy.ops.import_scene.gltf(filepath=str(D / "trellis.glb"))
+src = next(o for o in bpy.data.objects if o not in before and o.type == "MESH")
+sm = src.data
+C = np.empty(len(sm.vertices) * 3); sm.vertices.foreach_get("co", C); C = C.reshape(-1, 3)
+Wm = np.array(src.matrix_world); C = C @ Wm[:3, :3].T + Wm[:3, 3]
+C[:, 0] *= -1; C[:, 1] *= -1                                   # Pixal3D's models face away (yaw 180)
+# each point's colour, from the base colour texture at its corners
+img = next(n.image for n in src.material_slots[0].material.node_tree.nodes
+           if n.type == "TEX_IMAGE" and n.outputs["Color"].links and n.outputs["Color"].links[0].to_socket.name == "Base Color")
+W_, H_ = img.size
+pix = np.empty(W_ * H_ * 4, np.float32); img.pixels.foreach_get(pix); pix = pix.reshape(H_, W_, 4)
+uv = np.empty(len(sm.loops) * 2); sm.uv_layers.active.data.foreach_get("uv", uv); uv = uv.reshape(-1, 2)
+lv = np.empty(len(sm.loops), int); sm.loops.foreach_get("vertex_index", lv)
+xi = np.clip((uv[:, 0] % 1) * W_, 0, W_ - 1).astype(int); yi = np.clip((uv[:, 1] % 1) * H_, 0, H_ - 1).astype(int)
+lc = pix[yi, xi, :3]
+col = np.zeros((len(sm.vertices), 3)); cnt = np.zeros(len(sm.vertices))
+np.add.at(col, lv, lc); np.add.at(cnt, lv, 1); col /= np.maximum(cnt, 1)[:, None]
+col = np.where(col <= 0.0031308, col * 12.92, 1.055 * np.power(np.clip(col, 0, 1), 1 / 2.4) - 0.055)   # to sRGB
+V = col.max(1); S = (V - col.min(1)) / np.maximum(V, 1e-6)
+red = (col[:, 0] > 0.45) & (col[:, 1] < 0.25) & (col[:, 0] > 1.8 * col[:, 2])
+grey = S < 0.18
+# hair against skin (measured on the pilot's two models: skin brightness 0.83 and blue/red 0.65, hair 0.52 and 0.22..0.54)
+hairc = (V < 0.68) & (col[:, 2] < 0.62 * np.maximum(col[:, 0], 1e-3)) & ~grey & ~red
+
+
+def outline(path):
+    im = bpy.data.images.load(str(path))
+    w, h = im.size
+    p = np.empty(w * h * 4, np.float32); im.pixels.foreach_get(p); p = p.reshape(h, w, 4)[::-1]   # top row first
+    ink = (p[..., :3] < 0.94).any(-1)
+    ys, xs = np.nonzero(ink)
+    bpy.data.images.remove(im)
+    return xs.min(), xs.max(), ys.min(), ys.max()
+
+
+fx0, fx1, fy0, fy1 = outline(D / "front.png")
+sx0, sx1, _, _ = outline(D / "side.png")
+T0 = np.array([(fx0 - PX / 2) * K + TG[0], (sx0 - PX / 2) * K + TG[1], TG[2] - (fy1 - PX / 2) * K])
+T1 = np.array([(fx1 - PX / 2) * K + TG[0], (sx1 - PX / 2) * K + TG[1], TG[2] - (fy0 - PX / 2) * K])
+P0, P1 = C.min(0), C.max(0)
+s = float(np.mean([(T1[i] - T0[i]) / (P1[i] - P0[i]) for i in (0, 2)]))
+t = (T0 + T1) / 2 - s * (P0 + P1) / 2
+X = C * s + t
+print("HAIR start fit: scale", round(s, 4), "box", T0.round(3), T1.round(3))
+# fine fit on the skin and tee (not the hair), with the frame's cut-off bottom left out
+rng = np.random.default_rng(1)
+pick = np.nonzero(~hairc & (X[:, 2] > 0.64))[0]
+pick = rng.choice(pick, min(20000, len(pick)), replace=False)
+for it in range(25):
+    Pp = X[pick]
+    Q = np.array([bvh.find_nearest(Vector(p))[0][:] for p in Pp])
+    dd = np.linalg.norm(Pp - Q, axis=1)
+    keep = dd < (0.05 if it < 5 else 0.015)
+    pm, qm = Pp[keep].mean(0), Q[keep].mean(0)
+    a_ = Pp[keep] - pm; b_ = Q[keep] - qm
+    ds = float((a_ * b_).sum() / (a_ * a_).sum())
+    X = (X - pm) * ds + qm
+print("HAIR fine fit: last scale step", round(ds, 4), "median gap", round(float(np.median(dd[keep])) * 1000, 2), "mm on",
+      int(keep.sum()), "points")
+
+# ---------------------------------------------------------------- 2. the hair, as a solid
+# Pixal3D's hair is one thin sheet (its outside), so cutting it out leaves a sheet that tears when rebuilt. Instead
+# everything that isn't hair (face, ears, tee) is sunk 5 mm under hero_base's skin, the model is closed into a solid,
+# and hero_base's head (lifted GAP off the skin) is taken away from it: what's left is only the hair, and its inside
+# is hero_base's own scalp, so it hugs it exactly.
+GAP, VOX = 0.0015, 0.003
+d, n, f = signed(X)
+print("HAIR check: hair-coloured", int(hairc.sum()), "of", len(X), "; red", int(red.sum()))
+skinlike = ~(hairc | red)
+loc = X - n * d[:, None]                              # the nearest point on the skin
+X2 = np.where(skinlike[:, None], loc - n * 0.005, X)
+X2 = np.where((X2[:, 2] < 0.70)[:, None] & (d < 0.03)[:, None], loc - n * 0.005, X2)   # shoulders and tee: in too
+sm.vertices.foreach_set("co", X2.ravel())
+sm.update()
+src.matrix_world.identity()
+bpy.context.view_layer.objects.active = src
+for o in bpy.context.selected_objects:
+    o.select_set(False)
+src.select_set(True)
+rm = src.modifiers.new("Solid", "REMESH"); rm.mode = "VOXEL"; rm.voxel_size = VOX
+bpy.ops.object.modifier_apply(modifier=rm.name)
+# hero_base's skin lifted GAP along its normals, as the cutter
+cut_me = me.copy()
+cut = bpy.data.objects.new("cutter", cut_me); bpy.context.scene.collection.objects.link(cut)
+if cut_me.shape_keys:
+    cut.shape_key_clear()
+cut_me.update()
+nv = np.array([v.normal[:] for v in cut_me.vertices])
+cut_me.vertices.foreach_set("co", (basis + nv * GAP).ravel())
+cut_me.update()
+bo = src.modifiers.new("Cut", "BOOLEAN"); bo.operation = "DIFFERENCE"; bo.object = cut
+try:
+    bo.solver = "MANIFOLD"
+except TypeError:
+    bo.solver = "EXACT"
+bpy.ops.object.modifier_apply(modifier=bo.name)
+bpy.data.objects.remove(cut)
+# keep the pieces that are hair (most of their points near hair-coloured points of the model) and above the shoulders
+from mathutils.kdtree import KDTree
+kd = KDTree(len(X))
+for i_, p_ in enumerate(X):
+    kd.insert(Vector(p_), i_)
+kd.balance()
+rmesh = src.data
+bm = bmesh.new(); bm.from_mesh(rmesh); bm.verts.ensure_lookup_table()
+seen, pieces = set(), []
+for v0 in bm.verts:
+    if v0.index in seen:
+        continue
+    st, comp = [v0], []
+    seen.add(v0.index)
+    while st:
+        v = st.pop(); comp.append(v)
+        for e in v.link_edges:
+            o = e.other_vert(v)
+            if o.index not in seen:
+                seen.add(o.index); st.append(o)
+    pieces.append(comp)
+drop, kept = [], 0
+for comp in pieces:
+    near = [kd.find(v.co)[1] for v in comp[::max(1, len(comp) // 400)]]
+    share = float(np.mean([hairc[k] or red[k] for k in near]))
+    zs = np.array([v.co.z for v in comp])
+    if share < 0.6 or len(comp) < 200 or np.median(zs) < 0.72:
+        drop += comp
+    else:
+        kept += 1
+bmesh.ops.delete(bm, geom=drop, context="VERTS")
+bm.to_mesh(rmesh); bm.free()
+print("HAIR solid: kept", kept, "of", len(pieces), "pieces,", len(rmesh.polygons), "faces")
+tie_pts = X[red]
+ob = src
+ob.name = NAME
+ob.data.name = NAME
+ob.data.materials.clear()
+
+# ---------------------------------------------------------------- 3. a clean skin at a game size
+rm = ob.modifiers.new("Skin", "REMESH"); rm.mode = "VOXEL"; rm.voxel_size = 0.0035
+bpy.ops.object.modifier_apply(modifier=rm.name)
+cs = ob.modifiers.new("Smooth", "CORRECTIVE_SMOOTH"); cs.iterations = 6; cs.use_only_smooth = True
+bpy.ops.object.modifier_apply(modifier=cs.name)
+bpy.ops.object.mode_set(mode="EDIT"); bpy.ops.mesh.select_all(action="SELECT"); bpy.ops.mesh.quads_convert_to_tris()
+bpy.ops.object.mode_set(mode="OBJECT")
+dm = ob.modifiers.new("Game", "DECIMATE"); dm.ratio = min(1.0, FACES / max(1, len(ob.data.polygons)))   # triangles
+bpy.ops.object.modifier_apply(modifier=dm.name)
+hm = ob.data
+P = np.array([v.co[:] for v in hm.vertices])
+
+# ---------------------------------------------------------------- 4. onto the scalp
+HUG = 0.012
+d, n, f = signed(P)
+hm.update()
+hn = np.array([v.normal[:] for v in hm.vertices])
+inner = (hn * n).sum(1) < -0.3                       # the side of the hair that faces the head
+dn = d.copy()
+dn = np.where(inner & (d < HUG), GAP + np.maximum(d - GAP, 0) * 0.25, dn)
+dn = np.maximum(dn, GAP)
+P = P + n * (dn - d)[:, None]
+for i, v in enumerate(hm.vertices):
+    v.co = P[i]
+print("HAIR fitted:", int((d < GAP).sum()), "points pushed out of the skin,", int((inner & (d < HUG)).sum()),
+      "pulled in to hug the scalp,", len(hm.polygons), "faces")
+
+# ---------------------------------------------------------------- 5. materials, bones, keys
+for nm, rgb, rough in (("Hair", (0.11, 0.05, 0.025), 0.55), ("Hair Tie", (0.85, 0.08, 0.12), 0.5)):
+    m = bpy.data.materials.get(nm) or bpy.data.materials.new(nm)
+    m.use_nodes = True
+    bs = next(x for x in m.node_tree.nodes if x.type == "BSDF_PRINCIPLED")
+    bs.inputs["Base Color"].default_value = (*rgb, 1); bs.inputs["Roughness"].default_value = rough
+    hm.materials.append(m)
+tie_pts = tie_pts[:: max(1, len(tie_pts) // 20000)]
+if red.sum() > 1000:              # a real tie (the ponytail's had 6,679 red points; a few stray reddish ones aren't one)
+    from mathutils.kdtree import KDTree
+    kd = KDTree(len(tie_pts))
+    for i, p in enumerate(tie_pts):
+        kd.insert(Vector(p), i)
+    kd.balance()
+    nt = 0
+    for poly in hm.polygons:
+        if kd.find(poly.center)[2] < 0.004:
+            poly.material_index = 1; nt += 1
+    print("HAIR tie faces", nt)
+for poly in hm.polygons:
+    poly.use_smooth = True
+d, n, f = signed(P)
+ob.vertex_groups.clear()          # the boolean brings the cutter's (hero_base's) groups along; start clean
+gh = ob.vertex_groups.new(name="head")
+gs = ob.vertex_groups.new(name="hair") if SWING else None
+hb = rig.data.bones["hair"].head_local
+for i, p in enumerate(P):
+    w = 0.0
+    if SWING and p[1] > hb.y - 0.01:
+        t_ = min(1.0, max(0.0, (d[i] - 0.02) / 0.05))
+        w = t_ * t_ * (3 - 2 * t_)
+    gh.add([i], 1.0 - w, "REPLACE")
+    if w > 1e-3:
+        gs.add([i], w, "REPLACE")
+ob.parent = rig
+am = ob.modifiers.new("Armature", "ARMATURE"); am.object = rig
+ob.shape_key_add(name="Basis", from_mix=False)
+for k in BODY_KEYS:
+    dk = []
+    for i, p in enumerate(P):
+        poly = me.polygons[f[i]]
+        vs = list(poly.vertices)
+        loc = bvh.find_nearest(Vector(p))[0]
+        wts = poly_3d_calc([Vector(basis[j]) for j in vs], loc)
+        dk.append(sum(w * (kco[k][j] - basis[j]) for j, w in zip(vs, wts)))
+    kb = ob.shape_key_add(name=k, from_mix=False)
+    kb.slider_min = me.shape_keys.key_blocks[k].slider_min
+    kb.data.foreach_set("co", (P + np.array(dk)).ravel())
+    kb.value = 0.0
+print("HAIR done", NAME, len(hm.polygons), "triangles, swing", SWING)
+bpy.ops.wm.save_as_mainfile(filepath=OUT)

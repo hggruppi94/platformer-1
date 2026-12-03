@@ -62,7 +62,7 @@ for name, L in LOOKS.items():
     colour("Brow", L.get("brow", base_brow))
     bpy.context.view_layer.update()
     view = L.get("view", "front")
-    ang = {"front": 0, "three": 35, "side": 90}[view]
+    ang = {"front": 0, "three": 35, "side": 90, "back": 180}[view]
     tg = Vector((0, 0, L.get("tz", 0.9)))
     sc.render.resolution_x = sc.render.resolution_y = L.get("px", 420)
     cam.data.ortho_scale = L.get("span", 0.3)
