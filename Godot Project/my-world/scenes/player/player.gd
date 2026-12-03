@@ -956,7 +956,7 @@ func _update_animation(horizontal_speed: float) -> void:
 		# Walking, running or sprinting (each falls back to "run" on a body without it)
 		if sprinting:
 			target = clip(["sprint", "run"])
-		elif horizontal_speed < speed * 0.55 and not popper.aiming:
+		elif horizontal_speed < speed * 0.6 and not popper.aiming:
 			target = clip(["walk", "run"])
 			stride = speed * 0.45 if target == "walk" else speed
 		else:

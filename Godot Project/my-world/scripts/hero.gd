@@ -166,6 +166,8 @@ const MODEL_HAIR := {12: "Hair Ponytail", 13: "Hair Twin Tails", 14: "Hair Space
 const SKIN_PAINT := Color8(172, 105, 72)
 # How far the hips rise per unit of leg scale (the thigh to the floor in the rest pose, metres)
 const LEG_LIFT := 0.358
+# Footwear that's its own piece over the whole foot: hero_base's own shoes come off under it (scripts/clothes.gd)
+const BOOTS := ["moon_boots"]
 # Secret bodies, and how each one's found (kept by the save once found: Game.items "secret:<body>"). The creator has
 # only the human kids now, so none are offered; the dog-kid's entry stays for saves that already found it.
 const SECRETS := {
@@ -498,6 +500,8 @@ static func _apply_sliders(model: Node3D, hero: Dictionary, outfit: Dictionary) 
 			keys[k] = shape_of(hero, k)
 	for k in FACE_SLIDERS:
 		keys[k] = face_of(hero, k)
+	# a hat that covers the head squashes the hair under it (each hairstyle's "hat" shape)
+	keys["hat"] = 1.0 if Clothes.wearing(outfit, "head") in Cosmetics.COVERS else 0.0
 	for mi in model.find_children("*", "MeshInstance3D", true, false):
 		var m := mi as MeshInstance3D
 		if m.mesh == null:
@@ -532,6 +536,15 @@ static func _apply_sliders(model: Node3D, hero: Dictionary, outfit: Dictionary) 
 			"bottoms":
 				if not outfit.has("bottoms"):
 					_tint_paint(model, ["Shorts"], c, Color(0.85, 0.85, 0.85))
+			"shoes":
+				if not outfit.has("feet"):
+					Clothes._recolour(model, ["Shoes"], c)
+	# Their own shoes are always on, so the bare feet under them never show (they'd poke through at the toes); moon
+	# boots go over the whole foot, shoes and all
+	var hide := ["Feet"]
+	if Clothes.wearing(outfit, "feet") in BOOTS:
+		hide.append("Shoes")
+	Clothes._hide(model, hide)
 	# Size: height scales the whole model; head on the skeleton (BodyShape); legs scale the thighs and lift the hips
 	# so the feet stay on the ground
 	var h := float(hero.get("height", 1.0))

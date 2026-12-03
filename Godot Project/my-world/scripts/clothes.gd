@@ -40,7 +40,7 @@ const OWN_CLOTHES := {
 	"earth_kid": {"top": ["Top", "Top Shade"], "bottoms": ["Jeans", "Jeans Shade"], "feet": ["Shoes", "Sole"]},
 	"human_girl": {"top": ["Top", "Top Shade"], "bottoms": ["Skirt", "Skirt Shade"], "feet": ["Shoes", "Sole"]},
 	"human_boy": {"top": ["Top", "Top Shade"], "bottoms": ["Shorts", "Shorts Shade"], "feet": ["Shoes", "Sole"]},
-	"hero_base": {"top": ["Top"], "bottoms": ["Shorts"]},
+	"hero_base": {"top": ["Top"], "bottoms": ["Shorts"], "feet": ["Shoes"]},
 	"bunny": {"top": ["Top", "Top Shade"], "bottoms": ["Dungarees", "Dungarees Shade"], "feet": ["Shoes", "Sole"]},
 	"cat": {"top": ["Hoodie", "Hoodie Shade"], "bottoms": ["Shorts", "Shorts Shade"], "feet": ["Shoes", "Sole"]},
 	"dino": {"top": ["Top", "Top Shade"], "bottoms": ["Shorts", "Shorts Shade"], "feet": ["Shoes", "Sole"]},
@@ -147,7 +147,7 @@ static func dress(model: Node3D, who: String, outfit: Dictionary, looks := {}, h
 					gone.append(n)
 	var fit := fit_of(model, gone)
 	if hair_mesh:
-		fit = _on_hair_mesh(fit, model, hair_mesh)
+		fit = _on_hair_mesh(fit, model, hair_mesh, wearing(outfit, "head") in Cosmetics.COVERS)
 	if hair:
 		fit = _under_hat(fit, hair, wearing(outfit, "head") in Cosmetics.COVERS)
 		_attach(model, skel, hair, "hair", fit)
@@ -193,11 +193,23 @@ static func _under_hat(fit: Dictionary, hair: Node3D, covered: bool) -> Dictiona
 	return f
 
 
-static func _on_hair_mesh(fit: Dictionary, model: Node3D, mi: MeshInstance3D) -> Dictionary:
+# How thick a hairstyle stays under a hat that covers the head (its "hat" blend shape squashes it down to this:
+# tools/hero_base_shoes_hat.py FLAT)
+const HAIR_UNDER_HAT := 0.012
+
+
+static func _on_hair_mesh(fit: Dictionary, model: Node3D, mi: MeshInstance3D, covered := false) -> Dictionary:
 	# A hat on a hairstyle that's part of the model: on top of it and as wide as it, like _under_hat (the body's
 	# measurements leave every "Hair " mesh out: _cloud). Its box is measured in the rest pose, in the model's space.
-	var b: AABB = _in_model(model, mi) * mi.get_aabb()
+	# Under a hat that covers the head the hair is squashed to a thin layer (Hero.apply turns on its "hat" shape), so
+	# the hat sits at the scalp plus that layer, not on top of a quiff.
 	var f := fit.duplicate()
+	if covered:
+		f.top = Vector3(f.top.x, f.top.y + HAIR_UNDER_HAT, f.top.z)
+		var hb0: AABB = f.hat_box
+		f.hat_box = hb0.grow(HAIR_UNDER_HAT)
+		return f
+	var b: AABB = _in_model(model, mi) * mi.get_aabb()
 	f.top = Vector3(f.top.x, maxf(f.top.y, b.end.y), f.top.z)
 	var hb: AABB = f.hat_box
 	f.hat_box = AABB(Vector3(minf(hb.position.x, b.position.x), hb.position.y, minf(hb.position.z, b.position.z)),
