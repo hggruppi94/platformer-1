@@ -2,7 +2,7 @@
 # onto hero_base's own scalp as a separate, recolourable mesh skinned to the head (and the "hair" bone for a ponytail).
 #   blender -b <hero_base_face.blend or a hair blend> --python hb_hair.py -- <style dir> <object name> <out.blend>
 #       [triangles, default 6000] [swing chain prefix(es), e.g. hair_tail, or -] [trim boxes, e.g. absx>0.07,y<0.06,z<0.87]
-#       [voxel size, default 0.005] [smoothing rounds, default 6]
+#       [voxel size, default 0.005] [smoothing rounds, default 6] [sheet thickness, default 0]
 # <style dir> holds trellis.glb (Pixal3D on front/side/back from hair_pictures.py), front.png and side.png, drawn on
 # hb_bust.py's renders: an orthographic camera 0.62 m across, centred on (0, 0.01, 0.9), 1024 px, side seen from +X.
 #   1. Pixal3D's model, turned to face -y, sized and placed from the pictures' outlines, then fine-fitted to
@@ -93,6 +93,9 @@ red = (col[:, 0] > 0.45) & (col[:, 1] < 0.25) & (col[:, 0] > 1.8 * col[:, 2])
 grey = S < 0.18
 # hair against skin (measured on the pilot's two models: skin brightness 0.83 and blue/red 0.65, hair 0.52 and 0.22..0.54)
 hairc = (V < 0.68) & (col[:, 2] < 0.62 * np.maximum(col[:, 0], 1e-3)) & ~grey & ~red
+# the shadows between strands of dark hair are nearly black and grey: they're hair too (long straight's back came out
+# full of holes where they counted as not-hair); nothing else on the bust is that dark (skin 0.67, the tee 0.8)
+hairc |= (V < 0.3) & ~red
 
 
 def outline(path):
@@ -148,7 +151,9 @@ for box in TRIM:
     print("HAIR trim", box, int(m.sum()), "points left out")
 loc = X - n * d[:, None]                              # the nearest point on the skin
 X2 = np.where(skinlike[:, None], loc - n * 0.005, X)
-X2 = np.where((X2[:, 2] < 0.70)[:, None] & (d < 0.03)[:, None], loc - n * 0.005, X2)   # shoulders and tee: in too
+# shoulders and tee: in too, but not hair-coloured points (long hair lies on the back within 3 cm of the tee, and
+# sinking it shredded long straight's back into lace)
+X2 = np.where(((X2[:, 2] < 0.70) & (d < 0.03) & ~hairc)[:, None], loc - n * 0.005, X2)
 sm.vertices.foreach_set("co", X2.ravel())
 sm.update()
 src.matrix_world.identity()
@@ -156,6 +161,12 @@ bpy.context.view_layer.objects.active = src
 for o in bpy.context.selected_objects:
     o.select_set(False)
 src.select_set(True)
+# long hair hangs free of the body as one thin, deeply grooved sheet: thinner than the voxels in places, so it came
+# out as lace. Argument 9 thickens the sheet inwards first (metres, e.g. 0.008; default 0, as the earlier styles were made)
+THICK = float(a[8]) if len(a) > 8 and a[8] else 0.0
+if THICK > 0:
+    so = src.modifiers.new("Thick", "SOLIDIFY"); so.thickness = THICK; so.offset = -1.0; so.use_even_offset = True
+    bpy.ops.object.modifier_apply(modifier=so.name)
 rm = src.modifiers.new("Solid", "REMESH"); rm.mode = "VOXEL"; rm.voxel_size = VOX
 bpy.ops.object.modifier_apply(modifier=rm.name)
 # hero_base's skin lifted GAP along its normals, as the cutter
