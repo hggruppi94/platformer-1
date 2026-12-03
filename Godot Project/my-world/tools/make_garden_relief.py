@@ -42,6 +42,68 @@ TOP = 22.0                              # how high the slope climbs inside the w
 FLAT_TO = (70.0, 140.0)                 # held level below the first, fully real past the second (the lakes' end)
 OUT_RISE = 0.3                          # past the walls it rises at least this much a metre
 
+# Areas built after a garden whose real ground has a shape of its own get that ground too, shrunk to fit: the real
+# land round the real place, scaled down (both ways alike, so its slopes stay as steep as they really are), turned,
+# and added on top of Greystone's hill inside a soft circle. Only ground above the real water or floor counts, so it
+# only ever raises banks; the lakes, pads and paths in secret_garden_land.gd are still drawn on top.
+#   name, real centre (lat, lon), game centre (x, z), turn (degrees), scale, radius (game m), fade (game m)
+CLEAR = (1.0, 7.0)                      # real ground starts this far from a path, pad or shore, fully by the second
+MAX_BANK = 0.4                          # added banks climb at most this much a metre (22 degrees)
+PATCHES = [
+    # Stourhead's lake (Wiltshire): the valley it fills, rising ~20 m within 200 m of its middle. Long way north-south
+    # there, east-west here (Temple Lake), so turned a quarter. Its west bank stops short of the Lily Pond.
+    ("Temple Lake: Stourhead", (51.10473, -2.32622), (4.0, 56.0), 90.0, 0.25, 80.0, 20.0),
+]
+# (Stowe's Palladian Bridge valley and Butchart's quarry were tried too, 3 Dec 2026: the free data there is too coarse,
+# about 30 m a point, to show either; see docs/log.)
+
+
+LAND_GD = os.path.join(os.path.dirname(HERE), "scripts", "secret_garden_land.gd")
+KEEP_CLEAR = [((-22.0, 84.0), 9.0)]     # the Lake Temple (secret_garden_waters.gd TEMPLE), seated on level ground
+
+
+def layout():
+    """The gravel paths, level pads and lakes, read straight from secret_garden_land.gd so there's one list of them."""
+    import re
+    src = open(LAND_GD).read()
+
+    def block(name):
+        start = src.index(f"const {name} := [")
+        depth, i = 0, src.index("[", start)
+        for k in range(i, len(src)):
+            depth += {"[": 1, "]": -1}.get(src[k], 0)
+            if depth == 0:
+                return re.sub(r"#[^\n]*", "", src[i:k + 1])
+    vec = r"Vector2\(\s*(-?[\d.]+),\s*(-?[\d.]+)\)"
+    paths = []
+    for m in re.finditer(r"\[\[(.*?)\],\s*([\d.]+)\]", block("PATHS"), re.S):
+        paths.append(([tuple(map(float, v)) for v in re.findall(vec, m.group(1))], float(m.group(2))))
+    pads = [tuple(float(v) for v in m.groups()) for m in
+            re.finditer(r'\["[^"]+",\s*(-?[\d.]+),\s*(-?[\d.]+),\s*(-?[\d.]+),\s*(-?[\d.]+),[^,]+,[^,]+,\s*([\d.]+)\]',
+                        block("PADS"))]
+    lakes = [tuple(float(v) for v in m.groups()) for m in re.finditer(vec + r",\s*" + vec, block("LAKES"))]
+    return paths, pads, lakes
+
+
+def clear_dist(X, Z):
+    """How far each spot is from anything that must stay as built: a path, a pad, a lake's shore, the temple."""
+    paths, pads, lakes = layout()
+    d = np.full(X.shape, np.inf)
+    for pts, half in paths:
+        for (ax, az), (bx, bz) in zip(pts, pts[1:]):
+            vx, vz = bx - ax, bz - az
+            t = np.clip(((X - ax) * vx + (Z - az) * vz) / max(vx * vx + vz * vz, 1e-3), 0, 1)
+            d = np.minimum(d, np.hypot(X - ax - t * vx, Z - az - t * vz) - half)
+    for x0, x1, z0, z1, blend in pads:
+        inside_by = np.minimum(np.minimum(X - x0, x1 - X), np.minimum(Z - z0, z1 - Z))
+        d = np.minimum(d, -inside_by - blend)
+    for cx, cz, rx, rz in lakes:
+        lr = np.hypot((X - cx) / rx, (Z - cz) / rz)
+        d = np.minimum(d, (lr - 1.3) * min(rx, rz))       # (the shore runs out to 1.25 of the lake's size)
+    for (cx, cz), r in KEEP_CLEAR:
+        d = np.minimum(d, np.hypot(X - cx, Z - cz) - r)
+    return d
+
 
 def main():
     cache = os.path.join(HERE, ".dem_cache")
@@ -79,6 +141,34 @@ def main():
     out = np.maximum(np.maximum(np.abs(X) - X_HALF, Z - Z_MAX), -Z)
     beyond = h[edge_j, edge_i] + np.maximum(raw - raw[edge_j, edge_i], 0.0) + out * OUT_RISE
     h = np.where(inside, h, beyond)
+    clear = clear_dist(X, Z)
+    for (name, (lat, lon), (gx0, gz0), turn, scale, radius, fade) in PATCHES:
+        er.LAT0, er.LON0, er.ROT = lat, lon, 0.0
+        t = math.radians(turn)
+        dx, dz = (X - gx0) / scale, (Z - gz0) / scale            # real metres from the real centre, before turning
+        rx, rz = dx * math.cos(t) - dz * math.sin(t), dx * math.sin(t) + dz * math.cos(t)
+        near = np.hypot(X - gx0, Z - gz0) < radius + 1
+        patch = np.zeros_like(h)
+        floor = dem.at(*er.game_to_px(dem, 0.0, 0.0))
+        for j, i in zip(*np.nonzero(near)):
+            patch[j, i] = max(dem.at(*er.game_to_px(dem, rx[j, i], rz[j, i])) - floor, 0.0) * scale
+        patch = er.blur(patch, 1.5)
+        add = patch * er.smoothstep(radius, radius - fade, np.hypot(X - gx0, Z - gz0)) * inside
+        add *= er.smoothstep(CLEAR[0], CLEAR[1], clear)      # paths, pads, shores and the temple stay as built
+        # No bank steeper than MAX_BANK, so you can always walk up out of the water: lower any spot that stands too
+        # far over a neighbour (the real lake edge, in this coarse data, is a step, and the fade at the circle's edge
+        # squeezes the banks). Done on what is added, after the fade, so the fade can't make it steep again.
+        lim = MAX_BANK * STEP
+        for _ in range(200):
+            before = add.copy()
+            add[1:, :] = np.minimum(add[1:, :], add[:-1, :] + lim)
+            add[:-1, :] = np.minimum(add[:-1, :], add[1:, :] + lim)
+            add[:, 1:] = np.minimum(add[:, 1:], add[:, :-1] + lim)
+            add[:, :-1] = np.minimum(add[:, :-1], add[:, 1:] + lim)
+            if np.array_equal(before, add):
+                break
+        h = h + add
+        print(f"{name}: banks up to {add.max():.1f} m (real floor {floor:.1f} m)")
     gy, gx = np.gradient(h, STEP)
     steep = np.degrees(np.arctan(np.hypot(gx, gy)))
     print(f"inside: {h[inside].min():.1f}..{h[inside].max():.1f} m, steepest {steep[inside].max():.0f} degrees; "
