@@ -1,6 +1,6 @@
 extends SceneTree
 
-# Pictures of Stars Hollow's rolling hills (EarthLand.ROLLS) and the countryside rolling up past the walls
+# Pictures of Stars Hollow's rolling ground (EarthLand.rolls(), the real land since Dec 3, 2026) and the countryside rolling up past the walls
 # (EarthLand.country()): the east fields, the meadow north of the creek path, the hills west of the creek and behind
 # Maple Lane's gardens, the town in its valley from above and from Lookout Hill, skating over a roll, and the map.
 # Opens a window (not --headless):
@@ -68,6 +68,10 @@ func _run() -> void:
 	await _at("07_town_from_the_hill_at_dusk", Vector3(-104, 10, -94), Vector3(0, 0, -20), 18.4)
 	await _at("08_the_countryside_from_lookout_hill", Vector3(-108, 9.5, -104), Vector3(-260, 10, -230), 17.0)
 	await _at("09_the_countryside_past_the_east_wall", Vector3(80, 8, -100), Vector3(260, 14, -80), 12)
+	cam.far = 6000.0                                           # (the real valley runs for miles)
+	await _at("12_the_valley_from_high_up", Vector3(240, 110, 360), Vector3(-60, 0, -80), 14)
+	await _at("13_down_the_creek_to_the_river", Vector3(-95, 30, -150), Vector3(-90, 0, 400), 13)
+	cam.far = 1500.0
 	await _ride(player)
 	await _map(player)
 	_finish()
@@ -78,7 +82,11 @@ func _ride(player: CharacterBody3D) -> void:
 	if only != "" and not "10_skating_over_a_roll".contains(only):
 		return
 	_set_hour(15.5)
-	var r: Vector4 = EarthLand.ROLLS[1]
+	var r := Vector4(70, -104, 0, 0)                    # (the east fields, where the real ground swells highest)
+	for x in range(40, 98, 2):
+		for z in range(-150, 60, 2):
+			if EarthLand.rolls(x, z) > EarthLand.rolls(r.x, r.y):
+				r = Vector4(x, z, 0, 0)
 	player.global_position = Vector3(r.x + 3.0, EarthLand.height(r.x + 3.0, r.y) + 0.4, r.y)
 	player.set_rider("hero")
 	await create_timer(0.8).timeout
