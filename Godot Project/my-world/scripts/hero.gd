@@ -164,6 +164,18 @@ const MODEL_HAIR := {12: "Hair Ponytail", 13: "Hair Twin Tails", 14: "Hair Space
 	26: "Hair Quiff", 27: "Hair Faux Hawk", 28: "Hair Top Knot", 29: "Hair Curly Top", 30: "Hair Afro", 31: "Hair Buzz Cut"}
 # hero_base's skin texture is painted in this colour (sRGB): a skin tone is the texture times tone / SKIN_PAINT
 const SKIN_PAINT := Color8(172, 105, 72)
+# Skin tones that look different on hero_base's painted skin than their swatch: the palest one read as almost white
+# in bright light (the slider-limits check, Dec 3 2026), so it's a touch warmer on the skin
+const SKIN_WARM := {1: Color(0.96, 0.8, 0.68)}
+# The face sliders' limits together (the slider-limits check): eye_size scales each eye by up to EYE_GROW either way
+# about its own centre and eye_spacing moves it EYE_STEP sideways, so with big eyes the spacing is held where the
+# eye's inner edge stays off the nose and its outer edge on the face (in metres from the middle, at the eye's widest)
+const EYE_GROW := 0.25
+const EYE_STEP := 0.012
+const EYE_MID := 0.0607
+const EYE_HALF := 0.0272
+const EYE_INNER := 0.022
+const EYE_OUTER := 0.1
 # How far the hips rise per unit of leg scale (the thigh to the floor in the rest pose, metres)
 const LEG_LIFT := 0.358
 # Footwear that's its own piece over the whole foot: hero_base's own shoes come off under it (scripts/clothes.gd)
@@ -500,6 +512,7 @@ static func _apply_sliders(model: Node3D, hero: Dictionary, outfit: Dictionary) 
 			keys[k] = shape_of(hero, k)
 	for k in FACE_SLIDERS:
 		keys[k] = face_of(hero, k)
+	face_limits(keys)
 	# a hat that covers the head squashes the hair under it (each hairstyle's "hat" shape)
 	keys["hat"] = 1.0 if Clothes.wearing(outfit, "head") in Cosmetics.COVERS else 0.0
 	for mi in model.find_children("*", "MeshInstance3D", true, false):
@@ -518,12 +531,17 @@ static func _apply_sliders(model: Node3D, hero: Dictionary, outfit: Dictionary) 
 		var c: Color = SWATCHES[(pick - 1) % SWATCHES.size()]
 		match part:
 			"fur":
-				_tint_paint(model, ["Skin"], c, SKIN_PAINT)
+				_tint_paint(model, ["Skin"], SKIN_WARM.get(pick, c), SKIN_PAINT)
 			"hair":
 				Clothes._recolour(model, ["Hair"], c)
+				# the scalp under every style (tools/hero_base_limits.py): a shade darker, so it reads as the roots
+				Clothes._recolour(model, ["Hair Under"], c.darkened(0.1))
 			"eyes":
-				Clothes._recolour(model, ["Iris"], c)
-				Clothes._recolour(model, ["Iris Shimmer"], c)
+				# an iris never quite white, so the pupil and the shine still show on it (on a white iris the
+				# Starry eyes' sparkles read as crosses: the slider-limits check)
+				var iris := c.darkened(0.25) if c.get_luminance() > 0.8 else c
+				Clothes._recolour(model, ["Iris"], iris)
+				Clothes._recolour(model, ["Iris Shimmer"], iris)
 			"brows":
 				Clothes._recolour(model, BROWS, c)
 			"blush":
@@ -562,6 +580,26 @@ static func _apply_sliders(model: Node3D, hero: Dictionary, outfit: Dictionary) 
 		shape.head = float(hero.get("head", 1.0))
 		shape.build = 1.0
 		shape.legs = legs
+
+
+static func face_limits(keys: Dictionary) -> void:
+	# The face sliders as the model's blend shapes want them, so no two of them at their ends break the face:
+	#   - eye_lids: the lid shape squashes the eye from the top by an amount drawn for an eye at size 1, so on a bigger
+	#     or smaller eye it's scaled with the eye (else the whites, irises and pupils stop at different heights)
+	#   - eye_spacing: held where a big eye stays off the nose and on the face (EYE_INNER, EYE_OUTER)
+	#   - lopsided: softened as the smile goes down, so a frown with a lopsided grin doesn't squash into a slash
+	var size := float(keys.get("eye_size", 0.0))
+	var grow := 1.0 + EYE_GROW * size
+	if keys.has("eye_lids"):
+		keys["eye_lids"] = float(keys["eye_lids"]) * grow
+	if keys.has("eye_spacing"):
+		var half := EYE_HALF * grow
+		var lo := (EYE_INNER + half - EYE_MID) / EYE_STEP
+		var hi := (EYE_OUTER - half - EYE_MID) / EYE_STEP
+		keys["eye_spacing"] = clampf(float(keys["eye_spacing"]), maxf(lo, -1.0), minf(hi, 1.0))
+	if keys.has("lopsided"):
+		var smile := float(keys.get("smile", 0.0))
+		keys["lopsided"] = float(keys["lopsided"]) * lerpf(0.35, 1.0, clampf((smile + 1.0) / 1.4, 0.0, 1.0))
 
 
 static func _tint_paint(model: Node3D, names: Array, want: Color, painted: Color) -> void:
