@@ -1,0 +1,35 @@
+{
+  "name": "A Lantern Flame",
+  "about": "The first quest you get for joining a faction (scripts/factions.gd). The thing is in another quarter, by its Faction Board: you walk to that hour, you never wait for it.",
+  "start": {
+    "flag": "fq_noon_start"
+  },
+  "steps": [
+    {
+      "id": "get",
+      "text": "Get a lantern flame from Dusk.",
+      "where": [
+        {
+          "at": [
+            -132,
+            -77
+          ]
+        }
+      ],
+      "done": {
+        "flag": "fq_noon_got"
+      }
+    },
+    {
+      "id": "give",
+      "text": "Bring it to their booth.",
+      "done": {
+        "flag": "fq_noon_given"
+      }
+    }
+  ],
+  "reward": {
+    "sparkles": 15,
+    "message": "Your faction cheers! (+15 sparkles)"
+  }
+}

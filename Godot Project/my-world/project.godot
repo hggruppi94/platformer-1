@@ -66,6 +66,7 @@ Sports="*res://scripts/sports.gd"
 BossHud="*res://scripts/boss_hud.gd"
 Quarters="*res://scripts/quarters.gd"
 PlayMap="*res://scripts/play_map.gd"
+Factions="*res://scripts/factions.gd"
 
 [display]
 

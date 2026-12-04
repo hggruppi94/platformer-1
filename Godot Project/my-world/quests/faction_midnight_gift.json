@@ -1,0 +1,35 @@
+{
+  "name": "Dawn Dew for the Moonwatch",
+  "about": "The first quest you get for joining a faction (scripts/factions.gd). The thing is in another quarter, by its Faction Board: you walk to that hour, you never wait for it.",
+  "start": {
+    "flag": "fq_midnight_start"
+  },
+  "steps": [
+    {
+      "id": "get",
+      "text": "Get dawn dew from Dawn.",
+      "where": [
+        {
+          "at": [
+            128,
+            25
+          ]
+        }
+      ],
+      "done": {
+        "flag": "fq_midnight_got"
+      }
+    },
+    {
+      "id": "give",
+      "text": "Bring it to their booth.",
+      "done": {
+        "flag": "fq_midnight_given"
+      }
+    }
+  ],
+  "reward": {
+    "sparkles": 15,
+    "message": "Your faction cheers! (+15 sparkles)"
+  }
+}

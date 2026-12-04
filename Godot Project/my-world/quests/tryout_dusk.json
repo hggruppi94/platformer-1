@@ -1,0 +1,38 @@
+{
+  "name": "Lanternlight's Try-Out",
+  "about": "A faction try-out at the castle school's Recruiting Fair (scripts/factions.gd puts the spots in). Saying no is always fine.",
+  "start": {
+    "flag": "tryout_dusk_start"
+  },
+  "steps": [
+    {
+      "id": "try",
+      "text": "Light the three lanterns!",
+      "done": {
+        "flags": [
+          "tryout_dusk_1",
+          "tryout_dusk_2",
+          "tryout_dusk_3"
+        ]
+      },
+      "checklist": [
+        [
+          "tryout_dusk_1",
+          "Courtyard lantern"
+        ],
+        [
+          "tryout_dusk_2",
+          "Palm grove lantern"
+        ],
+        [
+          "tryout_dusk_3",
+          "Stage lantern"
+        ]
+      ]
+    }
+  ],
+  "reward": {
+    "sparkles": 5,
+    "message": "Try-out done! Go back to their booth."
+  }
+}

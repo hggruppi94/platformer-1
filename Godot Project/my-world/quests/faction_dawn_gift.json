@@ -1,0 +1,35 @@
+{
+  "name": "A Falling Star",
+  "about": "The first quest you get for joining a faction (scripts/factions.gd). The thing is in another quarter, by its Faction Board: you walk to that hour, you never wait for it.",
+  "start": {
+    "flag": "fq_dawn_start"
+  },
+  "steps": [
+    {
+      "id": "get",
+      "text": "Get a falling star from Midnight.",
+      "where": [
+        {
+          "at": [
+            -20,
+            -238
+          ]
+        }
+      ],
+      "done": {
+        "flag": "fq_dawn_got"
+      }
+    },
+    {
+      "id": "give",
+      "text": "Bring it to their booth.",
+      "done": {
+        "flag": "fq_dawn_given"
+      }
+    }
+  ],
+  "reward": {
+    "sparkles": 15,
+    "message": "Your faction cheers! (+15 sparkles)"
+  }
+}
