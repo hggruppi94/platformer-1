@@ -99,6 +99,16 @@ func _run() -> void:
 			swamp_kept = false
 	check(swamp_kept, "Dusk's Embrace: the swamp keeps its own water")
 
+	# Water freed while its place stays loaded (land streaming out) must not stop the game (Dec 3 2026 crash)
+	await _load("res://scenes/earth/earth.tscn")
+	var ww := current_scene.get_node_or_null("World Water")
+	var before: int = ww.swapped() if ww else 0
+	var gone := _waters(current_scene)
+	if not gone.is_empty():
+		gone[0].free()
+	await create_timer(0.6).timeout
+	check(ww != null and ww.swapped() == before - 1, "freed water is dropped and the rest carry on (%d -> %d)" % [before, ww.swapped() if ww else -1])
+
 	wd.water = false
 	await _load("res://scenes/town/town.tscn")
 	check(_waters(current_scene).is_empty(), "with the switch off, the Void's water is as built")

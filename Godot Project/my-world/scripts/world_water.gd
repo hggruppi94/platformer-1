@@ -155,10 +155,12 @@ func _process(delta: float) -> void:
 	if _wait > 0.0:
 		return
 	_wait = 0.25
+	# Water can be freed while the place is still loaded (a quarter or a stretch of land streaming out), so drop it
+	# here. It has to be checked before it goes into a typed variable: assigning a freed node to one is a script error,
+	# which stops the game dead when it runs from the editor.
+	_pairs = _pairs.filter(func(p): return is_instance_valid(p[0]))
 	for p in _pairs:
 		var mi: MeshInstance3D = p[0]
-		if not is_instance_valid(mi):
-			continue
 		var src := (mi.get_meta("water_source") if mi.has_meta("water_source") else null) as StandardMaterial3D
 		if src and src.albedo_color != p[2]:
 			p[2] = src.albedo_color
