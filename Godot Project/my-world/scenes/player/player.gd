@@ -377,6 +377,7 @@ func _on_equipment_changed() -> void:
 			VOID_LOOK.pick_random(Game.hero)
 			_tell_void_look.call_deferred()
 		VOID_LOOK.apply(model, Game.hero, Game.outfits.get("hero", {}), in_void)
+		Factions.pin_on(model)                       # the crest pin of their faction (scripts/factions.gd)
 	else:
 		Clothes.dress(model, rider, Game.outfits.get(rider, {}), Game.looks.get(rider, {}))
 	_hat = model.find_child("Hat", true, false) as Node3D

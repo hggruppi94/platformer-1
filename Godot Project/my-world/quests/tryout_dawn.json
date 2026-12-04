@@ -1,0 +1,38 @@
+{
+  "name": "Daybreakers' Try-Out",
+  "about": "A faction try-out at the castle school's Recruiting Fair (scripts/factions.gd puts the spots in). Saying no is always fine.",
+  "start": {
+    "flag": "tryout_dawn_start"
+  },
+  "steps": [
+    {
+      "id": "try",
+      "text": "Water the school's flowers!",
+      "done": {
+        "flags": [
+          "tryout_dawn_1",
+          "tryout_dawn_2",
+          "tryout_dawn_3"
+        ]
+      },
+      "checklist": [
+        [
+          "tryout_dawn_1",
+          "Greenhouse flowers"
+        ],
+        [
+          "tryout_dawn_2",
+          "Fountain flowers west"
+        ],
+        [
+          "tryout_dawn_3",
+          "Fountain flowers east"
+        ]
+      ]
+    }
+  ],
+  "reward": {
+    "sparkles": 5,
+    "message": "Try-out done! Go back to their booth."
+  }
+}
