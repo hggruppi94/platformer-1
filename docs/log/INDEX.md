@@ -3,6 +3,7 @@
 One line per log entry: date, what changed, [file in this folder; main scripts it touched].
 Search this file (or grep docs/log/) for a place, character or script name, then read that entry.
 
+- 2026-12-03: The game no longer freezes when water goes away (freed water in world_water.gd) [2026-12_01-07.md; world_water.gd, test_world_water.gd]
 - 2026-12-03: The hero's sliders hold up at their ends: eyes, mouth, jaw, scalp, collar, legs and palest skin fixed [2026-12_01-07.md; hero.gd, hero_base_limits.py, hero_base_eye_shine.py, hero_base_texture_clean.py]
 - 2026-12-03: The hero's sliders pushed to their limits on 28 heroes: big eyes, the mouth, jaw and the neckline break; the body sliders hold [2026-12_01-07.md; capture_hero_limits.gd, hero_limits_sheets.py]
 - 2026-12-03: The hero is one body, hero_base, slid from girl to boy, with a new face and 20 model hairstyles; a baked-detail test on it [2026-12_01-07.md; hero.gd, creator.gd, clothes.gd, export_hero_base.py, bake_hero_base_detail.py]
