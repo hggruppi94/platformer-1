@@ -37,7 +37,7 @@ const GREEN_BENCH := Vector3(6.8, 0, 4.8)          # the bench on the green (two
 const OAK_BACK := -1.6                             # the old oak's trunk, this far behind PORTAL_AT (the door's in its front)
 const PORTAL_AT := Vector3(-10, 0, 10)            # the old oak and the portal to the Void, on the green's corner
 const HOME_SIZE := Vector3(10, 4.6, 9)            # the player's house: width, wall height, depth
-const VINE_X := -4.2                              # its climbing vine's middle across the front (right, seen from outside)
+const VINE_X := -4.2                              # its climbing vine's middle across the front (the left corner, seen from outside)
 const VINE_W := 1.3                               # ...and how wide the vine is
 const MAIN_Z := Vector2(-36, -120)                # Main Street runs north along x = 0, from z -36 to -120
 const MAPLE_Z := 58.0                             # Maple Lane runs east-west along this z
