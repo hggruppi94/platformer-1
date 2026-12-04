@@ -31,6 +31,7 @@ const CASTLE_HILL := Vector3(15, -150, 16)       # school hill: x, z, height
 const CASTLE_HILL_TOP := 62.0                    # flat top radius: Bojnice Castle is real size, 89 x 106 m
 const CASTLE_HILL_FOOT := 98.0                   # where the hill meets the town (clear of the north shore shops)
 const BOJNICE := "res://tools/bojnice_footprint.json"   # the castle's real footprint (tools/fetch_bojnice.py)
+const CASTLE_LAND := preload("res://scripts/castle_land.gd")   # the real hillside behind it
 const CASTLE_YAW := PI                           # Bojnice's gate faces north: turned round to face the town
 const CASTLE_RAMP := Vector2(-0.124, 0.992)       # the castle rock is a cliff all round except a ramp down this way
 const CASTLE_FALLS := [57.0, 137.0]               # degrees round the rock (0 = east, 90 = south): a waterfall at each
@@ -287,7 +288,10 @@ func height(x: float, z: float) -> float:
 	var vc := Vector2(x - CASTLE_HILL.x, z - CASTLE_HILL.y)
 	var dc := vc.length()
 	var cramp := ss(0.8, 0.95, vc.normalized().dot(CASTLE_RAMP)) if dc > 0.01 else 0.0
-	h += CASTLE_HILL.z * (1.0 - ss(CASTLE_HILL_TOP + 1.0, lerpf(CASTLE_HILL_TOP + 7.0, CASTLE_HILL_FOOT, cramp), dc))
+	var rock := CASTLE_HILL.z * (1.0 - ss(CASTLE_HILL_TOP + 1.0, lerpf(CASTLE_HILL_TOP + 7.0, CASTLE_HILL_FOOT, cramp), dc))
+	# Behind it the fields climb Bojnice's real hillside (scripts/castle_land.gd); the rock stands over it, so its cliff
+	# is only shorter where the hill has risen
+	h += maxf(rock, CASTLE_LAND.rise(x, z))
 	var dob := Vector2(x - OBS_HILL.x, z - OBS_HILL.y).length()
 	h += OBS_HILL.z * (1.0 - ss(OBS_HILL_TOP, OBS_HILL_FOOT, dob))
 	return h
