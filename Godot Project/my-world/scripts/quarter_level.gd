@@ -484,6 +484,9 @@ func _board() -> void:
 		_read_board, 2.4, 2.4)
 	spot.name = "Board Spot"
 	add_child(spot)
+	# What another faction's first quest wants from this hour waits beside the board (scripts/factions.gd)
+	var gift_at := BOARD_AT + face * 1.6 + Vector3(0, 0, -3.5)
+	Factions.dress_quarter(self, quarter_id, gift_at + Vector3(0, land_y(gift_at.x, gift_at.z), 0))
 	_refresh_board()
 	if b:
 		b.name = "Faction Board"

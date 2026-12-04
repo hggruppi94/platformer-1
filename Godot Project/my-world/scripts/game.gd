@@ -407,6 +407,7 @@ func save_game() -> void:
 		"party": Party.save_data(),
 		"paint": Paint.save_data(),
 		"quarters": Quarters.save_data(),
+		"factions": Factions.save_data(),
 	}
 	# Where Nina is, so she reappears there next time
 	var player := get_tree().get_first_node_in_group("player") as Node3D
@@ -518,6 +519,8 @@ func load_game() -> void:
 	Party.load_data(data.get("party", null))                 # saves from before the party system: null (everyone joins)
 	var quarters = data.get("quarters", {})                  # saves from before the clock quarters have none
 	Quarters.load_data(quarters if quarters is Dictionary else {})
+	var factions = data.get("factions", {})                  # saves from before the school factions have none
+	Factions.load_data(factions if factions is Dictionary else {})
 	Clock.skip_locked_seasons()
 	# Saves from before the outfit wheel have no saved outfits
 	saved_outfits = SavedOutfits.clean(data.get("saved_outfits", []))
@@ -775,6 +778,7 @@ func _reset_state() -> void:
 	Party.reset()
 	Paint.reset()
 	Quarters.reset()
+	Factions.reset()
 	next_spawn = ""
 	_resume = {}
 	_last_place = {}

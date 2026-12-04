@@ -1,0 +1,38 @@
+{
+  "name": "Moonwatch's Try-Out",
+  "about": "A faction try-out at the castle school's Recruiting Fair (scripts/factions.gd puts the spots in). Saying no is always fine.",
+  "start": {
+    "flag": "tryout_midnight_start"
+  },
+  "steps": [
+    {
+      "id": "try",
+      "text": "Find the three hidden moons!",
+      "done": {
+        "flags": [
+          "tryout_midnight_1",
+          "tryout_midnight_2",
+          "tryout_midnight_3"
+        ]
+      },
+      "checklist": [
+        [
+          "tryout_midnight_1",
+          "Moon in the maze"
+        ],
+        [
+          "tryout_midnight_2",
+          "Moon down below"
+        ],
+        [
+          "tryout_midnight_3",
+          "Moon on the overlook"
+        ]
+      ]
+    }
+  ],
+  "reward": {
+    "sparkles": 5,
+    "message": "Try-out done! Go back to their booth."
+  }
+}

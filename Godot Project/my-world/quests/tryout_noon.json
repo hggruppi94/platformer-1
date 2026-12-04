@@ -1,0 +1,38 @@
+{
+  "name": "Highsun Crew's Try-Out",
+  "about": "A faction try-out at the castle school's Recruiting Fair (scripts/factions.gd puts the spots in). Saying no is always fine.",
+  "start": {
+    "flag": "tryout_noon_start"
+  },
+  "steps": [
+    {
+      "id": "try",
+      "text": "Grab the three sun flags!",
+      "done": {
+        "flags": [
+          "tryout_noon_1",
+          "tryout_noon_2",
+          "tryout_noon_3"
+        ]
+      },
+      "checklist": [
+        [
+          "tryout_noon_1",
+          "Stage flag"
+        ],
+        [
+          "tryout_noon_2",
+          "Palm Terrace flag"
+        ],
+        [
+          "tryout_noon_3",
+          "Roof Garden flag"
+        ]
+      ]
+    }
+  ],
+  "reward": {
+    "sparkles": 5,
+    "message": "Try-out done! Go back to their booth."
+  }
+}
