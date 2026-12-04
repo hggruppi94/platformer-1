@@ -56,8 +56,8 @@ const WATCHES := [
 		"place": "Up in the Cloud Nest",
 		"hint": "High above the Secret Gardens.",
 		"note": "Luna's. It counts in moon-naps. Nap time!"},
-	{"id": "robot", "name": "Bolt Watch", "scene": "town", "pos": Vector3(21.2, 17.2, -86.8), "how": "grind",
-		"place": "On the castle hill rail",   # moved 12 Nov: its old rail went in the 11 Nov rail tidy
+	{"id": "robot", "name": "Bolt Watch", "scene": "town", "pos": Vector3(29.2, 17.3, -92.7), "how": "grind",
+		"place": "On the castle hill rail",   # moved 12 Nov (11 Nov rail tidy), and again 4 Dec: the town's rails were renumbered
 		"hint": "On a grind line to school.",
 		"note": "A robot watch. BEEP BOOP!"},
 	{"id": "many_hands", "name": "Watch of Many Hands", "scene": "town", "pos": Vector3(40.5, 5.0, 59), "how": "skate",
