@@ -279,7 +279,7 @@ func open(stall: String) -> void:
 	_opened_frame = Engine.get_process_frames()
 	opened.emit(stall)
 	get_tree().paused = true
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	Game.hold_mouse(&"shop", true)
 	Audio.play("ui_accept", -4.0, 0.0)
 	# Dash walks you round his stall the first time it's open to you (scripts/shop_tour.gd), instead of the usual tip
 	if stall == "Gadget" and not Dialogue.flags.has(TOUR_FLAG) and (auto_tour or DisplayServer.get_name() != "headless"):
@@ -299,7 +299,7 @@ func close() -> void:
 		return
 	_layer.visible = false
 	get_tree().paused = false
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	Game.hold_mouse(&"shop", false)
 	Audio.play("ui_back", -4.0, 0.0)
 
 

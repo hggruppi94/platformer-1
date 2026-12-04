@@ -260,6 +260,9 @@ func faint() -> void:
 
 
 func _process(delta: float) -> void:
+	# Whoever holds the cursor keeps it, whatever else grabs the mouse (a click on the game behind a menu, say)
+	if mouse_held() and Input.mouse_mode != Input.MOUSE_MODE_VISIBLE:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_since_hurt += delta
 	if hp < max_hp and _since_hurt >= REGEN_DELAY:
 		_regen_timer -= delta
@@ -369,6 +372,34 @@ func hold_controls(who: StringName, on: bool, player: Node = null) -> void:
 		player.lock_input(who)
 	else:
 		player.unlock_input(who)
+
+
+var _mouse_holds := {}           # who has the mouse cursor out: {name: true} (hold_mouse below)
+
+
+func hold_mouse(who: StringName, on: bool) -> void:
+	# Take or let go of who's hold on the mouse cursor. The cursor shows while anyone holds it (menus, talk choices,
+	# the creator, a race's results, the title screen) and the game grabs it back only once nobody does, so one of
+	# them closing never hides the cursor another still needs. Same idea as hold_controls above.
+	if on:
+		_mouse_holds[who] = true
+	else:
+		_mouse_holds.erase(who)
+	refresh_mouse()
+
+
+func mouse_held() -> bool:
+	return not _mouse_holds.is_empty()
+
+
+func mouse_holders() -> Array:
+	# Who has the cursor out right now (for tests and for working out why the mouse won't grab)
+	return _mouse_holds.keys()
+
+
+func refresh_mouse() -> void:
+	# Show the cursor if anyone holds it, otherwise the game has the mouse (the camera turns with it)
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if mouse_held() else Input.MOUSE_MODE_CAPTURED
 
 
 # -----------------------------------------------------------------------------

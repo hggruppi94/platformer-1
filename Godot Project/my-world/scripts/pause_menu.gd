@@ -77,7 +77,7 @@ func open() -> void:
 		return                                     # already paused by something else, e.g. sleeping in a bed
 	root.visible = true
 	get_tree().paused = true
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	Game.hold_mouse(&"pause_menu", true)
 	_show_main()
 	UiJuice.pop_in(panel, 0.86, true)
 	Audio.play("ui_accept", -4.0, 0.0)
@@ -90,9 +90,9 @@ func close() -> void:
 	_rebinding_pad = ""
 	root.visible = false
 	get_tree().paused = false
-	# Back to the game grabs the mouse, unless it's back to the character creator or a race's results buttons,
-	# which need the cursor
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if Creator.is_open() or Races.choosing() else Input.MOUSE_MODE_CAPTURED
+	# Back to the game grabs the mouse, unless someone else still holds the cursor (the character creator, a race's
+	# results buttons)
+	Game.hold_mouse(&"pause_menu", false)
 	Audio.play("ui_back", -4.0, 0.0)
 
 

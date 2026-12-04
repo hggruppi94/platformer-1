@@ -419,7 +419,7 @@ func _show_choice(options: Array) -> void:
 		if first == null:
 			first = b
 	_choices.visible = true
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	Game.hold_mouse(&"dialogue", true)
 	if first:
 		first.grab_focus.call_deferred()
 
@@ -432,7 +432,7 @@ func choose(option: Dictionary) -> void:
 	_choices.visible = false
 	for c in _choices.get_children():
 		c.queue_free()
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	Game.hold_mouse(&"dialogue", false)
 	if option.has("set"):
 		set_flag(str(option["set"]))
 	if option.has("record"):
@@ -469,6 +469,7 @@ func end() -> void:
 	_choices.visible = false
 	_typing = false
 	_choosing = false
+	Game.hold_mouse(&"dialogue", false)    # a talk cut short mid-choice lets go of the cursor too
 	_queue.clear()
 	var id := _id
 	if _talker and is_instance_valid(_talker):

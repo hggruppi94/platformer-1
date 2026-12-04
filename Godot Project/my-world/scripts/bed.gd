@@ -85,7 +85,7 @@ func open_picker() -> void:
 	_busy = true
 	_prompt.visible = false
 	get_tree().paused = true
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	Game.hold_mouse(&"bed", true)
 	Audio.play("ui_accept", -4.0, 0.0)
 	var hc := Settings.high_contrast
 	_picker = CanvasLayer.new()
@@ -138,7 +138,7 @@ func close_picker() -> void:
 		_picker.queue_free()
 		_picker = null
 	get_tree().paused = false
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	Game.hold_mouse(&"bed", false)
 	_busy = false
 	_prompt.visible = _near
 
@@ -209,7 +209,7 @@ func _start_sleep(want_minutes: float, wake_for_shift := true) -> void:
 	if _picker:
 		_picker.queue_free()
 		_picker = null
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	Game.hold_mouse(&"bed", false)
 	var length := Clock.sleep_length(want_minutes) if wake_for_shift else want_minutes
 	# A dark screen on top of everything; it keeps animating while the game is paused underneath
 	var layer := CanvasLayer.new()

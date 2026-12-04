@@ -26,7 +26,6 @@ var _warn_time := 0.0
 var _map_track: RaceTrack
 var _map_pts := PackedVector2Array()
 var _map_rect := Rect2()
-var _mouse_was := Input.MOUSE_MODE_VISIBLE
 
 
 func _ready() -> void:
@@ -108,10 +107,6 @@ func _process(delta: float) -> void:
 		warn_label.modulate.a = clampf(_warn_time / 0.4, 0.0, 1.0)
 	if map.visible:
 		map.queue_redraw()
-	# The results' buttons keep the cursor while they're up, whatever else grabs the mouse (a click on the game
-	# behind them, or closing the pause menu, used to hide it and leave the buttons unclickable)
-	if choice_box.visible and not get_tree().paused and Input.mouse_mode != Input.MOUSE_MODE_VISIBLE:
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
 func clear() -> void:
@@ -191,8 +186,8 @@ func show_choices(text: String, choices: Array) -> void:
 		if first == null:
 			first = b
 	choice_box.visible = true
-	_mouse_was = Input.mouse_mode
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	# The results' buttons hold the cursor while they're up, so nothing else grabbing the mouse hides it
+	Game.hold_mouse(&"race_results", true)
 	if first:
 		first.grab_focus.call_deferred()
 
@@ -204,7 +199,7 @@ func hide_choices() -> void:
 	for c in choice_box.get_children():
 		c.queue_free()
 	results.visible = false
-	Input.mouse_mode = _mouse_was if _mouse_was != Input.MOUSE_MODE_VISIBLE else Input.MOUSE_MODE_CAPTURED
+	Game.hold_mouse(&"race_results", false)
 
 
 func choosing() -> bool:
