@@ -40,6 +40,7 @@ const OWN_CLOTHES := {
 	"earth_kid": {"top": ["Top", "Top Shade"], "bottoms": ["Jeans", "Jeans Shade"], "feet": ["Shoes", "Sole"]},
 	"human_girl": {"top": ["Top", "Top Shade"], "bottoms": ["Skirt", "Skirt Shade"], "feet": ["Shoes", "Sole"]},
 	"human_boy": {"top": ["Top", "Top Shade"], "bottoms": ["Shorts", "Shorts Shade"], "feet": ["Shoes", "Sole"]},
+	"hero_base": {"top": ["Top"], "bottoms": ["Shorts"], "feet": ["Shoes"]},
 	"bunny": {"top": ["Top", "Top Shade"], "bottoms": ["Dungarees", "Dungarees Shade"], "feet": ["Shoes", "Sole"]},
 	"cat": {"top": ["Hoodie", "Hoodie Shade"], "bottoms": ["Shorts", "Shorts Shade"], "feet": ["Shoes", "Sole"]},
 	"dino": {"top": ["Top", "Top Shade"], "bottoms": ["Shorts", "Shorts Shade"], "feet": ["Shoes", "Sole"]},
@@ -77,6 +78,7 @@ const OWN_LOOKS := {
 		"accent": ["Backpack", "Backpack Dark"], "blush": ["Blush"]},
 	"human_girl": {"fur": ["Skin", "Nose", "Ear Inner"], "hair": ["Hair"], "eyes": ["Iris", "Iris Light"], "blush": ["Blush"]},
 	"human_boy": {"fur": ["Skin", "Nose", "Ear Inner"], "hair": ["Hair"], "eyes": ["Iris", "Iris Light"], "blush": ["Blush"]},
+	"hero_base": {"fur": ["Skin"], "hair": ["Hair"], "eyes": ["Iris", "Iris Shimmer"], "accent": ["Hair Tie"], "blush": ["Blush"]},
 	"bunny": {"fur": ["Fur", "Ear", "Fur Light"], "eyes": ["Iris", "Iris Light"], "accent": ["Flower", "Flower Middle"],
 		"blush": ["Blush"]},
 	"cat": {"fur": ["Fur", "Ear", "Stripe", "Fur Light"], "eyes": ["Iris", "Iris Light"], "accent": ["Collar"],
@@ -115,10 +117,12 @@ static var _patterns := {}
 static var _fits := {}
 
 
-static func dress(model: Node3D, who: String, outfit: Dictionary, looks := {}, hidden := [], hair: Node3D = null) -> Array:
+static func dress(model: Node3D, who: String, outfit: Dictionary, looks := {}, hidden := [], hair: Node3D = null,
+		hair_mesh: MeshInstance3D = null) -> Array:
 	# Put an outfit and looks on someone's model, taking off whatever was on before. hidden: parts of them to hide
-	# (the hero's own hair under a new hairstyle, say); hair: a hairstyle to wear (scripts/hairstyles.gd). Gives back
-	# everything that ended up hidden, as anything worn over a part hides it too (a hat hides Dash's cap).
+	# (the hero's own hair under a new hairstyle, say); hair: a hairstyle to wear (scripts/hairstyles.gd); hair_mesh:
+	# a hairstyle that's part of their model (hero_base's "Hair <Style>" meshes, scripts/hero.gd), which a hat sits on.
+	# Gives back everything that ended up hidden, as anything worn over a part hides it too (a hat hides Dash's cap).
 	var mesh := _body(model)
 	var skel := _skeleton(model)
 	if mesh == null or skel == null:
@@ -142,6 +146,8 @@ static func dress(model: Node3D, who: String, outfit: Dictionary, looks := {}, h
 				if n not in gone:
 					gone.append(n)
 	var fit := fit_of(model, gone)
+	if hair_mesh:
+		fit = _on_hair_mesh(fit, model, hair_mesh, wearing(outfit, "head") in Cosmetics.COVERS)
 	if hair:
 		fit = _under_hat(fit, hair, wearing(outfit, "head") in Cosmetics.COVERS)
 		_attach(model, skel, hair, "hair", fit)
@@ -187,6 +193,30 @@ static func _under_hat(fit: Dictionary, hair: Node3D, covered: bool) -> Dictiona
 	return f
 
 
+# How thick a hairstyle stays under a hat that covers the head (its "hat" blend shape squashes it down to this:
+# tools/hero_base_shoes_hat.py FLAT)
+const HAIR_UNDER_HAT := 0.012
+
+
+static func _on_hair_mesh(fit: Dictionary, model: Node3D, mi: MeshInstance3D, covered := false) -> Dictionary:
+	# A hat on a hairstyle that's part of the model: on top of it and as wide as it, like _under_hat (the body's
+	# measurements leave every "Hair " mesh out: _cloud). Its box is measured in the rest pose, in the model's space.
+	# Under a hat that covers the head the hair is squashed to a thin layer (Hero.apply turns on its "hat" shape), so
+	# the hat sits at the scalp plus that layer, not on top of a quiff.
+	var f := fit.duplicate()
+	if covered:
+		f.top = Vector3(f.top.x, f.top.y + HAIR_UNDER_HAT, f.top.z)
+		var hb0: AABB = f.hat_box
+		f.hat_box = hb0.grow(HAIR_UNDER_HAT)
+		return f
+	var b: AABB = _in_model(model, mi) * mi.get_aabb()
+	f.top = Vector3(f.top.x, maxf(f.top.y, b.end.y), f.top.z)
+	var hb: AABB = f.hat_box
+	f.hat_box = AABB(Vector3(minf(hb.position.x, b.position.x), hb.position.y, minf(hb.position.z, b.position.z)),
+		Vector3.ZERO).expand(Vector3(maxf(hb.end.x, b.end.x), hb.end.y, maxf(hb.end.z, b.end.z)))
+	return f
+
+
 static func wearing(outfit: Dictionary, slot: String) -> String:
 	return str(outfit.get(slot, ""))
 
@@ -209,10 +239,17 @@ static func look_name(who: String, part: String) -> String:
 # Their model's parts
 # -----------------------------------------------------------------------------
 static func _body(model: Node3D) -> MeshInstance3D:
+	# Their body: the skinned mesh (hero_base has many: its face parts and hairstyles are skinned too, so the biggest)
+	var best: MeshInstance3D = null
+	var most := -1.0
 	for mi in model.find_children("*", "MeshInstance3D", true, false):
-		if (mi as MeshInstance3D).skin != null:
-			return mi
-	return null
+		var m := mi as MeshInstance3D
+		if m.skin != null and m.mesh:
+			var size := m.mesh.get_aabb().size.length()
+			if size > most:
+				best = m
+				most = size
+	return best
 
 
 static func _skeleton(model: Node3D) -> Skeleton3D:
@@ -351,6 +388,10 @@ static func _cloud(model: Node3D) -> Dictionary:
 	var parts := []
 	for mi in model.find_children("*", "MeshInstance3D", true, false):
 		var mesh := mi as MeshInstance3D
+		# hero_base carries every hairstyle as its own mesh, most of them hidden: none of them is their body (a hat
+		# is put on the one they wear: _on_hair_mesh)
+		if String(mesh.name).begins_with("Hair "):
+			continue
 		var to_model := _in_model(model, mesh)
 		# The skin's bones as numbers into bones
 		var bind := PackedInt32Array()

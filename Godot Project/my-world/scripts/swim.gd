@@ -306,12 +306,15 @@ func _animate(going: float) -> void:
 	var anim: AnimationPlayer = player.anim
 	if anim == null:
 		return
-	var target := "run" if going > 0.4 else "idle"         # (fall holds the arms straight out: it read as a T-pose)
-	if not anim.has_animation(target):
+	# A body with swimming clips (hero_base) swims, treads water when still, and dives under; any other paddles with
+	# its run (fall holds the arms straight out: it read as a T-pose)
+	var moving: Array = (["dive", "swim"] if under else ["swim"]) + ["run"]
+	var target: String = player.clip(moving) if going > 0.4 else player.clip(["tread", "idle"])
+	if target == "":
 		target = "idle"
 	if anim.assigned_animation != target:
 		anim.play(target, 0.3)
-	anim.speed_scale = 0.55 if target == "run" else 0.6       # slow strokes; arms drifting out when still
+	anim.speed_scale = 0.55 if target == "run" else (0.6 if target == "idle" else 1.0)   # slow strokes
 
 
 # Wet after a swim ---------------------------------------------------------------------------------------------------

@@ -107,6 +107,7 @@ var _bail_timer := 0.0
 var _spark_timer := 0.0
 var _lean := 0.0                     # visual lean into turns and on rails
 var _crouch := 0.0                   # visual squash while charging an ollie
+var _pop_t := 0.0                    # the "ollie" clip (hero_base) plays this much longer after a pop
 var _stars: Node3D                   # circling her head after a bail
 var _board_tween: Tween              # the board flying off on its own in a bail
 var _roll_sound: AudioStreamPlayer
@@ -681,6 +682,7 @@ func _pop() -> void:
 	_flew = false
 	flying = false
 	Audio.play("skate_pop", -2.0, 0.08)
+	_pop_t = 0.4
 	Juice.squash(p.model, -0.15, 0.2)
 	if off_ground:
 		Juice.dust(p.get_parent(), p.global_position - Vector3.UP * FEET, 0.25)   # the tail snapping the ground
@@ -1229,9 +1231,17 @@ func _pose(delta: float) -> void:
 	p.model.rotation.x = lerpf(p.model.rotation.x, reach, k)
 	_feet_on_skates()
 	if p.anim:
+		# The rider's own trick clips where their body has them (hero_base: ollie, grind, grab, bail), else as before
 		var target := String(ride.anim)
+		_pop_t = maxf(_pop_t - delta, 0.0)
 		if state == State.BAIL:
-			target = "fall"
+			target = p.clip(["bail", "fall"])
+		elif state == State.GRIND:
+			target = p.clip(["grind", target])
+		elif state == State.AIR and not tricks.grab.is_empty():
+			target = p.clip(["grab", target])
+		elif state == State.AIR and _pop_t > 0.0:
+			target = p.clip(["ollie", target])
 		elif _pushing and String(ride.push_anim) != "":
 			target = String(ride.push_anim)
 		if not p.anim.has_animation(target):

@@ -4,8 +4,10 @@ extends SceneTree
 # needs the creator and starts at home, the creator changes the body, hairstyle, colours, size and name and won't
 # close without a name, "Surprise me" keeps the name, the hero saves and loads, an old save from before heroes asks
 # for one and keeps its outfit, turning the hero (mouse or stick) keeps the mouse and leaves the camera alone, the
-# wardrobe opens the creator, the Face tab sculpts eyes, noses, ears and mouths and picks ready-made faces, there's
-# one body (a human kid, girl or boy) with ten hairstyles each and old heroes become one, New Game while it's open starts cleanly (and asks again after a quit), dialogue says the player's name and pronouns, the house's Decorate spot changes the
+# wardrobe opens the creator, there's one body (hero_base, since Dec 3 2026) shaped by sliders from girl to boy, its
+# Face tab picks eyes, mouths, teeth, lashes and marks and slides their size and shape, its hairstyles are its own
+# meshes (with the code-built ones for any not built yet), old heroes become hero_base, New Game while it's open
+# starts cleanly (and asks again after a quit), dialogue says the player's name and pronouns, the house's Decorate spot changes the
 # colours and furniture (and they save), and Nina is a friend in town with things to say.
 #
 #   godot --headless --path "Godot Project/my-world" --script res://tools/test_creator.gd
@@ -65,69 +67,98 @@ func _run() -> void:
 	creator.set_girl(false)
 	await _frames(2)
 	var model := p.get("model") as Node3D
-	check(game.hero.body == "human_boy" and model.scene_file_path == Hero.BODIES.human_boy.model, "the Boy button makes them a boy")
+	check(game.hero.body == "hero_base" and model.scene_file_path == Hero.BODIES.hero_base.model
+		and is_zero_approx(Hero.shape_of(game.hero, "girl")), "the Boy button makes them a boy (hero_base, girl slider at 0)")
 	creator.set_girl(true)
 	await _frames(2)
 	model = p.get("model") as Node3D
-	check(game.hero.body == "human_girl" and model.scene_file_path == Hero.BODIES.human_girl.model, "...and Girl a girl")
+	check(game.hero.body == "hero_base" and is_equal_approx(Hero.shape_of(game.hero, "girl"), 1.0)
+		and _blend(model, "hero_base", "girl") > 0.99, "...and Girl a girl, on the same body (its girl blend shape at 1)")
 	creator.set_value("hairstyle", Hairstyles.GIRL_STYLES[0])
 	await _frames(2)
 	model = p.get("model") as Node3D
-	var hair := false
-	for h in model.find_children("Clothes *", "BoneAttachment3D", true, false):
-		if h.get_child_count() > 0 and h.get_child(0).name == "Hairstyle":
-			hair = true
-	check(hair, "picking a hairstyle puts it on their head")
+	var hair_shown := _shown_hair(model)
+	check(hair_shown == [Hero.MODEL_HAIR[Hairstyles.GIRL_STYLES[0]]], "picking a hairstyle shows its own mesh on the model, and only that one")
+	# A style not built on the model yet falls back to the code-built one (scripts/hair_kit.gd)
+	var missing := -1
+	for style in Hairstyles.GIRL_STYLES + Hairstyles.BOY_STYLES:
+		if model.find_child(str(Hero.MODEL_HAIR.get(style, "-")), true, false) == null:
+			missing = style
+			break
+	if missing >= 0:
+		creator.set_value("hairstyle", missing)
+		await _frames(2)
+		model = p.get("model") as Node3D
+		var kit := false
+		for h in model.find_children("Clothes *", "BoneAttachment3D", true, false):
+			if h.get_child_count() > 0 and h.get_child(0).name == "Hairstyle":
+				kit = true
+		check(kit and _shown_hair(model).is_empty(), "a style not built on the model yet (%s) is the code-built one" % Hairstyles.name_of(missing))
+		creator.set_value("hairstyle", Hairstyles.GIRL_STYLES[0])
+		await _frames(2)
+		model = p.get("model") as Node3D
 	creator.set_color("fur", 15)
 	await _frames(2)
 	var skin := Clothes._surfaces(Clothes._body(model), ["Skin"])
 	var fur := Clothes._body(model).get_surface_override_material(skin[0]) as StandardMaterial3D
-	check(fur != null and fur.albedo_color.is_equal_approx(Hero.SWATCHES[14]), "a colour swatch recolours their fur")
+	check(fur != null and not fur.albedo_color.is_equal_approx(Color.WHITE), "a skin swatch recolours their skin")
 	creator.set_value("height", 1.15)
 	await _frames(2)
 	check(is_equal_approx(model.scale.y, 1.15), "the height slider makes them taller")
 
-	# --- Face sculpting ---
+	# --- hero_base's sliders: the Body tab's shape, the Face tab's face ---
+	creator._tab = "Body"
+	creator._fill()
+	await _frames(1)
+	for key in ["build", "legs", "girl"]:
+		check(creator._content.find_child("Slider shape " + key, true, false) != null, "the Body tab has a %s slider" % key)
+	game.hero.shape["legs"] = 1.15
+	game.hero.shape["build"] = 0.8
+	game.equipment_changed.emit()
+	await _frames(2)
+	model = p.get("model") as Node3D
+	var shape := Clothes._skeleton(model).get_node_or_null("BodyShape") as BodyShape
+	check(shape != null and is_equal_approx(shape.legs, 1.15) and float(model.get_meta("leg_lift", 0.0)) > 0.05,
+		"the Legs slider makes the legs longer and lifts the hips to match")
+	check(_blend(model, "hero_base", "build") > 0.79, "the Build slider sets the body's build blend shape")
 	creator._tab = "Face"
 	creator._fill()
 	await _frames(1)
-	for key in ["eyes", "eye_gap", "nose", "ears", "mouth"]:
-		check(creator._content.find_child("Slider " + key, true, false) != null, "the Face tab has a %s slider" % key)
-	var body_mesh := Clothes._body(model)
-	var wide := _head_width(body_mesh.mesh)
-	creator.set_value("ears", 2.8)
+	for key in ["eye_size", "eye_lids", "eye_spacing", "smile", "brow_raise", "brow_thick"]:
+		check(creator._content.find_child("Slider face " + key, true, false) != null, "the Face tab has a %s slider" % key)
+	for key in ["cheeks", "jaw", "nose", "chin"]:
+		check(creator._content.find_child("Slider shape " + key, true, false) != null, "...and a %s slider" % key)
+	check(creator._content.find_child("Pick teeth", true, false) != null and creator._content.find_child("Pick lashes", true, false) != null
+		and creator._content.find_child("Marks", true, false) != null, "...and picks for teeth, lashes and marks")
+	game.hero.face["eye_size"] = 1.0
+	game.hero.shape["nose"] = -1.0
+	creator._set_face("eye_style", "star")
+	creator._set_face("mouth", "grin")
+	creator._set_face("teeth", "gap")
+	creator._toggle_mark("freckles")
 	await _frames(2)
 	model = p.get("model") as Node3D
-	body_mesh = Clothes._body(model)
-	check(body_mesh.mesh != body_mesh.get_meta("unsculpted") and _head_width(body_mesh.mesh) > wide + 0.1,
-		"the ears slider makes their ears much bigger")
-	check(body_mesh.skin != null and body_mesh.mesh.get_surface_count() == (body_mesh.get_meta("unsculpted") as Mesh).get_surface_count(),
-		"...on a copy of their body that's still skinned, part for part")
-	var nose_parts := Clothes._surfaces(body_mesh, ["Nose"])
-	var nose_before := _part_box(body_mesh.get_meta("unsculpted"), nose_parts[0])
-	creator.set_value("nose", 3.0)
+	check(_visible(model, "Eyes Star") and not _visible(model, "Eyes Plain"), "the eye picker swaps the eyes")
+	check(_blend(model, "Eyes Star", "eye_size") > 0.99, "...and the eye size slider grows them (a blend shape on the eyes)")
+	check(_blend(model, "hero_base", "nose") < -0.99 and _blend(model, "Brows", "nose") < -0.99,
+		"the nose slider shapes the face, and the face parts follow it")
+	check(_visible(model, "Mouth Grin") and _visible(model, "Teeth Gap") and not _visible(model, "Mouth Smile")
+		and not _visible(model, "Teeth"), "a grin shows the teeth picked")
+	check(_visible(model, "Freckles") and not _visible(model, "Plaster"), "a mark shows when it's picked, and only then")
+	creator._toggle_mark("freckles")
+	creator._set_face("eye_style", "plain")
+	creator._set_face("mouth", "smile")
 	await _frames(2)
-	body_mesh = Clothes._body(p.get("model"))
-	check(_part_box(body_mesh.mesh, nose_parts[0]).size.x > nose_before.size.x * 2.5, "the nose slider goes up to a huge nose")
-	creator.step_face(1)
-	check(FaceSculpt.preset_index(game.hero) == 0, "the Face arrows go from a face of their own to the first ready-made one")
-	creator.step_face(1)
-	check(FaceSculpt.preset_index(game.hero) == 1 and is_equal_approx(float(game.hero.eyes), FaceSculpt.PRESETS[1].eyes),
-		"the Face arrows pick a ready-made face (%s)" % FaceSculpt.PRESETS[1].name)
-	creator.step_face(-1)
-	await _frames(2)
-	body_mesh = Clothes._body(p.get("model"))
-	check(FaceSculpt.preset_index(game.hero) == 0 and body_mesh.mesh == body_mesh.get_meta("unsculpted"),
-		"...and \"As drawn\" puts their own face back")
+	check(not _visible(p.get("model"), "Freckles") and not _visible(p.get("model"), "Teeth Gap"), "...and goes again")
 	var alien := Hero.BODIES.alien.face as Dictionary
 	check(not FaceSculpt.has_feature(alien, "ears") and FaceSculpt.has_feature(alien, "eyes"), "a body with no ears has no ears slider")
 
-	# --- One body: a human kid, a girl or a boy, with their own ten hairstyles ---
-	check(Hero.choices(game.hero) == ["human_girl", "human_boy"], "the creator offers only a girl and a boy")
+	# --- One body: hero_base, a girl or a boy, with their own ten hairstyles ---
+	check(Hero.choices(game.hero) == ["hero_base"], "the creator offers one body, hero_base")
 	creator._tab = "Body"
 	creator._fill()
 	check(creator._content.find_child("Pick girl", true, false) is Button and creator._content.find_child("Pick boy", true, false) is Button,
-		"...as two big buttons on the Body tab")
+		"...with Girl and Boy as two big buttons on the Body tab")
 	var tones: Node = creator._content.find_child("Swatches fur", true, false)
 	check(tones != null and tones.get_child_count() == Hero.SKIN_TONES.size() + 1, "...with skin tones to pick from")
 	creator._tab = "Hair"
@@ -146,21 +177,24 @@ func _run() -> void:
 	for style in Hairstyles.GIRL_STYLES + Hairstyles.BOY_STYLES:
 		var built := Hairstyles.build(style, Color(0.4, 0.25, 0.1))
 		var ok := built != null and built.get_child_count() > 0 and HairKit.ABOUT.has(Hairstyles.name_of(style))
-		check(ok, "the %s hairstyle is built" % Hairstyles.name_of(style))
+		check(ok, "the %s hairstyle can still be code-built (the fallback)" % Hairstyles.name_of(style))
 		if built:
 			built.free()
-	creator.set_value("hairstyle", Hairstyles.BOY_STYLES[3])
-	await _frames(2)
-	var cap := Clothes._surfaces(Clothes._body(p.get("model")), ["Hair"])
-	var over := Clothes._body(p.get("model")).get_surface_override_material(cap[0]) as StandardMaterial3D if not cap.is_empty() else null
-	check(not cap.is_empty() and (over == null or over.albedo_color.a > 0.5), "their own close hair stays on under a hairstyle")
-	# Old heroes become human kids
+	# Old heroes become hero_base
 	var old := Hero.migrate({"name": "Pip", "pronouns": "they", "body": "moth", "hairstyle": 3, "colors": {"fur": 16, "hair": 5}})
-	check(old.body == "human_girl" and old.hairstyle == Hairstyles.GIRL_STYLES[0] and not old.colors.has("fur") and old.colors.hair == 5,
-		"an old moth hero becomes a girl with a ponytail, their skin their own and their hair colour kept")
+	check(old.body == "hero_base" and Hero.is_girl(old) and old.hairstyle == Hairstyles.GIRL_STYLES[0] and not old.colors.has("fur")
+		and old.colors.hair == 5, "an old moth hero becomes a girl with a ponytail, their skin their own and their hair colour kept")
 	old = Hero.migrate({"name": "Max", "pronouns": "he", "body": "hippo", "hairstyle": 7, "colors": {"fur": 3}})
-	check(old.body == "human_boy" and old.hairstyle == 27 and old.colors.fur == 3, "an old he/him hippo becomes a boy (mohawk to faux-hawk, skin tone kept)")
-	check(Hero.migrate({"body": "human_boy", "hairstyle": 22}).hairstyle == 22, "...and a human kid stays as they are")
+	check(old.body == "hero_base" and not Hero.is_girl(old) and old.hairstyle == 27 and old.colors.fur == 3,
+		"an old he/him hippo becomes a boy (mohawk to faux-hawk, skin tone kept)")
+	old = Hero.migrate({"body": "human_boy", "pronouns": "they", "hairstyle": 22, "colors": {"fur": 22, "hair": 6}, "build": 1.3})
+	check(old.body == "hero_base" and is_zero_approx(Hero.shape_of(old, "girl")) and old.hairstyle == 22 and old.colors.fur == 22
+		and old.colors.hair == 6 and is_equal_approx(Hero.shape_of(old, "build"), 1.0) and is_equal_approx(float(old.build), 1.0),
+		"a human boy becomes hero_base with the girl slider at 0, keeping his style, skin and hair (his build on the slider)")
+	old = Hero.migrate({"body": "human_girl", "pronouns": "she", "hairstyle": 17})
+	check(old.body == "hero_base" and is_equal_approx(Hero.shape_of(old, "girl"), 1.0) and old.hairstyle == 17,
+		"...and a human girl with the girl slider at 1")
+	check(Hero.migrate(old) == old, "...and migrating again changes nothing")
 	game.hero["body"] = "human_boy"
 	creator.step_body(0)
 	await _frames(2)
@@ -375,3 +409,26 @@ func _finish() -> void:
 	if FileAccess.file_exists(BACKUP):
 		DirAccess.rename_absolute(BACKUP, SAVE)
 	quit(1 if failures > 0 else 0)
+
+
+func _blend(model: Node, mesh_name: String, key: String) -> float:
+	# A blend shape's value on one of hero_base's meshes (0 if it hasn't got that mesh or shape)
+	var mi := model.find_child(mesh_name, true, false) as MeshInstance3D
+	if mi == null:
+		return 0.0
+	var i := mi.find_blend_shape_by_name(StringName(key))
+	return mi.get_blend_shape_value(i) if i >= 0 else 0.0
+
+
+func _visible(model: Node, mesh_name: String) -> bool:
+	var mi := model.find_child(mesh_name, true, false) as MeshInstance3D
+	return mi != null and mi.visible
+
+
+func _shown_hair(model: Node) -> Array:
+	# The "Hair <Style>" meshes showing on hero_base
+	var out := []
+	for n in Hero.MODEL_HAIR.values():
+		if _visible(model, str(n)):
+			out.append(str(n))
+	return out

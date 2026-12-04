@@ -1,0 +1,143 @@
+hero_base slider limits, seed 20261203 (tools/capture_hero_limits.gd)
+
+
+
+#01 every slider at its minimum (a boy)
+  body: girl 0.0, build -1.0, cheeks -1.0, jaw -1.0, nose -1.0, chin -1.0, legs 0.85, height 0.8, head 0.8
+  face: eye_size -1.0, eye_lids 0.0, eye_spacing -1.0, smile -1.0, brow_raise -1.0, brow_thick -1.0, lopsided -1.0
+  picks: hair 22 (Hair Spikes), eyes plain, mouth smile, teeth none, lashes none, marks [], colours { "hair": 5, "fur": 22 }
+
+#02 every slider at its maximum (a girl)
+  body: girl 1.0, build 1.0, cheeks 1.0, jaw 1.0, nose 1.0, chin 1.0, legs 1.2, height 1.2, head 1.4
+  face: eye_size 1.0, eye_lids 1.0, eye_spacing 1.0, smile 1.0, brow_raise 1.0, brow_thick 1.0, lopsided 1.0
+  picks: hair 12 (Hair Ponytail), eyes plain, mouth smile, teeth none, lashes short, marks [], colours { "hair": 5, "fur": 22 }
+
+#03 a girl, everything else at its minimum
+  body: girl 1.0, build -1.0, cheeks -1.0, jaw -1.0, nose -1.0, chin -1.0, legs 0.85, height 0.8, head 0.8
+  face: eye_size -1.0, eye_lids 0.0, eye_spacing -1.0, smile -1.0, brow_raise -1.0, brow_thick -1.0, lopsided -1.0
+  picks: hair 15 (Hair Long Straight), eyes plain, mouth smile, teeth none, lashes short, marks [], colours { "hair": 5, "fur": 22 }
+
+#04 a boy, everything else at its maximum
+  body: girl 0.0, build 1.0, cheeks 1.0, jaw 1.0, nose 1.0, chin 1.0, legs 1.2, height 1.2, head 1.4
+  face: eye_size 1.0, eye_lids 1.0, eye_spacing 1.0, smile 1.0, brow_raise 1.0, brow_thick 1.0, lopsided 1.0
+  picks: hair 26 (Hair Quiff), eyes plain, mouth smile, teeth none, lashes none, marks [], colours { "hair": 5, "fur": 22 }
+
+#05 random
+  body: girl 1.0, build 1.0, cheeks -0.1, jaw 1.0, nose -1.0, chin -1.0, legs 0.85, height 1.2, head 1.4
+  face: eye_size -1.0, eye_lids 1.0, eye_spacing 0.6, smile 1.0, brow_raise -1.0, brow_thick -1.0, lopsided -0.3
+  picks: hair 20 (Hair Afro Puffs), eyes shimmer, mouth smile, teeth none, lashes long, marks [], colours { "fur": 23, "hair": 5, "eyes": 8, "top": 21, "bottoms": 9, "shoes": 6, "blush": 5, "brows": 3 }
+
+#06 random
+  body: girl 1.0, build -1.0, cheeks 1.0, jaw 1.0, nose 1.0, chin -1.0, legs 1.2, height 1.2, head 0.8
+  face: eye_size -1.0, eye_lids 1.0, eye_spacing -1.0, smile -1.0, brow_raise -1.0, brow_thick -0.75, lopsided 1.0
+  picks: hair 20 (Hair Afro Puffs), eyes star, mouth grin, teeth teeth, lashes long, marks [], colours { "fur": 3, "hair": 14, "eyes": 17, "top": 9, "bottoms": 1, "shoes": 10, "blush": 14, "brows": 21 }
+
+#07 random
+  body: girl 1.0, build -0.15, cheeks -1.0, jaw -1.0, nose 1.0, chin 0.05, legs 1.2, height 1.2, head 0.8
+  face: eye_size 1.0, eye_lids 0.8, eye_spacing -1.0, smile -1.0, brow_raise 1.0, brow_thick -1.0, lopsided -1.0
+  picks: hair 25 (Hair Messy Mop), eyes plain, mouth smile, teeth gap, lashes none, marks ["freckles", "glow_blush"], colours { "fur": 3, "hair": 10, "eyes": 8, "top": 23, "bottoms": 3, "shoes": 2, "blush": 16, "brows": 1 }
+
+#08 random
+  body: girl 1.0, build -0.95, cheeks 1.0, jaw -1.0, nose -0.95, chin 1.0, legs 0.85, height 0.8, head 0.8
+  face: eye_size 1.0, eye_lids 0.0, eye_spacing 0.3, smile 1.0, brow_raise 0.05, brow_thick -1.0, lopsided 0.55
+  picks: hair 31 (Hair Buzz Cut), eyes shimmer, mouth smile, teeth none, lashes short, marks ["plaster"], colours { "fur": 23, "hair": 15, "eyes": 22, "top": 11, "bottoms": 11, "shoes": 8, "blush": 20, "brows": 22 }
+
+#09 random
+  body: girl 1.0, build -1.0, cheeks -1.0, jaw 1.0, nose -1.0, chin -1.0, legs 1.2, height 0.8, head 0.8
+  face: eye_size 1.0, eye_lids 0.85, eye_spacing 1.0, smile -1.0, brow_raise -1.0, brow_thick -1.0, lopsided -1.0
+  picks: hair 15 (Hair Long Straight), eyes plain, mouth smile, teeth teeth, lashes none, marks ["plaster", "plaster_knee"], colours { "fur": 5, "hair": 10, "eyes": 17, "top": 20, "bottoms": 12, "shoes": 2, "blush": 17, "brows": 11 }
+
+#10 random
+  body: girl 0.75, build -1.0, cheeks -0.55, jaw -1.0, nose -1.0, chin 1.0, legs 1.2, height 0.8, head 1.4
+  face: eye_size 1.0, eye_lids 1.0, eye_spacing -1.0, smile 0.0, brow_raise 0.1, brow_thick -1.0, lopsided -0.8
+  picks: hair 25 (Hair Messy Mop), eyes shimmer, mouth grin, teeth teeth, lashes short, marks ["freckles", "glow_blush"], colours { "fur": 4, "hair": 15, "eyes": 13, "top": 18, "bottoms": 1, "shoes": 10, "blush": 21, "brows": 2 }
+
+#11 random
+  body: girl 1.0, build 1.0, cheeks -1.0, jaw -1.0, nose -1.0, chin -1.0, legs 0.85, height 1.2, head 1.4
+  face: eye_size 1.0, eye_lids 1.0, eye_spacing -1.0, smile 1.0, brow_raise -1.0, brow_thick 1.0, lopsided -1.0
+  picks: hair 22 (Hair Spikes), eyes plain, mouth grin, teeth none, lashes long, marks ["freckles", "crescent", "plaster", "glow_blush"], colours { "fur": 23, "hair": 23, "eyes": 15, "top": 15, "bottoms": 4, "shoes": 5, "blush": 17, "brows": 22 }
+
+#12 random
+  body: girl 1.0, build -1.0, cheeks -1.0, jaw 1.0, nose 1.0, chin -1.0, legs 0.95, height 1.2, head 1.4
+  face: eye_size 1.0, eye_lids 0.0, eye_spacing -1.0, smile -1.0, brow_raise 1.0, brow_thick 1.0, lopsided 1.0
+  picks: hair 21 (Hair Side Ponytail), eyes star, mouth smile, teeth teeth, lashes none, marks ["freckles", "crescent"], colours { "fur": 2, "hair": 24, "eyes": 7, "top": 12, "bottoms": 9, "shoes": 22, "blush": 3, "brows": 8 }
+
+#13 random
+  body: girl 0.5, build -1.0, cheeks 1.0, jaw -1.0, nose -0.85, chin 0.5, legs 0.9, height 0.8, head 0.8
+  face: eye_size -1.0, eye_lids 0.25, eye_spacing 1.0, smile -1.0, brow_raise 1.0, brow_thick 1.0, lopsided 1.0
+  picks: hair 24 (Hair Middle Part), eyes plain, mouth smile, teeth missing, lashes short, marks ["plaster_knee"], colours { "fur": 1, "hair": 2, "eyes": 18, "top": 21, "bottoms": 5, "shoes": 24, "blush": 12, "brows": 22 }
+
+#14 random
+  body: girl 0.0, build -0.3, cheeks 0.3, jaw 1.0, nose -1.0, chin 1.0, legs 1.2, height 1.2, head 0.8
+  face: eye_size 1.0, eye_lids 0.0, eye_spacing -1.0, smile -1.0, brow_raise 1.0, brow_thick -1.0, lopsided -1.0
+  picks: hair 13 (Hair Twin Tails), eyes shimmer, mouth smile, teeth teeth, lashes none, marks ["crescent", "plaster", "glow_blush"], colours { "fur": 4, "hair": 5, "eyes": 19, "top": 6, "bottoms": 22, "shoes": 3, "blush": 10, "brows": 2 }
+
+#15 random
+  body: girl 0.0, build 1.0, cheeks -1.0, jaw 1.0, nose -1.0, chin -1.0, legs 0.85, height 0.85, head 0.8
+  face: eye_size -1.0, eye_lids 1.0, eye_spacing 1.0, smile 1.0, brow_raise -1.0, brow_thick -0.4, lopsided 1.0
+  picks: hair 17 (Hair Bob Bangs), eyes star, mouth smile, teeth missing, lashes none, marks [], colours { "fur": 5, "hair": 21, "eyes": 23, "top": 7, "bottoms": 18, "shoes": 3, "blush": 6, "brows": 14 }
+
+#16 random
+  body: girl 0.45, build 0.75, cheeks 1.0, jaw 1.0, nose 1.0, chin -1.0, legs 1.2, height 1.2, head 1.4
+  face: eye_size -1.0, eye_lids 0.0, eye_spacing 1.0, smile -1.0, brow_raise -1.0, brow_thick -1.0, lopsided 1.0
+  picks: hair 27 (Hair Faux Hawk), eyes star, mouth smile, teeth missing, lashes short, marks ["plaster", "plaster_knee"], colours { "fur": 5, "hair": 7, "eyes": 21, "top": 20, "bottoms": 10, "shoes": 24, "blush": 10, "brows": 20 }
+
+#17 random
+  body: girl 0.85, build 1.0, cheeks 1.0, jaw -1.0, nose -1.0, chin 1.0, legs 1.2, height 1.2, head 1.4
+  face: eye_size -1.0, eye_lids 1.0, eye_spacing 1.0, smile 1.0, brow_raise -1.0, brow_thick -1.0, lopsided -1.0
+  picks: hair 18 (Hair Pixie), eyes shimmer, mouth grin, teeth missing, lashes long, marks ["freckles", "plaster"], colours { "fur": 23, "hair": 16, "eyes": 17, "top": 22, "bottoms": 9, "shoes": 16, "blush": 4, "brows": 9 }
+
+#18 random
+  body: girl 0.0, build -1.0, cheeks -1.0, jaw 1.0, nose 1.0, chin -1.0, legs 0.95, height 0.95, head 0.8
+  face: eye_size 1.0, eye_lids 0.0, eye_spacing 1.0, smile 1.0, brow_raise -1.0, brow_thick 1.0, lopsided 1.0
+  picks: hair 18 (Hair Pixie), eyes star, mouth grin, teeth none, lashes long, marks ["plaster", "plaster_knee", "glow_blush"], colours { "fur": 1, "hair": 4, "eyes": 7, "top": 22, "bottoms": 1, "shoes": 14, "blush": 17, "brows": 6 }
+
+#19 random
+  body: girl 1.0, build 1.0, cheeks 1.0, jaw -1.0, nose 1.0, chin -0.35, legs 1.2, height 0.9, head 0.8
+  face: eye_size -1.0, eye_lids 0.0, eye_spacing 1.0, smile 1.0, brow_raise -1.0, brow_thick 1.0, lopsided 0.25
+  picks: hair 19 (Hair Big Curls), eyes shimmer, mouth smile, teeth teeth, lashes long, marks [], colours { "fur": 21, "hair": 20, "eyes": 8, "top": 3, "bottoms": 11, "shoes": 21, "blush": 3, "brows": 2 }
+
+#20 random
+  body: girl 1.0, build 1.0, cheeks 1.0, jaw -1.0, nose 1.0, chin -1.0, legs 0.85, height 0.8, head 0.8
+  face: eye_size 1.0, eye_lids 1.0, eye_spacing -1.0, smile -1.0, brow_raise 1.0, brow_thick -1.0, lopsided -1.0
+  picks: hair 14 (Hair Space Buns), eyes plain, mouth grin, teeth teeth, lashes short, marks ["crescent", "plaster"], colours { "fur": 2, "hair": 1, "eyes": 14, "top": 16, "bottoms": 23, "shoes": 14, "blush": 23, "brows": 6 }
+
+#21 random
+  body: girl 0.7, build -1.0, cheeks -1.0, jaw -1.0, nose 1.0, chin -1.0, legs 1.2, height 0.8, head 1.4
+  face: eye_size 0.15, eye_lids 0.0, eye_spacing 1.0, smile -1.0, brow_raise -1.0, brow_thick -0.35, lopsided -1.0
+  picks: hair 20 (Hair Afro Puffs), eyes plain, mouth smile, teeth missing, lashes short, marks ["crescent"], colours { "fur": 1, "hair": 24, "eyes": 1, "top": 6, "bottoms": 11, "shoes": 11, "blush": 9, "brows": 16 }
+
+#22 random
+  body: girl 0.0, build -1.0, cheeks 0.7, jaw 1.0, nose 1.0, chin -1.0, legs 0.85, height 1.2, head 1.4
+  face: eye_size 1.0, eye_lids 1.0, eye_spacing 1.0, smile 1.0, brow_raise 1.0, brow_thick 1.0, lopsided -1.0
+  picks: hair 20 (Hair Afro Puffs), eyes star, mouth grin, teeth missing, lashes short, marks ["glow_blush"], colours { "fur": 1, "hair": 21, "eyes": 17, "top": 15, "bottoms": 7, "shoes": 5, "blush": 11, "brows": 12 }
+
+#23 random
+  body: girl 0.6, build -1.0, cheeks 1.0, jaw 1.0, nose 1.0, chin 0.75, legs 0.9, height 1.2, head 0.8
+  face: eye_size 1.0, eye_lids 0.0, eye_spacing 1.0, smile -1.0, brow_raise 1.0, brow_thick -1.0, lopsided 1.0
+  picks: hair 27 (Hair Faux Hawk), eyes star, mouth smile, teeth none, lashes long, marks ["glow_blush"], colours { "fur": 21, "hair": 19, "eyes": 3, "top": 14, "bottoms": 21, "shoes": 20, "blush": 1, "brows": 12 }
+
+#24 random
+  body: girl 0.0, build 1.0, cheeks 1.0, jaw -1.0, nose -1.0, chin -1.0, legs 1.05, height 1.05, head 1.4
+  face: eye_size -1.0, eye_lids 0.0, eye_spacing -1.0, smile -1.0, brow_raise -1.0, brow_thick 1.0, lopsided 1.0
+  picks: hair 20 (Hair Afro Puffs), eyes plain, mouth smile, teeth missing, lashes long, marks ["plaster_knee"], colours { "fur": 21, "hair": 19, "eyes": 13, "top": 2, "bottoms": 2, "shoes": 10, "blush": 19, "brows": 9 }
+
+#25 random
+  body: girl 1.0, build 1.0, cheeks 1.0, jaw 1.0, nose -1.0, chin -1.0, legs 0.85, height 1.2, head 1.4
+  face: eye_size 1.0, eye_lids 0.95, eye_spacing 1.0, smile 0.05, brow_raise 1.0, brow_thick 1.0, lopsided -1.0
+  picks: hair 14 (Hair Space Buns), eyes shimmer, mouth grin, teeth none, lashes long, marks [], colours { "fur": 23, "hair": 19, "eyes": 19, "top": 8, "bottoms": 9, "shoes": 7, "blush": 21, "brows": 20 }
+
+#26 random
+  body: girl 1.0, build -1.0, cheeks -1.0, jaw -0.2, nose 1.0, chin -1.0, legs 0.85, height 0.8, head 0.8
+  face: eye_size -1.0, eye_lids 1.0, eye_spacing 1.0, smile -0.6, brow_raise -1.0, brow_thick 0.35, lopsided 0.15
+  picks: hair 31 (Hair Buzz Cut), eyes shimmer, mouth grin, teeth none, lashes long, marks ["freckles", "crescent", "plaster_knee", "glow_blush"], colours { "fur": 23, "hair": 9, "eyes": 9, "top": 18, "bottoms": 11, "shoes": 6, "blush": 6, "brows": 10 }
+
+#27 random
+  body: girl 1.0, build -0.4, cheeks -1.0, jaw 1.0, nose -1.0, chin -1.0, legs 1.2, height 0.8, head 1.4
+  face: eye_size -1.0, eye_lids 1.0, eye_spacing 1.0, smile 1.0, brow_raise 0.5, brow_thick -1.0, lopsided 1.0
+  picks: hair 16 (Hair Long Braid), eyes star, mouth grin, teeth teeth, lashes long, marks ["freckles", "crescent", "plaster", "plaster_knee", "glow_blush"], colours { "fur": 21, "hair": 1, "eyes": 15, "top": 21, "bottoms": 21, "shoes": 5, "blush": 18, "brows": 7 }
+
+#28 random
+  body: girl 1.0, build 1.0, cheeks 1.0, jaw 0.6, nose 1.0, chin -1.0, legs 0.85, height 1.2, head 1.35
+  face: eye_size -1.0, eye_lids 1.0, eye_spacing -1.0, smile 1.0, brow_raise -1.0, brow_thick -0.05, lopsided -1.0
+  picks: hair 21 (Hair Side Ponytail), eyes star, mouth grin, teeth none, lashes short, marks ["crescent", "plaster", "glow_blush"], colours { "fur": 23, "hair": 21, "eyes": 12, "top": 22, "bottoms": 1, "shoes": 5, "blush": 9, "brows": 16 }

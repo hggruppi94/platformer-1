@@ -4,6 +4,10 @@ One line per log entry: date, what changed, [file in this folder; main scripts i
 Search this file (or grep docs/log/) for a place, character or script name, then read that entry.
 
 - 2026-12-03: The Secret Garden climbs Greystone's real hillside (Beverly Hills), squeezed to its terraces, with the real hills past the walls, and Stourhead's real lake valley in knolls round Temple Lake [2026-12_01-07.md; secret_garden_land.gd, make_garden_relief.py]
+- 2026-12-03: The game no longer freezes when water goes away (freed water in world_water.gd) [2026-12_01-07.md; world_water.gd, test_world_water.gd]
+- 2026-12-03: The hero's sliders hold up at their ends: eyes, mouth, jaw, scalp, collar, legs and palest skin fixed [2026-12_01-07.md; hero.gd, hero_base_limits.py, hero_base_eye_shine.py, hero_base_texture_clean.py]
+- 2026-12-03: The hero's sliders pushed to their limits on 28 heroes: big eyes, the mouth, jaw and the neckline break; the body sliders hold [2026-12_01-07.md; capture_hero_limits.gd, hero_limits_sheets.py]
+- 2026-12-03: The hero is one body, hero_base, slid from girl to boy, with a new face and 20 model hairstyles; a baked-detail test on it [2026-12_01-07.md; hero.gd, creator.gd, clothes.gd, export_hero_base.py, bake_hero_base_detail.py]
 - 2026-12-03: Stars Hollow stands on the real land of Washington, Connecticut: real hills in the open ground and past the walls, flat under everything built [2026-12_01-07.md; earth_land.gd, make_earth_relief.py, dump_earth_built.gd, build_earth.gd, test_earth.gd]
 - 2026-12-03: The Void gets two real songs (ACE-Step 1.5): V1 by day, V2 by night, looped and volume-matched [2026-12_01-07.md; town_day.ogg, town_night.ogg, make_soundscape.py, test_soundscape.gd, CREDITS.md]
 - 2026-12-02: Every hero action gets its own animation (throws, kicks, roll, wave, sports moves...), and the gadgets kick back; melee: tap for kung-fu, hold for the Pillow Bonker [2026-12_01-07.md; action_layer.gd, melee.gd, make_action_clips.gd, hero_actions.tres, star_popper.gd, player.gd]
