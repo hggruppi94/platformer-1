@@ -97,7 +97,7 @@ func open(first_time := false) -> void:
 	var hud := _player.get_node_or_null("HUD") as CanvasLayer
 	if hud:
 		hud.visible = false
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	Game.hold_mouse(&"creator", true)
 	_layer.visible = true
 	_fill()
 	Audio.play("ui_accept", -4.0, 0.0)
@@ -131,7 +131,7 @@ func close() -> void:
 		var hud := _player.get_node_or_null("HUD") as CanvasLayer
 		if hud:
 			hud.visible = true
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	Game.hold_mouse(&"creator", false)
 	Game.save_game()
 	if _first_time and not Clock.on_earth:
 		# (On Earth a new game's opening shows all this instead: a cutscene and the movement tutorial,
@@ -147,6 +147,7 @@ func _abandon() -> void:
 	# saving. A new game's player opens it again when it arrives (scenes/player/player.gd).
 	_layer.visible = false
 	_dragging = false
+	Game.hold_mouse(&"creator", false)
 	_void_shown = false
 	_cam = null
 	_old_cam = null

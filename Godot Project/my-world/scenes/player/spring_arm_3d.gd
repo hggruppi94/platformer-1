@@ -26,7 +26,7 @@ var _easing := false                  # growing back out after a wall (anything 
 
 
 func _ready() -> void:
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	Game.refresh_mouse()                 # the game has the mouse, unless someone holds the cursor
 	# Don't let the camera boom collide with the player's own body
 	add_excluded_object(get_parent().get_rid())
 	boom_length = spring_length
@@ -44,11 +44,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	# The character creator has the mouse while it's open: it keeps the cursor, and turns the hero, not the camera
 	if Creator.is_open():
 		return
-	# The pause menu (Esc) frees the mouse; clicking back in the game window grabs it again
-	# (not while a race's results buttons are up: they need the cursor)
+	# Clicking back in the game window grabs the mouse again if it got loose (Esc, the window losing focus), but
+	# not while anyone holds the cursor (menus, talk choices, a race's results: Game.hold_mouse)
 	if event is InputEventMouseButton and event.pressed and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED \
-			and not get_tree().paused and not Races.choosing():
-		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+			and not get_tree().paused and not Game.mouse_held():
+		Game.refresh_mouse()
 	elif event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var s := mouse_sensitivity * Settings.mouse_sensitivity
 		_look(event.relative.x * s, event.relative.y * s)

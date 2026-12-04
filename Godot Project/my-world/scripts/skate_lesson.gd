@@ -92,7 +92,7 @@ func offer(force := false) -> void:
 	Dialogue.set_flag("skate_lesson_offered")
 	_offer.visible = true
 	_lock(true)
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	Game.hold_mouse(&"skate_lesson", true)
 	_offer_yes.grab_focus.call_deferred()
 
 
@@ -101,7 +101,7 @@ func answer(yes: bool) -> void:
 		return
 	_offer.visible = false
 	_lock(false)
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	Game.hold_mouse(&"skate_lesson", false)
 	if yes:
 		start()
 	else:

@@ -35,7 +35,8 @@ Read this first in every session so each iteration builds on the last one and do
   - `dialogue/*.json`, `quests/*.json`, `routines/`, `shop/`: content, each with its own README.
   - `tools/test_*.gd`: tests. `tools/capture_*.gd`: screenshot tools.
   - `STATE_MACHINES.md`: where every "what's happening now" state lives, and the rule for shared ones (the
-    player's controls are named holds: `Game.hold_controls("who", on)`, never `input_locked = true/false`).
+    player's controls are named holds: `Game.hold_controls("who", on)`, never `input_locked = true/false`; the mouse cursor likewise:
+    `Game.hold_mouse("who", on)`, never `Input.mouse_mode = ...`).
 - `source_art/`: Blender characters and Sofi's reference pictures (characters, enemies, world, floor plans). These
   are the source of truth for how things look.
 - `previews/`: screenshots of recent work, one folder per feature.

@@ -90,7 +90,7 @@ func open(at := "quests") -> void:
 	_cal_page = 0
 	root.visible = true
 	get_tree().paused = true
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	Game.hold_mouse(&"player_menu", true)
 	Audio.play("ui_accept", -4.0, 0.0)
 	show_sheet(at)
 	UiJuice.pop_in(root.get_node("Outer/Panel"), 0.92)    # pops open (scripts/ui_juice.gd)
@@ -131,7 +131,7 @@ func close() -> void:
 	_clear()
 	root.visible = false
 	get_tree().paused = false
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	Game.hold_mouse(&"player_menu", false)
 	Audio.play("ui_back", -4.0, 0.0)
 
 
