@@ -37,6 +37,8 @@ const GREEN_BENCH := Vector3(6.8, 0, 4.8)          # the bench on the green (two
 const OAK_BACK := -1.6                             # the old oak's trunk, this far behind PORTAL_AT (the door's in its front)
 const PORTAL_AT := Vector3(-10, 0, 10)            # the old oak and the portal to the Void, on the green's corner
 const HOME_SIZE := Vector3(10, 4.6, 9)            # the player's house: width, wall height, depth
+const VINE_X := -4.2                              # its climbing vine's middle across the front (right, seen from outside)
+const VINE_W := 1.3                               # ...and how wide the vine is
 const MAIN_Z := Vector2(-36, -120)                # Main Street runs north along x = 0, from z -36 to -120
 const MAPLE_Z := 58.0                             # Maple Lane runs east-west along this z
 const MAPLE_X := Vector2(-150, 62)
@@ -615,6 +617,7 @@ func _my_home(at: Vector3, wall: Color) -> void:
 	label(g, "Home", Vector3(0, 3.5, hd + 0.2), 48)
 	_pumpkin(g, Vector3(1.6, 0, hd + 0.6), 0.28)
 	lamp_light(g, Vector3(0, 2.4, hd + 1.2), Color(1.0, 0.8, 0.55), 1.0, 6.0)
+	_home_vine(g, hd, h)
 	# Inside: a warm lamp that's always on, a rug and the bed at the back
 	var inside := OmniLight3D.new()
 	inside.light_color = Color(1.0, 0.85, 0.65)
@@ -665,6 +668,47 @@ func _my_home(at: Vector3, wall: Color) -> void:
 	wake.position = Vector3(-0.9, 1.0, -0.8)
 	wake.rotation.y = PI                             # (her -Z faces the doorway, at the house's +Z)
 	g.add_child(wake)
+
+
+func _home_vine(g: Node3D, hd: float, h: float) -> void:
+	# The climbing vine up the front of the player's house (4 Dec 2026, Hayden's pick for My Home: "make the vine
+	# climbable"). Anyone can climb it, gift or no gift: walk into it and keep going, like the centipede's wall crawl
+	# (scripts/wall_crawl.gd climbs anything in the group "vine_climb", and only that without her gift). It runs from
+	# the ground to the eaves, and the roof is solid now so you can pull yourself up onto it and look out over town.
+	var vine := StaticBody3D.new()
+	vine.name = "Vine Climb"
+	vine.add_to_group("vine_climb", true)
+	vine.position = Vector3(VINE_X, h / 2.0, hd + 0.12)
+	var cs := CollisionShape3D.new()
+	var shape := BoxShape3D.new()
+	shape.size = Vector3(VINE_W, h, 0.24)
+	cs.shape = shape
+	vine.add_child(cs)
+	g.add_child(vine)
+	# Its look until the house's own model (with its vine painted on) replaces it: a trellis and leafy stems
+	var wood := mat("Vine Trellis", Color(0.55, 0.4, 0.28), 0.8)
+	var leaf := mat("Vine Leaf", Color(0.3, 0.55, 0.28), 0.75)
+	for sx in [-0.5, 0.5]:
+		mesh_at(box(Vector3(0.08, h, 0.06)), wood, Vector3(VINE_X + sx * VINE_W * 0.8, h / 2.0, hd + 0.06), g)
+	for k in int(h / 0.6):
+		mesh_at(box(Vector3(VINE_W, 0.06, 0.06)), wood, Vector3(VINE_X, 0.4 + k * 0.6, hd + 0.08), g)
+	for k in 14:
+		var y := 0.3 + k * (h - 0.4) / 13.0
+		var x := VINE_X + sin(k * 1.7) * VINE_W * 0.35
+		mesh_at(ball(0.22 + 0.06 * (k % 3), 8), leaf, Vector3(x, y, hd + 0.18), g)
+	# The roof to stand on: the same wedge as its look (a PrismMesh: the ridge runs front to back, over the middle)
+	var roof_body := StaticBody3D.new()
+	roof_body.name = "Roof Top"
+	roof_body.position = Vector3(0, h, 0)
+	var rcs := CollisionShape3D.new()
+	var prism := ConvexPolygonShape3D.new()
+	var w := HOME_SIZE.x / 2.0 + 0.3
+	var d := hd + 0.3
+	prism.points = PackedVector3Array([Vector3(-w, 0, -d), Vector3(w, 0, -d), Vector3(0, 2.2, -d),
+		Vector3(-w, 0, d), Vector3(w, 0, d), Vector3(0, 2.2, d)])
+	rcs.shape = prism
+	roof_body.add_child(rcs)
+	g.add_child(roof_body)
 
 
 func _dance_studio() -> void:
