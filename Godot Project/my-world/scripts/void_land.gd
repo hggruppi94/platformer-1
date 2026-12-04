@@ -17,6 +17,7 @@ extends RefCounted
 
 const LAND := preload("res://scripts/quarter_land.gd")
 const WHIMSY := preload("res://scripts/land_whimsy.gd")
+const CASTLE_LAND := preload("res://scripts/castle_land.gd")
 
 const X_MIN := -150.0                  # the town's bounds (tools/build_town.gd)
 const X_MAX := 150.0
@@ -159,18 +160,23 @@ static func shape(id: String, x: float, z: float) -> float:
 
 
 static func height(x: float, z: float) -> float:
+	if x > X_MIN and x < X_MAX and z > Z_MIN and z < Z_MAX:
+		return BASE                    # (inside the walls the rim isn't drawn; the town's own ground is there)
 	var d := outside(x, z)
 	# The foot of the slope wanders in and out, so the rim isn't a straight line along the wall
 	var wob := (LAND.eroded(x, z, 0.02, 2, 61.0) - 0.5) * 16.0
 	var rise := LAND._ss(2.0, RISE, d + wob)
+	# Behind the castle the town's ground climbs Bojnice's real hillside (castle_land.gd), so the rim starts from
+	# that height along the north wall and runs on out of it
+	var edge := CASTLE_LAND.rise(clampf(x, X_MIN, X_MAX), clampf(z, Z_MIN, Z_MAX)) * (1.0 - LAND._ss(0.0, RISE, d))
 	if rise <= 0.0:
-		return BASE
+		return BASE + edge
 	var w := sides(x, z)
 	var h := 0.0
 	for id in w:
 		if w[id] > 0.01:
 			h += w[id] * shape(id, x, z)
-	return BASE + h * rise * keep(x, z)
+	return BASE + maxf(h * rise * keep(x, z), edge)
 
 
 static func colour(x: float, z: float, h: float, slope: float) -> Color:

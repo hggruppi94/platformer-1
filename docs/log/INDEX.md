@@ -3,6 +3,7 @@
 One line per log entry: date, what changed, [file in this folder; main scripts it touched].
 Search this file (or grep docs/log/) for a place, character or script name, then read that entry.
 
+- 2026-12-04: The fields behind the castle school climb Bojnice's real hillside, gently, level where things stand [2026-12_01-07.md; make_bojnice_relief.py, castle_land.gd, build_town.gd, void_land.gd]
 - 2026-12-03: The Secret Garden climbs Greystone's real hillside (Beverly Hills), squeezed to its terraces, with the real hills past the walls, and Stourhead's real lake valley in knolls round Temple Lake [2026-12_01-07.md; secret_garden_land.gd, make_garden_relief.py]
 - 2026-12-03: The game no longer freezes when water goes away (freed water in world_water.gd) [2026-12_01-07.md; world_water.gd, test_world_water.gd]
 - 2026-12-03: The hero's sliders hold up at their ends: eyes, mouth, jaw, scalp, collar, legs and palest skin fixed [2026-12_01-07.md; hero.gd, hero_base_limits.py, hero_base_eye_shine.py, hero_base_texture_clean.py]

@@ -54,6 +54,11 @@ func _run() -> void:
 	await _view("02_at_the_gate", gate + Vector3(6, 6, 34), gate + Vector3(0, 10, 0))
 	await _view("03_from_the_air", hill + Vector3(-110, 85, 95), hill + Vector3(0, 5, 0))
 	await _view("04_from_the_east", hill + Vector3(120, 30, -10), hill + Vector3(0, 20, 0))
+	# Behind it, where the fields climb Bojnice's real hillside (scripts/castle_land.gd)
+	await _view("06_from_behind", hill + Vector3(-95, 22, -105), hill + Vector3(0, 12, 0))
+	await _view("07_the_back_fields", Vector3(112, 9, -175), Vector3(-30, 2, -245))
+	await _view("08_from_the_midnight_gate", Vector3(-20, 5, -240), hill + Vector3(0, 14, 0))
+	await _view("09_back_fields_from_the_air", hill + Vector3(40, 70, 40), Vector3(10, 0, -230))
 	var ship := town.get_node_or_null("Mothership") as Node3D
 	if ship:
 		ship.set_process(false)                       # hold it still for the picture
