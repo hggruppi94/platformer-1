@@ -1,0 +1,290 @@
+{
+ "res://models/buildings/stars_hollow/bakery.glb": {
+  "building": "Bakery",
+  "door": [
+   2.0,
+   2.79999995231628
+  ],
+  "door_at": [
+   0.0,
+   1.39999997615814,
+   5.0
+  ],
+  "kind": "walk_in",
+  "size": [
+   11.0,
+   5.0,
+   10.0
+  ]
+ },
+ "res://models/buildings/stars_hollow/blastoff_house.glb": {
+  "building": "Blastoff House",
+  "door": [
+   2.0,
+   2.79999995231628
+  ],
+  "door_at": [
+   0.0,
+   1.39999997615814,
+   6.0
+  ],
+  "kind": "walk_in",
+  "size": [
+   16.0,
+   5.0,
+   12.0
+  ]
+ },
+ "res://models/buildings/stars_hollow/bookshop.glb": {
+  "building": "Bookshop",
+  "door": [
+   0.0,
+   0.0
+  ],
+  "door_at": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "kind": "shop",
+  "size": [
+   9.0,
+   5.0,
+   8.0
+  ]
+ },
+ "res://models/buildings/stars_hollow/corner_market.glb": {
+  "building": "Corner Market",
+  "door": [
+   0.0,
+   0.0
+  ],
+  "door_at": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "kind": "shop",
+  "size": [
+   10.0,
+   4.0,
+   8.0
+  ]
+ },
+ "res://models/buildings/stars_hollow/earth_town_hall.glb": {
+  "building": "Earth Town Hall",
+  "door": [
+   2.0,
+   2.79999995231628
+  ],
+  "door_at": [
+   0.0,
+   1.39999997615814,
+   4.5
+  ],
+  "kind": "walk_in",
+  "size": [
+   12.0,
+   6.0,
+   9.0
+  ]
+ },
+ "res://models/buildings/stars_hollow/fire_station.glb": {
+  "building": "Fire Station",
+  "door": [
+   0.0,
+   0.0
+  ],
+  "door_at": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "kind": "shop",
+  "size": [
+   12.0,
+   6.0,
+   12.0
+  ]
+ },
+ "res://models/buildings/stars_hollow/hardware_store.glb": {
+  "building": "Hardware Store",
+  "door": [
+   0.0,
+   0.0
+  ],
+  "door_at": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "kind": "shop",
+  "size": [
+   12.0,
+   5.0,
+   10.0
+  ]
+ },
+ "res://models/buildings/stars_hollow/hollow_diner.glb": {
+  "building": "Hollow Diner",
+  "door": [
+   0.0,
+   0.0
+  ],
+  "door_at": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "kind": "shop",
+  "size": [
+   10.0,
+   4.19999980926514,
+   8.0
+  ]
+ },
+ "res://models/buildings/stars_hollow/maple_inn.glb": {
+  "building": "Maple Inn",
+  "door": [
+   0.0,
+   0.0
+  ],
+  "door_at": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "kind": "shop",
+  "size": [
+   11.0,
+   6.5,
+   8.0
+  ]
+ },
+ "res://models/buildings/stars_hollow/my_home.glb": {
+  "building": "My Home",
+  "door": [
+   1.79999995231628,
+   2.70000004768372
+  ],
+  "door_at": [
+   0.0,
+   1.35000002384186,
+   4.5
+  ],
+  "kind": "walk_in",
+  "size": [
+   10.0,
+   4.59999990463257,
+   9.0
+  ]
+ },
+ "res://models/buildings/stars_hollow/school.glb": {
+  "building": "School",
+  "door": [
+   0.0,
+   0.0
+  ],
+  "door_at": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "kind": "shop",
+  "size": [
+   26.0,
+   7.0,
+   14.0
+  ]
+ },
+ "res://models/buildings/stars_hollow/toy_shop.glb": {
+  "building": "Toy Shop",
+  "door": [
+   2.0,
+   2.79999995231628
+  ],
+  "door_at": [
+   0.0,
+   1.39999997615814,
+   5.0
+  ],
+  "kind": "walk_in",
+  "size": [
+   10.0,
+   5.0,
+   10.0
+  ]
+ },
+ "res://models/buildings/void_town/ninas_house.glb": {
+  "building": "Nina's House",
+  "door": [
+   0.0,
+   0.0
+  ],
+  "door_at": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "kind": "dome",
+  "size": [
+   10.0,
+   5.0,
+   10.0
+  ]
+ },
+ "res://models/buildings/void_town/observatory.glb": {
+  "building": "Observatory",
+  "door": [
+   0.0,
+   0.0
+  ],
+  "door_at": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "kind": "dome",
+  "size": [
+   14.0,
+   7.0,
+   14.0
+  ]
+ },
+ "res://models/buildings/void_town/potion_shop.glb": {
+  "building": "Potion Shop",
+  "door": [
+   0.0,
+   0.0
+  ],
+  "door_at": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "kind": "dome",
+  "size": [
+   12.0,
+   6.0,
+   12.0
+  ]
+ },
+ "res://models/buildings/void_town/town_hall.glb": {
+  "building": "Town Hall",
+  "door": [
+   0.0,
+   0.0
+  ],
+  "door_at": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "kind": "dome",
+  "size": [
+   14.0,
+   7.0,
+   14.0
+  ]
+ }
+}
