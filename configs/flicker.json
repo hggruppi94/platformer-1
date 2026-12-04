@@ -1,0 +1,298 @@
+{
+ "name": "flicker",
+ "about": "Flicker, leader of the Lanternlight (Dusk faction), Hayden's pick set A 8 (Dec 4 2026); the glowing tail-light is its own part 'Glow' so the game can make it glow and pulse. Qwen front on a grey canvas, right, left and back from it, Pixal3D multi-view, colours projected back. No baked detail (AI-made). The 3D build drew the tail as plain orange (the glow in the picture is light), so Glow is the bottom of the abdomen by place: its orange below 30% of the height, within 14 cm of the middle.",
+ "height": 1.2,
+ "weight_rules": false,
+ "secondary": false,
+ "front": "ai3d_out/faction_leaders/flicker/build/front.png",
+ "rig": {
+  "box": [
+   167,
+   105,
+   852,
+   948
+  ],
+  "torso_edge": [
+   430,
+   600
+  ],
+  "shoulder_inner": [
+   445,
+   590
+  ],
+  "armpit": 600,
+  "joints": {
+   "hips": [
+    512,
+    830
+   ],
+   "spine": [
+    512,
+    730
+   ],
+   "chest": [
+    512,
+    630
+   ],
+   "neck": [
+    512,
+    555
+   ],
+   "head_top": [
+    512,
+    190
+   ],
+   "shoulder.R": [
+    440,
+    580
+   ],
+   "elbow.R": [
+    380,
+    640
+   ],
+   "wrist.R": [
+    330,
+    620
+   ],
+   "fingers.R": [
+    300,
+    610
+   ],
+   "shoulder.L": [
+    600,
+    580
+   ],
+   "elbow.L": [
+    660,
+    610
+   ],
+   "wrist.L": [
+    705,
+    600
+   ],
+   "fingers.L": [
+    715,
+    610
+   ],
+   "hip.R": [
+    470,
+    850
+   ],
+   "knee.R": [
+    460,
+    890
+   ],
+   "ankle.R": [
+    455,
+    930
+   ],
+   "hip.L": [
+    555,
+    850
+   ],
+   "knee.L": [
+    565,
+    890
+   ],
+   "ankle.L": [
+    575,
+    930
+   ]
+  }
+ },
+ "parts": [
+  {
+   "name": "Glow",
+   "rgb": [
+    [
+     255,
+     220,
+     120
+    ],
+    [
+     255,
+     200,
+     80
+    ],
+    [
+     250,
+     180,
+     60
+    ],
+    [
+     255,
+     235,
+     170
+    ],
+    [
+     215,
+     130,
+     50
+    ],
+    [
+     200,
+     110,
+     40
+    ],
+    [
+     230,
+     150,
+     70
+    ],
+    [
+     185,
+     95,
+     35
+    ]
+   ],
+   "z": [
+    0.1,
+    0.3
+   ],
+   "absx": [
+    0,
+    0.14
+   ]
+  },
+  {
+   "name": "Body",
+   "rgb": [
+    [
+     215,
+     130,
+     50
+    ],
+    [
+     200,
+     110,
+     40
+    ],
+    [
+     230,
+     150,
+     70
+    ],
+    [
+     185,
+     95,
+     35
+    ]
+   ]
+  },
+  {
+   "name": "Cloak",
+   "rgb": [
+    [
+     140,
+     40,
+     70
+    ],
+    [
+     120,
+     30,
+     60
+    ],
+    [
+     165,
+     55,
+     85
+    ]
+   ]
+  },
+  {
+   "name": "Wings",
+   "rgb": [
+    [
+     250,
+     230,
+     150
+    ],
+    [
+     240,
+     215,
+     130
+    ],
+    [
+     252,
+     240,
+     190
+    ]
+   ],
+   "z": [
+    0.4,
+    0.85
+   ]
+  },
+  {
+   "name": "Book",
+   "rgb": [
+    [
+     130,
+     70,
+     45
+    ],
+    [
+     230,
+     215,
+     190
+    ],
+    [
+     100,
+     50,
+     35
+    ]
+   ],
+   "z": [
+    0.3,
+    0.65
+   ]
+  },
+  {
+   "name": "Legs",
+   "rgb": [
+    [
+     110,
+     60,
+     35
+    ],
+    [
+     90,
+     50,
+     30
+    ],
+    [
+     75,
+     40,
+     25
+    ]
+   ]
+  },
+  {
+   "name": "Eyes",
+   "rgb": [
+    [
+     30,
+     20,
+     15
+    ],
+    [
+     250,
+     250,
+     250
+    ],
+    [
+     110,
+     60,
+     30
+    ]
+   ],
+   "z": [
+    0.6,
+    0.8
+   ]
+  }
+ ],
+ "voxel_weights": true,
+ "limb_blend": 0.03,
+ "yaw_add": 90
+}

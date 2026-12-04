@@ -1,0 +1,200 @@
+{
+ "name": "moth_kid_a",
+ "about": "A Moonwatch moth kid (Midnight faction), Hayden's pick set A 2 (Dec 4 2026). Qwen front on a grey canvas, right, left and back from it, Pixal3D multi-view, colours projected back. No baked detail (AI-made).",
+ "height": 1.1,
+ "weight_rules": false,
+ "secondary": false,
+ "front": "ai3d_out/faction_leaders/moth_kid_a/build/front.png",
+ "rig": {
+  "box": [
+   199,
+   58,
+   822,
+   940
+  ],
+  "torso_edge": [
+   425,
+   800
+  ],
+  "shoulder_inner": [
+   440,
+   760
+  ],
+  "armpit": 770,
+  "joints": {
+   "hips": [
+    512,
+    865
+   ],
+   "spine": [
+    512,
+    820
+   ],
+   "chest": [
+    512,
+    760
+   ],
+   "neck": [
+    512,
+    710
+   ],
+   "head_top": [
+    512,
+    275
+   ],
+   "shoulder.R": [
+    420,
+    740
+   ],
+   "elbow.R": [
+    330,
+    780
+   ],
+   "wrist.R": [
+    290,
+    830
+   ],
+   "fingers.R": [
+    285,
+    860
+   ],
+   "shoulder.L": [
+    605,
+    740
+   ],
+   "elbow.L": [
+    695,
+    780
+   ],
+   "wrist.L": [
+    735,
+    830
+   ],
+   "fingers.L": [
+    740,
+    860
+   ],
+   "hip.R": [
+    470,
+    880
+   ],
+   "knee.R": [
+    465,
+    905
+   ],
+   "ankle.R": [
+    460,
+    930
+   ],
+   "hip.L": [
+    555,
+    880
+   ],
+   "knee.L": [
+    560,
+    905
+   ],
+   "ankle.L": [
+    565,
+    930
+   ]
+  }
+ },
+ "parts": [
+  {
+   "name": "Pin",
+   "rgb": [
+    [
+     220,
+     180,
+     60
+    ],
+    [
+     200,
+     160,
+     50
+    ]
+   ],
+   "z": [
+    0.15,
+    0.4
+   ],
+   "absx": [
+    0,
+    0.1
+   ]
+  },
+  {
+   "name": "Fur",
+   "rgb": [
+    [
+     45,
+     50,
+     95
+    ],
+    [
+     60,
+     65,
+     115
+    ],
+    [
+     30,
+     35,
+     70
+    ],
+    [
+     80,
+     85,
+     135
+    ]
+   ]
+  },
+  {
+   "name": "Pale",
+   "rgb": [
+    [
+     205,
+     205,
+     215
+    ],
+    [
+     180,
+     182,
+     195
+    ],
+    [
+     230,
+     230,
+     235
+    ]
+   ]
+  },
+  {
+   "name": "Eyes",
+   "rgb": [
+    [
+     20,
+     15,
+     15
+    ],
+    [
+     60,
+     40,
+     30
+    ],
+    [
+     250,
+     250,
+     250
+    ]
+   ],
+   "z": [
+    0.45,
+    0.75
+   ]
+  }
+ ],
+ "voxel_weights": true,
+ "limb_blend": 0.03,
+ "yaw_add": -90
+}
