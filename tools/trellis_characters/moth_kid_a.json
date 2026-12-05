@@ -1,102 +1,102 @@
 {
  "name": "moth_kid_a",
- "about": "A Moonwatch moth kid (Midnight faction), Hayden's pick set A 2 (Dec 4 2026). Qwen front on a grey canvas, right, left and back from it, Pixal3D multi-view, colours projected back. No baked detail (AI-made).",
+ "about": "A Moonwatch moth kid (Midnight faction), Hayden's pick set A 2 (Dec 4 2026). v3 (Dec 5 2026): the picked picture itself as the front, Qwen side and back views from it, Pixal3D multi-view at 1536 / 25 steps, colours projected back. No baked detail (AI-made).",
  "height": 1.1,
  "weight_rules": false,
  "secondary": false,
- "front": "ai3d_out/faction_leaders/moth_kid_a/build/front.png",
+ "front": "ai3d_out/faction_leaders/moth_kid_a_v3/build/front.png",
  "rig": {
   "box": [
-   199,
+   195,
    58,
-   822,
-   940
+   830,
+   950
   ],
   "torso_edge": [
-   425,
-   800
+   375,
+   650
   ],
   "shoulder_inner": [
-   440,
-   760
+   390,
+   635
   ],
-  "armpit": 770,
+  "armpit": 660,
   "joints": {
    "hips": [
     512,
-    865
+    800
    ],
    "spine": [
     512,
-    820
+    740
    ],
    "chest": [
     512,
-    760
+    660
    ],
    "neck": [
     512,
-    710
+    580
    ],
    "head_top": [
     512,
-    275
+    200
    ],
    "shoulder.R": [
-    420,
-    740
+    390,
+    640
    ],
    "elbow.R": [
     330,
-    780
+    700
    ],
    "wrist.R": [
-    290,
-    830
+    305,
+    760
    ],
    "fingers.R": [
-    285,
-    860
+    300,
+    790
    ],
    "shoulder.L": [
-    605,
-    740
+    634,
+    640
    ],
    "elbow.L": [
-    695,
-    780
+    694,
+    700
    ],
    "wrist.L": [
-    735,
-    830
+    719,
+    760
    ],
    "fingers.L": [
-    740,
-    860
+    724,
+    790
    ],
    "hip.R": [
-    470,
-    880
+    465,
+    820
    ],
    "knee.R": [
-    465,
-    905
+    460,
+    870
    ],
    "ankle.R": [
-    460,
-    930
+    455,
+    925
    ],
    "hip.L": [
-    555,
-    880
+    560,
+    820
    ],
    "knee.L": [
-    560,
-    905
+    565,
+    870
    ],
    "ankle.L": [
-    565,
-    930
+    570,
+    925
    ]
   }
  },
@@ -116,8 +116,8 @@
     ]
    ],
    "z": [
-    0.15,
-    0.4
+    0.25,
+    0.42
    ],
    "absx": [
     0,
@@ -189,12 +189,11 @@
     ]
    ],
    "z": [
-    0.45,
+    0.5,
     0.75
    ]
   }
  ],
  "voxel_weights": true,
- "limb_blend": 0.03,
- "yaw_add": -90
+ "limb_blend": 0.03
 }

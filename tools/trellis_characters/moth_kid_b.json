@@ -1,34 +1,34 @@
 {
  "name": "moth_kid_b",
- "about": "A Moonwatch moth kid (Midnight faction), Hayden's pick set B 2 (Dec 4 2026). Qwen front on a grey canvas, right, left and back from it, Pixal3D multi-view, colours projected back. No baked detail (AI-made).",
+ "about": "A Moonwatch moth kid (Midnight faction), Hayden's pick set B 2 (Dec 4 2026). v3 (Dec 5 2026): the picked picture itself as the front, Qwen side and back views from it, Pixal3D multi-view at 1536 / 25 steps, colours projected back. No baked detail (AI-made).",
  "height": 1.1,
  "weight_rules": false,
  "secondary": false,
- "front": "ai3d_out/faction_leaders/moth_kid_b/build/front.png",
+ "front": "ai3d_out/faction_leaders/moth_kid_b_v3/build/front.png",
  "rig": {
   "box": [
-   96,
-   102,
+   95,
+   95,
    935,
-   935
+   930
   ],
   "torso_edge": [
-   420,
-   700
+   385,
+   640
   ],
   "shoulder_inner": [
-   440,
-   620
+   395,
+   630
   ],
-  "armpit": 640,
+  "armpit": 600,
   "joints": {
    "hips": [
     512,
-    790
+    800
    ],
    "spine": [
     512,
-    700
+    720
    ],
    "chest": [
     512,
@@ -36,67 +36,67 @@
    ],
    "neck": [
     512,
-    565
+    545
    ],
    "head_top": [
     512,
-    210
+    225
    ],
    "shoulder.R": [
-    415,
-    600
+    360,
+    570
    ],
    "elbow.R": [
-    375,
+    320,
     680
    ],
    "wrist.R": [
-    345,
-    750
+    310,
+    760
    ],
    "fingers.R": [
-    340,
-    780
+    320,
+    785
    ],
    "shoulder.L": [
-    610,
-    600
+    660,
+    570
    ],
    "elbow.L": [
-    650,
+    700,
     680
    ],
    "wrist.L": [
-    680,
-    750
+    710,
+    760
    ],
    "fingers.L": [
-    685,
-    780
+    700,
+    785
    ],
    "hip.R": [
-    470,
+    460,
     830
    ],
    "knee.R": [
-    465,
-    875
+    455,
+    870
    ],
    "ankle.R": [
-    460,
-    920
+    445,
+    915
    ],
    "hip.L": [
-    555,
+    565,
     830
    ],
    "knee.L": [
-    560,
-    875
+    570,
+    870
    ],
    "ankle.L": [
-    565,
-    920
+    580,
+    915
    ]
   }
  },
@@ -117,7 +117,7 @@
    ],
    "z": [
     0.25,
-    0.55
+    0.45
    ],
    "absx": [
     0,
@@ -189,7 +189,7 @@
     ]
    ],
    "z": [
-    0.5,
+    0.55,
     0.8
    ]
   }

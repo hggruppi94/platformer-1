@@ -1,102 +1,102 @@
 {
  "name": "firefly_kid",
- "about": "A Lanternlight firefly kid (Dusk faction), Hayden's pick set B 3 (Dec 4 2026); the glowing tail is its own part 'Glow'. Qwen front on a grey canvas, right, left and back from it, Pixal3D multi-view, colours projected back. No baked detail (AI-made).",
+ "about": "A Lanternlight firefly kid (Dusk faction), Hayden's pick set B 3 (Dec 4 2026); the glowing tail is its own part 'Glow'. v3 (Dec 5 2026): the picked picture itself as the front, Qwen side and back views from it, Pixal3D multi-view at 1536 / 25 steps, colours projected back. No baked detail (AI-made).",
  "height": 1.1,
  "weight_rules": false,
  "secondary": false,
- "front": "ai3d_out/faction_leaders/firefly_kid/build/front.png",
+ "front": "ai3d_out/faction_leaders/firefly_kid_v3/build/front.png",
  "rig": {
   "box": [
-   135,
-   90,
-   875,
+   130,
+   85,
+   870,
    945
   ],
   "torso_edge": [
-   440,
-   620
+   395,
+   630
   ],
   "shoulder_inner": [
-   450,
-   605
+   400,
+   625
   ],
-  "armpit": 620,
+  "armpit": 600,
   "joints": {
    "hips": [
-    510,
-    790
+    512,
+    750
    ],
    "spine": [
-    510,
-    700
+    512,
+    670
    ],
    "chest": [
-    510,
-    620
+    512,
+    590
    ],
    "neck": [
-    510,
-    545
+    512,
+    505
    ],
    "head_top": [
-    510,
-    170
+    512,
+    175
    ],
    "shoulder.R": [
-    440,
-    600
+    395,
+    565
    ],
    "elbow.R": [
-    415,
-    680
+    398,
+    612
    ],
    "wrist.R": [
-    400,
-    740
+    455,
+    625
    ],
    "fingers.R": [
-    400,
-    770
-   ],
-   "shoulder.L": [
-    585,
-    600
-   ],
-   "elbow.L": [
-    640,
-    640
-   ],
-   "wrist.L": [
-    690,
+    485,
     630
    ],
+   "shoulder.L": [
+    640,
+    565
+   ],
+   "elbow.L": [
+    670,
+    600
+   ],
+   "wrist.L": [
+    715,
+    600
+   ],
    "fingers.L": [
-    700,
-    640
+    735,
+    592
    ],
    "hip.R": [
-    460,
-    820
+    465,
+    765
    ],
    "knee.R": [
-    455,
-    870
+    445,
+    840
    ],
    "ankle.R": [
-    450,
-    920
+    430,
+    915
    ],
    "hip.L": [
-    560,
-    820
+    580,
+    765
    ],
    "knee.L": [
-    565,
-    870
+    590,
+    840
    ],
    "ankle.L": [
-    575,
-    920
+    605,
+    915
    ]
   }
  },
@@ -189,8 +189,8 @@
     ]
    ],
    "z": [
-    0.4,
-    0.85
+    0.3,
+    0.68
    ]
   },
   {
@@ -208,8 +208,8 @@
     ]
    ],
    "z": [
-    0.3,
-    0.6
+    0.25,
+    0.5
    ]
   },
   {
@@ -233,7 +233,7 @@
    ],
    "z": [
     0.6,
-    0.8
+    0.78
    ]
   }
  ],
