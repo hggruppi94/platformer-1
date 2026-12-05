@@ -156,11 +156,22 @@ def in_outline(q):
     return True
 
 
+FRONT_OPEN = float(os.environ.get("FRONT_OPEN", "0"))
+
+
 def bad_of(t, pts, k):
     # How many of the points have no model between them and the street (looking in from 30 m out)
     bad = 0
     for p, d in pts:
         if BACKED and d[2] < 0.5 and d[1] < 0.5 and in_outline(to_model(p, k)):
+            continue
+        # A walk-in building's doorway is cut through the model anyway (fit_building.py door): the room shows there
+        if BACKED and d[2] > 0.5 and B.get("kind") == "walk_in" and abs(p[0] - B["door_at"][0]) < B["door"][0] / 2 + 0.6 \
+                and p[1] < B["door"][1] + 0.4:
+            continue
+        # FRONT_OPEN: a shop front that's open below this height (a display window, a porch) may show its room, the
+        # way you'd look into a real shop
+        if d[2] > 0.5 and p[1] < FRONT_OPEN:
             continue
         o = to_model((p[0] + d[0] * 30, p[1] + d[1] * 30, p[2] + d[2] * 30), k)
         q = to_model(p, k)
@@ -220,6 +231,8 @@ print("BEFORE", B["building"], "pokes", bad_of(t, walls, k0) + bad_of(t, roof, k
 # shift, and for each find the least growth (the same both ways, then each way on its own) that keeps the room hidden.
 walls_m, roof_m = room_points(MARGIN)
 OK = max(1, len(walls_m) // 100)  # a point or two seen through a gap between porch posts is fine
+# (SEEN_OK raises that for a shop whose low front is mostly window and door, where a glimpse of the room is the point)
+OK = int(os.environ.get("SEEN_OK", OK))
 
 
 def least(k, i, lo, hi):
@@ -240,10 +253,77 @@ def least(k, i, lo, hi):
 
 best = None
 fewest = (10 ** 9, None)  # the fewest points seen at full growth, reported when nothing fits
+# INNER (with shrink): skip the street-view search and make the room the biggest box that stands inside the model's
+# outline at every height of the room, a wall's thickness in. It's for models the search can't read (My Home, the
+# Bakery and the Blastoff House have open porches, awnings and gaps all round, so the search shrank their rooms to a
+# cupboard); the backing plugs whatever gaps are left.
+INNER = SHRINK and os.environ.get("INNER", "") == "1"
+if INNER:
+    _bands = []
+    # The model's cross-section at each height: where its edges cross that height (a big wall face may have no corner
+    # anywhere near it)
+    _eg = []
+    for o in meshes:
+        vs = [b2g(v.co) for v in o.data.vertices]
+        _eg += [(vs[e.vertices[0]], vs[e.vertices[1]]) for e in o.data.edges]
+    h0 = 0.3
+    while h0 < SY * 0.8:
+        _cut = []
+        for p0, p1 in _eg:
+            if (p0[1] - h0) * (p1[1] - h0) < 0:
+                u = (h0 - p0[1]) / (p1[1] - p0[1])
+                _cut.append((round(p0[0] + u * (p1[0] - p0[0]), 2), round(p0[2] + u * (p1[2] - p0[2]), 2)))
+        _hb = _hull(_cut)
+        if len(_hb) >= 3:
+            _bands.append(_hb)
+            if os.environ.get("INNER_DEBUG"):
+                print("  section at %.1f: x %.1f..%.1f z %.1f..%.1f, %d corners" % (h0, min(p[0] for p in _hb),
+                      max(p[0] for p in _hb), min(p[1] for p in _hb), max(p[1] for p in _hb), len(_hb)))
+                print("   ", [(round(p[0], 1), round(p[1], 1)) for p in _hb])
+        h0 += 0.5
+    _edges = [[(h[i], h[(i + 1) % len(h)]) for i in range(len(h))] for h in _bands]
+    IN_M = float(os.environ.get("INNER_MARGIN", "0.3"))
+
+    def _inside(x, z):
+        for es in _edges:
+            for (x0, z0), (x1, z1) in es:
+                ln = math.hypot(x1 - x0, z1 - z0) or 1.0
+                if ((x1 - x0) * (z - z0) - (z1 - z0) * (x - x0)) / ln < IN_M:
+                    return False
+        return True
+
+    def _fits(rx, rz, w, d):
+        return all(_inside(rx + sx_ * w / 2, rz + sz_ * d / 2) for sx_ in (-1, 1) for sz_ in (-1, 1))
+    top = (0.0, 0.0, 0.0, 0.0)
+    for rx in [i * 0.5 for i in range(-4, 5)]:
+        for rz in [i * 0.5 for i in range(-4, 5)]:
+            w = SX
+            while w > 2.0:
+                lo_d, hi_d = 0.0, SZ
+                if _fits(rx, rz, w, 2.0):
+                    lo_d = 2.0
+                    for _ in range(8):
+                        m = (lo_d + hi_d) / 2
+                        if _fits(rx, rz, w, m):
+                            lo_d = m
+                        else:
+                            hi_d = m
+                    if w * lo_d > top[2] * top[3]:
+                        top = (rx, rz, w, lo_d)
+                w -= 0.25
+    print("INNER room %.2f x %.2f at %.2f %.2f, from %d heights" % (top[2], top[3], top[0], top[1], len(_bands)))
+    if top[2] == 0.0:
+        print("NOFIT", B["building"], "no room fits inside the model's outline")
+        sys.exit(1)
+    best = [0.0, SX / top[2], SZ / top[3], -top[0] * SX / top[2], -top[1] * SZ / top[3], 1.0]
 step = max(SX, SZ) / 40
+# A room that shrinks may also slide further back from a deep porch or awning, so its shifts reach three times as far
+# (in coarser steps, so the search takes no longer)
+if SHRINK:
+    step *= 3
 # A model whose walls are lower than the room (its roof slopes down where the room's top corners are) needs to grow
 # upward too, so each height is tried with the turns and shifts, and the least growth all told wins
-for sy in (1.0, 1.1, 1.2, 1.3):
+for sy in (() if INNER else (1.0, 1.1, 1.2, 1.3)):
     for yaw_d in range(-6, 7):
         for ix in range(-4, 5):
             for iz in range(-4, 5):
@@ -285,8 +365,9 @@ if best is None:
     print("  model y from %.2f to %.2f" % (min(g[1] for g in model_g), max(g[1] for g in model_g)))
     sys.exit(1)
 # Then let each way shrink back on its own as far as it can
-best = least(best, 1, 1.0, best[1]) or best
-best = least(best, 2, 1.0, best[2]) or best
+if not INNER:
+    best = least(best, 1, 1.0, best[1]) or best
+    best = least(best, 2, 1.0, best[2]) or best
 # And the roof: grow upward only if the room's ceiling would show through it
 kk = list(best)
 lo_y, hi_y = 1.0, 1.5

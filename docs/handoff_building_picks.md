@@ -161,3 +161,15 @@ the pick at angle 0.6, then the right side and back from that front. Plain Qwen 
   Their models are in pf1-ai-rebuild\previews\rebuild_all\trellis\b3d_<id>\ (fitted.glb).
 - Haunted house and old gate: 3D built (b3d_v_haunted_house, b3d_v_old_gate), being painted. The haunted house's
   mist is to be animated in the game, not baked in. The Portal to Earth (the crack) is still to draw and build.
+
+## Paused (5 Dec 2026, 22:25, Hayden's GPU for Resonant)
+
+- Nothing of this thread is running and gpu.lock is free. Every finished file is kept.
+- Old gate: the new model is swapped in the worktree (models/props/dusks_embrace) but not committed yet: test it first.
+- My Home, Bakery, Blastoff House: the street-view search shrank their rooms to cupboard size (3 to 5 m). These models
+  have open porches and awnings all round. refit_walls.py now has INNER=1 (with shrink): it sizes the room from the
+  model's cross-sections. The Bakery's cross-sections are about 7.4 x 8.7 m, but the room still comes out 3 x 3.6,
+  so the rectangle search or the section outlines are still wrong (INNER_DEBUG=1 prints them). Don't use TALL for
+  these three: the chimney smoke and the weathervane made the painted picture look taller than the house is.
+- Still to do: rooms + insides + routines for the three, My Home's vine, tests, then the haunted house (the painted
+  model has green smoke baked in), Portal to Earth (GPU), compress, full suite, picture page, merge #293.
