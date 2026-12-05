@@ -79,6 +79,9 @@ var _center := Vector2(-8, -32)
 var _size_m := 300.0
 var _view: Control                                  # the big map, shown on the player menu's Map sheet
 var _map: TextureRect
+var _fog: TextureRect                                # the mist over the big map where you've not been (Explored)
+var _mini_fog: TextureRect                           # ...and over the minimap
+var _fog_mat: ShaderMaterial
 var _overlay: Control
 var _legend_box: PanelContainer                     # "Show on the map": the legend, a toggle for each kind
 var _legend_list: VBoxContainer
@@ -608,6 +611,10 @@ func _process(delta: float) -> void:
 			_world_origin = _mini_origin
 			_mini_world.queue_redraw()
 		_mini_world.position = _mini_origin - _world_origin
+		_mini_fog.texture = Explored.texture()
+		_mini_fog.visible = _mini_fog.texture != null
+		_mini_fog.position = _mini_origin
+		_mini_fog.size = Vector2.ONE * full
 		if _mini_tex.visible:
 			if earth_pic or has_snap():
 				_show_window(_earth_tex if earth_pic else _snap.tex, full)
@@ -825,7 +832,7 @@ func _input(event: InputEvent) -> void:
 func _refresh_legend() -> void:
 	var kinds := legend_kinds()
 	var keys := star_keys()
-	var sig := "%s|%s|%s|%s|%.2f|%s" % [kinds, keys, Settings.map_hide, has_map(), Settings.text_scale, quarters_open()]
+	var sig := "%s|%s|%s|%s|%.2f|%s" % [kinds, keys, Settings.map_hide, has_map(), Settings.text_scale, Quarters.ORDER.filter(quarter_known)]
 	if sig == _legend_sig:
 		return
 	_legend_sig = sig
@@ -847,7 +854,7 @@ func _refresh_legend() -> void:
 		if not k[0] in kinds:
 			continue
 		var row_name := str(k[1])
-		if k[0] == "quarters" and not quarters_open():
+		if k[0] == "quarters" and not Quarters.ORDER.any(quarter_known):
 			row_name = "Misty lands"                  # (no names till they open)
 		_legend_list.add_child(_toggle_row(str(k[0]), row_name, shows(str(k[0])), false))
 		if k[0] == "quests":
@@ -971,7 +978,7 @@ func _legend_icon(c: Control, kind: String, at: Vector2, r: float) -> void:
 		"quarters":
 			# a little clock face, its four quarters in their colours (Midnight at the top, round clockwise); misty
 			# grey till they open
-			if not quarters_open():
+			if not Quarters.ORDER.any(quarter_known):
 				c.draw_circle(at, r, MIST)
 				c.draw_arc(at, r, 0, TAU, 20, Color(1, 1, 1, 0.6), 1.5)
 				_text(c, at + Vector2(0, r * 0.1), "?", int(r * 1.6), Color(1, 1, 1, 0.9))
@@ -1100,6 +1107,8 @@ func _build() -> void:
 	_map.stretch_mode = TextureRect.STRETCH_SCALE
 	_map.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_view.add_child(_map)
+	_fog = _fog_rect("Mist")
+	_view.add_child(_fog)
 	_overlay = Control.new()
 	_overlay.name = "MapOverlay"
 	_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -1180,6 +1189,8 @@ func _build() -> void:
 	_mini_earth.visible = false
 	_mini_earth.draw.connect(func() -> void: _draw_earth(_mini_earth, Vector2.ZERO, _mini_scale_px(), false, false))
 	_mini_spin.add_child(_mini_earth)
+	_mini_fog = _fog_rect("Mist")
+	_mini_spin.add_child(_mini_fog)
 	_mini_world = Control.new()
 	_mini_world.name = "Map Marks"
 	_mini_world.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1210,6 +1221,10 @@ func _place_picture() -> void:
 	var part := Rect2(0, 0, 1, 1) if has_snap() else picture_part()
 	_map.position = r.position + part.position * r.size
 	_map.size = part.size * r.size
+	_fog.texture = Explored.texture() if has_map() else null
+	_fog.visible = _fog.texture != null
+	_fog.position = r.position
+	_fog.size = r.size
 
 
 func _fs(px: float) -> int:
@@ -1350,6 +1365,8 @@ func _draw_full() -> void:
 		if shows("quarters"):
 			_draw_quarters(c, r.position, r.size.x, true)
 		for d in DISTRICTS:
+			if not seen(Vector3(d[1].x, 0, d[1].y), 35.0):
+				continue                              # (named once you've been near: Hayden picked "Both", 5 Dec 2026)
 			_text(c, r.position + to_map(Vector3(d[1].x, 0, d[1].y)) * r.size, d[0], _fs(24 if names_shown() else 17), Color(1, 1, 0.85), true, true)
 	_draw_people(c, r)
 	if shows("hidden"):
@@ -1361,7 +1378,7 @@ func _draw_full() -> void:
 	if in_town() and shows("places"):
 		for b in BUILDINGS:
 			var n := s.get_node_or_null(b) as Node3D
-			if n:
+			if n and seen(n.global_position, 12.0):
 				var at := r.position + to_map(n.global_position) * r.size
 				c.draw_circle(at, 3.0, Color(1, 1, 1, 0.9))
 				if names_shown():
@@ -1370,7 +1387,7 @@ func _draw_full() -> void:
 		# Things that roam about and name themselves: in the "map_landmarks" group with a map_name() (the Goblin
 		# Clockyard; the Agent of Chaos once he's there, scripts/chaos_giant.gd)
 		for n in get_tree().get_nodes_in_group("map_landmarks"):
-			if not (n as Node3D).is_visible_in_tree():
+			if not (n as Node3D).is_visible_in_tree() or not seen((n as Node3D).global_position, 10.0):
 				continue
 			var at := r.position + to_map((n as Node3D).global_position) * r.size
 			c.draw_circle(at, 7.0, Color(1.0, 0.3, 0.45))
@@ -1390,6 +1407,8 @@ func _draw_full() -> void:
 					c.draw_arc(at, 12.0, 0, TAU, 32, Color(0.75, 0.5, 1.0), 4.0)
 					_text(c, at + Vector2(0, -_fs(26)), "The portal is open!", _fs(18), Color(0.85, 0.7, 1.0), true, true)
 			for w in Portals.open_worlds():       # the portal worlds' portals (scripts/portals.gd)
+				if not seen(Vector3(w.at.x, 0, w.at.y), 10.0):
+					continue
 				var at := r.position + to_map(Vector3(w.at.x, 0, w.at.y)) * r.size
 				c.draw_circle(at, 9.0, Color(w.colour, 0.45))
 				c.draw_arc(at, 9.0, 0, TAU, 24, w.colour, 3.0)
@@ -1525,7 +1544,7 @@ func _draw_mini_places(c: Control, origin: Vector2, size: float, portal := true)
 			if n == null:
 				continue
 			var at: Vector2 = origin + to_map(n.global_position) * size
-			if at.distance_to(mid) < MINI_SIZE / 2.0 - 6.0:
+			if at.distance_to(mid) < MINI_SIZE / 2.0 - 6.0 and seen(n.global_position, 12.0):
 				_bag(c, at, 6.0)
 	if shows("hidden"):
 		for h in hidden_found():
@@ -1621,6 +1640,8 @@ func _draw_boosters(c: Control, origin: Vector2, size: float, full: bool, marks 
 	for m in (Boosters.marks() if marks == null else marks):
 		var at: Vector2 = origin + to_map(m.pos) * size
 		if not full and not Rect2(Vector2.ZERO, Vector2(MINI_SIZE, MINI_SIZE)).grow(-4.0).has_point(at):
+			continue
+		if not seen(m.pos, 8.0):
 			continue
 		_booster(c, at, r, float(m.yaw), str(m.kind))
 
@@ -1766,13 +1787,19 @@ func quarter_marks() -> Array:
 func _draw_quarters(c: Control, origin: Vector2, size: float, full: bool) -> void:
 	# Each quarter: its land (a round of its colour, trimmed), the pass up to it, and an arch at the pass's mouth.
 	# On the big map they're named (the quarter, its faction and the pass once zoomed in); the minimap has no words.
-	# Before they open: only misty lands, no colours, names or passes (_draw_misty_lands())
-	if not quarters_open():
-		_draw_misty_lands(c, origin, size, full)
-		return
+	# Not been there yet (or not open): still misty, no colours or names (_draw_misty_land(); Hayden: "They should stay
+	# mystery until you actually go there"), with the start of its pass once you've found the pass's mouth
 	var px := size / _map_metres()                       # pixels to the metre
 	var here := str(Quarters.here()) if is_instance_valid(nina()) else ""
 	for q in quarter_marks():
+		if not quarter_known(str(q.id)):
+			_draw_misty_land(c, origin, size, full, q)
+			if quarters_open() and seen(Vector3(q.mouth.x, 0, q.mouth.y), 10.0):
+				var ma: Vector2 = origin + to_map(Vector3(q.mouth.x, 0, q.mouth.y)) * size
+				var mb: Vector2 = origin + to_map(Vector3(q.pass_end.x, 0, q.pass_end.y)) * size
+				c.draw_line(ma, ma.lerp(mb, 0.35), Color(q.rock, 0.9), maxf(3.0, QSTREAM.GAP_HALF * 2.0 * px))
+				_pass_arch(c, ma, maxf(6.0, 7.0 * px) if full else maxf(5.0, 6.0 * px), Color(0.85, 0.85, 0.95), q.out)
+			continue
 		var mid: Vector2 = origin + to_map(Vector3(q.mid.x, 0, q.mid.y)) * size
 		var rad: float = q.radius * px
 		var col: Color = q.colour
@@ -1807,12 +1834,12 @@ func _pass_arch(c: Control, at: Vector2, r: float, col: Color, out: Vector2) -> 
 	c.draw_line(base + side * r * 0.95 - dir * r * 0.9, base - side * r * 0.95 - dir * r * 0.9, col, r * 0.4)
 
 
-func _draw_misty_lands(c: Control, origin: Vector2, size: float, full: bool) -> void:
-	# The quarters before The First Night's done (Hayden, 5 Dec 2026: "mystery shapes early"): a soft round of mist
-	# where each one lies, drifting a little, with a "?" on the big map. No names, colours or passes: nothing's said
-	# about them yet, and there's no way in.
+func _draw_misty_land(c: Control, origin: Vector2, size: float, full: bool, q: Dictionary) -> void:
+	# A quarter you've not been to yet (Hayden, 5 Dec 2026: "mystery shapes early", then "They should stay mystery until
+	# you actually go there"): a soft round of mist where it lies, drifting a little, with a "?" on the big map. No
+	# name or colours.
 	var px := size / _map_metres()
-	for q in quarter_marks():
+	if true:
 		var mid: Vector2 = origin + to_map(Vector3(q.mid.x, 0, q.mid.y)) * size
 		var rad: float = q.radius * px
 		c.draw_circle(mid, rad, Color(MIST, MIST.a * 0.6))
@@ -1822,3 +1849,49 @@ func _draw_misty_lands(c: Control, origin: Vector2, size: float, full: bool) -> 
 		c.draw_circle(mid, rad * 0.5, Color(MIST, MIST.a * 0.5))
 		if full:
 			_text(c, mid, "?", _fs(34), Color(1, 1, 1, 0.75), true, true)
+
+
+func quarter_known(id: String) -> bool:
+	# Been there: once you've spent any time in a quarter it's on the map in its colours with its name
+	return quarters_open() and float(Quarters.seconds.get(id, 0.0)) > 0.0
+
+
+func seen(world: Vector3, slack_m := 0.0) -> bool:
+	# Has the mist cleared near a spot on the map you're on (scripts/explored.gd)
+	return Explored.seen(world, slack_m)
+
+
+func _fog_rect(n: String) -> TextureRect:
+	var t := TextureRect.new()
+	t.name = n
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	t.stretch_mode = TextureRect.STRETCH_SCALE
+	t.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR    # (one pixel a cell: smoothed, so the edges are soft)
+	t.material = _fog_material()
+	return t
+
+
+func _fog_material() -> ShaderMaterial:
+	# The mist's picture has one pixel a cell, so stretched over the map its edges would show steps: this blurs it a
+	# little (a ring of samples round each spot) and lets the mist drift and thin at its edge, so it looks like mist
+	if _fog_mat == null:
+		var sh := Shader.new()
+		sh.code = """
+shader_type canvas_item;
+void fragment() {
+	vec2 px = TEXTURE_PIXEL_SIZE * 1.6;
+	float a = texture(TEXTURE, UV).a * 0.2;
+	for (int i = 0; i < 8; i++) {
+		float t = float(i) * 0.785398;
+		a += texture(TEXTURE, UV + vec2(cos(t), sin(t)) * px).a * 0.1;
+	}
+	float wisp = 0.95 + 0.05 * sin(UV.x * 60.0 + TIME * 0.4) * sin(UV.y * 50.0 - TIME * 0.3);
+	vec4 c = texture(TEXTURE, UV);
+	COLOR = vec4(c.rgb, smoothstep(0.05, 0.95, a) * wisp * COLOR.a);
+	COLOR.rgb = vec3(0.12, 0.09, 0.2);
+}
+"""
+		_fog_mat = ShaderMaterial.new()
+		_fog_mat.shader = sh
+	return _fog_mat

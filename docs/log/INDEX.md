@@ -4,6 +4,7 @@ One line per log entry: date, what changed, [file in this folder; main scripts i
 Search this file (or grep docs/log/) for a place, character or script name, then read that entry.
 
 - 2026-12-05: The faction leaders (Aurora, Blaze, Nyx, Flicker) and their kids stand by their booths at the Recruiting Fair [2026-12_01-07.md; faction_fair.gd, trellis_characters/*.json]
+- 2026-12-05: The whole map starts in mist and clears as you explore; names appear once you've been near; quarters misty till visited [2026-12_01-07.md; explored.gd, map_screen.gd, game.gd]
 - 2026-12-05: Before The First Night the quarters are misty, unnamed lands on the map [2026-12_01-07.md; map_screen.gd]
 - 2026-12-05: The four clock quarters are on the map and the minimap: the map widens round the town once they open [2026-12_01-07.md; map_screen.gd, test_quarters.gd, capture_quarter_map.gd]
 - 2026-12-04: The fields behind the castle school climb Bojnice's real hillside, gently, level where things stand [2026-12_01-07.md; make_bojnice_relief.py, castle_land.gd, build_town.gd, void_land.gd]
