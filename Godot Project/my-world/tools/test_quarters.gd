@@ -73,8 +73,15 @@ func _run() -> void:
 	check(current_scene.find_children("Crossing *", "", false, false).is_empty(), "no Crossings before The First Night's done")
 	check(get_nodes_in_group("quarter_stream").is_empty(), "...and no ways into the quarters either")
 	var map := root.get_node("TownMap")
-	check(not map.quarters_open() and not "quarters" in map.legend_kinds() and is_equal_approx(map._map_metres(), map._size_m),
-		"the map doesn't show the quarters before The First Night's done (just the town)")
+	# Before they open the map shows them only as misty lands (Hayden, 5 Dec 2026: "mystery shapes early")
+	check(not map.quarters_open() and "quarters" in map.legend_kinds() and map._map_metres() > map._size_m * 1.9,
+		"before The First Night's done the map still has room for the quarters, as misty lands")
+	check(map.place_name() == "The Void", "...and names none of them")
+	map.toggle()
+	await _frames(4)
+	check(map.is_open(), "the map draws with the misty lands on it")
+	map.toggle()
+	await _frames(2)
 
 	# --- Open ---
 	quests.state["first_night"] = {"step": 99, "since_day": 1, "done": true}
