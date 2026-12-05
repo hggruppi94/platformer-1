@@ -138,3 +138,12 @@ the pick at angle 0.6, then the right side and back from that front. Plain Qwen 
   (capture_building_models.gd, plus redo dance_studio and add the bridge), compress_textures + import, tests,
   commit and push. Then the haunted house (animate the mist), old gate and crack; My Home's VINE_X/VINE_W; the
   bookshop sign in build_earth.gd; log entry and assets.csv rows before merging. Don't merge yet.
+
+## Added to the task list (Hayden, 5 Dec 2026, evening). Not started.
+- **The castle school (Bojnice, the Void) inside and out** with the new graphic look: "redo the school inside with
+  the new graphical updates", "and the outside tbh", "bojnice castle". Inside is tools/build_school.gd (3 floors,
+  atrium, Entrance Garden), outside tools/build_town.gd (real-size footprint, too big for one AI model: it needs a
+  plan of its own).
+- **Old Oak Elementary's inside** (Stars Hollow's school room, scripts/insides.gd) with the new look, after its new
+  outside model (being rebuilt now, without a base).
+- Both are rows in docs/art/everything_inventory.csv.

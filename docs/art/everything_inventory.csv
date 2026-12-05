@@ -98,7 +98,7 @@ Lamp post,Props,Tide Reef,AI .glb,models/props/tide_reef/lamp_post.glb,yes,keep 
 Arch slab,Buildings & insides,Boulder Canyon,.glb (baked),models/props/boulder_canyon/arch_slab.glb,no,AI image-to-3D,
 Boulder Canyon: code-built level pieces,Buildings & insides,Boulder Canyon,code-built mesh,tools/build_boss_lairs.gd,partial,shader/effect restyle,"Walls, platforms and paths from shapes; its .glb props are their own rows. Shapes stay (gameplay), materials restyled"
 Rock throne,Buildings & insides,Boulder Canyon,.glb (baked),models/props/boulder_canyon/rock_throne.glb,no,AI image-to-3D,
-"Castle school inside (3 floors, atrium, rooms)",Buildings & insides,Castle school,code-built mesh,tools/build_school.gd,no,shader/effect restyle,From Sofi's floor plans; furniture .glbs separate
+"Castle school inside (3 floors, atrium, rooms)",Buildings & insides,Castle school,code-built mesh,tools/build_school.gd,no,shader/effect restyle,"From Sofi's floor plans; furniture .glbs separate. Hayden 5 Dec: redo inside and out with the new graphic look (to do)"
 Greenhouse and vegetable beds (school Entrance Garden),Buildings & insides,Castle school,code-built mesh,tools/build_school.gd,no,shader/effect restyle,
 Clock quarters: code-built level pieces,Buildings & insides,Clock quarters,code-built mesh,scripts/quarter_level.gd; quarter_stream.gd,partial,shader/effect restyle,"Walls, platforms and paths from shapes; its .glb props are their own rows. Shapes stay (gameplay), materials restyled"
 Big clock,Buildings & insides,Clockwork Tower,.glb (baked),models/props/clock_tower/big_clock.glb,no,AI image-to-3D,
@@ -193,6 +193,7 @@ Maple Inn,Buildings & insides,Stars Hollow (Earth),code-built mesh,tools/build_e
 My Home (player's house),Buildings & insides,Stars Hollow (Earth),code-built mesh,tools/build_earth.gd,no,shader/effect restyle,"Walk-in; bed, rooms; walk-in shape must stay: new materials/trim, not a new mesh"
 Nuts & Bolts Hardware,Buildings & insides,Stars Hollow (Earth),code-built mesh,tools/build_earth.gd,no,AI image-to-3D,exterior shell only; collision box stays
 Old Oak Elementary,Buildings & insides,Stars Hollow (Earth),code-built mesh,tools/build_earth.gd,no,AI image-to-3D,exterior shell only; collision box stays
+Old Oak Elementary inside (its room and furniture),Buildings & insides,Stars Hollow (Earth),code-built mesh,scripts/insides.gd,no,AI image-to-3D,"Hayden 5 Dec: redo the school inside (and outside) with the new graphic look, after its new outside model"
 Porch,Buildings & insides,Stars Hollow (Earth),.glb (baked),models/props/stars_hollow/porch.glb,skipped,AI image-to-3D,"Repaint barely changed it (Dec 2); kept the old look, as Hayden asked. Next try: a design pick and a 3D rebuild"
 Porch roof,Buildings & insides,Stars Hollow (Earth),.glb (baked),models/props/stars_hollow/porch_roof.glb,no,AI image-to-3D,
 "Stars Hollow: rest of the level (streets, green, paths, falls, hills)",Buildings & insides,Stars Hollow (Earth),code-built mesh,tools/build_earth.gd,no,shader/effect restyle,"Kerbs, street, lookout hill, skate yard, water edges; ground itself is the map thread"
@@ -201,7 +202,7 @@ Hut lanternmoor,Buildings & insides,Swamps,.glb (baked),models/props/swamp/hut_l
 Lookout dusk,Buildings & insides,Swamps,.glb (baked),models/props/swamp/lookout_dusk.glb,no,AI image-to-3D,
 Lookout lanternmoor,Buildings & insides,Swamps,.glb (baked),models/props/swamp/lookout_lanternmoor.glb,no,AI image-to-3D,
 Swamps: code-built level pieces,Buildings & insides,Swamps,code-built mesh,scripts/swamp.gd,partial,shader/effect restyle,"Walls, platforms and paths from shapes; its .glb props are their own rows. Shapes stay (gameplay), materials restyled"
-"Castle school, Bojnice (outside)",Buildings & insides,The Void,code-built mesh,tools/build_town.gd,no,shader/effect restyle,Real-size OSM footprint; too big and walked round for AI 3D
+"Castle school, Bojnice (outside)",Buildings & insides,The Void,code-built mesh,tools/build_town.gd,no,shader/effect restyle,"Real-size OSM footprint; too big and walked round for AI 3D. Hayden 5 Dec: redo inside and out with the new graphic look (to do)"
 Cloud Nest (two cloud rooms),Buildings & insides,The Void,code-built mesh,tools/build_town.gd,no,shader/effect restyle,Walk-in clouds
 Cloud slide and bubble bath,Buildings & insides,The Void,code-built mesh,tools/build_town.gd,no,shader/effect restyle,Soft zones
 Domed shops and homes (shared dome shell),Buildings & insides,The Void,code-built mesh,tools/build_town.gd,no,AI image-to-3D,"About 16 domes, tinted; dome door .glb is AI-made; one model, many tints"
