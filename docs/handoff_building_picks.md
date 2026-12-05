@@ -89,3 +89,15 @@ coordinator's "go" before starting a GPU job.
 - Hayden's save was backed up before every Godot run (`save.backup_vine_*.json`). Tests run through quiet_run.py.
 - `claude/ai-rebuild` (worktree `pf1-ai-rebuild`) is the test branch with the AI pipeline tools (tools/trellis_stages)
   and the Kaggle overflow (commit 6c2338ae). Its uncommitted prop glbs are not this work's: leave them.
+
+## Hayden's picks from the redraws and new tries (5 Dec 2026)
+Saved in `previews/building_picks/picked/` (and as `<id>_r_pick.png` in the scratch `picks\` folder for build_jobs.py):
+- Bakery = e_bakery_r_s2, Toy Shop = e_toy_shop_r_s2, Diner = e_diner_r_s2, Bookshop = e_bookshop_r_s6,
+  Blastoff house = e_blastoff_house_r_s2, Gazebo = e_gazebo_r_s2, My Home = e_my_home_r_s1.
+- Library = e_library_big_try4 **with the steeple from try 2** (needs one combined redraw, shown before 3D).
+- Void haunted house = haunted_house2_try1, **with its mist animated in the game** (moving fog, not baked in).
+- Void old gate = old_gate2_try1. Portal to Earth = crack_home2_try4 (the crack in the ground).
+- Once My Home's model exists, line `VINE_X`/`VINE_W` in build_earth.gd up with its vine.
+
+Side and back views now come from `tools/qwen_angle.py` (Qwen plus the multiple-angles LoRA): a square-on front from
+the pick at angle 0.6, then the right side and back from that front. Plain Qwen kept drawing the front again.
