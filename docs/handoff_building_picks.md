@@ -110,6 +110,11 @@ the pick at angle 0.6, then the right side and back from that front. Plain Qwen 
   them in fit_building.py made the roofs and bases huge (tried and taken out). Options for Hayden: 1) regenerate with
   the picture filling the footprint and no base, 2) shrink the room shells to the model, 3) fit by the walls and
   accept a wider roof.
+- **Update (5 Dec, evening):** the Fire Station and Corner Market are in the game, refitted by their walls with
+  `tools/refit_walls.py` (they were turned a few degrees and off-centre; their sources stay in buildings_needs_work/,
+  which the refit reads). The Hardware Store, School and Maple Inn can't be refitted (see-through gaps low down and at
+  the back; the School's is skewed): new models or smaller rooms, Hayden to pick. My Home's VINE_X/VINE_W still waits
+  for its model.
 - **Dance Studio:** refitted inside its flat footprint (REACH_OF in fit_building.py); test_earth's built-on check
   now uses the turned footprint.
 - **Library:** the combo (try 4 with try 2's steeple) is in previews/building_picks/e_library_combo_try1..3.png and
