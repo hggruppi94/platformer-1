@@ -71,6 +71,24 @@
    8.0
   ]
  },
+ "res://models/buildings/stars_hollow/dance_studio.glb": {
+  "building": "Dance Studio",
+  "door": [
+   4.59999990463257,
+   4.80000019073486
+  ],
+  "door_at": [
+   0.0,
+   2.40000009536743,
+   9.0
+  ],
+  "kind": "walk_in",
+  "size": [
+   14.0,
+   6.0,
+   18.0
+  ]
+ },
  "res://models/buildings/stars_hollow/earth_town_hall.glb": {
   "building": "Earth Town Hall",
   "door": [

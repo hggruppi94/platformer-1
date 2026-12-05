@@ -24,8 +24,11 @@ SX, SY, SZ = B["size"]
 # building's model must sit just outside its walls (its room is inside them); a shop's can come in a little.
 REACH = {"walk_in": (0.6, 1.6, 0.4, 3.2), "shop": (0.4, 1.4, 0.3, 3.0), "dome": (0.3, 0.6, 0.3, 0.0)}
 # Taller tops than the kind's: steeples, cupolas, a clock tower, a giant bottle, a telescope
+# A building whose flattened footprint is tight (the Dance Studio stands at the foot of the rolling ground, with only
+# half a metre of flat ground round its walls) keeps its model inside that margin.
+REACH_OF = {"Dance Studio": (0.4, 0.4, 0.3, 3.0)}
 EXTRA_UP = {"Earth Town Hall": 6.0, "School": 3.0, "Fire Station": 1.5, "Town Hall": 6.0, "Potion Shop": 5.0,
-            "Observatory": 5.0, "Hollow Diner": 1.5, "Blastoff House": 1.0}
+            "Observatory": 5.0, "Dance Studio": 1.4, "Hollow Diner": 1.5, "Blastoff House": 1.0}
 
 
 def clear():
@@ -50,7 +53,7 @@ def godot_box(lo, hi, name):
 
 if MODE == "box":
     clear()
-    side, front, back, up = REACH[B["kind"]]
+    side, front, back, up = REACH_OF.get(B["building"], REACH[B["kind"]])
     top = SY + up + EXTRA_UP.get(B["building"], 0.0)
     name = Path(KEY).stem
     ob = godot_box((-SX / 2 - side, 0.0, -SZ / 2 - back), (SX / 2 + side, top, SZ / 2 + front), name)

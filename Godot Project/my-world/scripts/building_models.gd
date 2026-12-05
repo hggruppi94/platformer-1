@@ -26,7 +26,7 @@ const DIR := "res://models/buildings/"
 # Which buildings, in which scene, and where their model lives (DIR + place folder + snake_case name + ".glb")
 const SCENES := {
 	"res://scenes/earth/earth.tscn": ["Earth Town Hall", "Bakery", "Toy Shop", "Fire Station", "Hardware Store", "School",
-		"Hollow Diner", "Maple Inn", "Corner Market", "Bookshop", "My Home", "Blastoff House"],
+		"Hollow Diner", "Maple Inn", "Corner Market", "Bookshop", "My Home", "Blastoff House", "Dance Studio"],
 	"res://scenes/town/town.tscn": ["Town Hall", "Potion Shop", "Observatory", "Nina's House"],
 }
 const PLACE := {"res://scenes/earth/earth.tscn": "stars_hollow", "res://scenes/town/town.tscn": "void_town"}
@@ -34,7 +34,8 @@ const PLACE := {"res://scenes/earth/earth.tscn": "stars_hollow", "res://scenes/t
 const WALL := 0.3
 # Materials that are the building's own outside (besides "Wall <name>", "Roof <name>" and "Awning <name> ...")
 const OUTSIDE := ["Front Door", "Warm Window", "Home Trim", "Sign Board", "Steeple", "Steeple Roof", "Vine Trellis",
-	"Vine Leaf", "Station Door", "Door Line", "Gazebo White", "Dome Trim", "Window", "Door"]
+	"Vine Leaf", "Station Door", "Door Line", "Gazebo White", "Dome Trim", "Window", "Door", "Barn Red", "Barn Trim",
+	"Barn Roof"]
 
 static var _invisible: StandardMaterial3D
 
@@ -80,10 +81,22 @@ static func box_of(g: Node3D) -> Dictionary:
 					continue
 				if box.operation == CSGShape3D.OPERATION_UNION and outer == null:
 					outer = box
-				elif box.operation == CSGShape3D.OPERATION_SUBTRACTION and box.size.y < 3.5:
+				elif box.operation == CSGShape3D.OPERATION_SUBTRACTION and (box.size.y < 3.5 or c.get_child(0) is CSGPolygon3D):
+					# (the barn's big doors are taller than a shop's; its hollow is the outline, so its only box is the doorway)
 					door = box
-			if outer:
-				var b := {"kind": "walk_in", "size": outer.size, "walk_in": true, "door_size": Vector2.ZERO,
+			# The dance studio's barn is a gambrel outline pushed out along its depth (a CSGPolygon3D, tools/
+			# build_earth.gd _dance_studio), not a box: its walls are the outline's width, the height its walls rise
+			# to before the roof starts (the outline's third point), and its depth. The roof above counts as reach.
+			var size := outer.size if outer else Vector3.ZERO
+			for s in c.get_children():
+				var poly := s as CSGPolygon3D
+				if outer == null and poly and poly.operation == CSGShape3D.OPERATION_UNION and poly.polygon.size() > 2:
+					var xs := 0.0
+					for p in poly.polygon:
+						xs = maxf(xs, absf(p.x))
+					size = Vector3(xs * 2.0, poly.polygon[2].y, poly.depth)
+			if size != Vector3.ZERO:
+				var b := {"kind": "walk_in", "size": size, "walk_in": true, "door_size": Vector2.ZERO,
 					"door_at": Vector3.ZERO}
 				if door:
 					b.door_size = Vector2(door.size.x, door.size.y)
@@ -152,6 +165,11 @@ static func _hide_outside(g: Node3D, b: Dictionary) -> int:
 					if box and box.material and box.material.resource_name.begins_with("Wall ") \
 							and box.material.resource_name != "Wall Inside":
 						box.material = _clear()
+					# The barn's outline (its outside is barn red; its hollow inside keeps the planks)
+					var poly := s as CSGPolygon3D
+					if poly and poly.operation == CSGShape3D.OPERATION_UNION and poly.material \
+							and poly.material.resource_name == "Barn Red":
+						poly.material = _clear()
 	return hidden
 
 
