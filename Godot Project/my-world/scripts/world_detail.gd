@@ -21,6 +21,7 @@ const VOID_LAND := preload("res://scripts/void_land.gd")
 const DUSK_GATE := preload("res://scripts/dusk_gate.gd")
 const STATIC_BATCH := preload("res://scripts/static_batch.gd")
 const DETAIL_PROPS := preload("res://scripts/detail_props.gd")
+const BUILDING_MODELS := preload("res://scripts/building_models.gd")
 const TOWN_OCCLUDERS := preload("res://scripts/town_occluders.gd")
 const MESH_LODS := preload("res://scripts/mesh_lods.gd")
 const INSIDES := preload("res://scripts/insides.gd")
@@ -55,6 +56,7 @@ const SMALL_PLANTS := ["Ferns", "Grass"]   # the plant patches (scenes/town/foli
 const LATER_BATCH := [1.0, 2.0]          # waits in turn (1 s, then 3 s after it loads) to merge what was put in since
 var last_batch := {}            # what the last merge did (tests read it)
 var last_props := {}            # and what detailed props went in
+var last_buildings := {}       # the AI-made buildings put in (scripts/building_models.gd dress)
 var last_nature := {}           # and which trees and plants got their baked shapes (detail_props.gd dress_nature)
 var last_surfaces := {}         # and which walls and roofs got baked siding, shingles... (dress_buildings)
 var _last: Node
@@ -129,6 +131,8 @@ func _dress(scene: Node) -> void:
 	_lap("lighting")
 	if path == "res://scenes/earth/earth.tscn" and insides:
 		INSIDES.dress_earth(scene)
+	if detail_props and BUILDING_MODELS.SCENES.has(path):
+		last_buildings = BUILDING_MODELS.dress(scene)
 	if path == "res://scenes/earth/earth.tscn" and detail_props:
 		last_props = DETAIL_PROPS.dress_earth(scene)
 	elif path == "res://scenes/town/town.tscn" and detail_props:

@@ -1,0 +1,103 @@
+# Handoff: Hayden's design picks (4 Dec 2026)
+
+Where the "redo every asset with the AI pipeline" work stands, for whoever picks it up next.
+
+## Hayden's picks
+His full message (buildings, Void places, little aliens, bosses, minions, new characters) is in the project files at
+`art/picks-2026-12-04.md`. More boss picks came later the same evening: Stormram 1 (animate the lightning),
+Dawnsnatcher 3, Grumblefin 6, Crocodillo A, Boulderdillo 1 plus try 2 as a separate mini-boss, Grandfather Tock 1.
+
+Standing rules from him:
+- **No fall bits on buildings.** Pumpkins, hay bales and autumn leaves come off every design. The game will have
+  4 seasons, so those become separate seasonal props later.
+- **AI-made assets skip the baked-detail step** (bake_kit / char_detail, 3 Dec). Code-built flat-colour models still
+  get baked. In assets.csv, mark baked detail as "n/a (AI-made)".
+- **The bookshop's sign reads "Black, White & Read Bookstore".**
+- **My Home keeps the vines from his original try 4** (not the thick vine of the first combine), and that vine is
+  climbable.
+
+## The order of the work (coordinator's plan)
+1. **Stars Hollow and Void buildings:** combine the picked parts into one picture each, build each in 3D fitted to its
+   building's box, and swap them in the game.
+2. **New tries, 4 each:** a bigger library (from 4), a scarier haunted house, a scarier old gate, and the crack home.
+   The Void's way home is a crack in the ground, not a ring; see the 2026-11-12 log entry for crack.gd.
+3. **Unique town houses and Void domes.** The GitHub research is done (see below).
+4. **Little aliens, then bosses, minions and new characters** (chaos minion 7 with no crown, wizard minion 6 with a
+   wizard hat, an evil archer, Gloam 3, Hush 2). New tries for the Seraph, the centipede (uncanny creepy),
+   Glimmerwing (insect-like), Ribbontail (red) and Off-Beat.
+
+**GPU: one job at a time,** taking turns with the other threads (the faction leaders thread had it last). Wait for the
+coordinator's "go" before starting a GPU job.
+
+## Done
+- **The 17 combined pictures**, drawn and posted on the picture page as the "Building picks" card
+  (https://claude.ai/artifact/UCJSSfod35agY2vCrLNHZR). Scratch folder:
+  `%TEMP%\claude\815b5c4b4c34a7d3\1d96914b-beb8-4876-8eb3-8fd39e15e7ac\scratchpad\picks\`.
+  - Good: Town Hall s2, Fire Station s1, Hardware s2, School s2, Maple Inn s1, Corner Market s1, Dance Studio s1,
+    Covered Bridge s1, Void Town Hall s1, Observatory s2.
+  - Kept as they were: Potion Shop try 1, Nina's house try 1.
+- **Branch `claude/building-picks`** (worktree `C:\Users\hggru\Game_dev\pf1-buildings`, from main, 2 commits, **not
+  pushed**):
+  - The vine on My Home is climbable by anyone (`build_earth.gd` `_home_vine`, `VINE_X` -4.2 = the left corner seen
+    from outside). The roof is solid to stand on, and `wall_crawl.gd` gained vine-only climbing for the group
+    `vine_climb`. New `test_home_vine` passes; wall_crawl and earth (both runs) pass. **Once My Home's 3D model
+    exists, move `VINE_X`/`VINE_W` to where its vine is.**
+  - `scripts/building_models.gd`, the runtime swap (called from `world_detail.gd`). For each building with a model at
+    `res://models/buildings/<stars_hollow|void_town>/<snake_name>.glb`, it does three things:
+    - takes the old outside out of drawing (meta `detail_prop_old`);
+    - gives a walk-in building's CSG shell an invisible outside, keeping its collision and room;
+    - adds the model.
+  - `tools/fit_building.py` (Blender):
+    - `box`: makes the box a model is fitted into, using prop_remesh.
+    - `door`: cuts the doorway through a walk-in building's model.
+  - `tools/dump_buildings.gd` writes `models/buildings/boxes.json`.
+  - `tools/test_building_models.gd` passed with placeholder boxes, which were then deleted.
+- **GitHub research for unique houses:** see `scratchpad/github_notes.md`.
+  - The only open-source finds are durman/buildingnodes and a few shape-grammar demos; everything else is paid
+    add-ons.
+  - Plan: a CGA-style grammar of part pools (roof, storeys, porch, siding, colours, windows, door, chimney, extras),
+    seeded by each house's family name, which writes each house's design. Then picture, then 3D.
+
+## Queued, ready to run on the next GPU turn (scratch `picks\`)
+1. `run_new_tries.ps1` (about 20 min of Qwen) draws:
+   - 4 tries each: the bigger library, the scarier haunted house, the scarier old gate, the crack home
+     (`new_tries.json`);
+   - 2 seeds each of the 7 redraws (`redo_jobs.json`): bakery (pumpkin left), toy shop (windows), diner (keep the cup,
+     lose the mushrooms), bookshop (spelling), Blastoff house (vane onto the roof ridge), gazebo (red roof, lights from
+     2), My Home (original try 4, pumpkin off).
+
+   Pick the best of each and save it as `<id>_r_pick.png`, add a card to the page, then re-run `python build_jobs.py`.
+2. `build_buildings.ps1`:
+   - Qwen draws straight-on front, side and back views.
+   - Pixal3D builds the model.
+   - project_views paints it.
+   - fit_building box, prop_remesh, then fit_building door.
+   - The models go straight into the branch. The covered bridge and gazebo replace their prop glbs.
+   - `build_jobs.json` has 11 ready now; the redraws join after the picks.
+
+## After the models are made
+- **Check each model in game.** It should face front (+Z); the walls must not poke into a walk-in room; the doorway
+  should line up. Tune `REACH`/`EXTRA_UP` in fit_building.py if needed.
+- **Still to do in the game:**
+  - Rename the bookshop's in-game sign (build_earth.gd `"Turn the Page Books"`).
+  - The Dance Studio (a CSG barn, so `box_of` doesn't handle it yet).
+  - The Library (walk-in, after the new tries).
+- **Before merging:** compress_textures, the full test suite against main, assets.csv rows, a log entry in
+  `docs/log/2026-12_01-07.md` plus INDEX.md, then push, a PR, and auto-merge.
+
+## Housekeeping
+- Hayden's save was backed up before every Godot run (`save.backup_vine_*.json`). Tests run through quiet_run.py.
+- `claude/ai-rebuild` (worktree `pf1-ai-rebuild`) is the test branch with the AI pipeline tools (tools/trellis_stages)
+  and the Kaggle overflow (commit 6c2338ae). Its uncommitted prop glbs are not this work's: leave them.
+
+## Hayden's picks from the redraws and new tries (5 Dec 2026)
+Saved in `previews/building_picks/picked/` (and as `<id>_r_pick.png` in the scratch `picks\` folder for build_jobs.py):
+- Bakery = e_bakery_r_s2, Toy Shop = e_toy_shop_r_s2, Diner = e_diner_r_s2, Bookshop = e_bookshop_r_s6,
+  Blastoff house = e_blastoff_house_r_s2, Gazebo = e_gazebo_r_s2, My Home = e_my_home_r_s1.
+- Library = e_library_big_try4 **with the steeple from try 2** (needs one combined redraw, shown before 3D).
+- Void haunted house = haunted_house2_try1, **with its mist animated in the game** (moving fog, not baked in).
+- Void old gate = old_gate2_try1. Portal to Earth = crack_home2_try4 (the crack in the ground).
+- Once My Home's model exists, line `VINE_X`/`VINE_W` in build_earth.gd up with its vine.
+
+Side and back views now come from `tools/qwen_angle.py` (Qwen plus the multiple-angles LoRA): a square-on front from
+the pick at angle 0.6, then the right side and back from that front. Plain Qwen kept drawing the front again.
