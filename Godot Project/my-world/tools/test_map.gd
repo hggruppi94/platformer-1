@@ -142,7 +142,7 @@ func _run() -> void:
 	map.zoom_by(2.0)
 	check(is_equal_approx(map.zoom, 2.0) and map._map_rect().size.x > whole.size.x * 1.9, "zooming in makes the map twice as big")
 	map.zoom_by(100.0)
-	check(is_equal_approx(map.zoom, map.ZOOM_MAX), "zoom stops at %.0fx" % map.ZOOM_MAX)
+	check(is_equal_approx(map.zoom, map.zoom_max()), "zoom stops at %.0fx" % map.zoom_max())
 	map.move_by(Vector2(-100000, -100000))
 	check(map._map_rect().grow(1.0).encloses(map._area()), "dragging far away stops at the map's edge (the map still fills the view)")
 	map.find_me()
