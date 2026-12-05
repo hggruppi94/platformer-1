@@ -81,8 +81,10 @@ the parts in flat colours and with the real texture.
   block that matches the cast: "in a smooth cute 3D animated film render style like a modern animated movie: soft
   rounded chunky shapes, smooth satin-matte surfaces with fine detail, big expressive eyes, soft even studio lighting
   from the front left, a soft shadow on the floor, crisp clean bright colours, on a plain light grey background. One
-  character only, centred, full body, facing the camera, front view, filling about four fifths of the picture's
-  height, no text." A still life with no character in it works as well, but keeping Nina as a second picture
+  character only, centred, full body, facing the camera, front view, standing in an A-pose (arms held straight out
+  and down from the sides at about 45 degrees, hands open, feet a little apart), filling about four fifths of the
+  picture's height, no text." Every character try is drawn in that A-pose (Hayden, 5 Dec 2026: "the characters should
+  always be A-posing, that way it is easier for the 3d animation"): bosses, minions, little aliens and new characters. A still life with no character in it works as well, but keeping Nina as a second picture
   ("copy only her style") is worse: it draws a human child. Side and back views still start from the character's
   own front, which is fine: that's the same character.
 
