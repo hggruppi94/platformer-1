@@ -647,6 +647,14 @@ func _physics_step(delta: float) -> void:
 	var jump_pressed := Input.is_action_just_pressed("jump") and not input_locked
 	_jump_buffer_timer = jump_buffer_time if jump_pressed else _jump_buffer_timer - delta
 
+	# Wading in a swamp (scripts/swamp.gd, Hayden 5 Dec 2026): no jumping and no rolling till she's out
+	var bogged := in_no_jump_zone()
+	if bogged:
+		_jump_buffer_timer = 0.0
+		_coyote_timer = 0.0
+		jump_pressed = false
+		if _roll_timer > 0.0:
+			_end_roll()
 	# Jump. Jumping out of a roll is allowed and ends it.
 	if _jump_buffer_timer > 0 and _coyote_timer > 0:
 		# (a Spring Step, jumping again just as you land, bounces higher once Heather's taught it)
@@ -693,7 +701,7 @@ func _physics_step(delta: float) -> void:
 
 	# Roll (the "dash" action): on the ground only; pressed in the air, it waits a moment for her to land
 	_roll_buffer_timer = roll_buffer if Input.is_action_just_pressed("dash") and not input_locked and not made_now else _roll_buffer_timer - delta
-	if _roll_buffer_timer > 0.0 and on_floor:
+	if _roll_buffer_timer > 0.0 and on_floor and not bogged:
 		_try_roll(direction)
 	# Sprint: still holding it once the roll's done, and steering somewhere
 	if Input.is_action_just_pressed("dash") and not input_locked and not made_now:
@@ -702,7 +710,7 @@ func _physics_step(delta: float) -> void:
 		_sprint_armed = false
 	_dash_held = _dash_held + delta if _sprint_armed else 0.0
 	sprinting = _dash_held >= sprint_hold and direction != Vector3.ZERO and _roll_timer <= 0.0 \
-		and _stun_timer <= 0.0 and not popper.aiming
+		and _stun_timer <= 0.0 and not popper.aiming and not bogged
 
 	var horizontal := Vector3(velocity.x, 0, velocity.z)
 	if _roll_timer > 0.0:
@@ -875,6 +883,13 @@ func exit_zone(zone: Node) -> void:
 func in_zone(kind: String) -> bool:
 	for z in _zones:
 		if is_instance_valid(z) and z.get("kind") == kind:
+			return true
+	return false
+
+
+func in_no_jump_zone() -> bool:
+	for z in _zones:
+		if is_instance_valid(z) and z.get("no_jump") == true:
 			return true
 	return false
 
