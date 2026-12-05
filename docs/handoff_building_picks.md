@@ -101,3 +101,25 @@ Saved in `previews/building_picks/picked/` (and as `<id>_r_pick.png` in the scra
 
 Side and back views now come from `tools/qwen_angle.py` (Qwen plus the multiple-angles LoRA): a square-on front from
 the pick at angle 0.6, then the right side and back from that front. Plain Qwen kept drawing the front again.
+
+## Where it stands (5 Dec 2026, afternoon)
+- **In the game (commit 8ed49973):** Earth Town Hall, Dance Studio, Covered Bridge, Void Town Hall, Observatory,
+  Potion Shop, Nina's house. They swap in at load (scripts/building_models.gd; WorldDetail.building_models).
+- **Held back:** Fire Station, Hardware Store, Corner Market, School, Maple Inn, in source_art/buildings_needs_work/.
+  Their models are much narrower than the room walls at wall height, so the wallpaper shows from the street. Growing
+  them in fit_building.py made the roofs and bases huge (tried and taken out). Options for Hayden: 1) regenerate with
+  the picture filling the footprint and no base, 2) shrink the room shells to the model, 3) fit by the walls and
+  accept a wider roof.
+- **Dance Studio:** refitted inside its flat footprint (REACH_OF in fit_building.py); test_earth's built-on check
+  now uses the turned footprint.
+- **Library:** the combo (try 4 with try 2's steeple) is in previews/building_picks/e_library_combo_try1..3.png and
+  _sheet.png. Waiting for Hayden's pick (1 recommended). Not built in 3D yet.
+- **The 7 redraws** (bakery, toy shop, diner, bookshop, Blastoff House, My Home, gazebo): front/side/back views are
+  done (trellis/b3d_<id>/, gazebo front redone at seed 3). The 3D build was started at 15:45 with the scratch
+  build_b.ps1 and writes straight into models/. Check which got a painted.glb/fitted.glb and finish the rest.
+- **Tests (branch vs main):** no new failures. test_skate_park only fails with the branch's old test profile (passes
+  with `--profile fresh`); episodes and swamps were flaky once.
+- **Still to do:** finish the 7 in 3D, check the shop ones for wallpaper poke-through, before/after shots
+  (capture_building_models.gd, plus redo dance_studio and add the bridge), compress_textures + import, tests,
+  commit and push. Then the haunted house (animate the mist), old gate and crack; My Home's VINE_X/VINE_W; the
+  bookshop sign in build_earth.gd; log entry and assets.csv rows before merging. Don't merge yet.
