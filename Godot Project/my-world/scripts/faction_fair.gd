@@ -29,9 +29,12 @@ const LEADERS := {
 	"dusk": {"name": "Flicker", "model": "res://models/characters/flicker_ai.glb"},
 	"midnight": {"name": "Nyx", "model": "res://models/characters/nyx_ai.glb"},
 }
-# The faction kids are out for now (Hayden, 5 Dec 2026: "moth kids arent looking right. lantern firely kid is weird
-# too"). Their models stay in models/characters/ until new tries are picked; list one here to stand it by its booth.
-const KIDS := {}
+# The faction kids, rebuilt with each picked picture as the model's front so the faces and colours come straight from
+# it (Hayden, 5 Dec 2026: "make them like the pictures just better in 3d", then "Yes much better").
+const KIDS := {
+	"dusk": ["res://models/characters/firefly_kid_ai.glb"],
+	"midnight": ["res://models/characters/moth_kid_a_ai.glb", "res://models/characters/moth_kid_b_ai.glb"],
+}
 
 var board_label: Label3D
 var booths := {}                                      # faction id -> its booth's Node3D (for tests)
