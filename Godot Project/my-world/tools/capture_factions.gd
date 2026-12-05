@@ -70,6 +70,12 @@ func _run() -> void:
 		await _view("%02d_tryout_%s" % [shot, id], p + Vector3(2.5, 2.4, 2.5), p + Vector3(0, 1.6, 0))
 		shot += 1
 	await _view("11_parade_round_the_fountain", Vector3(0, 7, 50), Vector3(0, 1.5, 30))
+	# The four leaders up close by their booths, seen from the front, to check none floats, sinks, faces away or stands
+	# in a stall. Then Nyx's star close up, found by its material, so we can see it glow.
+	await _view("13_leaders_close", Vector3(56, 0.6, 38.5), Vector3(56, -0.5, 44))
+	var star := _star_centre(current_scene.find_child("Leader Nyx", true, false))
+	if star != Vector3.INF:
+		await _view("14_nyx_star", star + Vector3(0.35, 0.15, -1.1), star)
 	# The hero with the pin: the Highsun Crew's, gold, as they're on top
 	factions.member = "noon"
 	game.equipment_changed.emit()
@@ -89,6 +95,25 @@ func _view(file: String, at: Vector3, look: Vector3) -> void:
 	await RenderingServer.frame_post_draw
 	root.get_texture().get_image().save_png(out_dir.path_join(file + ".png"))
 	print("SHOT ", file)
+
+
+# The middle of the first surface whose material is called Star, in the world, from the mesh's resting shape (the
+# idle sway only moves it a little). Vector3.INF if there isn't one.
+func _star_centre(n: Node) -> Vector3:
+	if n == null:
+		return Vector3.INF
+	for m in n.find_children("*", "MeshInstance3D", true, false):
+		var mi := m as MeshInstance3D
+		for i in mi.mesh.get_surface_count():
+			var mat := mi.mesh.surface_get_material(i)
+			if mat == null or not mat.resource_name.to_lower().contains("star"):
+				continue
+			var verts: PackedVector3Array = mi.mesh.surface_get_arrays(i)[Mesh.ARRAY_VERTEX]
+			var box := AABB(verts[0], Vector3.ZERO)
+			for v in verts:
+				box = box.expand(v)
+			return mi.global_transform * box.get_center()
+	return Vector3.INF
 
 
 func _finish() -> void:

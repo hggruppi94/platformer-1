@@ -1,0 +1,256 @@
+{
+ "name": "nyx",
+ "about": "Nyx, leader of the Moonwatch (Midnight faction), Hayden's pick 4 (Dec 4 2026), the glowing star in his hands kept as its own part 'Star' so the game can make it glow and pulse: Qwen front on a grey canvas, right, left and back from it, Pixal3D multi-view, colours projected back. No baked detail (AI-made).",
+ "height": 1.25,
+ "weight_rules": false,
+ "secondary": false,
+ "front": "ai3d_out/faction_leaders/nyx/build/front.png",
+ "rig": {
+  "box": [
+   212,
+   112,
+   785,
+   945
+  ],
+  "torso_edge": [
+   400,
+   625
+  ],
+  "shoulder_inner": [
+   415,
+   610
+  ],
+  "armpit": 560,
+  "joints": {
+   "hips": [
+    512,
+    800
+   ],
+   "spine": [
+    512,
+    700
+   ],
+   "chest": [
+    512,
+    580
+   ],
+   "neck": [
+    512,
+    450
+   ],
+   "head_top": [
+    512,
+    118
+   ],
+   "shoulder.R": [
+    400,
+    520
+   ],
+   "elbow.R": [
+    340,
+    590
+   ],
+   "wrist.R": [
+    350,
+    635
+   ],
+   "fingers.R": [
+    380,
+    645
+   ],
+   "shoulder.L": [
+    625,
+    520
+   ],
+   "elbow.L": [
+    660,
+    620
+   ],
+   "wrist.L": [
+    610,
+    680
+   ],
+   "fingers.L": [
+    560,
+    690
+   ],
+   "hip.R": [
+    455,
+    830
+   ],
+   "knee.R": [
+    450,
+    870
+   ],
+   "ankle.R": [
+    440,
+    915
+   ],
+   "hip.L": [
+    570,
+    830
+   ],
+   "knee.L": [
+    575,
+    870
+   ],
+   "ankle.L": [
+    590,
+    915
+   ]
+  }
+ },
+ "parts": [
+  {
+   "name": "Star",
+   "rgb": [
+    [
+     250,
+     240,
+     150
+    ],
+    [
+     255,
+     250,
+     200
+    ],
+    [
+     245,
+     225,
+     110
+    ]
+   ],
+   "z": [
+    0.28,
+    0.44
+   ],
+   "absx": [
+    0,
+    0.08
+   ]
+  },
+  {
+   "name": "Navy",
+   "rgb": [
+    [
+     45,
+     45,
+     95
+    ],
+    [
+     60,
+     60,
+     115
+    ],
+    [
+     35,
+     35,
+     75
+    ],
+    [
+     80,
+     85,
+     140
+    ]
+   ]
+  },
+  {
+   "name": "Pale",
+   "rgb": [
+    [
+     215,
+     215,
+     230
+    ],
+    [
+     190,
+     195,
+     215
+    ],
+    [
+     235,
+     235,
+     242
+    ]
+   ]
+  },
+  {
+   "name": "Gold",
+   "rgb": [
+    [
+     225,
+     180,
+     70
+    ],
+    [
+     205,
+     160,
+     50
+    ]
+   ]
+  },
+  {
+   "name": "Scroll",
+   "rgb": [
+    [
+     235,
+     220,
+     180
+    ],
+    [
+     215,
+     195,
+     150
+    ],
+    [
+     150,
+     90,
+     50
+    ]
+   ],
+   "z": [
+    0.2,
+    0.6
+   ]
+  },
+  {
+   "name": "Beak",
+   "rgb": [
+    [
+     70,
+     75,
+     130
+    ]
+   ],
+   "z": [
+    0.62,
+    0.72
+   ],
+   "absx": [
+    0,
+    0.04
+   ]
+  },
+  {
+   "name": "Eyes",
+   "rgb": [
+    [
+     20,
+     20,
+     30
+    ],
+    [
+     250,
+     250,
+     250
+    ]
+   ],
+   "z": [
+    0.62,
+    0.82
+   ]
+  }
+ ],
+ "voxel_weights": true,
+ "limb_blend": 0.03
+}

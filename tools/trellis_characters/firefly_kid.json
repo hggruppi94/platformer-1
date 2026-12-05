@@ -1,0 +1,242 @@
+{
+ "name": "firefly_kid",
+ "about": "A Lanternlight firefly kid (Dusk faction), Hayden's pick set B 3 (Dec 4 2026); the glowing tail is its own part 'Glow'. Qwen front on a grey canvas, right, left and back from it, Pixal3D multi-view, colours projected back. No baked detail (AI-made).",
+ "height": 1.1,
+ "weight_rules": false,
+ "secondary": false,
+ "front": "ai3d_out/faction_leaders/firefly_kid/build/front.png",
+ "rig": {
+  "box": [
+   135,
+   90,
+   875,
+   945
+  ],
+  "torso_edge": [
+   440,
+   620
+  ],
+  "shoulder_inner": [
+   450,
+   605
+  ],
+  "armpit": 620,
+  "joints": {
+   "hips": [
+    510,
+    790
+   ],
+   "spine": [
+    510,
+    700
+   ],
+   "chest": [
+    510,
+    620
+   ],
+   "neck": [
+    510,
+    545
+   ],
+   "head_top": [
+    510,
+    170
+   ],
+   "shoulder.R": [
+    440,
+    600
+   ],
+   "elbow.R": [
+    415,
+    680
+   ],
+   "wrist.R": [
+    400,
+    740
+   ],
+   "fingers.R": [
+    400,
+    770
+   ],
+   "shoulder.L": [
+    585,
+    600
+   ],
+   "elbow.L": [
+    640,
+    640
+   ],
+   "wrist.L": [
+    690,
+    630
+   ],
+   "fingers.L": [
+    700,
+    640
+   ],
+   "hip.R": [
+    460,
+    820
+   ],
+   "knee.R": [
+    455,
+    870
+   ],
+   "ankle.R": [
+    450,
+    920
+   ],
+   "hip.L": [
+    560,
+    820
+   ],
+   "knee.L": [
+    565,
+    870
+   ],
+   "ankle.L": [
+    575,
+    920
+   ]
+  }
+ },
+ "parts": [
+  {
+   "name": "Glow",
+   "rgb": [
+    [
+     255,
+     210,
+     110
+    ],
+    [
+     250,
+     190,
+     80
+    ],
+    [
+     255,
+     230,
+     160
+    ]
+   ],
+   "z": [
+    0.08,
+    0.3
+   ],
+   "absx": [
+    0,
+    0.14
+   ]
+  },
+  {
+   "name": "Body",
+   "rgb": [
+    [
+     90,
+     50,
+     40
+    ],
+    [
+     70,
+     40,
+     30
+    ],
+    [
+     110,
+     65,
+     50
+    ]
+   ]
+  },
+  {
+   "name": "Hood",
+   "rgb": [
+    [
+     140,
+     40,
+     80
+    ],
+    [
+     160,
+     60,
+     100
+    ],
+    [
+     120,
+     30,
+     70
+    ]
+   ]
+  },
+  {
+   "name": "Wings",
+   "rgb": [
+    [
+     235,
+     220,
+     200
+    ],
+    [
+     200,
+     180,
+     150
+    ],
+    [
+     180,
+     150,
+     110
+    ]
+   ],
+   "z": [
+    0.4,
+    0.85
+   ]
+  },
+  {
+   "name": "Book",
+   "rgb": [
+    [
+     110,
+     40,
+     80
+    ],
+    [
+     230,
+     210,
+     170
+    ]
+   ],
+   "z": [
+    0.3,
+    0.6
+   ]
+  },
+  {
+   "name": "Eyes",
+   "rgb": [
+    [
+     30,
+     20,
+     15
+    ],
+    [
+     250,
+     250,
+     250
+    ],
+    [
+     120,
+     70,
+     40
+    ]
+   ],
+   "z": [
+    0.6,
+    0.8
+   ]
+  }
+ ],
+ "voxel_weights": true,
+ "limb_blend": 0.03
+}
