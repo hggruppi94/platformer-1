@@ -41,6 +41,17 @@ func _run() -> void:
 	clock.pulls_home = false
 	clock.on_earth = false
 	clock.set_time(3, 13 * 60.0, true)
+	# Before The First Night's done: the quarters are misty lands with no names
+	quests.state["first_night"] = {"step": 3, "since_day": 1, "done": false}
+	change_scene_to_file(TOWN)
+	for i in 8:
+		await process_frame
+	(current_scene.find_child("Player", true, false) as Node3D).global_position = Vector3(0, 3, -60)
+	await create_timer(2.0).timeout
+	map.zoom = 1.0
+	map.toggle()
+	await _shot("00_whole_map_misty_lands")
+	map.toggle()
 	quests.state["first_night"] = {"step": 99, "since_day": 1, "done": true}
 	change_scene_to_file(TOWN)
 	for i in 8:

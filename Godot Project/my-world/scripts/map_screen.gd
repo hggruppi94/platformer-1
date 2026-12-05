@@ -56,12 +56,14 @@ const SNAP_PIXELS := 1024
 
 # Zoom: 1 shows the whole map; ZOOM_MAX is that much closer
 const ZOOM_MAX := 6.0
-# The four clock quarters round the Void (scripts/quarters.gd; Hayden, 5 Dec 2026: "theyre not on the map"). Once
-# they're open (after The First Night) the Void's map widens to this many metres across, the same middle, so all four
-# fit round the town's picture: each one drawn as its own coloured land, with its pass and a marker at the pass's mouth.
+# The four clock quarters round the Void (scripts/quarters.gd; Hayden, 5 Dec 2026: "theyre not on the map"). The
+# Void's map is this many metres across, the same middle as the town's picture, so all four fit round it. Before The
+# First Night's done they're only misty lands with no names (Hayden picked "mystery shapes early"); once they open each
+# is drawn as its own coloured land, with its name, its pass and a marker at the pass's mouth.
 const QUARTER_FRAME_M := 790.0
 const QSTREAM := preload("res://scripts/quarter_stream.gd")
 const QLEVEL := preload("res://scripts/quarter_level.gd")
+const MIST := Color(0.62, 0.6, 0.72, 0.55)            # the quarters before they open: misty lands with no names
 const ZOOM_STEP := 1.5                              # a button, a key or a click of the wheel (the wheel goes in smaller steps)
 
 # The kinds of things on the maps, in the order the list shows them: [id, name in the list]
@@ -133,7 +135,7 @@ var _snap_failed := 0                                # the scene whose picture c
 var _scene_id := 0
 var _scene_age := 0.0                                # seconds since the scene she's in started
 # The big map's view
-var _frame_was := 0.0                                # (the Void's map's width last time: it widens once the quarters open)
+var _zoom_k := 1.0                                  # (how much wider than its picture the map was last frame: see _process)
 var zoom := 2.0                                      # opens a little zoomed in on you; kept as the player leaves it
 var _focus := Vector2(0.5, 0.5)                      # the map point (0..1) in the middle of the view
 var _dragging := false
@@ -199,8 +201,8 @@ func quarters_open() -> bool:
 
 
 func town_frame_m() -> float:
-	# How many metres across the Void's map is: the town's picture, or wider once the quarters are open
-	return maxf(QUARTER_FRAME_M, _size_m) if quarters_open() else _size_m
+	# How many metres across the Void's map is: wider than the town's picture, so the quarters fit round it
+	return maxf(QUARTER_FRAME_M, _size_m)
 
 
 func picture_part() -> Rect2:
@@ -481,7 +483,7 @@ func legend_kinds() -> Array:
 		out.append("watches")
 	if not hidden_found().is_empty():
 		out.append("hidden")
-	if in_town() and quarters_open():
+	if in_town():
 		out.append("quarters")
 	return out
 
@@ -544,11 +546,12 @@ func map_view_node() -> Control:
 
 func _process(delta: float) -> void:
 	_time += delta
-	# The Void's map widens when the quarters open: the zoom goes up the same, so the town looks the same size as before
-	var frame := town_frame_m()
-	if _frame_was > 0.0 and not is_equal_approx(frame, _frame_was):
-		zoom = clampf(zoom * frame / _frame_was, 1.0, ZOOM_MAX * frame / _size_m)
-	_frame_was = frame
+	# The Void's map is wider than its picture (the quarters round it): in the Void the zoom goes up by as much, and
+	# back down elsewhere, so the town looks the same size it always did and Earth's map isn't suddenly close up
+	var k := town_frame_m() / _size_m if in_town() else 1.0
+	if not is_equal_approx(k, _zoom_k):
+		zoom = clampf(zoom * k / _zoom_k, 1.0, ZOOM_MAX * k)
+		_zoom_k = k
 	var s := get_tree().current_scene
 	if s and s.get_instance_id() != _scene_id:
 		_scene_id = s.get_instance_id()
@@ -822,7 +825,7 @@ func _input(event: InputEvent) -> void:
 func _refresh_legend() -> void:
 	var kinds := legend_kinds()
 	var keys := star_keys()
-	var sig := "%s|%s|%s|%s|%.2f" % [kinds, keys, Settings.map_hide, has_map(), Settings.text_scale]
+	var sig := "%s|%s|%s|%s|%.2f|%s" % [kinds, keys, Settings.map_hide, has_map(), Settings.text_scale, quarters_open()]
 	if sig == _legend_sig:
 		return
 	_legend_sig = sig
@@ -843,7 +846,10 @@ func _refresh_legend() -> void:
 	for k in KINDS:
 		if not k[0] in kinds:
 			continue
-		_legend_list.add_child(_toggle_row(str(k[0]), str(k[1]), shows(str(k[0])), false))
+		var row_name := str(k[1])
+		if k[0] == "quarters" and not quarters_open():
+			row_name = "Misty lands"                  # (no names till they open)
+		_legend_list.add_child(_toggle_row(str(k[0]), row_name, shows(str(k[0])), false))
 		if k[0] == "quests":
 			for key in keys:
 				_legend_list.add_child(_toggle_row("quest:" + key, star_name(key), shows("quest:" + key), true))
@@ -963,7 +969,13 @@ func _legend_icon(c: Control, kind: String, at: Vector2, r: float) -> void:
 		"hidden":
 			_hidden_mark(c, at, r * 0.9)
 		"quarters":
-			# a little clock face, its four quarters in their colours (Midnight at the top, round clockwise)
+			# a little clock face, its four quarters in their colours (Midnight at the top, round clockwise); misty
+			# grey till they open
+			if not quarters_open():
+				c.draw_circle(at, r, MIST)
+				c.draw_arc(at, r, 0, TAU, 20, Color(1, 1, 1, 0.6), 1.5)
+				_text(c, at + Vector2(0, r * 0.1), "?", int(r * 1.6), Color(1, 1, 1, 0.9))
+				return
 			for i in Quarters.ORDER.size():
 				var a0 := -PI * 0.75 + i * PI / 2.0
 				var pts := PackedVector2Array([at])
@@ -1335,7 +1347,7 @@ func _draw_full() -> void:
 	if on_earth():
 		_draw_earth(c, r.position, r.size.x, true)
 	elif in_town():
-		if quarters_open() and shows("quarters"):
+		if shows("quarters"):
 			_draw_quarters(c, r.position, r.size.x, true)
 		for d in DISTRICTS:
 			_text(c, r.position + to_map(Vector3(d[1].x, 0, d[1].y)) * r.size, d[0], _fs(24 if names_shown() else 17), Color(1, 1, 0.85), true, true)
@@ -1479,7 +1491,7 @@ func _draw_mini_world() -> void:
 	var c := _mini_world
 	var origin := _world_origin
 	var scale := _mini_scale_px()
-	if in_town() and quarters_open() and shows("quarters"):
+	if in_town() and shows("quarters"):
 		_draw_quarters(c, origin, scale, false)
 	_draw_races(c, origin, scale, false, _mini_tracks)
 	_draw_mini_places(c, origin, scale, false)
@@ -1754,6 +1766,10 @@ func quarter_marks() -> Array:
 func _draw_quarters(c: Control, origin: Vector2, size: float, full: bool) -> void:
 	# Each quarter: its land (a round of its colour, trimmed), the pass up to it, and an arch at the pass's mouth.
 	# On the big map they're named (the quarter, its faction and the pass once zoomed in); the minimap has no words.
+	# Before they open: only misty lands, no colours, names or passes (_draw_misty_lands())
+	if not quarters_open():
+		_draw_misty_lands(c, origin, size, full)
+		return
 	var px := size / _map_metres()                       # pixels to the metre
 	var here := str(Quarters.here()) if is_instance_valid(nina()) else ""
 	for q in quarter_marks():
@@ -1789,3 +1805,20 @@ func _pass_arch(c: Control, at: Vector2, r: float, col: Color, out: Vector2) -> 
 	c.draw_line(base + side * r * 0.7, base + side * r * 0.7 - dir * r * 0.9, col, r * 0.45)
 	c.draw_line(base - side * r * 0.7, base - side * r * 0.7 - dir * r * 0.9, col, r * 0.45)
 	c.draw_line(base + side * r * 0.95 - dir * r * 0.9, base - side * r * 0.95 - dir * r * 0.9, col, r * 0.4)
+
+
+func _draw_misty_lands(c: Control, origin: Vector2, size: float, full: bool) -> void:
+	# The quarters before The First Night's done (Hayden, 5 Dec 2026: "mystery shapes early"): a soft round of mist
+	# where each one lies, drifting a little, with a "?" on the big map. No names, colours or passes: nothing's said
+	# about them yet, and there's no way in.
+	var px := size / _map_metres()
+	for q in quarter_marks():
+		var mid: Vector2 = origin + to_map(Vector3(q.mid.x, 0, q.mid.y)) * size
+		var rad: float = q.radius * px
+		c.draw_circle(mid, rad, Color(MIST, MIST.a * 0.6))
+		for i in 5:
+			var a := TAU * i / 5.0 + _time * 0.15
+			c.draw_circle(mid + Vector2.from_angle(a) * rad * 0.45, rad * 0.42, Color(MIST, MIST.a * 0.35))
+		c.draw_circle(mid, rad * 0.5, Color(MIST, MIST.a * 0.5))
+		if full:
+			_text(c, mid, "?", _fs(34), Color(1, 1, 1, 0.75), true, true)
