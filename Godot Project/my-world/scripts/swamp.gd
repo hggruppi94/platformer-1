@@ -13,13 +13,19 @@ extends Node3D
 #                  hop away, low mist, a broken boardwalk, the Old Mire Hut on its stilts with a lantern, and the Mire
 #                  Chest on Glow Isle. One Bog Wailer wanders it (scripts/bog_wailer.gd).
 #   "dusk"         the Poison Mire, west of Dusk's Embrace's clearing (through the trees behind the eyes). SUPER
-#                  poison: glowing acid-green goo you mustn't touch. Step in and it bumps you (1) and puts you back
-#                  where you last stood safe ("Yuck! Super poison!"); a bump, never more, like the volcano's lava. The
-#                  way across is the challenge: stepping stones, some of them Sinker Stones that wobble and crumble a
+#                  poison: glowing acid-green goo. You can wade through it, slowly, but its poison builds up fast
+#                  (see "Wading" below). The way across is the challenge: stepping stones, some of them Sinker Stones that wobble and crumble a
 #                  moment after you land (they're darker, cracked, with bubbles round them, for those who look), a
 #                  mossy log bridge, poison vents that swell and burp a ring of goo across the stones (jump it), and
 #                  drifting poison clouds to dodge. Three Bog Wailers call Mucklings. At the far side, the Bog Heart
 #                  chest, and a bog bubble that floats you home.
+#
+# Wading (Hayden, 5 Dec 2026): in either swamp's water you're slow (WADE_SPEED), can't jump or roll (scenes/player/
+# player.gd in_no_jump_zone), and a poison meter fills (a green PO bar on the HUD); full, it bumps you and drops back
+# a bit, and out of the water it wears off. Islands have muddy shores to wade out on. Both swamps are GROW times
+# bigger than their layouts. (Before this the Mothmire was harmless water, and the goo put you back where you
+# last stood safe.) Looked at first: ClarkWain/godot-arpg-kit and gamespice-platform/effects (MIT status-effect
+# kits): whole frameworks; one meter on the swamp is all this needs.
 #
 # What we read first (Hayden's rule): Malidos/Stylized-Water-Shader (CC0) and paddy-exe/Godot-3D-Stylized-Water (MIT)
 # for depth-tinted water with an edge (scripts/swamp_water.gdshader), Chrisknyfe/boujie_water_shader (MIT, waves: not
@@ -36,6 +42,13 @@ const WISP := preload("res://scripts/wisp.gd")
 const USE_SPOT := preload("res://scripts/use_spot.gd")
 const DANGERS := preload("res://scripts/swamp_dangers.gd")
 const STONE_CRACK := preload("res://scripts/stone_crack.gd")
+const BOSS := preload("res://scripts/swamp_boss.gd")
+const JOBS := preload("res://scripts/swamp_jobs.gd")
+# The boss by the way out, its Root Gate and the three jobs that wake it (Hayden, 5 Dec 2026) are built but stay OFF
+# until their finished models are in: Hayden, the same day, "dont add any assets that aren't complete", and the Bog
+# Wailers (the boss is a great one) are waiting on their graphic update. Switch this on with the new models.
+const BOSS_READY := false
+static var boss_test := false            # (tools/test_swamps.gd switches it on to check it all works)
 
 const SURFACE := -0.12                   # the water's (or goo's) top
 const BED := -0.8                        # the basin's floor, under it
@@ -50,6 +63,10 @@ const VENT_EVERY := 5.0
 const VENT_SWELL := 1.1
 const CLOUD_R := 1.8
 const POISON_TELL := 8.0                 # seconds between "Yuck!" messages
+const WADE_SPEED := 0.45                 # how fast you wade through the water (or goo), against walking
+const POISON_FILL := {"lanternmoor": 14.0, "dusk": 5.0}   # seconds in it till the poison meter's full
+const POISON_DRAIN := 0.12               # how much of the meter wears off a second once you're out
+const POISON_AFTER := 0.55               # where the meter drops back to after it's bumped you
 const LOOK_TOP := 14.0                   # the lookout's platform, high over the swamp (Hayden: "a view high up at the end")
 const LOOK_IN := 0.9                     # its dead tree's trunk...
 const LOOK_OUT := 2.4                    # ...and the stair winding round it (1.5 m wide)
@@ -87,6 +104,8 @@ const LAYOUTS := {
 		"wailer": {"skin": Color(0.2, 0.22, 0.26), "head": Color(0.4, 0.42, 0.48), "eye": Color(0.7, 0.85, 1.0),
 			"muck": {"green": Color(0.18, 0.3, 0.3), "deep": Color(0.04, 0.08, 0.1), "pop": Color(0.55, 0.8, 0.9)}},
 		"chest_name": "the Mire Chest", "sparkles": 10, "remnants": 1, "again": 3,
+		# the jobs that wake the boss by the way out [kind, island] (scripts/swamp_jobs.gd), and its working name
+		"jobs": [["fire", 2], ["horn", 1], ["bell", 3]], "boss": "the Old Wailer",
 	},
 	"dusk": {
 		"title": "the Poison Mire", "centre": Vector3(-100, 0, 0), "r": 46.0, "poison": true,
@@ -124,6 +143,7 @@ const LAYOUTS := {
 		"wailer": {"skin": Color(0.16, 0.14, 0.18), "head": Color(0.46, 0.4, 0.5), "eye": Color(0.7, 1.0, 0.35),
 			"muck": {"green": Color(0.4, 0.75, 0.12), "deep": Color(0.22, 0.08, 0.3), "pop": Color(0.65, 1.0, 0.3)}},
 		"chest_name": "the Bog Heart chest", "sparkles": 25, "remnants": 3, "again": 5,
+		"jobs": [["fire", 1], ["horn", 4], ["cage", 5]], "boss": "the Great Wailer",
 	},
 }
 
@@ -147,6 +167,16 @@ var chest: Node3D
 var chest_open := false
 var bumps := 0                           # (tests read these)
 var last_safe := Vector3.ZERO
+var far_arrival := true                  # false: arrive the old way (tests that aren't about the swamp)
+var on_far_shore := false
+var boss: CharacterBody3D
+var jobs: Node3D
+var gate: Node3D
+var since_wet := 999.0                   # seconds since she was last in the water (the fire job reads it)
+var poison_level := 0.0                  # the poison meter, 0..1, filling while she wades (tests read these)
+var wading := false
+var _warned := false
+var _drip := 0.0
 var arrived := false
 var _mats := {}
 var _rng := RandomNumberGenerator.new()
@@ -179,7 +209,98 @@ static func place(w: Node3D, which: String) -> Node3D:
 
 
 static func layout(which: String) -> Dictionary:
-	return LAYOUTS[which]
+	return grown(which)
+
+
+# Bigger swamps (Hayden, 5 Dec 2026: "make the swamps bigger too"). Every swamp is drawn GROW times as wide as its
+# layout above: the basin, its islands, the Bog Wailers' and the giant's spots spread out from the way in (island 0,
+# where the causeway lands), so the basin still starts right at the world's edge. Stepping stones keep their old
+# spacing (more of them on the longer ways, the same pattern of Sinker Stones stretched along), so every gap is still
+# a jump.
+const GROW := 1.5
+
+static func grown(which: String) -> Dictionary:
+	var src: Dictionary = LAYOUTS[which]
+	var k := float(src.get("grow", GROW))
+	var l := src.duplicate(true)
+	if is_equal_approx(k, 1.0):
+		return _with_landing(l)
+	var o: Vector3 = Vector3(float(src.islands[0][0]), 0, float(src.islands[0][1]))
+	var out := func(x: float, z: float) -> Vector2:
+		var v := o + (Vector3(x, 0, z) - o) * k
+		return Vector2(v.x, v.z)
+	l.centre = o + ((src.centre as Vector3) - o) * k
+	l.r = float(src.r) * k
+	var isl: Array = []
+	for i in (src.islands as Array):
+		var q: Vector2 = out.call(float(i[0]), float(i[1]))
+		isl.append([q.x, q.y, float(i[2]) * (1.0 + (k - 1.0) * 0.4), i[3]])    # islands grow a little too
+	l.islands = isl
+	var stones: Array = []
+	for st in (src.stones as Array):
+		var a: Array = src.islands[int(st[0])]
+		var b: Array = src.islands[int(st[1])]
+		var pat := str(st[2])
+		var n := pat.length()
+		var old_d := Vector2(float(a[0]), float(a[1])).distance_to(Vector2(float(b[0]), float(b[1]))) - float(a[2]) - float(b[2])
+		var na: Array = isl[int(st[0])]
+		var nb: Array = isl[int(st[1])]
+		var new_d := Vector2(float(na[0]), float(na[1])).distance_to(Vector2(float(nb[0]), float(nb[1]))) - float(na[2]) - float(nb[2])
+		var step := old_d / float(n + 1)
+		var m := maxi(n, int(ceil(new_d / step)) - 1)
+		var np := ""
+		for j in m:
+			np += pat[mini(n - 1, int(float(j) * float(n) / float(m)))]
+		stones.append([st[0], st[1], np])
+	l.stones = stones
+	var ws: Array = []
+	for w in (src.wailers as Array):
+		var q: Vector2 = out.call(float(w[0]), float(w[1]))
+		ws.append([q.x, q.y, float(w[2]) * k])
+	l.wailers = ws
+	# The giant keeps its spot beside its nearest island (it wakes when you're on one near it)
+	var g: Array = src.giant
+	var best := 0
+	for i in (src.islands as Array).size():
+		var a: Array = src.islands[i]
+		var b: Array = src.islands[best]
+		if Vector2(float(a[0]) - float(g[0]), float(a[1]) - float(g[1])).length() < Vector2(float(b[0]) - float(g[0]), float(b[1]) - float(g[1])).length():
+			best = i
+	var near_old: Array = src.islands[best]
+	var near_new: Array = isl[best]
+	l.giant = [float(near_new[0]) + float(g[0]) - float(near_old[0]), float(near_new[1]) + float(g[1]) - float(near_old[1]), g[2]]
+	for c in (l.clouds as Array):
+		c[3] = float(c[3]) * k
+	return _with_landing(l)
+
+
+# The far shore (Hayden, 5 Dec 2026: the swamp's world is "locked behind" it, not an optional side trip). Until
+# you've crossed once, you arrive on a muddy landing on the far side of the swamp, by its chest island, and have to
+# get across to the world (scripts/swamp.gd _arrive). Once you've made it, later visits come straight in as before,
+# and the Poison Mire's bog bubble floats you back over. The landing joins the chest island by a boardwalk with a
+# broken stretch in the Mothmire (a first taste of wading) and by stepping stones in the Poison Mire.
+static func _with_landing(l: Dictionary) -> Dictionary:
+	var o := Vector3(float(l.islands[0][0]), 0, float(l.islands[0][1]))
+	var c: Vector3 = l.centre
+	var out := (c - o)
+	out.y = 0.0
+	out = out.normalized()
+	var at := c + out * (float(l.r) - 5.5)
+	var n := (l.islands as Array).size()
+	l.islands.append([at.x, at.z, 5.0, "the Far Shore"])
+	l.landing = n
+	var to := int(l.chest)
+	var b: Array = l.islands[to]
+	var gap := Vector2(at.x, at.z).distance_to(Vector2(float(b[0]), float(b[1]))) - 5.0 - float(b[2])
+	if l.poison:
+		var count := maxi(1, int(ceil(gap / 2.4)) - 1)
+		var pat := ""
+		for i in count:
+			pat += "s" if i % 3 == 1 else "o"
+		l.stones.append([n, to, pat])
+	else:
+		l.walks.append([n, to, 0.35, 0.6])
+	return l
 
 
 # -----------------------------------------------------------------------------------------------------------------
@@ -187,7 +308,7 @@ func _ready() -> void:
 	if world == null:
 		world = get_parent() as Node3D
 	add_to_group("no_ride")
-	lay = LAYOUTS[kind]
+	lay = grown(kind)
 	centre = lay.centre
 	radius = float(lay.r)
 	poison = bool(lay.poison)
@@ -216,6 +337,9 @@ func _ready() -> void:
 	_wailers()
 	_lookout(islands[int(lay.chest)])
 	last_safe = islands[0].at + Vector3(0, 1.0, 0)
+	if boss_on():
+		_boss_and_jobs()
+	_arrive.call_deferred()
 	dangers = DANGERS.new()
 	dangers.name = "Dangers"
 	dangers.set("sw", self)
@@ -432,12 +556,18 @@ func _basin() -> void:
 		glow.shadow_enabled = false
 		glow.position = centre + Vector3(0, 1.0, 0)
 		g.add_child(glow)
-	else:
-		water = WATER.new()
-		water.name = "Mire Water"
-		water.set("ellipses", [Vector4(centre.x, centre.z, R, R)] as Array[Vector4])
-		water.set("water_y", SURFACE)
-		g.add_child(water)
+	# Both swamps can be waded now (Hayden, 5 Dec 2026: "You can move through the water, but it builds up poison on
+	# you", "and slows you down", "makes you unable to roll or jump"): slow, no jumping, no rolling, and the poison
+	# meter fills while you're in it (_poison_step). The stones, logs and boardwalks are still the quick, safe way.
+	water = WATER.new()
+	water.name = "Poison Goo" if poison else "Mire Water"
+	water.set("kind", "goo" if poison else "water")
+	water.set("speed_scale", WADE_SPEED)
+	water.set("no_jump", true)
+	water.set("tint", (wl.scum as Color).lerp(Color(1, 1, 1), 0.35) if poison else Color(0.8, 1.0, 0.9))
+	water.set("ellipses", [Vector4(centre.x, centre.z, R, R)] as Array[Vector4])
+	water.set("water_y", SURFACE)
+	g.add_child(water)
 
 
 func _disc(r: float, seg: int) -> ArrayMesh:
@@ -475,6 +605,27 @@ func _islands() -> void:
 		var body := _solid(_cyl_shape(r, 1.0), Vector3(0, -0.5, 0), n, Vector3.ZERO, "Island Body")
 		body.add_to_group("swamp_safe")
 		body.add_to_group("soil")                     # (Bramble's burrow can dig in it)
+		# A muddy shore sloping down into the water all round, so you can wade out without a jump
+		var shore := _solid(_shore_shape(r, 0.02, r + 1.9, BED - 0.02), Vector3.ZERO, n, Vector3.ZERO, "Island Shore")
+		shore.add_to_group("swamp_safe")
+		shore.add_to_group("soil")
+
+
+static func _shore_shape(r_top: float, y_top: float, r_low: float, y_low: float, seg := 24) -> ConcavePolygonShape3D:
+	# A ring sloping from r_top (at y_top) out and down to r_low (at y_low), faces up, plus the flat top
+	var f := PackedVector3Array()
+	for i in seg:
+		var a0 := TAU * i / seg
+		var a1 := TAU * (i + 1) / seg
+		var t0 := Vector3(cos(a0) * r_top, y_top, sin(a0) * r_top)
+		var t1 := Vector3(cos(a1) * r_top, y_top, sin(a1) * r_top)
+		var l0 := Vector3(cos(a0) * r_low, y_low, sin(a0) * r_low)
+		var l1 := Vector3(cos(a1) * r_low, y_low, sin(a1) * r_low)
+		f.append_array([t0, l1, l0, t0, t1, l1])
+	var sh := ConcavePolygonShape3D.new()
+	sh.backface_collision = true
+	sh.set_faces(f)
+	return sh
 
 
 func _walks() -> void:
@@ -1047,6 +1198,126 @@ func _chest(isl: Dictionary) -> void:
 		chest.add_child(ride)
 
 
+# The boss by the way out ------------------------------------------------------------------------------------------
+static func boss_on() -> bool:
+	return BOSS_READY or boss_test
+
+
+func boss_flag() -> String:
+	return "swamp_%s_boss" % kind
+
+
+func _boss_and_jobs() -> void:
+	if Dialogue.flags.has(boss_flag()):
+		return                                   # popped for good: the way out's open
+	var e: Dictionary = islands[0]
+	_gate()
+	boss = BOSS.new() as CharacterBody3D
+	boss.name = "Swamp Boss"
+	boss.set("title", str(lay.get("boss", "the Great Wailer")))
+	var w: Dictionary = lay.wailer
+	boss.set("skin", w.skin)
+	boss.set("head_colour", w.head)
+	boss.set("eye_colour", w.eye)
+	boss.set("muck", w.muck)
+	boss.set("bed_y", BED)
+	boss.set("murk_top", SURFACE)
+	boss.position = (e.at as Vector3) + Vector3(0, 0.1, 0)
+	add_child(boss)
+	boss.popped.connect(_boss_popped)
+	jobs = JOBS.new()
+	jobs.name = "Jobs"
+	jobs.set("sw", self)
+	add_child(jobs)
+	if jobs.call("all_done"):
+		boss.call("wake", true)
+
+
+func wake_boss() -> void:
+	if boss and is_instance_valid(boss):
+		boss.call("wake")
+
+
+func _gate() -> void:
+	# A wall of thick roots across the causeway, just off the Mire Edge: it sinks once the boss is popped
+	var a: Vector3 = lay.gap_to
+	var b: Vector3 = lay.gap_from
+	var dir := (b - a).normalized()
+	var at := a + dir * 3.0
+	gate = Node3D.new()
+	gate.name = "Root Gate"
+	gate.position = at
+	gate.rotation.y = atan2(dir.x, dir.z)
+	add_child(gate)
+	var w := float(lay.gap_w) + 1.2
+	_solid(_box_shape(Vector3(w, 6.0, 1.0)), Vector3(0, 3.0, 0), gate, Vector3.ZERO, "Root Gate Body").add_to_group("no_climb")
+	var bark := _mat("Gate Roots", lay.bark.lightened(0.1))
+	for i in 9:
+		var x := -w / 2.0 + w * (i + 0.5) / 9.0
+		_mesh(_cyl(0.18, 0.32, 5.0, 7), bark, Vector3(x, 2.3, _rng.randf_range(-0.2, 0.2)), gate,
+			Vector3(_rng.randf_range(-0.15, 0.15), 0, _rng.randf_range(-0.2, 0.2)))
+
+
+func _boss_popped(_who: Node3D) -> void:
+	Dialogue.set_flag(boss_flag())
+	Game.message("The way out's open!")
+	Juice.blip("sparkle", 1.0, -2.0)
+	if gate and is_instance_valid(gate):
+		gate.get_node("Root Gate Body").queue_free()
+		var tw := create_tween()
+		tw.tween_property(gate, "position:y", -6.0, 2.0).set_trans(Tween.TRANS_SINE)
+		tw.tween_callback(gate.queue_free)
+
+
+func crossed_flag() -> String:
+	return "swamp_%s_crossed" % kind
+
+
+func landing_spot() -> Vector3:
+	var isl: Dictionary = islands[int(lay.landing)]
+	return (isl.at as Vector3) + ((isl.at as Vector3) - centre).normalized() * -1.5 + Vector3(0, 1.0, 0)
+
+
+func _arrive() -> void:
+	# Coming into the world by its usual way in, and not across the swamp yet: you're on the far shore instead
+	if not far_arrival or Dialogue.flags.has(crossed_flag()):
+		return
+	var p := get_tree().get_first_node_in_group("player") as CharacterBody3D
+	var ent := world.get_node_or_null("Entrance") as Node3D
+	if p == null or ent == null or p.global_position.distance_to(ent.global_position) > 4.0:
+		return                                  # (back from a save, or come some other way)
+	player = p
+	put_on_far_shore()
+
+
+func put_on_far_shore() -> void:
+	var at := landing_spot()
+	player.global_position = at
+	player.velocity = Vector3.ZERO
+	last_safe = at
+	var yaw := atan2(centre.x - at.x, centre.z - at.z) + PI          # face across, towards the world
+	var vis := player.get_node_or_null("Visual") as Node3D
+	if vis:
+		vis.rotation.y = yaw + PI
+	var arm := player.get_node_or_null("SpringArm3D") as Node3D
+	if arm:
+		arm.rotation.y = yaw
+	on_far_shore = true
+	Game.message.call_deferred("Across %s, or you'll never get in!" % str(lay.title))
+
+
+func _crossed_step() -> void:
+	# Made it over: at the causeway's world end
+	if Dialogue.flags.has(crossed_flag()):
+		return
+	if _flat(player.global_position).distance_to(_flat(lay.gap_from)) > float(lay.gap_w) + 2.0:
+		return
+	Dialogue.set_flag(crossed_flag())
+	on_far_shore = false
+	Juice.blip("chime", 1.0, -4.0)
+	Game.message("You crossed %s! Next time you'll come straight in." % str(lay.title))
+
+
 func _chest_offer() -> String:
 	return "open " + str(lay.chest_name) if not chest_open else ""
 
@@ -1081,7 +1352,8 @@ func open_chest() -> void:
 
 
 func _float_offer() -> String:
-	return "float home in a bog bubble" if chest_open and not _floating else ""
+	# (only once you've crossed the hard way: Hayden, 5 Dec 2026)
+	return "float home in a bog bubble" if chest_open and not _floating and Dialogue.flags.has(crossed_flag()) else ""
 
 
 func float_home() -> void:
@@ -1219,8 +1491,11 @@ func _physics_process(delta: float) -> void:
 		player = get_tree().get_first_node_in_group("player") as CharacterBody3D
 		if player == null:
 			return
+	_crossed_step()
 	var near := _flat(player.global_position).distance_to(_flat(centre)) < radius + 10.0
 	if not near:
+		if poison_level > 0.0:
+			_poison_step(delta)                 # (still wearing off)
 		return
 	if not arrived and _flat(player.global_position).distance_to(_flat(centre)) < radius:
 		arrived = true
@@ -1229,8 +1504,8 @@ func _physics_process(delta: float) -> void:
 	_no_rides()
 	_lookout_step()
 	_sinkers_step(delta)
+	_poison_step(delta)
 	if poison:
-		_poison_step(delta)
 		if hazards:
 			_vents_step(delta)
 			_clouds_step(delta)
@@ -1972,39 +2247,66 @@ func in_basin(p: Vector3) -> bool:
 
 
 func _poison_step(delta: float) -> void:
+	# Wading builds up poison (Hayden, 5 Dec 2026). The meter (a green bar on the HUD under SP) fills while your feet
+	# are in the water or goo; full, it bumps you (1) and drops back a bit, so staying in keeps hurting. Out of it the
+	# poison wears off by itself. The goo fills it nearly three times as fast as the Mothmire's murky water.
 	var p := player.global_position
-	if not in_basin(p):
-		return
 	var feet := p.y - 0.8
-	# Remember where she last stood safe (never on a Sinker Stone: it might be down when she's put back)
-	if player.is_on_floor() and feet > SURFACE + 0.05:
+	if in_basin(p) and player.is_on_floor() and feet > SURFACE + 0.05:
 		_safe_t -= delta
 		if _safe_t <= 0.0:
 			_safe_t = 0.2
 			var under := _standing_on()
 			if under and under.is_in_group("swamp_safe"):
 				last_safe = p + Vector3(0, 0.2, 0)
-	if feet < SURFACE - 0.02 and not _floating:
-		var b: Variant = player.get("burrow")
-		if b != null and is_instance_valid(b) and bool(b.get("active")):
-			return
-		poison_bump(p)
+	wading = in_basin(p) and feet < SURFACE - 0.02 and not _floating
+	var b: Variant = player.get("burrow")
+	if wading and b != null and is_instance_valid(b) and bool(b.get("active")):
+		wading = false
+	since_wet = 0.0 if wading else since_wet + delta
+	if wading:
+		poison_level += delta / float(POISON_FILL.get(kind, 10.0))
+		if _told <= 0.0 and not _warned:
+			_warned = true
+			_told = POISON_TELL
+			Game.message("Yuck! Poison goo! Get out before the bar fills." if poison else "This murky water's poison! Don't stay in long.")
+		_drip -= delta
+		if _drip <= 0.0:
+			_drip = 0.35
+			Fx.burst(self, p + Vector3(0, 0.6, 0), (lay.water.glow_colour as Color) if poison else (lay.water.scum as Color).lightened(0.3),
+				3, 0.06, 1.2, 1.5, 0.6)
+		if poison_level >= 1.0:
+			poison_bump(p)
+	else:
+		poison_level = maxf(poison_level - POISON_DRAIN * delta, 0.0)
+	_show_meter()
+
+
+func _show_meter() -> void:
+	var hud := get_tree().get_first_node_in_group("hud")
+	if hud and hud.has_method("set_poison"):
+		hud.call("set_poison", poison_level > 0.001, poison_level, wading)
+
+
+func _exit_tree() -> void:
+	poison_level = 0.0
+	wading = false
+	if is_inside_tree():
+		_show_meter()
 
 
 func poison_bump(from: Vector3) -> void:
-	# Super poison! A bump (when she can be hurt), and back where she last stood safe
+	# The poison meter's full: a bump (when she can be hurt), and it drops back a bit. Stay in, and it fills again.
 	bumps += 1
+	poison_level = POISON_AFTER
 	if not player.call("is_invulnerable"):
 		player.call("hurt", 1, from + Vector3(0.01, 0, 0))
-	player.velocity = Vector3.ZERO
-	player.global_position = last_safe
-	var col: Color = lay.water.glow_colour
-	Fx.burst(self, Vector3(from.x, SURFACE + 0.1, from.z), col, 18, 0.1, 3.5, -6.0, 0.7)
-	Fx.burst(self, last_safe, col, 10, 0.08, 2.0, 0.0, 0.5)
+	var col: Color = lay.water.glow_colour if poison else lay.water.scum
+	Fx.burst(self, from + Vector3(0, 0.8, 0), col, 18, 0.1, 3.5, -6.0, 0.7)
 	Juice.blip("squish", 0.5, -2.0)
 	if _told <= 0.0:
 		_told = POISON_TELL
-		Game.message("Yuck! Super poison! Keep to the stones.")
+		Game.message("Ow! The poison got you! Climb out!")
 
 
 func _vents_step(delta: float) -> void:

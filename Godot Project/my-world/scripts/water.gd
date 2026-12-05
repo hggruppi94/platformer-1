@@ -11,6 +11,8 @@ var kind := "water"
 var speed_scale := 0.6
 var gravity_scale := 1.0
 var fall_cap := 1000.0
+var no_jump := false                                # (the swamps: no jumping or rolling while she's in it)
+var tint := Color(0.8, 1.0, 0.9)                    # the splashes' colour
 
 const FEET := 0.8
 var _player: CharacterBody3D
@@ -38,7 +40,7 @@ func _physics_process(delta: float) -> void:
 		if wet:
 			_player.call("enter_zone", self)
 			Audio.play_at("splash", Vector3(p.x, water_y, p.z), -2.0)
-			Fx.burst(self, Vector3(p.x, water_y, p.z), Color(0.75, 1.0, 0.85, 0.85), 18, 0.1, 3.0, -8.0, 0.8, 40.0)
+			Fx.burst(self, Vector3(p.x, water_y, p.z), Color(tint, 0.85), 18, 0.1, 3.0, -8.0, 0.8, 40.0)
 		else:
 			_player.call("exit_zone", self)
 	if not _inside:
@@ -47,7 +49,7 @@ func _physics_process(delta: float) -> void:
 	if Vector2(_player.velocity.x, _player.velocity.z).length() > 1.0 and _fx <= 0.0:
 		_fx = 0.3
 		Fx.ripple(self, Vector3(p.x, water_y + 0.02, p.z))
-		Fx.burst(self, Vector3(p.x, water_y + 0.05, p.z), Color(0.8, 1.0, 0.9, 0.8), 5, 0.07, 2.2, -8.0, 0.6, 35.0)
+		Fx.burst(self, Vector3(p.x, water_y + 0.05, p.z), Color(tint, 0.8), 5, 0.07, 2.2, -8.0, 0.6, 35.0)
 
 
 func _in_outline(x: float, z: float) -> bool:
