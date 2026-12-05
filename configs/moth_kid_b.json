@@ -1,0 +1,199 @@
+{
+ "name": "moth_kid_b2",
+ "about": "A Moonwatch moth kid (Midnight faction), Hayden's pick set B 2 (Dec 4 2026)., redrawn with short velvety plush fur (Dec 5 2026) so Pixal3D builds a clean shape. Turnaround from that, Pixal3D multi-view, colours projected back, smoothed. No baked detail (AI-made).",
+ "height": 1.1,
+ "weight_rules": false,
+ "secondary": false,
+ "front": "ai3d_out/faction_leaders/moth_kid_b2/build/front.png",
+ "rig": {
+  "box": [
+   110,
+   100,
+   960,
+   930
+  ],
+  "torso_edge": [
+   410,
+   635
+  ],
+  "shoulder_inner": [
+   440,
+   600
+  ],
+  "armpit": 620,
+  "joints": {
+   "hips": [
+    515,
+    790
+   ],
+   "spine": [
+    515,
+    700
+   ],
+   "chest": [
+    515,
+    620
+   ],
+   "neck": [
+    515,
+    550
+   ],
+   "head_top": [
+    515,
+    275
+   ],
+   "shoulder.R": [
+    395,
+    580
+   ],
+   "elbow.R": [
+    360,
+    670
+   ],
+   "wrist.R": [
+    345,
+    740
+   ],
+   "fingers.R": [
+    340,
+    770
+   ],
+   "shoulder.L": [
+    635,
+    580
+   ],
+   "elbow.L": [
+    670,
+    670
+   ],
+   "wrist.L": [
+    690,
+    740
+   ],
+   "fingers.L": [
+    695,
+    770
+   ],
+   "hip.R": [
+    470,
+    800
+   ],
+   "knee.R": [
+    465,
+    850
+   ],
+   "ankle.R": [
+    455,
+    900
+   ],
+   "hip.L": [
+    565,
+    800
+   ],
+   "knee.L": [
+    570,
+    850
+   ],
+   "ankle.L": [
+    580,
+    900
+   ]
+  }
+ },
+ "parts": [
+  {
+   "name": "Pin",
+   "rgb": [
+    [
+     220,
+     180,
+     60
+    ],
+    [
+     200,
+     160,
+     50
+    ]
+   ],
+   "z": [
+    0.25,
+    0.55
+   ],
+   "absx": [
+    0,
+    0.1
+   ]
+  },
+  {
+   "name": "Navy",
+   "rgb": [
+    [
+     40,
+     50,
+     110
+    ],
+    [
+     55,
+     65,
+     125
+    ],
+    [
+     30,
+     35,
+     80
+    ],
+    [
+     70,
+     80,
+     140
+    ]
+   ]
+  },
+  {
+   "name": "Fur",
+   "rgb": [
+    [
+     215,
+     215,
+     220
+    ],
+    [
+     190,
+     190,
+     200
+    ],
+    [
+     235,
+     235,
+     240
+    ],
+    [
+     170,
+     170,
+     182
+    ]
+   ]
+  },
+  {
+   "name": "Eyes",
+   "rgb": [
+    [
+     20,
+     15,
+     15
+    ],
+    [
+     250,
+     250,
+     250
+    ]
+   ],
+   "z": [
+    0.5,
+    0.8
+   ]
+  }
+ ],
+ "voxel_weights": true,
+ "limb_blend": 0.03
+}
