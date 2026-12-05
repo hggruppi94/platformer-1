@@ -143,7 +143,8 @@ the pick at angle 0.6, then the right side and back from that front. Plain Qwen 
 - **The castle school (Bojnice, the Void) inside and out** with the new graphic look: "redo the school inside with
   the new graphical updates", "and the outside tbh", "bojnice castle". Inside is tools/build_school.gd (3 floors,
   atrium, Entrance Garden), outside tools/build_town.gd (real-size footprint, too big for one AI model: it needs a
-  plan of its own).
+  plan of its own). The outside is to be based on the real Bojnice Castle; its layout already comes from
+  OpenStreetMap through tools/fetch_bojnice.py.
 - **Old Oak Elementary's inside** (Stars Hollow's school room, scripts/insides.gd) with the new look, after its new
   outside model (being rebuilt now, without a base).
 - Both are rows in docs/art/everything_inventory.csv.
