@@ -463,7 +463,7 @@ func _town_layout() -> void:
 	var off_map := []
 	for n in ["Crumb & Cauldron Bakery", "Gizmo & Gumdrop Toys", "Lantern Hill Library", "Town Hall", "Fire Station No. 1",
 			"Cobweb Corner Antiques", "Nuts & Bolts Hardware", "Old Oak Elementary", "Hollow Skate Yard", "Hollow Diner",
-			"Turn the Page Books", "Corner Market", "Maple Inn", "Home", "Dance Studio", "Covered Bridge"]:
+			"Black, White & Read Bookstore", "Corner Market", "Maple Inn", "Home", "Dance Studio", "Covered Bridge"]:
 		if not n in names:
 			off_map.append(n)
 	for b in tm._earth.buildings:

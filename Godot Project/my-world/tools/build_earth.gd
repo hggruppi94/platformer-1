@@ -2,7 +2,7 @@ extends SceneTree
 
 # Builds res://scenes/earth/earth.tscn: the Earth town where the player lives, a cozy autumn town with a Halloween
 # feel (jack-o'-lanterns, orange and purple string lights, scarecrows, mist on the pond). In the middle, the town green
-# with its white gazebo and a street round it: the Hollow Diner, Turn the Page Books, the Corner Market, the Maple Inn,
+# with its white gazebo and a street round it: the Hollow Diner, Black, White & Read Bookstore, the Corner Market, the Maple Inn,
 # the Town Hall (walk in: town meetings happen there) and the homes on the south side, the middle one the player's own
 # (walk in: their bed is inside, and a new game starts there). Past the green's southeast corner, the old red barn is
 # the dance studio. By the old oak is the portal to the Void, open during the Shift. Logic: scripts/earth_world.gd.
@@ -547,7 +547,7 @@ func _buildings() -> void:
 	_building("Hollow Diner", Vector3(-9, 0, -back), 0.0, Vector3(10, 4.2, 8), Color(0.75, 0.3, 0.25), Color(0.25, 0.22, 0.22),
 		"Hollow Diner", Color(0.2, 0.45, 0.35))
 	_building("Bookshop", Vector3(9, 0, -back), 0.0, Vector3(9, 5.0, 8), Color(0.35, 0.45, 0.4), Color(0.3, 0.2, 0.18),
-		"Turn the Page Books", Color(0.55, 0.2, 0.25))
+		"Black, White & Read Bookstore", Color(0.55, 0.2, 0.25))
 	# East side
 	_building("Corner Market", Vector3(back, 0, -8), -PI / 2, Vector3(10, 4.0, 8), Color(0.92, 0.88, 0.78), Color(0.35, 0.3, 0.3),
 		"Corner Market", Color(0.25, 0.4, 0.6))

@@ -161,6 +161,24 @@
    8.0
   ]
  },
+ "res://models/buildings/stars_hollow/library.glb": {
+  "building": "Library",
+  "door": [
+   2.0,
+   2.79999995231628
+  ],
+  "door_at": [
+   0.0,
+   1.39999997615814,
+   6.5
+  ],
+  "kind": "walk_in",
+  "size": [
+   16.0,
+   6.5,
+   13.0
+  ]
+ },
  "res://models/buildings/stars_hollow/maple_inn.glb": {
   "building": "Maple Inn",
   "door": [

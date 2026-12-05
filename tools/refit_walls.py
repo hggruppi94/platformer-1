@@ -19,11 +19,12 @@ from mathutils.bvhtree import BVHTree
 
 a = sys.argv[sys.argv.index("--") + 1:]
 KEY, SRC, OUT = a[0], a[1], a[2]
+# (an optional 4th argument: the most it may grow, in place of GROW_MAX)
 ROOT = Path(__file__).resolve().parent.parent / "Godot Project" / "my-world"
 B = json.load(open(ROOT / "models" / "buildings" / "boxes.json", encoding="utf-8"))[KEY]
 SX, SY, SZ = B["size"]
 # How far the model's walls stand outside the old walls (the room's own outer faces are the old walls)
-MARGIN = 0.08
+MARGIN = 0.2
 # Below this the model is its base or steps: cut away whatever of it stands outside the walls' footprint
 BASE_TOP = 0.45
 # The base may reach this far past the footprint of what stands on it
@@ -33,8 +34,21 @@ BASE_KEEP = 0.4
 # the corners of each model's box, so the back and sides are kept tighter than that (tools/dump_flat_round.gd shows
 # how far the flat ground reaches round a building, and whether a model's box corners roll)
 REACH_MAX = (2.2, 6.5, 1.4)
-# The most a model may be grown to hide its room (more and it no longer looks like its picture: say so instead)
-GROW_MAX = 1.6
+# Each building's own: models/buildings/flat_round.json (tools/dump_flat_round.gd) says how far the ground is flat on
+# each side, and the model may reach to a metre short of that (no more than the front's 6.5 m). Left, right, front, back.
+REACH = [REACH_MAX[0], REACH_MAX[0], REACH_MAX[1], REACH_MAX[2]]
+_flat_file = ROOT / "models" / "buildings" / "flat_round.json"
+if _flat_file.exists():
+    _flat = json.load(open(_flat_file, encoding="utf-8")).get(B["building"])
+    if _flat:
+        REACH = [min(_flat[k] - 1.0, REACH_MAX[1]) for k in ("left", "right", "front", "back")]
+print("REACH left %.1f right %.1f front %.1f back %.1f" % tuple(REACH))
+# The most a model may be grown to hide its room. It grows about as much each way, so it keeps its picture's shape;
+# the models come out of prop_remesh.py fitted to a box with room for porches and roofs, so their walls are often
+# far smaller than the room (the Blastoff House's about half)
+GROW_MAX = float(a[3]) if len(a) > 3 else 2.6
+# How far the model is sunk into the ground
+SINK = 0.15
 
 
 def g2b(x, y, z):
@@ -66,7 +80,7 @@ def room_points(margin):
     # Points just outside the room's walls and ceiling, each with the way out from it
     pts = []
     for h in (0.6, SY * 0.35, SY * 0.65, SY * 0.95):
-        for f in [i / 10 for i in range(-9, 10)]:
+        for f in [i / 10 for i in range(-10, 11)]:  # out to the very corners
             pts.append(((SX / 2 + margin, h, f * SZ / 2), (1, 0, 0)))
             pts.append(((-SX / 2 - margin, h, f * SZ / 2), (-1, 0, 0)))
             pts.append(((f * SX / 2, h, SZ / 2 + margin), (0, 0, 1)))
@@ -110,6 +124,23 @@ def apply(k):
             v.co = g2b(sx * x + cx, sy * y, sz * z + cz)
         o.data.update()
 
+
+# Start from the walls' middle: a model fitted to fit_building.py's box (which reaches further out at the front, for
+# porches and steps) has its walls well forward of the room, further than the shifts tried below reach. The middle of
+# what stands at wall height (its 2% strays left out) goes over the room's middle first.
+band = [b2g(v.co) for o in meshes for v in o.data.vertices]
+band = [g for g in band if SY * 0.3 < g[1] < SY * 0.8]
+if band:
+    bx = sorted(g[0] for g in band)
+    bz = sorted(g[2] for g in band)
+    k2 = max(1, len(bx) // 50)
+    c0x, c0z = (bx[k2] + bx[-k2]) / 2, (bz[k2] + bz[-k2]) / 2
+    for o in meshes:
+        for v in o.data.vertices:
+            x, y, z = b2g(v.co)
+            v.co = g2b(x - c0x, y, z - c0z)
+        o.data.update()
+    print("CENTRE moved %.2f %.2f" % (-c0x, -c0z))
 
 t = tree()
 walls, roof = room_points(0.0)
@@ -184,6 +215,12 @@ best = kk
 print("FIT turn %.0f deg, stretch x %.3f z %.3f y %.3f, shift %.2f %.2f" % (math.degrees(best[0]), best[1], best[2],
       best[5], best[3], best[4]))
 apply(best)
+# Sink it a little into the ground: the foot of a model's walls curls in, and the foot of the room's walls showed at
+# the corners of the first refits
+for o in meshes:
+    for v in o.data.vertices:
+        v.co.z -= SINK
+    o.data.update()
 
 # Cut away the flat base where it spreads past everything standing on it (the porches, steps and posts stay: the
 # building's footprint is taken from what stands above the base, its 1% strays left out)
@@ -200,10 +237,10 @@ for o in meshes:
         gs = [b2g(v.co) for v in f.verts]
         cx = sum(g[0] for g in gs) / len(gs)
         cz = sum(g[2] for g in gs) / len(gs)
-        # Nothing may stand past the flat ground round the old walls (REACH_MAX): by the middle of each face, so
+        # Nothing may stand past the flat ground round the old walls (REACH): by the middle of each face, so
         # the big flat faces of a wall at the limit stay whole, but by every corner for the base's big flat faces
         low = max(g[1] for g in gs) <= BASE_TOP
-        if any(abs(x) > SX / 2 + REACH_MAX[0] or z > SZ / 2 + REACH_MAX[1] or z < -SZ / 2 - REACH_MAX[2]
+        if any(x < -SX / 2 - REACH[0] or x > SX / 2 + REACH[1] or z > SZ / 2 + REACH[2] or z < -SZ / 2 - REACH[3]
                for x, z in ([(g[0], g[2]) for g in gs] if low else [(cx, cz)])):
             gone.append(f)
             continue
@@ -219,5 +256,9 @@ for o in meshes:
 
 t = tree()
 print("AFTER", B["building"], "pokes", bad_of(t, walls, k0) + bad_of(t, roof, k0), "of", n_all, "base faces cut", cut)
+# Where the room still shows (height, which way it faces, along the wall), to judge whether it matters
+seen = [(round(p[1], 1), d, round(p[2] if d[0] else p[0], 1)) for p, d in walls + roof if bad_of(t, [(p, d)], k0)]
+if seen:
+    print("SEEN", seen[:20])
 bpy.ops.export_scene.gltf(filepath=OUT, export_format="GLB", use_selection=False)
 print("REFIT done", OUT)

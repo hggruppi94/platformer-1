@@ -26,7 +26,7 @@ const DIR := "res://models/buildings/"
 # Which buildings, in which scene, and where their model lives (DIR + place folder + snake_case name + ".glb")
 const SCENES := {
 	"res://scenes/earth/earth.tscn": ["Earth Town Hall", "Bakery", "Toy Shop", "Fire Station", "Hardware Store", "School",
-		"Hollow Diner", "Maple Inn", "Corner Market", "Bookshop", "My Home", "Blastoff House", "Dance Studio"],
+		"Hollow Diner", "Maple Inn", "Corner Market", "Bookshop", "My Home", "Blastoff House", "Dance Studio", "Library"],
 	"res://scenes/town/town.tscn": ["Town Hall", "Potion Shop", "Observatory", "Nina's House"],
 }
 const PLACE := {"res://scenes/earth/earth.tscn": "stars_hollow", "res://scenes/town/town.tscn": "void_town"}

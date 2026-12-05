@@ -1,0 +1,86 @@
+{
+  "Bakery": {
+    "back": 3.5,
+    "front": 12.0,
+    "left": 12.0,
+    "right": 12.0
+  },
+  "Blastoff House": {
+    "back": 4.0,
+    "front": 12.0,
+    "left": 4.0,
+    "right": 5.0
+  },
+  "Bookshop": {
+    "back": 12.0,
+    "front": 12.0,
+    "left": 12.0,
+    "right": 4.0
+  },
+  "Corner Market": {
+    "back": 3.25,
+    "front": 12.0,
+    "left": 4.0,
+    "right": 12.0
+  },
+  "Dance Studio": {
+    "back": 5.5,
+    "front": 12.0,
+    "left": 5.5,
+    "right": 5.5
+  },
+  "Earth Town Hall": {
+    "back": 4.25,
+    "front": 12.0,
+    "left": 12.0,
+    "right": 12.0
+  },
+  "Fire Station": {
+    "back": 3.25,
+    "front": 12.0,
+    "left": 12.0,
+    "right": 3.75
+  },
+  "Hardware Store": {
+    "back": 3.5,
+    "front": 12.0,
+    "left": 12.0,
+    "right": 12.0
+  },
+  "Hollow Diner": {
+    "back": 12.0,
+    "front": 12.0,
+    "left": 4.5,
+    "right": 12.0
+  },
+  "Library": {
+    "back": 4.0,
+    "front": 12.0,
+    "left": 4.0,
+    "right": 12.0
+  },
+  "Maple Inn": {
+    "back": 3.5,
+    "front": 12.0,
+    "left": 12.0,
+    "right": 12.0
+  },
+  "My Home": {
+    "back": 4.25,
+    "front": 12.0,
+    "left": 12.0,
+    "right": 12.0
+  },
+  "School": {
+    "back": 4.0,
+    "front": 12.0,
+    "left": 4.0,
+    "right": 4.0
+  },
+  "Toy Shop": {
+    "back": 3.5,
+    "front": 12.0,
+    "left": 12.0,
+    "right": 12.0
+  }
+}

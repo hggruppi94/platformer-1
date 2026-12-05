@@ -143,7 +143,7 @@
   },
   "bookseller": {
     "frame": "Bookshop",
-    "who": "Mr. Page, Turn the Page Books (the bargain cart out front)",
+    "who": "Mr. Page, Black, White & Read Bookstore (the bargain cart out front)",
     "props": [
       {"kind": "book_cart", "at": [-2.7, 4.75]}
     ],

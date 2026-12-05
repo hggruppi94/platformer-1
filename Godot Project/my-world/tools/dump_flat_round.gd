@@ -1,8 +1,10 @@
-﻿extends SceneTree
+extends SceneTree
 
 # Prints how far the flat ground reaches round a building's walls on each side (5 Dec 2026, tools/refit_walls.py):
 # an AI-made model may stand out past its walls only as far as the ground stays flat, or test_earth finds it built on
-# the rolling hills. Runs headless:  godot --headless --script res://tools/dump_flat_round.gd -- "Fire Station" ...
+# the rolling hills. Runs headless:  godot --headless --script res://tools/dump_flat_round.gd -- ["Fire Station" ...]
+# With no names it does every Stars Hollow building that gets a model and writes models/buildings/flat_round.json,
+# which tools/refit_walls.py reads for how far each model may reach on each side.
 
 const EarthLand := preload("res://scripts/earth_land.gd")
 const Models := preload("res://scripts/building_models.gd")
@@ -10,6 +12,10 @@ const Models := preload("res://scripts/building_models.gd")
 
 func _init() -> void:
 	var names := OS.get_cmdline_user_args()
+	var write := names.is_empty()
+	if write:
+		names = PackedStringArray(Models.SCENES["res://scenes/earth/earth.tscn"])
+	var all := {}
 	var scene := (load("res://scenes/earth/earth.tscn") as PackedScene).instantiate()
 	for n in names:
 		var g := scene.find_child(n, true, false) as Node3D
@@ -34,6 +40,7 @@ func _init() -> void:
 				reach = minf(reach, d)
 			out[side[0]] = reach
 		print("FLAT ", n, " ", out)
+		all[n] = out
 		# And the model's own box (as test_earth's built-on check sees it): which of its corners and edges roll
 		var file := Models.model_path("res://scenes/earth/earth.tscn", n)
 		if ResourceLoader.exists(file):
@@ -49,6 +56,11 @@ func _init() -> void:
 							print("ROLLS ", n, " model corner ", lp, " rolls ", EarthLand.rolls(p.x, p.z))
 			m.free()
 	scene.free()
+	if write:
+		var fa := FileAccess.open("res://models/buildings/flat_round.json", FileAccess.WRITE)
+		fa.store_string(JSON.stringify(all, "  ", true))
+		fa.close()
+		print("WROTE res://models/buildings/flat_round.json")
 	quit()
 
 

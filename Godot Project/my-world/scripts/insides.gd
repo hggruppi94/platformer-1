@@ -34,7 +34,7 @@ const ROOMS := {
 	"Hollow Diner": {"size": Vector3(10, 4.2, 8), "paper": Color(0.96, 0.9, 0.78), "floor": "checker",
 		"furnish": "_diner", "shop": Vector3(0.6, 1.0, -0.6)},
 	"Bookshop": {"size": Vector3(9, 5.0, 8), "paper": Color(0.78, 0.86, 0.78), "floor": Color(0.5, 0.33, 0.2),
-		"furnish": "_bookshop", "label": "Turn the Page Books"},
+		"furnish": "_bookshop", "label": "Black, White & Read Bookstore"},
 	"Corner Market": {"size": Vector3(10, 4.0, 8), "paper": Color(0.95, 0.95, 0.9), "floor": Color(0.82, 0.8, 0.74),
 		"furnish": "_market", "shop": Vector3(-2.6, 1.0, 1.4)},
 	"Maple Inn": {"size": Vector3(11, 6.5, 8), "paper": Color(0.86, 0.8, 0.9), "floor": Color(0.45, 0.28, 0.18),
@@ -727,7 +727,7 @@ static func _variant(f: Node3D) -> int:
 # The rest of Stars Hollow's rooms
 # -----------------------------------------------------------------------------
 static func _bookshop(f: Node3D, size: Vector3) -> void:
-	# Turn the Page Books: shelves all round, a reading nook with an armchair and a lamp, a table of staff picks, the
+	# Black, White & Read Bookstore: shelves all round, a reading nook with an armchair and a lamp, a table of staff picks, the
 	# rolling ladder, and Mr. Page's counter with the shop cat asleep on it
 	var hw := size.x / 2.0 - WALL
 	var hd := size.z / 2.0 - WALL
