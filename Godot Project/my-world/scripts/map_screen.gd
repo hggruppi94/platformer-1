@@ -56,11 +56,18 @@ const SNAP_PIXELS := 1024
 
 # Zoom: 1 shows the whole map; ZOOM_MAX is that much closer
 const ZOOM_MAX := 6.0
+# The four clock quarters round the Void (scripts/quarters.gd; Hayden, 5 Dec 2026: "theyre not on the map"). Once
+# they're open (after The First Night) the Void's map widens to this many metres across, the same middle, so all four
+# fit round the town's picture: each one drawn as its own coloured land, with its pass and a marker at the pass's mouth.
+const QUARTER_FRAME_M := 790.0
+const QSTREAM := preload("res://scripts/quarter_stream.gd")
+const QLEVEL := preload("res://scripts/quarter_level.gd")
 const ZOOM_STEP := 1.5                              # a button, a key or a click of the wheel (the wheel goes in smaller steps)
 
 # The kinds of things on the maps, in the order the list shows them: [id, name in the list]
 const KINDS := [["quests", "Quest stars"], ["people", "People"], ["homes", "People at home"], ["places", "Places & shops"],
-	["portals", "Portals"], ["races", "Races"], ["boosters", "Boosters"], ["watches", "Watches found"], ["hidden", "Hidden places"]]
+	["portals", "Portals"], ["races", "Races"], ["boosters", "Boosters"], ["watches", "Watches found"], ["hidden", "Hidden places"],
+	["quarters", "The four quarters"]]
 # Each followed quest's star colour, in the order they were followed
 const STAR_COLOURS := [Color(1.0, 0.85, 0.2), Color(1.0, 0.5, 0.75), Color(0.4, 0.9, 1.0), Color(0.6, 1.0, 0.45),
 	Color(1.0, 0.62, 0.3), Color(0.8, 0.65, 1.0)]
@@ -126,6 +133,7 @@ var _snap_failed := 0                                # the scene whose picture c
 var _scene_id := 0
 var _scene_age := 0.0                                # seconds since the scene she's in started
 # The big map's view
+var _frame_was := 0.0                                # (the Void's map's width last time: it widens once the quarters open)
 var zoom := 2.0                                      # opens a little zoomed in on you; kept as the player leaves it
 var _focus := Vector2(0.5, 0.5)                      # the map point (0..1) in the middle of the view
 var _dragging := false
@@ -180,7 +188,30 @@ func to_map(world: Vector3) -> Vector2:
 		return Vector2((world.x - _earth_center.x) / _earth_size + 0.5, (world.z - _earth_center.y) / _earth_size + 0.5)
 	if has_snap():
 		return Vector2((world.x - _snap.center.x) / _snap.size + 0.5, (world.z - _snap.center.y) / _snap.size + 0.5)
-	return Vector2((world.x - _center.x) / _size_m + 0.5, (world.z - _center.y) / _size_m + 0.5)
+	var m := town_frame_m()
+	return Vector2((world.x - _center.x) / m + 0.5, (world.z - _center.y) / m + 0.5)
+
+
+func quarters_open() -> bool:
+	# The clock quarters are on the Void's map once they're open (nothing's said about them before: no spoilers)
+	var q := get_node_or_null("/root/Quarters")
+	return q != null and bool(q.call("open"))
+
+
+func town_frame_m() -> float:
+	# How many metres across the Void's map is: the town's picture, or wider once the quarters are open
+	return maxf(QUARTER_FRAME_M, _size_m) if quarters_open() else _size_m
+
+
+func picture_part() -> Rect2:
+	# Where the town's picture sits on the Void's map (0..1): all of it, or the middle once the map's widened
+	var k := _size_m / town_frame_m()
+	return Rect2(Vector2.ONE * (0.5 - k / 2.0), Vector2.ONE * k)
+
+
+func zoom_max() -> float:
+	# ZOOM_MAX as close as before on the town itself, however wide the map is
+	return ZOOM_MAX * town_frame_m() / _size_m if in_town() else ZOOM_MAX
 
 
 func in_town() -> bool:
@@ -233,6 +264,9 @@ func place_name() -> String:
 	if on_earth():
 		return "Home on Earth"
 	if in_town() or s == null:
+		var q := str(Quarters.here()) if in_town() and quarters_open() else ""
+		if Quarters.QUARTERS.has(q):
+			return str(Quarters.info(q).name).capitalize()
 		return "The Void"
 	var path := s.scene_file_path
 	if Portals.is_world_scene(path):
@@ -447,6 +481,8 @@ func legend_kinds() -> Array:
 		out.append("watches")
 	if not hidden_found().is_empty():
 		out.append("hidden")
+	if in_town() and quarters_open():
+		out.append("quarters")
 	return out
 
 
@@ -508,6 +544,11 @@ func map_view_node() -> Control:
 
 func _process(delta: float) -> void:
 	_time += delta
+	# The Void's map widens when the quarters open: the zoom goes up the same, so the town looks the same size as before
+	var frame := town_frame_m()
+	if _frame_was > 0.0 and not is_equal_approx(frame, _frame_was):
+		zoom = clampf(zoom * frame / _frame_was, 1.0, ZOOM_MAX * frame / _size_m)
+	_frame_was = frame
 	var s := get_tree().current_scene
 	if s and s.get_instance_id() != _scene_id:
 		_scene_id = s.get_instance_id()
@@ -565,7 +606,10 @@ func _process(delta: float) -> void:
 			_mini_world.queue_redraw()
 		_mini_world.position = _mini_origin - _world_origin
 		if _mini_tex.visible:
-			_show_window(_earth_tex if earth_pic else (_snap.tex if has_snap() else _texture), full)
+			if earth_pic or has_snap():
+				_show_window(_earth_tex if earth_pic else _snap.tex, full)
+			else:
+				_show_window(_texture, full, picture_part())
 		_mini_overlay.queue_redraw()
 
 
@@ -596,7 +640,7 @@ func _map_metres() -> float:
 		return _earth_size
 	if has_snap():
 		return float(_snap.size)
-	return _size_m
+	return town_frame_m()
 
 
 func _bake_earth(full: float, sig: String) -> void:
@@ -625,20 +669,22 @@ func _bake_earth(full: float, sig: String) -> void:
 	_earth_tex_sig = sig
 
 
-func _show_window(tex: Texture2D, full: float) -> void:
+func _show_window(tex: Texture2D, full: float, part := Rect2(0, 0, 1, 1)) -> void:
 	# Show just the part of the place's picture that's inside the minimap: the window, in the whole map's minimap
-	# pixels, cut down to the map's edges, then the same part of the picture
+	# pixels, cut down to the picture's edges (part: where the picture is on the map, 0..1), then the same part of it
 	if tex == null or full <= 0.0:
 		_mini_tex.visible = false
 		return
 	var seen := _mini_seen()
-	var view := Rect2(seen.position - _mini_origin, seen.size).intersection(Rect2(Vector2.ZERO, Vector2.ONE * full))
+	var pic := Rect2(part.position * full, part.size * full)
+	var view := Rect2(seen.position - _mini_origin, seen.size).intersection(pic)
 	if view.size.x <= 0.0 or view.size.y <= 0.0:
 		_mini_tex.visible = false
 		return
-	var k := Vector2(tex.get_width(), tex.get_height()) / full
+	_mini_tex.visible = true
+	var k := Vector2(tex.get_width(), tex.get_height()) / pic.size
 	_mini_window.atlas = tex
-	_mini_window.region = Rect2(view.position * k, view.size * k)
+	_mini_window.region = Rect2((view.position - pic.position) * k, view.size * k)
 	_mini_tex.position = _mini_origin + view.position
 	_mini_tex.size = view.size
 
@@ -696,7 +742,7 @@ func zoom_by(by: float, at := Vector2(-1, -1)) -> void:
 		at = a.get_center()
 	var r := _map_rect()
 	var u := (at - r.position) / r.size.x
-	zoom = clampf(zoom * by, 1.0, ZOOM_MAX)
+	zoom = clampf(zoom * by, 1.0, zoom_max())
 	var side := minf(a.size.x, a.size.y) * zoom
 	_focus = _clamp_focus((a.get_center() - at) / side + u, side, a)
 	_overlay.queue_redraw()
@@ -916,6 +962,15 @@ func _legend_icon(c: Control, kind: String, at: Vector2, r: float) -> void:
 			_watch(c, at, r * 0.8)
 		"hidden":
 			_hidden_mark(c, at, r * 0.9)
+		"quarters":
+			# a little clock face, its four quarters in their colours (Midnight at the top, round clockwise)
+			for i in Quarters.ORDER.size():
+				var a0 := -PI * 0.75 + i * PI / 2.0
+				var pts := PackedVector2Array([at])
+				for j in 7:
+					pts.append(at + Vector2.from_angle(a0 + j * PI / 12.0) * r)
+				c.draw_colored_polygon(pts, Quarters.info(Quarters.ORDER[i]).colour)
+			c.draw_arc(at, r, 0, TAU, 20, Color(1, 1, 1, 0.8), 1.5)
 
 
 # -----------------------------------------------------------------------------
@@ -1140,8 +1195,9 @@ func _place_picture() -> void:
 	_map.visible = (in_town() or has_snap()) and not on_earth()
 	_map.texture = _snap.tex if has_snap() else _texture
 	var r := _map_rect()
-	_map.position = r.position
-	_map.size = r.size
+	var part := Rect2(0, 0, 1, 1) if has_snap() else picture_part()
+	_map.position = r.position + part.position * r.size
+	_map.size = part.size * r.size
 
 
 func _fs(px: float) -> int:
@@ -1279,6 +1335,8 @@ func _draw_full() -> void:
 	if on_earth():
 		_draw_earth(c, r.position, r.size.x, true)
 	elif in_town():
+		if quarters_open() and shows("quarters"):
+			_draw_quarters(c, r.position, r.size.x, true)
 		for d in DISTRICTS:
 			_text(c, r.position + to_map(Vector3(d[1].x, 0, d[1].y)) * r.size, d[0], _fs(24 if names_shown() else 17), Color(1, 1, 0.85), true, true)
 	_draw_people(c, r)
@@ -1347,7 +1405,7 @@ func _draw_full() -> void:
 func names_shown() -> bool:
 	# Zoomed right out the map's too small for every name: only the big ones show (the districts, the stars' colours
 	# are in the list); zoom in and the rest come in
-	return zoom >= 1.6
+	return zoom >= 1.6 * (town_frame_m() / _size_m if in_town() else 1.0)
 
 
 func _draw_people(c: Control, r: Rect2) -> void:
@@ -1421,6 +1479,8 @@ func _draw_mini_world() -> void:
 	var c := _mini_world
 	var origin := _world_origin
 	var scale := _mini_scale_px()
+	if in_town() and quarters_open() and shows("quarters"):
+		_draw_quarters(c, origin, scale, false)
 	_draw_races(c, origin, scale, false, _mini_tracks)
 	_draw_mini_places(c, origin, scale, false)
 	_draw_boosters(c, origin, scale, false, _mini_boosters)
@@ -1668,3 +1728,64 @@ func _draw_earth(c: Control, origin: Vector2, size: float, full: bool, with_port
 		_text(c, at + Vector2(0, _fs(4)), str(bd[0]), _fs(13), col, true, true)
 	for l in _earth.labels:
 		_text(c, _ep(origin, size, l[1], l[2]), str(l[0]), _fs(16), Color(0.85, 0.95, 1.0), true, true)
+
+
+# -----------------------------------------------------------------------------
+# The four clock quarters round the Void (scripts/quarters.gd, scripts/quarter_stream.gd)
+# -----------------------------------------------------------------------------
+func quarter_marks() -> Array:
+	# Each quarter as the maps draw it: its middle, how far its land reaches, its pass from the town's wall (the mouth)
+	# out to its land, and its names and colours
+	var out := []
+	for id in Quarters.ORDER:
+		var q: Dictionary = Quarters.info(id)
+		var mid: Vector2 = QSTREAM.origin_of(id)
+		var o: Vector2 = QSTREAM.out_of(id)
+		var pass_info: Dictionary = QLEVEL.PASSES.get(id, {})
+		out.append({"id": id, "mid": mid, "radius": QLEVEL.WALL_R, "mouth": QSTREAM.mouth_of(id),
+			"pass_end": mid - o * QLEVEL.WALL_R * 0.9, "out": o,
+			"name": str(q.name).substr(4).capitalize() if str(q.name).begins_with("the ") else str(q.name),
+			"faction": str(q.faction).capitalize(), "pass": str(pass_info.get("name", "the pass")).capitalize(),
+			"colour": q.colour, "trim": q.trim, "glow": q.glow,
+			"rock": pass_info.get("rock", Color(0.6, 0.5, 0.45))})
+	return out
+
+
+func _draw_quarters(c: Control, origin: Vector2, size: float, full: bool) -> void:
+	# Each quarter: its land (a round of its colour, trimmed), the pass up to it, and an arch at the pass's mouth.
+	# On the big map they're named (the quarter, its faction and the pass once zoomed in); the minimap has no words.
+	var px := size / _map_metres()                       # pixels to the metre
+	var here := str(Quarters.here()) if is_instance_valid(nina()) else ""
+	for q in quarter_marks():
+		var mid: Vector2 = origin + to_map(Vector3(q.mid.x, 0, q.mid.y)) * size
+		var rad: float = q.radius * px
+		var col: Color = q.colour
+		c.draw_circle(mid, rad, Color(col.darkened(0.35), 0.9))
+		c.draw_circle(mid, rad * 0.62, Color(col.darkened(0.15), 0.6))
+		c.draw_arc(mid, rad, 0, TAU, 48, q.trim, maxf(2.0, rad * 0.035))
+		# the pass: a road of its rock from the town's wall out to the quarter's land
+		var a: Vector2 = origin + to_map(Vector3(q.mouth.x, 0, q.mouth.y)) * size
+		var b: Vector2 = origin + to_map(Vector3(q.pass_end.x, 0, q.pass_end.y)) * size
+		c.draw_line(a, b, Color(q.rock, 0.95), maxf(3.0, QSTREAM.GAP_HALF * 2.0 * px))
+		c.draw_line(a, b, Color(q.glow, 0.7), maxf(1.0, QSTREAM.GAP_HALF * 0.3 * px))
+		_pass_arch(c, a, maxf(6.0, 7.0 * px) if full else maxf(5.0, 6.0 * px), q.glow, q.out)
+		if not full:
+			continue
+		var big := _fs(24 if names_shown() else 18)
+		var glow := 0.75 + 0.25 * sin(_time * 3.0) if here == q.id else 1.0
+		_text(c, mid + Vector2(0, -big * 0.3), str(q.name), big, Color(q.trim.lightened(0.3), glow), true, true)
+		if names_shown():
+			_text(c, mid + Vector2(0, big * 0.9), str(q.faction), _fs(15), Color(1, 1, 1, 0.9), true, true)
+			_text(c, a + Vector2(0, -_fs(18)), str(q.pass), _fs(14), q.glow.lightened(0.3), true, true)
+
+
+func _pass_arch(c: Control, at: Vector2, r: float, col: Color, out: Vector2) -> void:
+	# A little stone arch: the way through the town's wall to a quarter, its open side facing out of town
+	var dir := out.normalized()
+	var side := dir.orthogonal()
+	var base := at - dir * r * 0.2
+	c.draw_line(base + side * r * 0.7, base + side * r * 0.7 - dir * r * 0.9, Color(0.15, 0.1, 0.2), r * 0.45 + 2.0)
+	c.draw_line(base - side * r * 0.7, base - side * r * 0.7 - dir * r * 0.9, Color(0.15, 0.1, 0.2), r * 0.45 + 2.0)
+	c.draw_line(base + side * r * 0.7, base + side * r * 0.7 - dir * r * 0.9, col, r * 0.45)
+	c.draw_line(base - side * r * 0.7, base - side * r * 0.7 - dir * r * 0.9, col, r * 0.45)
+	c.draw_line(base + side * r * 0.95 - dir * r * 0.9, base - side * r * 0.95 - dir * r * 0.9, col, r * 0.4)
