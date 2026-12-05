@@ -41,18 +41,35 @@ func _run() -> void:
 	clock.pulls_home = false
 	clock.on_earth = false
 	clock.set_time(3, 13 * 60.0, true)
+	# The map's mist (scripts/explored.gd): a walk from the Market up past the castle clears a trail through it
+	var explored := root.get_node("Explored")
+	explored.reset()
 	# Before The First Night's done: the quarters are misty lands with no names
 	quests.state["first_night"] = {"step": 3, "since_day": 1, "done": false}
 	change_scene_to_file(TOWN)
 	for i in 8:
 		await process_frame
-	(current_scene.find_child("Player", true, false) as Node3D).global_position = Vector3(0, 3, -60)
-	await create_timer(2.0).timeout
+	var walker := current_scene.find_child("Player", true, false) as Node3D
+	for p in [Vector3(-72, 3, 40), Vector3(-60, 3, 0), Vector3(-30, 3, -40), Vector3(0, 3, -60), Vector3(10, 3, -110),
+			Vector3(15, 3, -170), Vector3(60, 3, -60), Vector3(80, 3, 10)]:
+		walker.global_position = p
+		await create_timer(0.5).timeout
+	await create_timer(1.0).timeout
 	map.zoom = 1.0
 	map.toggle()
 	await _shot("00_whole_map_misty_lands")
+	map.zoom = 2.0
+	map.find_me()
+	await _shot("00b_mist_zoomed")
+	map.toggle()
+	await create_timer(1.0).timeout
+	await _shot("00c_minimap_mist_edge")
+	map.toggle()
 	map.toggle()
 	quests.state["first_night"] = {"step": 99, "since_day": 1, "done": true}
+	var quarters := root.get_node("Quarters")
+	for id in ["midnight", "dawn"]:
+		quarters.seconds[id] = 30.0                  # (been to two of them: the others stay misty)
 	change_scene_to_file(TOWN)
 	for i in 8:
 		await process_frame
