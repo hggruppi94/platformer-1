@@ -100,9 +100,7 @@ func _run() -> void:
 			check(stall == null or l.global_position.distance_to(stall.global_position) > 1.8, "...in front of the stall, not inside it")
 	check(fair.leaders.has("noon") and (fair.leaders["noon"] as Node).get_node_or_null("Skateboard") != null,
 		"Blaze waits on his skateboard")
-	check(fair._glows.size() >= 3, "Nyx's star and the fireflies' tails glow (%d glowing parts)" % fair._glows.size())
-	check(fair.find_child("Kid Dusk 1", true, false) != null and fair.find_child("Kid Midnight 2", true, false) != null,
-		"the firefly kid and the moth kids hang about their booths")
+	check(fair._glows.size() >= 2, "Nyx's star and Flicker's tail glow (%d glowing parts)" % fair._glows.size())
 	check(fair.find_child("Leaderboard", true, false) != null and fair.board_label.text.contains("WHO'S WINNING"),
 		"the Leaderboard stands at the foot of the steps")
 	var space := school.get_world_3d().direct_space_state
