@@ -1,0 +1,262 @@
+{
+ "name": "blaze",
+ "about": "Blaze, leader of the Highsun Crew (Noon faction), Hayden's pick 4 (Dec 4 2026) without his skateboard (a separate prop): Qwen front on a grey canvas, right, left and back from it, Pixal3D multi-view, colours projected back. No baked detail (AI-made).",
+ "height": 1.3,
+ "weight_rules": false,
+ "secondary": false,
+ "front": "ai3d_out/faction_leaders/blaze/build/front.png",
+ "rig": {
+  "box": [
+   220,
+   45,
+   800,
+   962
+  ],
+  "torso_edge": [
+   425,
+   605
+  ],
+  "shoulder_inner": [
+   440,
+   590
+  ],
+  "armpit": 600,
+  "joints": {
+   "hips": [
+    512,
+    760
+   ],
+   "spine": [
+    512,
+    680
+   ],
+   "chest": [
+    512,
+    590
+   ],
+   "neck": [
+    512,
+    500
+   ],
+   "head_top": [
+    512,
+    90
+   ],
+   "shoulder.R": [
+    420,
+    565
+   ],
+   "elbow.R": [
+    385,
+    665
+   ],
+   "wrist.R": [
+    380,
+    735
+   ],
+   "fingers.R": [
+    385,
+    770
+   ],
+   "shoulder.L": [
+    612,
+    565
+   ],
+   "elbow.L": [
+    642,
+    665
+   ],
+   "wrist.L": [
+    645,
+    735
+   ],
+   "fingers.L": [
+    640,
+    770
+   ],
+   "hip.R": [
+    460,
+    790
+   ],
+   "knee.R": [
+    455,
+    840
+   ],
+   "ankle.R": [
+    445,
+    900
+   ],
+   "hip.L": [
+    565,
+    790
+   ],
+   "knee.L": [
+    575,
+    840
+   ],
+   "ankle.L": [
+    590,
+    900
+   ]
+  }
+ },
+ "parts": [
+  {
+   "name": "Mane",
+   "rgb": [
+    [
+     250,
+     215,
+     40
+    ],
+    [
+     240,
+     195,
+     25
+    ],
+    [
+     252,
+     230,
+     90
+    ]
+   ]
+  },
+  {
+   "name": "Fur",
+   "rgb": [
+    [
+     215,
+     120,
+     70
+    ],
+    [
+     200,
+     100,
+     55
+    ],
+    [
+     225,
+     140,
+     90
+    ]
+   ]
+  },
+  {
+   "name": "Face",
+   "rgb": [
+    [
+     245,
+     175,
+     135
+    ],
+    [
+     250,
+     200,
+     165
+    ],
+    [
+     240,
+     160,
+     120
+    ]
+   ],
+   "z": [
+    0.5,
+    0.85
+   ]
+  },
+  {
+   "name": "Jersey",
+   "rgb": [
+    [
+     90,
+     185,
+     235
+    ],
+    [
+     70,
+     165,
+     225
+    ],
+    [
+     110,
+     200,
+     240
+    ]
+   ]
+  },
+  {
+   "name": "Medal",
+   "rgb": [
+    [
+     225,
+     175,
+     55
+    ],
+    [
+     200,
+     150,
+     40
+    ],
+    [
+     240,
+     120,
+     40
+    ]
+   ],
+   "z": [
+    0.33,
+    0.5
+   ],
+   "absx": [
+    0,
+    0.1
+   ]
+  },
+  {
+   "name": "Shoes",
+   "rgb": [
+    [
+     240,
+     240,
+     240
+    ],
+    [
+     220,
+     225,
+     230
+    ]
+   ],
+   "z": [
+    0,
+    0.1
+   ]
+  },
+  {
+   "name": "Eyes",
+   "rgb": [
+    [
+     40,
+     25,
+     20
+    ],
+    [
+     120,
+     60,
+     25
+    ],
+    [
+     250,
+     250,
+     250
+    ]
+   ],
+   "z": [
+    0.6,
+    0.75
+   ]
+  }
+ ],
+ "voxel_weights": true,
+ "limb_blend": 0.03
+}

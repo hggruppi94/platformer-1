@@ -129,6 +129,7 @@ longer loaded into every session. It is still the memory of every decision Hayde
 
 Most recent work (see INDEX.md for the rest):
 
+- 2026-12-05: The faction leaders and their kids stand by their booths at the Recruiting Fair [2026-12_01-07.md; faction_fair.gd]
 - 2026-12-04: The hero factions recruit at the castle school (try-outs, join/switch/solo, crest pin, first quests, Leaderboard, parade for the top faction) [2026-12_01-07.md; factions.gd, faction_fair.gd]
 - 2026-12-03: The hero is one body, hero_base, slid from girl to boy, with a new face and 20 model hairstyles; a baked-detail test on it [2026-12_01-07.md; hero.gd, creator.gd, clothes.gd, export_hero_base.py, bake_hero_base_detail.py]
 - 2026-12-02: The Void stands in a bowl of real landforms: the land past its walls rises into each quarter's country, rock towers stand inside, and huge islands... [2026-12_01-07.md; void_land.gd, world_detail.gd, quarter_land.gd, land_whimsy.gd]
