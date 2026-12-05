@@ -115,11 +115,21 @@ the pick at angle 0.6, then the right side and back from that front. Plain Qwen 
 - **Library:** the combo (try 4 with try 2's steeple) is in previews/building_picks/e_library_combo_try1..3.png and
   _sheet.png. Waiting for Hayden's pick (1 recommended). Not built in 3D yet.
 - **The 7 redraws** (bakery, toy shop, diner, bookshop, Blastoff House, My Home, gazebo): front/side/back views are
-  done (trellis/b3d_<id>/, gazebo front redone at seed 3). The 3D build was started at 15:45 with the scratch
-  build_b.ps1 and writes straight into models/. Check which got a painted.glb/fitted.glb and finish the rest.
-- **Tests (branch vs main):** no new failures. test_skate_park only fails with the branch's old test profile (passes
-  with `--profile fresh`); episodes and swamps were flaky once.
-- **Still to do:** finish the 7 in 3D, check the shop ones for wallpaper poke-through, before/after shots
+  done in C:\Users\hggru\Game_dev\pf1-ai-rebuild\previews\rebuild_all\trellis\b3d_<id>\ (the gazebo front was redone
+  at seed 3; the speckled one is front_speckled.png). Pixal3D trellis.glb is built for e_bakery, e_toy_shop, e_diner,
+  e_bookshop and e_blastoff_house. Not yet built: e_my_home (stopped mid-build at the thread handoff) and e_gazebo.
+  None is painted, fitted or swapped yet; nothing of theirs is in models/. Next: run the scratch build_b.ps1 (or its
+  steps: trellis.py pixal3d-multi, project_views.py 180 60000 2048, then fit_building.py box + prop_remesh +
+  fit_building.py door for buildings; prop_remesh to the old prop for the gazebo).
+- **Tests (full suite, 177, branch vs main at bbd287e4):** 11 failed on the branch:
+  - also fail on main (Hayden's settings and save): dash_goodbye, mind_voice, party, plant_clearance,
+    playtest_nov14b, pond_friends
+  - fixed on the branch: earth (Dance Studio, see above), detail_props (passes on the branch, fails on main)
+  - flaky, passed on a re-run: episodes, swamps
+  - skate_park: fails only with the branch checkout's old test profile; passes with `--profile fresh`. Not from
+    this work (it fails with the building models turned off too).
+  So no new failures.
+- **GPU:** lock released, ComfyUI stopped, no job of this thread running.- **Still to do:** finish the 7 in 3D, check the shop ones for wallpaper poke-through, before/after shots
   (capture_building_models.gd, plus redo dance_studio and add the bridge), compress_textures + import, tests,
   commit and push. Then the haunted house (animate the mist), old gate and crack; My Home's VINE_X/VINE_W; the
   bookshop sign in build_earth.gd; log entry and assets.csv rows before merging. Don't merge yet.
