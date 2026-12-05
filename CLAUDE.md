@@ -144,4 +144,7 @@ Most recent work (see INDEX.md for the rest):
 - Skating (Hayden, Oct 23): THPS-style, every character playable with their own ride and moves, on controller and
   keyboard. Steps 1 to 4 are in (see the log). Bruno rides his SK8 Deck and coaches the lesson (Nov 1). Gap bonuses and timed runs are in (Nov 1). Races have their own circuits (Nov 11). Later: more grindable spots round town (boardwalk edges, castle steps).
 - Clothes (Hayden, Oct 23): more clothes later. Mr. Palmer's town self could wear his outfit too.
+- The Undergardens' roots and the Old Taproot (Hayden, Dec 5): they'll be redone completely when they come up in
+  the asset creation pipeline. Their baked bark still looks like stacked bricks (the bake check of 28 Nov; the raw
+  before/after pictures are kept outside the repo in `C:\Users\hggru\Game_dev\bake_review_2026-11-28`).
 - Add new requests here as they come in, and move them to the log when they're done.
