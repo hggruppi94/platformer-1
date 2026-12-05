@@ -3,6 +3,7 @@
 One line per log entry: date, what changed, [file in this folder; main scripts it touched].
 Search this file (or grep docs/log/) for a place, character or script name, then read that entry.
 
+- 2026-12-05: The Library, School, Hardware Store and Maple Inn stand as 3D models, the first three with smaller rooms; characters drawn in an A-pose [2026-12_01-07.md; refit_walls.py, build_earth.gd, insides.gd, jobs.json]
 - 2026-12-05: The Toy Shop, Hollow Diner and bookshop stand as their 3D models; the bookshop is Black, White & Read Bookstore [2026-12_01-07.md; refit_walls.py, dump_flat_round.gd, building_models.gd, build_earth.gd, insides.gd]
 - 2026-12-05: The Fire Station and the Corner Market stand in the game as their new 3D models, refitted by their walls [2026-12_01-07.md; refit_walls.py, dump_flat_round.gd]
 - 2026-12-04: The fields behind the castle school climb Bojnice's real hillside, gently, level where things stand [2026-12_01-07.md; make_bojnice_relief.py, castle_land.gd, build_town.gd, void_land.gd]

@@ -13,6 +13,9 @@ Standing rules from him:
 - **AI-made assets skip the baked-detail step** (bake_kit / char_detail, 3 Dec). Code-built flat-colour models still
   get baked. In assets.csv, mark baked detail as "n/a (AI-made)".
 - **The bookshop's sign reads "Black, White & Read Bookstore".**
+- **Characters are drawn in an A-pose** (5 Dec 2026: "the characters should always be A-posing, that way it is easier
+  for the 3d animation"): every character try (bosses, minions, little aliens, new characters) stands front-on with arms
+  out and down at about 45 degrees. The style block in pf1-ai-rebuild's tools/trellis_characters/README.md says so.
 - **My Home keeps the vines from his original try 4** (not the thick vine of the first combine), and that vine is
   climbable.
 
@@ -150,3 +153,11 @@ the pick at angle 0.6, then the right side and back from that front. Plain Qwen 
 - **Old Oak Elementary's inside** (Stars Hollow's school room, scripts/insides.gd) with the new look, after its new
   outside model (being rebuilt now, without a base).
 - Both are rows in docs/art/everything_inventory.csv.
+## Where it stands (5 Dec 2026, night)
+- In the game: the Library, School and Hardware Store (rooms shrunk to fit, Hayden's pick 1) and the Maple Inn. See
+  the log entry. The Hardware Store is the original pick's model (the no-base redraw came out a doorless tower).
+- Waiting for Hayden: My Home, Bakery, Blastoff House (new models far smaller than their rooms: shrink their rooms
+  too, keep as they are, or shrink only the shops) and the gazebo (new 3D worse than the current one, held back).
+  Their models are in pf1-ai-rebuild\previews\rebuild_all\trellis\b3d_<id>\ (fitted.glb).
+- Haunted house and old gate: 3D built (b3d_v_haunted_house, b3d_v_old_gate), being painted. The haunted house's
+  mist is to be animated in the game, not baked in. The Portal to Earth (the crack) is still to draw and build.

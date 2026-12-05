@@ -42,11 +42,28 @@ if _flat_file.exists():
     _flat = json.load(open(_flat_file, encoding="utf-8")).get(B["building"])
     if _flat:
         REACH = [min(_flat[k] - 1.0, REACH_MAX[1]) for k in ("left", "right", "front", "back")]
+# REACH_CAP (an environment setting, metres): a tighter limit at the sides and back (the front is the street), for a model whose flat base spreads wide
+# (the original Hardware Store's, whose corners came down on rolling ground)
+import os
+if os.environ.get("REACH_CAP"):
+    REACH = [r if i == 2 else min(r, float(os.environ["REACH_CAP"])) for i, r in enumerate(REACH)]
 print("REACH left %.1f right %.1f front %.1f back %.1f" % tuple(REACH))
 # The most a model may be grown to hide its room. It grows about as much each way, so it keeps its picture's shape;
 # the models come out of prop_remesh.py fitted to a box with room for porches and roofs, so their walls are often
 # far smaller than the room (the Blastoff House's about half)
 GROW_MAX = float(a[3]) if len(a) > 3 else 2.6
+# "backed" (a 5th argument): for a model with gaps in its sides or back (5 Dec 2026: the rebuilt Library, Hardware
+# Store and School came out of Pixal3D with open notches and see-through gaps that no growth closes). Only the front,
+# which faces the street, must hide the room by itself; on the other sides it's enough that the room stands inside the
+# model's outline at that height, and a plain wall in the model's own colour (the backing) goes just outside the room,
+# so a gap shows a wall, not the shop's wallpaper.
+BACKED = len(a) > 4 and a[4] in ("backed", "shrink")
+# "shrink" (5 Dec 2026, Hayden's pick for the Library, Hardware Store and School): the model keeps its size, and the
+# room is made smaller to fit inside it instead (the same search, then the growth it found is taken off the room, not
+# put on the model). A 6th argument is the model's height over its width as drawn (prop_remesh.py's box squashes it
+# to the old building's height), and it's stood back up to that first. Prints ROOM: the size the room must become.
+SHRINK = len(a) > 4 and a[4] == "shrink"
+TALL = float(a[5]) if SHRINK and len(a) > 5 else 0.0
 # How far the model is sunk into the ground
 SINK = 0.15
 
@@ -100,10 +117,51 @@ def to_model(p, k):
     return (c * x + s * z, y, -s * x + c * z)
 
 
+_hulls = {}
+
+
+def _hull(pts):
+    # The 2D convex hull (monotone chain), anticlockwise
+    pts = sorted(set(pts))
+    if len(pts) < 3:
+        return pts
+
+    def cross(o, a_, b_):
+        return (a_[0] - o[0]) * (b_[1] - o[1]) - (a_[1] - o[1]) * (b_[0] - o[0])
+    lo, up = [], []
+    for p in pts:
+        while len(lo) >= 2 and cross(lo[-2], lo[-1], p) <= 0:
+            lo.pop()
+        lo.append(p)
+    for p in reversed(pts):
+        while len(up) >= 2 and cross(up[-2], up[-1], p) <= 0:
+            up.pop()
+        up.append(p)
+    return lo[:-1] + up[:-1]
+
+
+def in_outline(q):
+    # Whether a model-space point stands inside the outline (seen from above) of the model at about its height (or a\n    # little above: the Library's back wing stops short of the ground, and the backing fills under it)
+    key = round(q[1] * 4) / 4
+    if key not in _hulls:
+        _hulls[key] = _hull([(round(g[0], 2), round(g[2], 2)) for g in model_g if key - 0.75 < g[1] < key + 1.75])
+    h = _hulls[key]
+    if len(h) < 3:
+        return False
+    for i in range(len(h)):
+        x0, z0 = h[i]
+        x1, z1 = h[(i + 1) % len(h)]
+        if (x1 - x0) * (q[2] - z0) - (z1 - z0) * (q[0] - x0) < 0:
+            return False
+    return True
+
+
 def bad_of(t, pts, k):
     # How many of the points have no model between them and the street (looking in from 30 m out)
     bad = 0
     for p, d in pts:
+        if BACKED and d[2] < 0.5 and d[1] < 0.5 and in_outline(to_model(p, k)):
+            continue
         o = to_model((p[0] + d[0] * 30, p[1] + d[1] * 30, p[2] + d[2] * 30), k)
         q = to_model(p, k)
         a_, b_ = g2b(*o), g2b(*q)
@@ -125,6 +183,15 @@ def apply(k):
         o.data.update()
 
 
+if TALL > 0.0:
+    _xs = [v.co.x for o in meshes for v in o.data.vertices]
+    _zs = [v.co.z for o in meshes for v in o.data.vertices]
+    _up = TALL * (max(_xs) - min(_xs)) / (max(_zs) - min(_zs))
+    for o in meshes:
+        for v in o.data.vertices:
+            v.co.z = min(_zs) + (v.co.z - min(_zs)) * _up
+        o.data.update()
+    print("STOOD UP x %.2f to %.1f m tall" % (_up, (max(_zs) - min(_zs)) * _up))
 # Start from the walls' middle: a model fitted to fit_building.py's box (which reaches further out at the front, for
 # porches and steps) has its walls well forward of the room, further than the shifts tried below reach. The middle of
 # what stands at wall height (its 2% strays left out) goes over the room's middle first.
@@ -143,6 +210,7 @@ if band:
     print("CENTRE moved %.2f %.2f" % (-c0x, -c0z))
 
 t = tree()
+model_g = [b2g(v.co) for o in meshes for v in o.data.vertices]
 walls, roof = room_points(0.0)
 n_all = len(walls) + len(roof)
 k0 = (0.0, 1.0, 1.0, 0.0, 0.0, 1.0)
@@ -171,6 +239,7 @@ def least(k, i, lo, hi):
 
 
 best = None
+fewest = (10 ** 9, None)  # the fewest points seen at full growth, reported when nothing fits
 step = max(SX, SZ) / 40
 # A model whose walls are lower than the room (its roof slopes down where the room's top corners are) needs to grow
 # upward too, so each height is tried with the turns and shifts, and the least growth all told wins
@@ -181,7 +250,10 @@ for sy in (1.0, 1.1, 1.2, 1.3):
                 # Grow both ways together first
                 lo_s, hi_s = 1.0, GROW_MAX
                 kk = [math.radians(yaw_d), hi_s, hi_s, ix * step, iz * step, sy]
-                if bad_of(t, walls_m, kk) > OK:
+                n_bad = bad_of(t, walls_m, kk)
+                if n_bad < fewest[0]:
+                    fewest = (n_bad, list(kk))
+                if n_bad > OK:
                     continue
                 for _ in range(7):
                     m = (lo_s + hi_s) / 2
@@ -194,7 +266,23 @@ for sy in (1.0, 1.1, 1.2, 1.3):
                 if best is None or hi_s * hi_s * sy < best[1] * best[2] * best[5] - 1e-6:
                     best = kk
 if best is None:
-    print("NOFIT", B["building"], "no turn, shift and growth up to", GROW_MAX, "hides the room")
+    print("NOFIT", B["building"], "no turn, shift and growth up to", GROW_MAX, "hides the room; fewest seen",
+          fewest[0], "of", len(walls_m), "at turn %.0f, height %.1f" % (math.degrees(fewest[1][0]), fewest[1][5]))
+    _where = {}
+    for p, d in walls_m:
+        if bad_of(t, [(p, d)], fewest[1]):
+            key = (round(p[1], 1), d)
+            _where[key] = _where.get(key, 0) + 1
+            if _where[key] == 1:
+                _q = to_model(p, fewest[1])
+                print("  e.g.", key, "model point %.2f %.2f %.2f" % _q, "inside", in_outline(_q))
+                print("  hull", _hulls.get(round(_q[1] * 4) / 4))
+    print("NOFIT where (height, facing): count", sorted(_where.items()))
+    for key_, h_ in sorted(_hulls.items()):
+        if h_:
+            print("  outline at %.2f: x %.1f..%.1f z %.1f..%.1f, %d corners" % (key_, min(p[0] for p in h_), max(p[0] for p in h_),
+                  min(p[1] for p in h_), max(p[1] for p in h_), len(h_)))
+    print("  model y from %.2f to %.2f" % (min(g[1] for g in model_g), max(g[1] for g in model_g)))
     sys.exit(1)
 # Then let each way shrink back on its own as far as it can
 best = least(best, 1, 1.0, best[1]) or best
@@ -214,6 +302,12 @@ if bad_of(t, roof_m, kk) > 1:
 best = kk
 print("FIT turn %.0f deg, stretch x %.3f z %.3f y %.3f, shift %.2f %.2f" % (math.degrees(best[0]), best[1], best[2],
       best[5], best[3], best[4]))
+if SHRINK:
+    # The growth comes off the room instead: the room shrinks by it, and the model only turns and shifts (its shift
+    # scaled down with the room)
+    ROOM = (SX / best[1], SY / best[5], SZ / best[2])
+    print("ROOM %.2f %.2f %.2f" % ROOM)
+    best = [best[0], 1.0, 1.0, best[3] / best[1], best[4] / best[2], 1.0]
 apply(best)
 # Sink it a little into the ground: the foot of a model's walls curls in, and the foot of the room's walls showed at
 # the corners of the first refits
@@ -255,10 +349,61 @@ for o in meshes:
     o.data.update()
 
 t = tree()
+model_g = [b2g(v.co) for o in meshes for v in o.data.vertices]
+_hulls.clear()
+if SHRINK:
+    # From here on the room is the smaller one
+    SX, SY, SZ = ROOM
+    walls, roof = room_points(0.0)
 print("AFTER", B["building"], "pokes", bad_of(t, walls, k0) + bad_of(t, roof, k0), "of", n_all, "base faces cut", cut)
 # Where the room still shows (height, which way it faces, along the wall), to judge whether it matters
 seen = [(round(p[1], 1), d, round(p[2] if d[0] else p[0], 1)) for p, d in walls + roof if bad_of(t, [(p, d)], k0)]
 if seen:
     print("SEEN", seen[:20])
+if BACKED:
+    # The backing: the room's walls and ceiling, a hand's width further out, in the colour most of the model's walls
+    # are (its texture read where its faces stand upright at wall height)
+    import statistics
+    cols = []
+    for o in meshes:
+        img = None
+        for m in o.data.materials:
+            if m and m.use_nodes:
+                img = next((n.image for n in m.node_tree.nodes if n.type == "TEX_IMAGE" and n.image), None)
+                if img:
+                    break
+        if img is None or not o.data.uv_layers:
+            continue
+        w, h = img.size
+        px = img.pixels[:]
+        uv = o.data.uv_layers.active.data
+        for poly in list(o.data.polygons)[::7]:
+            g = b2g(poly.center)
+            if not (SY * 0.2 < g[1] < SY * 0.8) or abs(poly.normal.z) > 0.3:
+                continue
+            u, v = uv[poly.loop_start].uv
+            i = (min(h - 1, max(0, int(v * h))) * w + min(w - 1, max(0, int(u * w)))) * 4
+            cols.append(px[i:i + 3])
+    col = [statistics.median(c[j] for c in cols) for j in range(3)] if cols else [0.35, 0.3, 0.28]
+    print("BACKING colour %.2f %.2f %.2f from %d samples" % (col[0], col[1], col[2], len(cols)))
+    bm = bmesh.new()
+    e = 0.1
+    bmesh.ops.create_cube(bm, size=1.0)
+    for v in bm.verts:
+        x, y, z = v.co.x, v.co.y, v.co.z  # a unit cube about the origin, in Blender's axes
+        gx, gy, gz = x * (SX + 2 * e), (z + 0.5) * (SY + e + SINK) - SINK, -y * (SZ + 2 * e)
+        v.co = g2b(gx, gy, gz)
+    bm.normal_update()
+    bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.normal.z < -0.9], context="FACES")
+    me = bpy.data.meshes.new("Backing")
+    bm.to_mesh(me)
+    bm.free()
+    mat = bpy.data.materials.new("Backing")
+    mat.use_nodes = True
+    bsdf = next(n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+    bsdf.inputs["Base Color"].default_value = (col[0], col[1], col[2], 1.0)
+    bsdf.inputs["Roughness"].default_value = 0.9
+    me.materials.append(mat)
+    bpy.context.scene.collection.objects.link(bpy.data.objects.new("Backing", me))
 bpy.ops.export_scene.gltf(filepath=OUT, export_format="GLB", use_selection=False)
 print("REFIT done", OUT)

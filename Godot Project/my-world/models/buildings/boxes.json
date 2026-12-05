@@ -138,9 +138,9 @@
   ],
   "kind": "shop",
   "size": [
-   12.0,
-   5.0,
-   10.0
+   11.0,
+   4.09999990463257,
+   9.19999980926514
   ]
  },
  "res://models/buildings/stars_hollow/hollow_diner.glb": {
@@ -170,13 +170,13 @@
   "door_at": [
    0.0,
    1.39999997615814,
-   6.5
+   3.25
   ],
   "kind": "walk_in",
   "size": [
-   16.0,
-   6.5,
-   13.0
+   7.59999990463257,
+   4.30000019073486,
+   6.5
   ]
  },
  "res://models/buildings/stars_hollow/maple_inn.glb": {
@@ -228,9 +228,9 @@
   ],
   "kind": "shop",
   "size": [
-   26.0,
-   7.0,
-   14.0
+   13.0,
+   6.5,
+   6.90000009536743
   ]
  },
  "res://models/buildings/stars_hollow/toy_shop.glb": {

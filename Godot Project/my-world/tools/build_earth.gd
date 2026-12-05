@@ -446,6 +446,14 @@ func _foot(name: String, at: Vector3, yaw: float, size: Vector2, kind := "buildi
 		"label": map_label if map_label != "" else name})
 
 
+func _foot_size(name: String, size: Vector2) -> void:
+	# A building whose room was made smaller than its model (the Library, Hardware Store and School, 5 Dec 2026) keeps
+	# its old footprint on the map and for keeping trees and props off it: the model still stands that big
+	for f in feet:
+		if f.name == name:
+			f.size = size
+
+
 func _gazebo() -> void:
 	var g := group("Gazebo")
 	# A real park bench on the grass by the gazebo, facing the middle of the green, for Theo's reading and Mr. Page's
@@ -1633,32 +1641,33 @@ func _toy_shop_inside(g: Node3D, size: Vector3) -> void:
 
 
 func _library_inside(g: Node3D, size: Vector3) -> void:
-	# Rows of bookshelves, reading tables with green lamps, a story corner on a round rug with beanbags
+	# Bookshelves round the walls and a row at the back, a reading table with a green lamp, a story corner on a round
+	# rug with beanbags, and the desk by the door. Laid out for the smaller room the new model holds (5 Dec 2026,
+	# 7.6 x 6.5): what the big room had, closer together, with the way in from the door to the middle left clear.
+	# routines/jobs.json "librarian" walks between them.
 	var hd := size.z / 2.0
 	var books := [Color(0.6, 0.15, 0.15), Color(0.15, 0.3, 0.5), Color(0.2, 0.42, 0.25), Color(0.75, 0.6, 0.25), Color(0.45, 0.2, 0.45),
 		Color(0.85, 0.45, 0.15)]
-	for k in 3:
-		for sx in [-1.0, 1.0]:
-			_shelf(g, Vector3(sx * (size.x / 2 - 2.6), 0, -hd + 1.5 + k * 2.4), 0.0, 3.6, 2.4, books, 0.5)
+	var tall := minf(3.0, size.y - 0.8)
 	for sx in [-1.0, 1.0]:
-		_shelf(g, Vector3(sx * (size.x / 2 - 0.5), 0, 0.5), sx * -PI / 2, 6.0, 3.0, books, 0.5)
-	for k in 2:
-		var p := Vector3(0, 0, -hd + 2.5 + k * 3.0)
-		_table(g, p, Color(0.45, 0.3, 0.18), false)
-		mesh_at(cyl(0.12, 0.12, 0.12, 12), mat("Green Lamp", Color(0.2, 0.6, 0.35), 0.4, 1.2), p + Vector3(0, 0.95, 0), g)
-		for sx in [-1.0, 1.0]:
-			_chair(g, p + Vector3(sx * 0.6, 0, 0.7), PI)
-	var rp := Vector3(-size.x / 2 + 3.0, 0, hd - 2.6)
-	mesh_at(cyl(2.0, 2.0, 0.04, 32), mat("Story Rug", Color(0.85, 0.5, 0.2), 0.9), rp + Vector3(0, 0.04, 0), g)
+		_shelf(g, Vector3(sx * 1.7, 0, -hd + 1.0), 0.0, 2.0, minf(2.4, tall), books, 0.5)
+	for sx in [-1.0, 1.0]:
+		_shelf(g, Vector3(sx * (size.x / 2 - 0.5), 0, -hd + 2.3), sx * -PI / 2, 3.6, tall, books, 0.5)
+	var p := Vector3(0, 0, -0.6)
+	_table(g, p, Color(0.45, 0.3, 0.18), false)
+	mesh_at(cyl(0.12, 0.12, 0.12, 12), mat("Green Lamp", Color(0.2, 0.6, 0.35), 0.4, 1.2), p + Vector3(0, 0.95, 0), g)
+	for sx in [-1.0, 1.0]:
+		_chair(g, p + Vector3(sx * 0.6, 0, -0.7), 0.0)
+	var rp := Vector3(-size.x / 2 + 1.5, 0, hd - 1.25)
+	mesh_at(cyl(1.0, 1.0, 0.04, 32), mat("Story Rug", Color(0.85, 0.5, 0.2), 0.9), rp + Vector3(0, 0.04, 0), g)
 	for k in 3:
 		var a := k * TAU / 3
-		var bb := mesh_at(ball(0.45, 12), mat("Beanbag %d" % k, books[k + 3], 0.9), rp + Vector3(cos(a), 0.3, sin(a)) * Vector3(1.3, 1, 1.3), g)
+		var bb := mesh_at(ball(0.4, 12), mat("Beanbag %d" % k, books[k + 3], 0.9), rp + Vector3(cos(a), 0.27, sin(a)) * Vector3(0.65, 1, 0.65), g)
 		bb.scale = Vector3(1, 0.6, 1)
-	mesh_at(box(Vector3(1.6, 0.06, 0.6)), mat("Counter", Color(0.95, 0.88, 0.75), 0.6), Vector3(size.x / 2 - 2.5, 1.0, hd - 2.0), g)
-	_solid_mesh(Vector3(1.6, 1.0, 0.6), mat("Desk Wood", Color(0.4, 0.26, 0.16), 0.7), Vector3(size.x / 2 - 2.5, 0.5, hd - 2.0), g)
-	mesh_at(box(Vector3(2.6, 0.5, 0.05)), mat("Sign Board", Color(0.18, 0.25, 0.2)), Vector3(size.x / 2 - 2.5, 2.4, hd - 2.0), g)
-	label(g, "Quiet, please!", Vector3(size.x / 2 - 2.5, 2.4, hd - 1.97), 26)
-
+	mesh_at(box(Vector3(1.6, 0.06, 0.6)), mat("Counter", Color(0.95, 0.88, 0.75), 0.6), Vector3(size.x / 2 - 1.6, 1.0, hd - 1.3), g)
+	_solid_mesh(Vector3(1.6, 1.0, 0.6), mat("Desk Wood", Color(0.4, 0.26, 0.16), 0.7), Vector3(size.x / 2 - 1.6, 0.5, hd - 1.3), g)
+	mesh_at(box(Vector3(2.0, 0.45, 0.05)), mat("Sign Board", Color(0.18, 0.25, 0.2)), Vector3(size.x / 2 - 1.6, 2.4, hd - 1.3), g)
+	label(g, "Quiet, please!", Vector3(size.x / 2 - 1.6, 2.4, hd - 1.27), 22)
 
 # -----------------------------------------------------------------------------
 # Main Street
@@ -1722,9 +1731,14 @@ func _library(at: Vector3) -> void:
 	# (grind them!). Walk in at the top.
 	var base_h := 1.2
 	var size := Vector3(16, 6.5, 13)
-	var lib := _walk_in("Library", at + Vector3(0, base_h, 0), PI / 2, size, Color(0.62, 0.32, 0.25), Color(0.25, 0.28, 0.3),
+	# The room inside is smaller than the old building (5 Dec 2026, Hayden's pick): the new model (models/buildings/
+	# stars_hollow/library.glb, tools/refit_walls.py shrink) only hides a room this big. The base, the steps and the
+	# handrails keep the old building's size, so the model stands on them.
+	var room := Vector3(7.6, 4.3, 6.5)
+	var lib := _walk_in("Library", at + Vector3(0, base_h, 0), PI / 2, room, Color(0.62, 0.32, 0.25), Color(0.25, 0.28, 0.3),
 		"Lantern Hill Library", Color(0, 0, 0, 0), Color(0.93, 0.88, 0.78), Color(0.5, 0.33, 0.2))
-	_library_inside(lib, size)
+	_library_inside(lib, room)
+	_foot_size("Library", Vector2(size.x, size.z))
 	var stone := mat("Library Stone", Color(0.75, 0.73, 0.68), 0.85)
 	var hd := size.z / 2.0
 	# The base under the building, and a porch in front of the door
@@ -1746,7 +1760,7 @@ func _library(at: Vector3) -> void:
 		kit.grind_line("Handrail " + ("A" if x < 0.0 else "B"), [a + Vector3.UP * 0.05, b + Vector3.UP * 0.05, c + Vector3.UP * 0.05], "rail", lib)
 	# The library's lanterns, either side of the door
 	for sx in [-1.0, 1.0]:
-		mesh_at(box(Vector3(0.35, 0.5, 0.35)), mat("Lamp Glass", Color(1.0, 0.85, 0.55), 0.3, 2.0), Vector3(sx * 1.6, 2.4, hd + 0.3), lib)
+		mesh_at(box(Vector3(0.35, 0.5, 0.35)), mat("Lamp Glass", Color(1.0, 0.85, 0.55), 0.3, 2.0), Vector3(sx * 1.6, 2.4, room.z / 2.0 + 0.3), lib)
 
 
 func _fire_station(at: Vector3) -> void:
@@ -1791,8 +1805,11 @@ func _hardware(at: Vector3) -> void:
 	# Nuts & Bolts Hardware, with a loading dock on its north side: a raised concrete dock with a kicker up onto it,
 	# a rail along its edge and pallets, the kind of spot skaters always find
 	var size := Vector3(12, 5.0, 10)
-	var g := _building("Hardware Store", at, -PI / 2, size, Color(0.55, 0.6, 0.5), Color(0.3, 0.25, 0.22), "Nuts & Bolts Hardware",
+	# The store itself is a little smaller than the old box, to fit inside its model (5 Dec 2026, tools/refit_walls.py
+	# shrink); the dock and the rakes out front keep the old size. scripts/insides.gd has the same room size.
+	var g := _building("Hardware Store", at, -PI / 2, Vector3(11.0, 4.1, 9.2), Color(0.55, 0.6, 0.5), Color(0.3, 0.25, 0.22), "Nuts & Bolts Hardware",
 		Color(0.85, 0.35, 0.15))
+	_foot_size("Hardware Store", Vector2(size.x, size.z))
 	# Wheelbarrows and rakes out front, for raking leaves
 	var hd := size.z / 2.0
 	for k in 3:
@@ -1818,7 +1835,10 @@ func _school(at: Vector3) -> void:
 	# Old Oak Elementary, at the top of Main Street: red brick with a white bell tower, steps with handrails, the
 	# flag, a bike rack and a chalk hopscotch on the path
 	var size := Vector3(26, 7.0, 14)
-	var g := _building("School", at, 0.0, size, Color(0.66, 0.3, 0.24), Color(0.25, 0.25, 0.28), "Old Oak Elementary")
+	# The school room is half the old box each way, to fit inside its new model (5 Dec 2026, tools/refit_walls.py
+	# shrink); the tower, steps, flag and bike rack keep the old size. scripts/insides.gd has the same room size.
+	var g := _building("School", at, 0.0, Vector3(13.0, 6.5, 6.9), Color(0.66, 0.3, 0.24), Color(0.25, 0.25, 0.28), "Old Oak Elementary")
+	_foot_size("School", Vector2(size.x, size.z))
 	var white := mat("Gazebo White", Color(0.96, 0.95, 0.92), 0.6)
 	mesh_at(box(Vector3(3.0, 3.0, 3.0)), white, Vector3(0, size.y + 3.2, 0), g)
 	mesh_at(cyl(0.0, 2.3, 3.0, 4), mat("Steeple Roof", Color(0.3, 0.3, 0.32)), Vector3(0, size.y + 6.2, 0), g, PI / 4)
