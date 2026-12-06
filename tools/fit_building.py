@@ -69,14 +69,35 @@ elif MODE == "door":
     if dw > 0 and meshes:
         dx, dy, dz = B["door_at"]
         # From just inside the wall out past the front of everything (steps, porch), a little bigger than the doorway
-        cut = godot_box((dx - dw / 2 - 0.05, -0.5, dz - 0.6), (dx + dw / 2 + 0.05, dh + 0.05, dz + 6.0), "Doorway")
+        lo_c, hi_c = (dx - dw / 2 - 0.05, -0.5, dz - 0.6), (dx + dw / 2 + 0.05, dh + 0.05, dz + 6.0)
+        cut = godot_box(lo_c, hi_c, "Doorway")
+        before = {ob.name: ob.data.copy() for ob in meshes}
         for ob in meshes:
+            n0 = len(ob.data.polygons)
             mod = ob.modifiers.new("Doorway", "BOOLEAN")
             mod.operation = "DIFFERENCE"
             mod.solver = "EXACT"
             mod.object = cut
             bpy.context.view_layer.objects.active = ob
             bpy.ops.object.modifier_apply(modifier="Doorway")
+            # An image-to-3D mesh full of holes can come out of the boolean mostly gone (the Bakery's did, 5 Dec 2026):
+            # then the doorway is made by taking out the faces that stand in it instead
+            if len(ob.data.polygons) < n0 * 0.8:
+                ob.data = before[ob.name]
+                import bmesh
+                bm = bmesh.new()
+                bm.from_mesh(ob.data)
+                mw = ob.matrix_world
+                gone = []
+                for fc in bm.faces:
+                    c = mw @ fc.calc_center_median()
+                    gx, gy, gz = c.x, c.z, -c.y  # Blender (Z up, front -Y) to Godot (Y up, front +Z)
+                    if lo_c[0] < gx < hi_c[0] and lo_c[1] < gy < hi_c[1] and lo_c[2] < gz < hi_c[2]:
+                        gone.append(fc)
+                bmesh.ops.delete(bm, geom=gone, context="FACES")
+                bm.to_mesh(ob.data)
+                bm.free()
+                print("DOOR faces taken out of", ob.name, len(gone), "(the boolean ate", n0, "faces)")
         bpy.data.objects.remove(cut)
         print("DOOR cut", B["building"], dw, dh)
     bpy.ops.export_scene.gltf(filepath=a[3], export_format="GLB", use_selection=False)

@@ -62,6 +62,8 @@ func _initialize() -> void:
 				if BM._outside_mat(mi.material_override, n) and not hidden:
 					if b.walk_in and BM._in_room(BM._local_in(g, mi), b):
 						kept_inside += 1
+					elif BM.yard_fence(mi, BM._local_in(g, mi), b.merged({"cover": BM._cover(g.get_node(BM.MODEL_NAME))})):
+						kept_other += 1
 					else:
 						shown.append(k)
 				elif not hidden and k.begins_with("Pumpkin"):

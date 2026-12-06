@@ -61,9 +61,12 @@ static func dress(scene: Node) -> Dictionary:
 		var b := box_of(g)
 		if b.is_empty():
 			continue
-		got.hidden += _hide_outside(g, b)
 		var model := (load(file) as PackedScene).instantiate() as Node3D
 		model.name = MODEL_NAME
+		# A white picket fence past the model's own footprint is the yard's, not the building's (the Blastoffs' fence,
+		# 5 Dec 2026, once their house's room shrank inside its model), so it stays
+		b["cover"] = _cover(model)
+		got.hidden += _hide_outside(g, b)
 		g.add_child(model)
 		got.buildings += 1
 	# The Haunted House isn't a box with walls (it's the builder's solid house), so it has its own swap, with its mist
@@ -145,6 +148,8 @@ static func _hide_outside(g: Node3D, b: Dictionary) -> int:
 		var at := _local_in(g, mi)
 		if b.walk_in and _in_room(at, b):
 			continue
+		if yard_fence(mi, at, b):
+			continue
 		WATCH.set_layers(mi, 0)
 		mi.set_meta(OLD_META, true)
 		hidden += 1
@@ -175,6 +180,37 @@ static func _hide_outside(g: Node3D, b: Dictionary) -> int:
 							and poly.material.resource_name == "Barn Red":
 						poly.material = _clear()
 	return hidden
+
+
+static func yard_fence(mi: MeshInstance3D, at: Vector3, b: Dictionary) -> bool:
+	# A low white piece (a picket fence's) standing past the model's footprint
+	if not b.has("cover") or mi.material_override == null or mi.material_override.resource_name != "Gazebo White" \
+			or at.y > 1.3:
+		return false
+	var c: AABB = b.cover
+	return not c.grow(0.3).has_point(Vector3(at.x, c.get_center().y, at.z))
+
+
+static func _cover(model: Node3D) -> AABB:
+	# The model's footprint and height, in its building's space (it goes in at the building's middle, unturned)
+	var box := AABB()
+	var first := true
+	for c in model.find_children("*", "MeshInstance3D", true, false):
+		var mi := c as MeshInstance3D
+		var a := _xform_of(model, mi) * mi.get_aabb()
+		box = a if first else box.merge(a)
+		first = false
+	return box
+
+
+static func _xform_of(top: Node3D, n: Node3D) -> Transform3D:
+	var t := Transform3D.IDENTITY
+	var p: Node = n
+	while p != null and p != top:
+		if p is Node3D:
+			t = (p as Node3D).transform * t
+		p = p.get_parent()
+	return t
 
 
 static func _local_in(g: Node3D, n: Node3D) -> Vector3:

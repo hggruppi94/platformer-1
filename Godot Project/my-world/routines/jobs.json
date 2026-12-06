@@ -21,16 +21,16 @@
     "frame": "Bakery",
     "who": "Poppy Crumb, Crumb & Cauldron Bakery",
     "props": [
-      {"kind": "kneading_table", "at": [-4.5, -1.1], "yaw": 90}
+      {"kind": "kneading_table", "at": [-1.95, 0.0], "yaw": 90, "w": 1.2}
     ],
     "steps": [
-      {"to": [-3.6, -1.1], "look": [-4.5, -1.1], "pose": "knead", "time": 6, "take": "pie_tray"},
-      {"to": [-3.7, -2.95], "look": [-3.7, -4.5], "pose": "shelve", "time": 2.5, "drop": true, "into_oven": true},
-      {"to": [2.5, -3.55], "via": [[-2.6, -3.2]], "look": [2.5, -4.6], "pose": "arrange", "time": 5},
-      {"to": [-3.7, -2.95], "via": [[-2.6, -3.2]], "look": [-3.7, -4.5], "pose": "shelve", "time": 2.5, "take": "pie_tray"},
-      {"to": [-1.0, -3.25], "via": [[-2.6, -3.2]], "look": [-1.0, -2.0], "pose": "shelve", "time": 3, "drop": true},
-      {"to": [2.6, 2.2], "via": [[-2.6, -3.12], [-3.55, -3.12], [-3.55, -2.4], [-3.4, -0.4]], "look": [2.6, 3.0], "pose": "wipe", "hold": "cloth", "time": 4},
-      {"to": [-2.6, 2.2], "look": [-2.6, 3.0], "pose": "wipe", "hold": "cloth", "time": 4}
+      {"to": [-1.2, 0.0], "look": [-1.95, 0.0], "pose": "knead", "time": 6, "take": "pie_tray"},
+      {"to": [-1.5, -0.8], "look": [-1.8, -2.0], "pose": "shelve", "time": 2.5, "drop": true, "into_oven": true},
+      {"to": [1.2, -1.25], "via": [[-0.6, -1.2]], "look": [1.2, -2.2], "pose": "arrange", "time": 5},
+      {"to": [-1.5, -0.8], "via": [[-0.6, -1.2]], "look": [-1.8, -2.0], "pose": "shelve", "time": 2.5, "take": "pie_tray"},
+      {"to": [0.4, -1.25], "via": [[-0.6, -1.2]], "look": [0.4, 0.0], "pose": "shelve", "time": 3, "drop": true},
+      {"to": [1.65, 0.7], "via": [[-0.6, -1.2], [-0.8, 0.1], [0.0, 0.5]], "look": [1.65, 1.5], "pose": "wipe", "hold": "cloth", "time": 4},
+      {"to": [-1.1, 0.8], "look": [-1.65, 1.5], "pose": "wipe", "hold": "cloth", "time": 4}
     ]
   },
   "toymaker": {

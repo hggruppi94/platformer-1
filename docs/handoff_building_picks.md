@@ -173,3 +173,11 @@ the pick at angle 0.6, then the right side and back from that front. Plain Qwen 
   these three: the chimney smoke and the weathervane made the painted picture look taller than the house is.
 - Still to do: rooms + insides + routines for the three, My Home's vine, tests, then the haunted house (the painted
   model has green smoke baked in), Portal to Earth (GPU), compress, full suite, picture page, merge #293.
+
+## 6 Dec 2026
+
+- Done: Bakery and Blastoff House (smaller rooms), Haunted House with moving mist, old gate.
+- **To do later: My Home's new model.** The one made only holds a 3 x 2.5 m room (Hayden: "My Home keeps its old
+  building for now and gets a new model later"). Remake it with walls going straight down and no big overhang, then
+  fit it; My Home's vine (build_earth.gd VINE_X / VINE_W) gets lined up with it then.
+- Portal to Earth: a mossy rim round the Void's crack (crack.gd stays how it works). Waiting for the GPU.

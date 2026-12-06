@@ -259,13 +259,13 @@ fewest = (10 ** 9, None)  # the fewest points seen at full growth, reported when
 # cupboard); the backing plugs whatever gaps are left.
 INNER = SHRINK and os.environ.get("INNER", "") == "1"
 if INNER:
-    _bands = []
     # The model's cross-section at each height: where its edges cross that height (a big wall face may have no corner
     # anywhere near it)
     _eg = []
     for o in meshes:
         vs = [b2g(v.co) for v in o.data.vertices]
         _eg += [(vs[e.vertices[0]], vs[e.vertices[1]]) for e in o.data.edges]
+    _bands = []
     h0 = 0.3
     while h0 < SY * 0.8:
         _cut = []
@@ -276,46 +276,51 @@ if INNER:
         _hb = _hull(_cut)
         if len(_hb) >= 3:
             _bands.append(_hb)
-            if os.environ.get("INNER_DEBUG"):
-                print("  section at %.1f: x %.1f..%.1f z %.1f..%.1f, %d corners" % (h0, min(p[0] for p in _hb),
-                      max(p[0] for p in _hb), min(p[1] for p in _hb), max(p[1] for p in _hb), len(_hb)))
-                print("   ", [(round(p[0], 1), round(p[1], 1)) for p in _hb])
         h0 += 0.5
-    _edges = [[(h[i], h[(i + 1) % len(h)]) for i in range(len(h))] for h in _bands]
     IN_M = float(os.environ.get("INNER_MARGIN", "0.3"))
 
-    def _inside(x, z):
-        for es in _edges:
-            for (x0, z0), (x1, z1) in es:
-                ln = math.hypot(x1 - x0, z1 - z0) or 1.0
-                if ((x1 - x0) * (z - z0) - (z1 - z0) * (x - x0)) / ln < IN_M:
-                    return False
+    def _fits(edges, rx, rz, w, d):
+        for sx_ in (-1, 1):
+            for sz_ in (-1, 1):
+                x, z = rx + sx_ * w / 2, rz + sz_ * d / 2
+                for es in edges:
+                    for (x0, z0), (x1, z1) in es:
+                        ln = math.hypot(x1 - x0, z1 - z0) or 1.0
+                        if ((x1 - x0) * (z - z0) - (z1 - z0) * (x - x0)) / ln < IN_M:
+                            return False
         return True
 
-    def _fits(rx, rz, w, d):
-        return all(_inside(rx + sx_ * w / 2, rz + sz_ * d / 2) for sx_ in (-1, 1) for sz_ in (-1, 1))
-    top = (0.0, 0.0, 0.0, 0.0)
-    for rx in [i * 0.5 for i in range(-4, 5)]:
-        for rz in [i * 0.5 for i in range(-4, 5)]:
-            w = SX
-            while w > 2.0:
-                lo_d, hi_d = 0.0, SZ
-                if _fits(rx, rz, w, 2.0):
-                    lo_d = 2.0
-                    for _ in range(8):
-                        m = (lo_d + hi_d) / 2
-                        if _fits(rx, rz, w, m):
-                            lo_d = m
-                        else:
-                            hi_d = m
-                    if w * lo_d > top[2] * top[3]:
-                        top = (rx, rz, w, lo_d)
-                w -= 0.25
-    print("INNER room %.2f x %.2f at %.2f %.2f, from %d heights" % (top[2], top[3], top[0], top[1], len(_bands)))
+    # The model may stand turned on its ground (the Bakery's walls came out of image-to-3D a third of the way round),
+    # so each turn up to 45 degrees either way is tried, and the one that gives the biggest room wins: the model is
+    # then turned by it, square to the street.
+    top = (0.0, 0.0, 0.0, 0.0, 0.0)
+    for yaw_d in range(-45, 46, 5):
+        c_, s_ = math.cos(math.radians(yaw_d)), math.sin(math.radians(yaw_d))
+        edges = []
+        for h in _bands:
+            hr = [(c_ * x + s_ * z, -s_ * x + c_ * z) for x, z in h]
+            edges.append([(hr[i], hr[(i + 1) % len(hr)]) for i in range(len(hr))])
+        for rx in [i * 0.5 for i in range(-4, 5)]:
+            for rz in [i * 0.5 for i in range(-4, 5)]:
+                w = SX
+                while w > 2.0:
+                    if w * SZ > top[2] * top[3] and _fits(edges, rx, rz, w, 2.0):
+                        lo_d, hi_d = 2.0, SZ
+                        for _ in range(8):
+                            m = (lo_d + hi_d) / 2
+                            if _fits(edges, rx, rz, w, m):
+                                lo_d = m
+                            else:
+                                hi_d = m
+                        if w * lo_d > top[2] * top[3]:
+                            top = (rx, rz, w, lo_d, math.radians(yaw_d))
+                    w -= 0.25
+    print("INNER room %.2f x %.2f at %.2f %.2f, turned %.0f deg, from %d heights" % (top[2], top[3], top[0], top[1],
+          math.degrees(top[4]), len(_bands)))
     if top[2] == 0.0:
         print("NOFIT", B["building"], "no room fits inside the model's outline")
         sys.exit(1)
-    best = [0.0, SX / top[2], SZ / top[3], -top[0] * SX / top[2], -top[1] * SZ / top[3], 1.0]
+    best = [top[4], SX / top[2], SZ / top[3], -top[0] * SX / top[2], -top[1] * SZ / top[3], 1.0]
 step = max(SX, SZ) / 40
 # A room that shrinks may also slide further back from a deep porch or awning, so its shifts reach three times as far
 # (in coarser steps, so the search takes no longer)

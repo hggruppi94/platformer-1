@@ -74,9 +74,13 @@ func _run() -> void:
 				continue
 			# The building's front is its own +Z (the way its door faces); stand out in front, a little to one side
 			var s: Vector3 = b.size
+			# A model bigger than its room (the rooms that shrank to fit, 5 Dec 2026) is framed by the model
+			if g.has_node(BUILDING_MODELS.MODEL_NAME):
+				var cs := BUILDING_MODELS._cover(g.get_node(BUILDING_MODELS.MODEL_NAME)).size
+				s = Vector3(maxf(s.x, cs.x * 0.75), maxf(s.y, cs.y * 0.8), maxf(s.z, cs.z * 0.75))
 			var front := g.global_basis.z.normalized()
 			var side := front.cross(Vector3.UP)
-			var reach := maxf(s.x, s.y + 4.0) * 1.5 + 9.0
+			var reach := minf(maxf(s.x, s.y + 4.0) * 1.5 + 9.0, 13.0)   # (Main Street's far side is about 14 m out)
 			cam.global_position = g.global_position + front * reach + side * s.x * 0.35 + Vector3.UP * (s.y * 0.5 + 2.5)
 			cam.look_at(g.global_position + Vector3.UP * (s.y * 0.55 + 1.0))
 			await _shot(n.to_snake_case().replace("'", "").replace("&", "and"))

@@ -1,15 +1,15 @@
 {
   "Bakery": {
-    "back": 3.5,
+    "back": 6.0,
     "front": 12.0,
     "left": 12.0,
     "right": 12.0
   },
   "Blastoff House": {
-    "back": 4.0,
+    "back": 7.75,
     "front": 12.0,
-    "left": 4.0,
-    "right": 5.0
+    "left": 8.75,
+    "right": 9.75
   },
   "Bookshop": {
     "back": 12.0,
@@ -42,7 +42,7 @@
     "right": 3.75
   },
   "Hardware Store": {
-    "back": 3.5,
+    "back": 4.0,
     "front": 12.0,
     "left": 12.0,
     "right": 12.0
@@ -54,9 +54,9 @@
     "right": 12.0
   },
   "Library": {
-    "back": 4.0,
+    "back": 7.5,
     "front": 12.0,
-    "left": 4.0,
+    "left": 10.0,
     "right": 12.0
   },
   "Maple Inn": {
@@ -72,10 +72,10 @@
     "right": 12.0
   },
   "School": {
-    "back": 4.0,
+    "back": 7.75,
     "front": 12.0,
-    "left": 4.0,
-    "right": 4.0
+    "left": 10.75,
+    "right": 10.75
   },
   "Toy Shop": {
     "back": 3.5,
