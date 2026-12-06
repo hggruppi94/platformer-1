@@ -18,14 +18,36 @@ const BOARD_AT := Vector3(56, BOWL_Y, 37.5)           # the Leaderboard, at the 
 const STALLS := {"dawn": "market_stall_flowers", "noon": "market_stall_toys", "dusk": "market_stall_records",
 	"midnight": "market_stall_crystals"}
 
+# The leaders and their kids (Hayden, Sofi and Grayson picked them on 4 Dec 2026 from the picture page). They're
+# built with the same recipe as the friends (tools/trellis_stages), so they carry the friends' bones and moves. Each
+# leader stands by their booth; a kid or two hang about it. Nyx's star and the fireflies' tails are their own parts
+# ("Star", "Glow") so they can shine and pulse here, the way a glow should (never baked).
+const LEADERS := {
+	"dawn": {"name": "Aurora", "model": "res://models/characters/aurora_ai.glb"},
+	"noon": {"name": "Blaze", "model": "res://models/characters/blaze_ai.glb",
+		"board": "res://models/characters/blaze_skateboard.glb"},
+	"dusk": {"name": "Flicker", "model": "res://models/characters/flicker_ai.glb"},
+	"midnight": {"name": "Nyx", "model": "res://models/characters/nyx_ai.glb"},
+}
+# The faction kids, rebuilt with each picked picture as the model's front so the faces and colours come straight from
+# it (Hayden, 5 Dec 2026: "make them like the pictures just better in 3d", then "Yes much better").
+const KIDS := {
+	"dusk": ["res://models/characters/firefly_kid_ai.glb"],
+	"midnight": ["res://models/characters/moth_kid_a_ai.glb", "res://models/characters/moth_kid_b_ai.glb"],
+}
+
 var board_label: Label3D
 var booths := {}                                      # faction id -> its booth's Node3D (for tests)
+var leaders := {}                                     # faction id -> its leader's Node3D (for tests)
 var parade_for := ""                                  # whose parade is up now (the faction on top of the board)
+var _glows: Array = []                                # [material, base energy] pairs that pulse
+var _t := 0.0
 
 
 func _ready() -> void:
 	for k in Factions.ORDER.size():
 		_booth(str(Factions.ORDER[k]), Vector3(ROW_X[k], BOWL_Y, ROW_Z))
+		_folk(str(Factions.ORDER[k]), Vector3(ROW_X[k], BOWL_Y, ROW_Z))
 	_board()
 	Factions.changed.connect(_refresh)
 	Quests.changed.connect(func(_id: String) -> void: _refresh())
@@ -109,6 +131,83 @@ func _booth(id: String, at: Vector3) -> void:
 		_talk.bind(id), 2.4, 2.4)
 	spot.name = "Booth Spot"
 	b.add_child(spot)
+
+
+func _folk(id: String, at: Vector3) -> void:
+	var front := Vector3(sin(FACING), 0, cos(FACING))
+	var side := Vector3(front.z, 0, -front.x)
+	var who: Dictionary = LEADERS[id]
+	var leader := _person(str(who.model), "Leader %s" % who.name, at + front * 1.5 + side * 1.6)
+	if leader:
+		leaders[id] = leader
+		if who.has("board") and ResourceLoader.exists(str(who.board)):
+			# Blaze was picked standing on his skateboard, so he waits on it (it's its own model, so he can hop off)
+			var deck := (load(str(who.board)) as PackedScene).instantiate() as Node3D
+			deck.name = "Skateboard"
+			leader.add_child(deck)
+			var model := leader.get_node("Model") as Node3D
+			model.position.y += QL.bounds_of(deck).size.y
+	var k := 0
+	for path: String in KIDS.get(id, []):
+		_person(path, "Kid %s %d" % [id.capitalize(), k + 1], at + front * (1.0 + 0.9 * k) - side * (1.7 + 0.6 * k))
+		k += 1
+
+
+func _person(path: String, n: String, at: Vector3) -> Node3D:
+	if not ResourceLoader.exists(path):
+		return null
+	var holder := Node3D.new()
+	holder.name = n
+	add_child(holder)
+	holder.position = at
+	holder.rotation.y = FACING
+	var m := (load(path) as PackedScene).instantiate() as Node3D
+	m.name = "Model"
+	holder.add_child(m)
+	var anim := m.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	if anim and anim.has_animation("idle"):
+		anim.play("idle")
+		anim.seek(randf() * 2.0, true)               # so they don't all breathe in step
+	_light_up(m)
+	return holder
+
+
+func _light_up(n: Node) -> void:
+	# A part named Star or Glow (or wearing a material of that name) shines and pulses
+	if n is MeshInstance3D:
+		var mi := n as MeshInstance3D
+		var by_node := mi.name.containsn("star") or mi.name.containsn("glow")
+		for s in mi.get_surface_override_material_count():
+			var mat := mi.get_active_material(s)
+			if mat is StandardMaterial3D and (by_node or str(mat.resource_name).containsn("star") or str(mat.resource_name).containsn("glow")):
+				var g := (mat as StandardMaterial3D).duplicate() as StandardMaterial3D
+				g.emission_enabled = true
+				g.emission = g.albedo_color.lightened(0.3)
+				g.emission_energy_multiplier = 2.0
+				mi.set_surface_override_material(s, g)
+				_glows.append([g, 2.0])
+	for c in n.get_children():
+		_light_up(c)
+
+
+func _process(delta: float) -> void:
+	_t += delta
+	var pulse := 0.65 + 0.35 * sin(_t * 2.6)
+	for pair in _glows:
+		(pair[0] as StandardMaterial3D).emission_energy_multiplier = float(pair[1]) * pulse
+	# The leaders wave when you come up to their booth, once each time
+	var player := get_tree().get_first_node_in_group("player") as Node3D
+	if player == null:
+		return
+	for id: String in leaders:
+		var l := leaders[id] as Node3D
+		var near := l.global_position.distance_to(player.global_position) < 4.0
+		if near != bool(l.get_meta("near", false)):
+			l.set_meta("near", near)
+			var anim := l.find_child("AnimationPlayer", true, false) as AnimationPlayer
+			if anim and near and anim.has_animation("wave"):
+				anim.play("wave", 0.2)
+				anim.queue("idle")
 
 
 func _board() -> void:
@@ -251,4 +350,6 @@ func lines_for(id: String) -> Array:
 
 func _talk(id: String) -> void:
 	var spot := (booths[id] as Node).get_node_or_null("Booth Spot")
-	Dialogue.say(spot, Factions.faction_name(id), lines_for(id), "faction_%s" % id)
+	# The leader does the talking once they're here; until then it's just the booth
+	var speaker := "%s, %s" % [LEADERS[id].name, Factions.faction_name(id)] if leaders.has(id) else Factions.faction_name(id)
+	Dialogue.say(spot, speaker, lines_for(id), "faction_%s" % id)

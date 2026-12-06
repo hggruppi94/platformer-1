@@ -72,6 +72,16 @@ func _run() -> void:
 	await _physics(4)
 	check(current_scene.find_children("Crossing *", "", false, false).is_empty(), "no Crossings before The First Night's done")
 	check(get_nodes_in_group("quarter_stream").is_empty(), "...and no ways into the quarters either")
+	var map := root.get_node("TownMap")
+	# Before they open the map shows them only as misty lands (Hayden, 5 Dec 2026: "mystery shapes early")
+	check(not map.quarters_open() and "quarters" in map.legend_kinds() and map._map_metres() > map._size_m * 1.9,
+		"before The First Night's done the map still has room for the quarters, as misty lands")
+	check(map.place_name() == "The Void", "...and names none of them")
+	map.toggle()
+	await _frames(4)
+	check(map.is_open(), "the map draws with the misty lands on it")
+	map.toggle()
+	await _frames(2)
 
 	# --- Open ---
 	quests.state["first_night"] = {"step": 99, "since_day": 1, "done": true}
@@ -80,6 +90,24 @@ func _run() -> void:
 	await _physics(4)
 	var town := current_scene as Node3D
 	var space := town.get_world_3d().direct_space_state
+	# On the map (Hayden, 5 Dec 2026: "theyre not on the map"): the Void's map widens to fit all four round the town
+	check(map.quarters_open() and "quarters" in map.legend_kinds() and map._map_metres() > map._size_m * 1.9,
+		"once open the Void's map widens to show the quarters, with its own row in the list")
+	var part: Rect2 = map.picture_part()
+	for q in map.quarter_marks():
+		var mid: Vector2 = map.to_map(Vector3(q.mid.x, 0, q.mid.y))
+		var reach: float = q.radius / map._map_metres()
+		check(Rect2(0, 0, 1, 1).grow(0.001).encloses(Rect2(mid - Vector2.ONE * reach, Vector2.ONE * reach * 2.0)),
+			"the %s fits whole on the map" % q.name)
+		check(not part.has_point(mid), "...out past the town's picture")
+		check(part.grow(0.01).has_point(map.to_map(Vector3(q.mouth.x, 0, q.mouth.y))), "...its pass starting at the town's edge")
+	var zoom_was: float = map.zoom
+	map.toggle()
+	await _frames(4)
+	check(map.is_open(), "the map draws with the quarters on it")
+	map.toggle()
+	await _frames(2)
+	map.zoom = zoom_was
 	var places: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://routines/places.json"))
 	var middle := Vector2(0, -75)
 	var dirs := {"midnight": Vector2(0, -1), "dawn": Vector2(1, 0), "noon": Vector2(0, 1), "dusk": Vector2(-1, 0)}

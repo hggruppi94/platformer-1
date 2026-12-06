@@ -4,33 +4,33 @@
     "frame": "Library",
     "who": "Miss Marigold, Lantern Hill Library",
     "props": [
-      {"kind": "ladder", "at": [-6.93, 1.6], "yaw": 90, "height": 2.8},
-      {"kind": "book_cart", "at": [2.6, 1.9]}
+      {"kind": "ladder", "at": [-2.73, 0.4], "yaw": 90, "height": 2.8},
+      {"kind": "book_cart", "at": [2.6, 0.5]}
     ],
     "steps": [
-      {"to": [5.5, 3.6], "look": [5.5, 6.0], "pose": "stamp", "hold": "stamp", "time": 6},
-      {"to": [2.6, 1.15], "look": [2.6, 1.9], "pose": "bend", "time": 2.5, "take": "book", "via": [[3.9, 1.1]]},
-      {"to": [5.0, 0.65], "look": [5.0, -1.0], "pose": "shelve", "time": 3.5, "drop": true},
-      {"to": [-6.45, 1.6], "via": [[2.0, 1.0]], "look": [-8.0, 1.6], "climb": 1.1, "pose": "reach_high", "time": 3.5, "take": "book"},
-      {"to": [-1.15, -1.0], "via": [[-3.0, 0.9]], "look": [0.0, -1.0], "pose": "hand_out", "time": 2.5, "drop": true},
-      {"to": [-5.4, -1.35], "look": [-5.4, -2.6], "pose": "low_shelf", "time": 4},
-      {"to": [5.5, 3.6], "via": [[-3.0, -1.3], [-1.6, 0.6], [1.0, 0.9], [4.2, 1.2]], "look": [5.5, 6.0], "pose": "write", "time": 4}
+      {"to": [2.2, 1.2], "look": [2.2, 3.0], "pose": "stamp", "hold": "stamp", "time": 6},
+      {"to": [1.75, 0.5], "look": [2.6, 0.5], "pose": "bend", "time": 2.5, "take": "book", "via": [[1.5, 0.9]]},
+      {"to": [1.7, -1.6], "via": [[1.3, -0.3]], "look": [1.7, -3.0], "pose": "shelve", "time": 3.5, "drop": true},
+      {"to": [-2.25, 0.4], "via": [[1.0, 0.3], [-1.4, 0.3]], "look": [-3.8, 0.4], "climb": 1.1, "pose": "reach_high", "time": 3.5, "take": "book"},
+      {"to": [0.0, 0.05], "via": [[-1.2, 0.2]], "look": [0.0, -0.6], "pose": "hand_out", "time": 2.5, "drop": true},
+      {"to": [-1.7, -1.6], "via": [[-1.2, 0.0]], "look": [-1.7, -3.0], "pose": "low_shelf", "time": 4},
+      {"to": [2.2, 1.2], "via": [[-1.2, 0.0], [0.9, 0.3]], "look": [2.2, 3.0], "pose": "write", "time": 4}
     ]
   },
   "baker": {
     "frame": "Bakery",
     "who": "Poppy Crumb, Crumb & Cauldron Bakery",
     "props": [
-      {"kind": "kneading_table", "at": [-4.5, -1.1], "yaw": 90}
+      {"kind": "kneading_table", "at": [-2.05, 0.3], "yaw": 90, "w": 1.2}
     ],
     "steps": [
-      {"to": [-3.6, -1.1], "look": [-4.5, -1.1], "pose": "knead", "time": 6, "take": "pie_tray"},
-      {"to": [-3.7, -2.95], "look": [-3.7, -4.5], "pose": "shelve", "time": 2.5, "drop": true, "into_oven": true},
-      {"to": [2.5, -3.55], "via": [[-2.6, -3.2]], "look": [2.5, -4.6], "pose": "arrange", "time": 5},
-      {"to": [-3.7, -2.95], "via": [[-2.6, -3.2]], "look": [-3.7, -4.5], "pose": "shelve", "time": 2.5, "take": "pie_tray"},
-      {"to": [-1.0, -3.25], "via": [[-2.6, -3.2]], "look": [-1.0, -2.0], "pose": "shelve", "time": 3, "drop": true},
-      {"to": [2.6, 2.2], "via": [[-2.6, -3.12], [-3.55, -3.12], [-3.55, -2.4], [-3.4, -0.4]], "look": [2.6, 3.0], "pose": "wipe", "hold": "cloth", "time": 4},
-      {"to": [-2.6, 2.2], "look": [-2.6, 3.0], "pose": "wipe", "hold": "cloth", "time": 4}
+      {"to": [-1.15, 0.3], "look": [-2.05, 0.3], "pose": "knead", "time": 6, "take": "pie_tray"},
+      {"to": [-1.5, -0.8], "look": [-1.8, -2.0], "pose": "shelve", "time": 2.5, "drop": true, "into_oven": true},
+      {"to": [1.2, -1.25], "via": [[-0.6, -1.2]], "look": [1.2, -2.2], "pose": "arrange", "time": 5},
+      {"to": [-1.5, -0.8], "via": [[-0.6, -1.2]], "look": [-1.8, -2.0], "pose": "shelve", "time": 2.5, "take": "pie_tray"},
+      {"to": [0.4, -1.25], "via": [[-0.6, -1.2]], "look": [0.4, 0.0], "pose": "shelve", "time": 3, "drop": true},
+      {"to": [1.65, 0.7], "via": [[-0.85, -1.2], [-0.9, 0.1], [0.0, 0.5]], "look": [1.65, 1.5], "pose": "wipe", "hold": "cloth", "time": 4},
+      {"to": [-1.1, 0.8], "look": [-1.65, 1.5], "pose": "wipe", "hold": "cloth", "time": 4}
     ]
   },
   "toymaker": {
@@ -143,7 +143,7 @@
   },
   "bookseller": {
     "frame": "Bookshop",
-    "who": "Mr. Page, Turn the Page Books (the bargain cart out front)",
+    "who": "Mr. Page, Black, White & Read Bookstore (the bargain cart out front)",
     "props": [
       {"kind": "book_cart", "at": [-2.7, 4.75]}
     ],

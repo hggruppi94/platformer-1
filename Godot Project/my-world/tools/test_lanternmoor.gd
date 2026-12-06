@@ -132,7 +132,10 @@ func _check_inside() -> void:
 	for n in names:
 		check(s.get_node_or_null(n) != null, "Lanternmoor has %s" % n)
 	var player := s.get_tree().get_first_node_in_group("player") as CharacterBody3D
-	check(player.global_position.distance_to((s.get_node("Entrance") as Node3D).global_position) < 2.0, "you arrive at the way in")
+	# (first time, past the Mothmire on its Far Shore: you have to cross it to get in. scripts/swamp.gd, 5 Dec 2026)
+	var mire := s.get_node_or_null("Swamp")
+	var landed: Vector3 = mire.call("landing_spot") if mire else Vector3.INF
+	check(mire != null and player.global_position.distance_to(landed) < 2.0, "you arrive on the Mothmire's far shore")
 	check(s.dawn == 0.0 and not s.is_morning(), "it's night: the sun won't rise")
 	var space := (s as Node3D).get_world_3d().direct_space_state
 	var spots := ["Beacon1", "Beacon2", "Beacon3", "Vein1", "Pip", "Snatcher", "Launch"]

@@ -88,7 +88,10 @@ func _run() -> void:
 	check(dialogue.choice_log.size() == 3 and dialogue.choice_log[2].answer == "yes", "...and that answer's kept too")
 	var player := current_scene.find_child("Player", true, false) as Node3D
 	var entrance := current_scene.find_child("Entrance", true, false) as Node3D
-	check(player.global_position.distance_to(entrance.global_position) < 1.5, "she appears just inside")
+	# (first time, past the Poison Mire on its Far Shore: she has to cross it to get in. scripts/swamp.gd, 5 Dec 2026)
+	var far_mire := current_scene.get_node_or_null("Swamp")
+	check(far_mire != null and player.global_position.distance_to(far_mire.call("landing_spot")) < 1.5 and entrance != null,
+		"she appears on the Poison Mire's far shore")
 	await _frames(3)
 	check(messages.any(func(m: String) -> bool: return m.contains("Somebody's expecting you")), "a calm hello: somebody's expecting her")
 	check(dialogue.flags.has("scary_world_visited"), "visit remembered")

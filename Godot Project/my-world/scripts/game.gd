@@ -439,6 +439,7 @@ func save_game() -> void:
 		"paint": Paint.save_data(),
 		"quarters": Quarters.save_data(),
 		"factions": Factions.save_data(),
+		"explored": Explored.save_data(),
 	}
 	# Where Nina is, so she reappears there next time
 	var player := get_tree().get_first_node_in_group("player") as Node3D
@@ -552,6 +553,8 @@ func load_game() -> void:
 	Quarters.load_data(quarters if quarters is Dictionary else {})
 	var factions = data.get("factions", {})                  # saves from before the school factions have none
 	Factions.load_data(factions if factions is Dictionary else {})
+	var explored = data.get("explored", {})                  # saves from before the map's mist have none: all misty
+	Explored.load_data(explored if explored is Dictionary else {})
 	Clock.skip_locked_seasons()
 	# Saves from before the outfit wheel have no saved outfits
 	saved_outfits = SavedOutfits.clean(data.get("saved_outfits", []))
@@ -810,6 +813,7 @@ func _reset_state() -> void:
 	Paint.reset()
 	Quarters.reset()
 	Factions.reset()
+	Explored.reset()
 	next_spawn = ""
 	_resume = {}
 	_last_place = {}

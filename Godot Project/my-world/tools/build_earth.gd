@@ -2,7 +2,7 @@ extends SceneTree
 
 # Builds res://scenes/earth/earth.tscn: the Earth town where the player lives, a cozy autumn town with a Halloween
 # feel (jack-o'-lanterns, orange and purple string lights, scarecrows, mist on the pond). In the middle, the town green
-# with its white gazebo and a street round it: the Hollow Diner, Turn the Page Books, the Corner Market, the Maple Inn,
+# with its white gazebo and a street round it: the Hollow Diner, Black, White & Read Bookstore, the Corner Market, the Maple Inn,
 # the Town Hall (walk in: town meetings happen there) and the homes on the south side, the middle one the player's own
 # (walk in: their bed is inside, and a new game starts there). Past the green's southeast corner, the old red barn is
 # the dance studio. By the old oak is the portal to the Void, open during the Shift. Logic: scripts/earth_world.gd.
@@ -37,6 +37,8 @@ const GREEN_BENCH := Vector3(6.8, 0, 4.8)          # the bench on the green (two
 const OAK_BACK := -1.6                             # the old oak's trunk, this far behind PORTAL_AT (the door's in its front)
 const PORTAL_AT := Vector3(-10, 0, 10)            # the old oak and the portal to the Void, on the green's corner
 const HOME_SIZE := Vector3(10, 4.6, 9)            # the player's house: width, wall height, depth
+const VINE_X := -4.2                              # its climbing vine's middle across the front (the left corner, seen from outside)
+const VINE_W := 1.3                               # ...and how wide the vine is
 const MAIN_Z := Vector2(-36, -120)                # Main Street runs north along x = 0, from z -36 to -120
 const MAPLE_Z := 58.0                             # Maple Lane runs east-west along this z
 const MAPLE_X := Vector2(-150, 62)
@@ -444,6 +446,14 @@ func _foot(name: String, at: Vector3, yaw: float, size: Vector2, kind := "buildi
 		"label": map_label if map_label != "" else name})
 
 
+func _foot_size(name: String, size: Vector2) -> void:
+	# A building whose room was made smaller than its model (the Library, Hardware Store and School, 5 Dec 2026) keeps
+	# its old footprint on the map and for keeping trees and props off it: the model still stands that big
+	for f in feet:
+		if f.name == name:
+			f.size = size
+
+
 func _gazebo() -> void:
 	var g := group("Gazebo")
 	# A real park bench on the grass by the gazebo, facing the middle of the green, for Theo's reading and Mr. Page's
@@ -545,7 +555,7 @@ func _buildings() -> void:
 	_building("Hollow Diner", Vector3(-9, 0, -back), 0.0, Vector3(10, 4.2, 8), Color(0.75, 0.3, 0.25), Color(0.25, 0.22, 0.22),
 		"Hollow Diner", Color(0.2, 0.45, 0.35))
 	_building("Bookshop", Vector3(9, 0, -back), 0.0, Vector3(9, 5.0, 8), Color(0.35, 0.45, 0.4), Color(0.3, 0.2, 0.18),
-		"Turn the Page Books", Color(0.55, 0.2, 0.25))
+		"Black, White & Read Bookstore", Color(0.55, 0.2, 0.25))
 	# East side
 	_building("Corner Market", Vector3(back, 0, -8), -PI / 2, Vector3(10, 4.0, 8), Color(0.92, 0.88, 0.78), Color(0.35, 0.3, 0.3),
 		"Corner Market", Color(0.25, 0.4, 0.6))
@@ -615,6 +625,7 @@ func _my_home(at: Vector3, wall: Color) -> void:
 	label(g, "Home", Vector3(0, 3.5, hd + 0.2), 48)
 	_pumpkin(g, Vector3(1.6, 0, hd + 0.6), 0.28)
 	lamp_light(g, Vector3(0, 2.4, hd + 1.2), Color(1.0, 0.8, 0.55), 1.0, 6.0)
+	_home_vine(g, hd, h)
 	# Inside: a warm lamp that's always on, a rug and the bed at the back
 	var inside := OmniLight3D.new()
 	inside.light_color = Color(1.0, 0.85, 0.65)
@@ -665,6 +676,47 @@ func _my_home(at: Vector3, wall: Color) -> void:
 	wake.position = Vector3(-0.9, 1.0, -0.8)
 	wake.rotation.y = PI                             # (her -Z faces the doorway, at the house's +Z)
 	g.add_child(wake)
+
+
+func _home_vine(g: Node3D, hd: float, h: float) -> void:
+	# The climbing vine up the front of the player's house (4 Dec 2026, Hayden's pick for My Home: "make the vine
+	# climbable"). Anyone can climb it, gift or no gift: walk into it and keep going, like the centipede's wall crawl
+	# (scripts/wall_crawl.gd climbs anything in the group "vine_climb", and only that without her gift). It runs from
+	# the ground to the eaves, and the roof is solid now so you can pull yourself up onto it and look out over town.
+	var vine := StaticBody3D.new()
+	vine.name = "Vine Climb"
+	vine.add_to_group("vine_climb", true)
+	vine.position = Vector3(VINE_X, h / 2.0, hd + 0.12)
+	var cs := CollisionShape3D.new()
+	var shape := BoxShape3D.new()
+	shape.size = Vector3(VINE_W, h, 0.24)
+	cs.shape = shape
+	vine.add_child(cs)
+	g.add_child(vine)
+	# Its look until the house's own model (with its vine painted on) replaces it: a trellis and leafy stems
+	var wood := mat("Vine Trellis", Color(0.55, 0.4, 0.28), 0.8)
+	var leaf := mat("Vine Leaf", Color(0.3, 0.55, 0.28), 0.75)
+	for sx in [-0.5, 0.5]:
+		mesh_at(box(Vector3(0.08, h, 0.06)), wood, Vector3(VINE_X + sx * VINE_W * 0.8, h / 2.0, hd + 0.06), g)
+	for k in int(h / 0.6):
+		mesh_at(box(Vector3(VINE_W, 0.06, 0.06)), wood, Vector3(VINE_X, 0.4 + k * 0.6, hd + 0.08), g)
+	for k in 14:
+		var y := 0.3 + k * (h - 0.4) / 13.0
+		var x := VINE_X + sin(k * 1.7) * VINE_W * 0.35
+		mesh_at(ball(0.22 + 0.06 * (k % 3), 8), leaf, Vector3(x, y, hd + 0.18), g)
+	# The roof to stand on: the same wedge as its look (a PrismMesh: the ridge runs front to back, over the middle)
+	var roof_body := StaticBody3D.new()
+	roof_body.name = "Roof Top"
+	roof_body.position = Vector3(0, h, 0)
+	var rcs := CollisionShape3D.new()
+	var prism := ConvexPolygonShape3D.new()
+	var w := HOME_SIZE.x / 2.0 + 0.3
+	var d := hd + 0.3
+	prism.points = PackedVector3Array([Vector3(-w, 0, -d), Vector3(w, 0, -d), Vector3(0, 2.2, -d),
+		Vector3(-w, 0, d), Vector3(w, 0, d), Vector3(0, 2.2, d)])
+	rcs.shape = prism
+	roof_body.add_child(rcs)
+	g.add_child(roof_body)
 
 
 func _dance_studio() -> void:
@@ -1528,30 +1580,33 @@ func _town_hall_inside(g: Node3D, size: Vector3) -> void:
 
 
 func _bakery_inside(g: Node3D, size: Vector3) -> void:
-	# Pies cooling, a glass case of cupcakes and pumpkin bread, the big oven, and little tables by the window
+	# Pies cooling, a glass case of cupcakes and pumpkin bread, the big oven, and little tables by the window. Laid out
+	# for the smaller room the new model holds (5 Dec 2026, 5.4 x 4.9): the oven in the back corner, the pie shelf along
+	# the back, the counter across with room behind it for Poppy, and a table each side of the way in from the door.
+	# routines/jobs.json "baker" walks between them.
 	var hd := size.z / 2.0
+	var hw := size.x / 2.0
 	var counter := mat("Counter", Color(0.95, 0.88, 0.75), 0.6)
-	_solid_mesh(Vector3(6.0, 1.0, 0.9), counter, Vector3(0, 0.5, -hd + 2.6), g)
-	mesh_at(box(Vector3(5.6, 0.5, 0.7)), mat("Glass Case", Color(0.8, 0.92, 1.0), 0.05, 0.0, 0.35), Vector3(0, 1.27, -hd + 2.6), g)
+	_solid_mesh(Vector3(2.8, 1.0, 0.8), counter, Vector3(0.9, 0.5, -0.45), g)
+	mesh_at(box(Vector3(2.6, 0.5, 0.6)), mat("Glass Case", Color(0.8, 0.92, 1.0), 0.05, 0.0, 0.35), Vector3(0.9, 1.27, -0.45), g)
 	var treats := [Color(0.95, 0.55, 0.2), Color(0.98, 0.8, 0.85), Color(0.55, 0.32, 0.2), Color(0.9, 0.85, 0.6), Color(0.6, 0.35, 0.75)]
-	for k in 9:
+	for k in 5:
 		var c: Color = treats[k % treats.size()]
-		mesh_at(cyl(0.09, 0.07, 0.12, 10), mat("Cupcake %d" % (k % 5), c, 0.7), Vector3(-2.4 + k * 0.6, 1.11, -hd + 2.6), g)
+		mesh_at(cyl(0.09, 0.07, 0.12, 10), mat("Cupcake %d" % (k % 5), c, 0.7), Vector3(-0.1 + k * 0.5, 1.11, -0.45), g)
 		mesh_at(ball(0.09, 8), mat("Frosting %d" % (k % 3), [Color(1, 0.97, 0.95), Color(0.95, 0.5, 0.15), Color(0.5, 0.25, 0.6)][k % 3], 0.6),
-			Vector3(-2.4 + k * 0.6, 1.2, -hd + 2.6), g)
+			Vector3(-0.1 + k * 0.5, 1.2, -0.45), g)
 	var oven := mat("Oven Brick", Color(0.6, 0.3, 0.22), 0.9)
-	_solid_mesh(Vector3(2.4, 2.4, 1.2), oven, Vector3(-size.x / 2 + 1.8, 1.2, -hd + 0.9), g)
-	mesh_at(box(Vector3(1.0, 0.7, 0.05)), mat("Oven Glow", Color(1.0, 0.5, 0.15), 0.5, 2.5), Vector3(-size.x / 2 + 1.8, 1.0, -hd + 1.52), g)
-	for k in 4:                                                  # pies cooling on the back shelf
-		_solid_mesh(Vector3(0.1, 0.1, 0.1), counter, Vector3(1.5 + k * 0.8, 1.55, -hd + 0.6), g)
-		mesh_at(cyl(0.3, 0.26, 0.1, 16), mat("Pie Crust", Color(0.85, 0.6, 0.3), 0.8), Vector3(1.5 + k * 0.8, 1.6, -hd + 0.6), g)
-		mesh_at(cyl(0.24, 0.24, 0.02, 16), mat("Pumpkin Filling", Color(0.85, 0.42, 0.12), 0.7), Vector3(1.5 + k * 0.8, 1.65, -hd + 0.6), g)
-	mesh_at(box(Vector3(4.0, 0.06, 0.5)), mat("Shelf Wood", Color(0.45, 0.3, 0.2), 0.8), Vector3(2.7, 1.52, -hd + 0.6), g)
-	for p in [Vector3(-2.6, 0, hd - 2.0), Vector3(2.6, 0, hd - 2.0)]:
+	_solid_mesh(Vector3(1.2, 2.2, 0.9), oven, Vector3(-hw + 0.9, 1.1, -hd + 0.75), g)
+	mesh_at(box(Vector3(0.8, 0.6, 0.05)), mat("Oven Glow", Color(1.0, 0.5, 0.15), 0.5, 2.5), Vector3(-hw + 0.9, 1.0, -hd + 1.22), g)
+	for k in 3:                                                  # pies cooling on the back shelf
+		_solid_mesh(Vector3(0.1, 0.1, 0.1), counter, Vector3(0.4 + k * 0.8, 1.55, -hd + 0.6), g)
+		mesh_at(cyl(0.3, 0.26, 0.1, 16), mat("Pie Crust", Color(0.85, 0.6, 0.3), 0.8), Vector3(0.4 + k * 0.8, 1.6, -hd + 0.6), g)
+		mesh_at(cyl(0.24, 0.24, 0.02, 16), mat("Pumpkin Filling", Color(0.85, 0.42, 0.12), 0.7), Vector3(0.4 + k * 0.8, 1.65, -hd + 0.6), g)
+	mesh_at(box(Vector3(2.6, 0.06, 0.5)), mat("Shelf Wood", Color(0.45, 0.3, 0.2), 0.8), Vector3(1.2, 1.52, -hd + 0.6), g)
+	for sx in [-1.0, 1.0]:
+		var p := Vector3(sx * 1.65, 0, hd - 0.95)
 		_table(g, p, Color(0.95, 0.9, 0.8))
-		_chair(g, p + Vector3(-0.9, 0, 0), PI / 2, Color(0.55, 0.3, 0.6))
-		_chair(g, p + Vector3(0.9, 0, 0), -PI / 2, Color(0.95, 0.55, 0.2))
-
+		_chair(g, p + Vector3(-sx * 0.85, 0, 0), sx * PI / 2, Color(0.55, 0.3, 0.6) if sx < 0 else Color(0.95, 0.55, 0.2))
 
 func _toy_shop_inside(g: Node3D, size: Vector3) -> void:
 	# Shelves of toys, a table of board games, a train going round the middle and a big teddy in the corner
@@ -1589,32 +1644,33 @@ func _toy_shop_inside(g: Node3D, size: Vector3) -> void:
 
 
 func _library_inside(g: Node3D, size: Vector3) -> void:
-	# Rows of bookshelves, reading tables with green lamps, a story corner on a round rug with beanbags
+	# Bookshelves round the walls and a row at the back, a reading table with a green lamp, a story corner on a round
+	# rug with beanbags, and the desk by the door. Laid out for the smaller room the new model holds (5 Dec 2026,
+	# 7.6 x 6.5): what the big room had, closer together, with the way in from the door to the middle left clear.
+	# routines/jobs.json "librarian" walks between them.
 	var hd := size.z / 2.0
 	var books := [Color(0.6, 0.15, 0.15), Color(0.15, 0.3, 0.5), Color(0.2, 0.42, 0.25), Color(0.75, 0.6, 0.25), Color(0.45, 0.2, 0.45),
 		Color(0.85, 0.45, 0.15)]
-	for k in 3:
-		for sx in [-1.0, 1.0]:
-			_shelf(g, Vector3(sx * (size.x / 2 - 2.6), 0, -hd + 1.5 + k * 2.4), 0.0, 3.6, 2.4, books, 0.5)
+	var tall := minf(3.0, size.y - 0.8)
 	for sx in [-1.0, 1.0]:
-		_shelf(g, Vector3(sx * (size.x / 2 - 0.5), 0, 0.5), sx * -PI / 2, 6.0, 3.0, books, 0.5)
-	for k in 2:
-		var p := Vector3(0, 0, -hd + 2.5 + k * 3.0)
-		_table(g, p, Color(0.45, 0.3, 0.18), false)
-		mesh_at(cyl(0.12, 0.12, 0.12, 12), mat("Green Lamp", Color(0.2, 0.6, 0.35), 0.4, 1.2), p + Vector3(0, 0.95, 0), g)
-		for sx in [-1.0, 1.0]:
-			_chair(g, p + Vector3(sx * 0.6, 0, 0.7), PI)
-	var rp := Vector3(-size.x / 2 + 3.0, 0, hd - 2.6)
-	mesh_at(cyl(2.0, 2.0, 0.04, 32), mat("Story Rug", Color(0.85, 0.5, 0.2), 0.9), rp + Vector3(0, 0.04, 0), g)
+		_shelf(g, Vector3(sx * 1.7, 0, -hd + 1.0), 0.0, 2.0, minf(2.4, tall), books, 0.5)
+	for sx in [-1.0, 1.0]:
+		_shelf(g, Vector3(sx * (size.x / 2 - 0.5), 0, -hd + 2.3), sx * -PI / 2, 3.6, tall, books, 0.5)
+	var p := Vector3(0, 0, -0.6)
+	_table(g, p, Color(0.45, 0.3, 0.18), false)
+	mesh_at(cyl(0.12, 0.12, 0.12, 12), mat("Green Lamp", Color(0.2, 0.6, 0.35), 0.4, 1.2), p + Vector3(0, 0.95, 0), g)
+	for sx in [-1.0, 1.0]:
+		_chair(g, p + Vector3(sx * 0.6, 0, -0.7), 0.0)
+	var rp := Vector3(-size.x / 2 + 1.5, 0, hd - 1.25)
+	mesh_at(cyl(1.0, 1.0, 0.04, 32), mat("Story Rug", Color(0.85, 0.5, 0.2), 0.9), rp + Vector3(0, 0.04, 0), g)
 	for k in 3:
 		var a := k * TAU / 3
-		var bb := mesh_at(ball(0.45, 12), mat("Beanbag %d" % k, books[k + 3], 0.9), rp + Vector3(cos(a), 0.3, sin(a)) * Vector3(1.3, 1, 1.3), g)
+		var bb := mesh_at(ball(0.4, 12), mat("Beanbag %d" % k, books[k + 3], 0.9), rp + Vector3(cos(a), 0.27, sin(a)) * Vector3(0.65, 1, 0.65), g)
 		bb.scale = Vector3(1, 0.6, 1)
-	mesh_at(box(Vector3(1.6, 0.06, 0.6)), mat("Counter", Color(0.95, 0.88, 0.75), 0.6), Vector3(size.x / 2 - 2.5, 1.0, hd - 2.0), g)
-	_solid_mesh(Vector3(1.6, 1.0, 0.6), mat("Desk Wood", Color(0.4, 0.26, 0.16), 0.7), Vector3(size.x / 2 - 2.5, 0.5, hd - 2.0), g)
-	mesh_at(box(Vector3(2.6, 0.5, 0.05)), mat("Sign Board", Color(0.18, 0.25, 0.2)), Vector3(size.x / 2 - 2.5, 2.4, hd - 2.0), g)
-	label(g, "Quiet, please!", Vector3(size.x / 2 - 2.5, 2.4, hd - 1.97), 26)
-
+	mesh_at(box(Vector3(1.6, 0.06, 0.6)), mat("Counter", Color(0.95, 0.88, 0.75), 0.6), Vector3(size.x / 2 - 1.6, 1.0, hd - 1.3), g)
+	_solid_mesh(Vector3(1.6, 1.0, 0.6), mat("Desk Wood", Color(0.4, 0.26, 0.16), 0.7), Vector3(size.x / 2 - 1.6, 0.5, hd - 1.3), g)
+	mesh_at(box(Vector3(2.0, 0.45, 0.05)), mat("Sign Board", Color(0.18, 0.25, 0.2)), Vector3(size.x / 2 - 1.6, 2.4, hd - 1.3), g)
+	label(g, "Quiet, please!", Vector3(size.x / 2 - 1.6, 2.4, hd - 1.27), 22)
 
 # -----------------------------------------------------------------------------
 # Main Street
@@ -1626,9 +1682,12 @@ func _side(x_sign: float, depth: float) -> float:
 
 func _main_street() -> void:
 	# West side, facing east: the bakery, the toy shop, the library up its steps, the fire station
-	var bakery_size := Vector3(11, 5.0, 10)
+	# The bakery's room is the size its new model holds (5 Dec 2026); the model stands where the old 11 x 10 shop did,
+	# so the street keeps its place and the trees keep out of all of it
+	var bakery_size := Vector3(5.4, 5.0, 4.9)
 	var bakery := _walk_in("Bakery", Vector3(_side(-1, 10), 0, -46), PI / 2, bakery_size, Color(0.95, 0.78, 0.55),
 		Color(0.45, 0.22, 0.25), "Crumb & Cauldron Bakery", Color(0.55, 0.25, 0.55))
+	_foot_size("Bakery", Vector2(11, 10))
 	_bakery_inside(bakery, bakery_size)
 	_witch_hat(bakery, Vector3(0, 4.6, 5.25), 0.5)                   # a little witch's hat on the sign
 	var toys_size := Vector3(10, 5.0, 10)
@@ -1678,9 +1737,14 @@ func _library(at: Vector3) -> void:
 	# (grind them!). Walk in at the top.
 	var base_h := 1.2
 	var size := Vector3(16, 6.5, 13)
-	var lib := _walk_in("Library", at + Vector3(0, base_h, 0), PI / 2, size, Color(0.62, 0.32, 0.25), Color(0.25, 0.28, 0.3),
+	# The room inside is smaller than the old building (5 Dec 2026, Hayden's pick): the new model (models/buildings/
+	# stars_hollow/library.glb, tools/refit_walls.py shrink) only hides a room this big. The base, the steps and the
+	# handrails keep the old building's size, so the model stands on them.
+	var room := Vector3(7.6, 4.3, 6.5)
+	var lib := _walk_in("Library", at + Vector3(0, base_h, 0), PI / 2, room, Color(0.62, 0.32, 0.25), Color(0.25, 0.28, 0.3),
 		"Lantern Hill Library", Color(0, 0, 0, 0), Color(0.93, 0.88, 0.78), Color(0.5, 0.33, 0.2))
-	_library_inside(lib, size)
+	_library_inside(lib, room)
+	_foot_size("Library", Vector2(size.x, size.z))
 	var stone := mat("Library Stone", Color(0.75, 0.73, 0.68), 0.85)
 	var hd := size.z / 2.0
 	# The base under the building, and a porch in front of the door
@@ -1702,7 +1766,7 @@ func _library(at: Vector3) -> void:
 		kit.grind_line("Handrail " + ("A" if x < 0.0 else "B"), [a + Vector3.UP * 0.05, b + Vector3.UP * 0.05, c + Vector3.UP * 0.05], "rail", lib)
 	# The library's lanterns, either side of the door
 	for sx in [-1.0, 1.0]:
-		mesh_at(box(Vector3(0.35, 0.5, 0.35)), mat("Lamp Glass", Color(1.0, 0.85, 0.55), 0.3, 2.0), Vector3(sx * 1.6, 2.4, hd + 0.3), lib)
+		mesh_at(box(Vector3(0.35, 0.5, 0.35)), mat("Lamp Glass", Color(1.0, 0.85, 0.55), 0.3, 2.0), Vector3(sx * 1.6, 2.4, room.z / 2.0 + 0.3), lib)
 
 
 func _fire_station(at: Vector3) -> void:
@@ -1747,8 +1811,11 @@ func _hardware(at: Vector3) -> void:
 	# Nuts & Bolts Hardware, with a loading dock on its north side: a raised concrete dock with a kicker up onto it,
 	# a rail along its edge and pallets, the kind of spot skaters always find
 	var size := Vector3(12, 5.0, 10)
-	var g := _building("Hardware Store", at, -PI / 2, size, Color(0.55, 0.6, 0.5), Color(0.3, 0.25, 0.22), "Nuts & Bolts Hardware",
+	# The store itself is a little smaller than the old box, to fit inside its model (5 Dec 2026, tools/refit_walls.py
+	# shrink); the dock and the rakes out front keep the old size. scripts/insides.gd has the same room size.
+	var g := _building("Hardware Store", at, -PI / 2, Vector3(11.0, 4.1, 9.2), Color(0.55, 0.6, 0.5), Color(0.3, 0.25, 0.22), "Nuts & Bolts Hardware",
 		Color(0.85, 0.35, 0.15))
+	_foot_size("Hardware Store", Vector2(size.x, size.z))
 	# Wheelbarrows and rakes out front, for raking leaves
 	var hd := size.z / 2.0
 	for k in 3:
@@ -1774,7 +1841,10 @@ func _school(at: Vector3) -> void:
 	# Old Oak Elementary, at the top of Main Street: red brick with a white bell tower, steps with handrails, the
 	# flag, a bike rack and a chalk hopscotch on the path
 	var size := Vector3(26, 7.0, 14)
-	var g := _building("School", at, 0.0, size, Color(0.66, 0.3, 0.24), Color(0.25, 0.25, 0.28), "Old Oak Elementary")
+	# The school room is half the old box each way, to fit inside its new model (5 Dec 2026, tools/refit_walls.py
+	# shrink); the tower, steps, flag and bike rack keep the old size. scripts/insides.gd has the same room size.
+	var g := _building("School", at, 0.0, Vector3(13.0, 6.5, 6.9), Color(0.66, 0.3, 0.24), Color(0.25, 0.25, 0.28), "Old Oak Elementary")
+	_foot_size("School", Vector2(size.x, size.z))
 	var white := mat("Gazebo White", Color(0.96, 0.95, 0.92), 0.6)
 	mesh_at(box(Vector3(3.0, 3.0, 3.0)), white, Vector3(0, size.y + 3.2, 0), g)
 	mesh_at(cyl(0.0, 2.3, 3.0, 4), mat("Steeple Roof", Color(0.3, 0.3, 0.32)), Vector3(0, size.y + 6.2, 0), g, PI / 4)
@@ -1880,101 +1950,111 @@ func _blastoff_house(at: Vector3) -> void:
 	# The Blastoffs' house on Maple Lane, where Nina, Prue and Bruno live. Walk in: a living room with a fireplace at
 	# the front, and a bedroom each at the back. Nina's is red and black with her bow on the wall, Prue's is soft
 	# lilac with plushies, and Bruno's has skate posters, a board on the wall and a little ramp.
-	var size := Vector3(16, 5.0, 12)
+	# Since 5 Dec 2026 the house is the coral clapboard model from Hayden's pick, and the rooms are the size it holds
+	# (Hayden: "Shrink bakery+Blastoff"): everything the big house had, cosier, under a 3.35 m ceiling.
+	var size := Vector3(7.1, 3.35, 5.3)
 	var g := _walk_in("Blastoff House", at, PI, size, Color(0.95, 0.85, 0.6), Color(0.35, 0.22, 0.3), "", Color(0, 0, 0, 0),
 		Color(0.96, 0.92, 0.85), Color(0.6, 0.42, 0.28))
+	# The model stands where the old 16 x 12 house did, so the trees keep out of all of that
+	_foot_size("Blastoff House", Vector2(16, 12))
 	var hd := size.z / 2.0
 	var hw := size.x / 2.0
-	_mailbox(g, Vector3(2.0, 0, hd + 3.4), "Blastoff")
+	var yard := 6.0                                              # the old house's half-depth: the yard starts there
+	_mailbox(g, Vector3(2.0, 0, yard + 3.4), "Blastoff")
 	var white := mat("Gazebo White", Color(0.96, 0.95, 0.92), 0.6)
-	_picket_fence(g, Vector3(-hw - 0.5, 0, hd + 3.0), Vector3(-1.2, 0, hd + 3.0), white)
-	_picket_fence(g, Vector3(1.2, 0, hd + 3.0), Vector3(hw + 0.5, 0, hd + 3.0), white)
-	_scarecrow(g, Vector3(-4.5, 0, hd + 1.8), 0.4)
-	# Inner walls: across the middle (with a doorway into each bedroom) and between the bedrooms
+	_picket_fence(g, Vector3(-8.5, 0, yard + 3.0), Vector3(-1.2, 0, yard + 3.0), white)
+	_picket_fence(g, Vector3(1.2, 0, yard + 3.0), Vector3(8.5, 0, yard + 3.0), white)
+	_scarecrow(g, Vector3(-4.5, 0, yard + 1.8), 0.4)
+	# Inner walls: across the house (with a doorway into each bedroom) and between the bedrooms
 	var inner := mat("Inside Blastoff House", Color(0.96, 0.92, 0.85), 0.9)
 	var room_w := (size.x - 0.6) / 3.0
 	var wall_h := size.y - 0.3
+	var cross := -0.3                                            # the wall across, bedrooms behind it
+	var door_w := 1.0
 	for k in 3:
 		var cx := -hw + 0.3 + room_w * (k + 0.5)
 		for side in [-1.0, 1.0]:
-			var seg := (room_w - 1.6) / 2.0
-			_solid_mesh(Vector3(seg, wall_h, 0.2), inner, Vector3(cx + side * (0.8 + seg / 2.0), wall_h / 2.0, -0.5), g)
-		mesh_at(box(Vector3(1.6, 1.4, 0.2)), inner, Vector3(cx, wall_h - 0.7, -0.5), g)
+			var seg := (room_w - door_w) / 2.0
+			_solid_mesh(Vector3(seg, wall_h, 0.2), inner, Vector3(cx + side * (door_w / 2.0 + seg / 2.0), wall_h / 2.0, cross), g)
+		mesh_at(box(Vector3(door_w, wall_h - 2.3, 0.2)), inner, Vector3(cx, (wall_h + 2.3) / 2.0, cross), g)
+	var deep := cross - (-hd + 0.3)                              # each bedroom, back wall to the wall across
 	for k in [1, 2]:
-		_solid_mesh(Vector3(0.2, wall_h, hd - 0.8), inner, Vector3(-hw + 0.3 + room_w * k, wall_h / 2.0, -(hd + 0.5) / 2.0 - 0.0), g)
-	# The bedrooms: [name, wall colour, blanket colour, x]
+		_solid_mesh(Vector3(0.2, wall_h, deep), inner, Vector3(-hw + 0.3 + room_w * k, wall_h / 2.0, cross - deep / 2.0), g)
+	# The bedrooms: [name, wall colour, blanket colour]
 	var rooms := [["Bruno", Color(0.55, 0.7, 0.9), Color(0.95, 0.5, 0.15)], ["Prue", Color(0.85, 0.75, 0.95), Color(0.98, 0.7, 0.8)],
 		["Nina", Color(0.18, 0.12, 0.14), Color(0.8, 0.12, 0.15)]]
+	var back := -deep / 2.0 + 0.02                               # each room's back wall, in the room's own space
 	for k in 3:
 		var cx := -hw + 0.3 + room_w * (k + 0.5)
 		var room := Node3D.new()
 		room.name = "%s's Room" % rooms[k][0]
-		room.position = Vector3(cx, 0, -hd / 2.0 - 0.6)
+		room.position = Vector3(cx, 0, cross - deep / 2.0)
 		g.add_child(room)
-		# A painted back wall, the bed, a rug and the name on the door
-		mesh_at(box(Vector3(room_w - 0.3, wall_h - 0.2, 0.05)), mat("Room Wall %s" % rooms[k][0], rooms[k][1], 0.9), Vector3(0, wall_h / 2.0, -hd / 2.0 + 0.95), room)
+		# A painted back wall, the bed along the side wall, a rug and the name on the door
+		mesh_at(box(Vector3(room_w - 0.3, wall_h - 0.2, 0.05)), mat("Room Wall %s" % rooms[k][0], rooms[k][1], 0.9), Vector3(0, wall_h / 2.0, back), room)
 		var bed := Node3D.new()
-		bed.position = Vector3(-room_w / 2 + 1.3, 0, -hd / 2.0 + 2.2)
+		bed.position = Vector3(-room_w / 2 + 0.65, 0, 0.0)
 		room.add_child(bed)
-		_solid_mesh(Vector3(1.4, 0.45, 2.2), mat("Bed Wood", Color(0.5, 0.32, 0.2), 0.7), Vector3(0, 0.23, 0), bed)
-		mesh_at(box(Vector3(1.35, 0.15, 1.5)), mat("Blanket %s" % rooms[k][0], rooms[k][2], 0.8), Vector3(0, 0.52, 0.3), bed)
-		mesh_at(box(Vector3(0.9, 0.18, 0.4)), mat("Pillow", Color(1, 1, 1), 0.8), Vector3(0, 0.55, -0.8), bed)
-		mesh_at(cyl(0.9, 0.9, 0.03, 24), mat("Rug %s" % rooms[k][0], rooms[k][2].lerp(Color.WHITE, 0.4), 0.9), Vector3(0.6, 0.04, 0.3), room)
-		var door_name := label(g, rooms[k][0], Vector3(cx, 2.6, -0.38), 30, Color(1, 0.95, 0.8))
+		_solid_mesh(Vector3(0.95, 0.4, 1.75), mat("Bed Wood", Color(0.5, 0.32, 0.2), 0.7), Vector3(0, 0.2, 0), bed)
+		mesh_at(box(Vector3(0.9, 0.14, 1.2)), mat("Blanket %s" % rooms[k][0], rooms[k][2], 0.8), Vector3(0, 0.46, 0.25), bed)
+		mesh_at(box(Vector3(0.7, 0.16, 0.35)), mat("Pillow", Color(1, 1, 1), 0.8), Vector3(0, 0.48, -0.65), bed)
+		mesh_at(cyl(0.45, 0.45, 0.03, 24), mat("Rug %s" % rooms[k][0], rooms[k][2].lerp(Color.WHITE, 0.4), 0.9), Vector3(0.45, 0.04, 0.35), room)
+		var door_name := label(g, rooms[k][0], Vector3(cx, 2.55, cross + 0.12), 30, Color(1, 0.95, 0.8))
 		door_name.name = "%s Door Sign" % rooms[k][0]
 	var bruno := g.get_node("Bruno's Room") as Node3D
 	var nina := g.get_node("Nina's Room") as Node3D
 	var prue := g.get_node("Prue's Room") as Node3D
-	var back := -hd / 2.0 + 1.0
 	# Bruno's: three skate posters, a board on the wall and a little ramp on the floor
 	var poster_cols := [[Color(0.95, 0.4, 0.1), Color(0.15, 0.1, 0.2)], [Color(0.25, 0.75, 0.9), Color(0.98, 0.9, 0.3)],
 		[Color(0.6, 0.2, 0.75), Color(0.4, 0.95, 0.5)]]
 	for k in 3:
-		var px := -1.2 + k * 1.2
-		mesh_at(box(Vector3(0.9, 1.2, 0.03)), mat("Poster %d" % k, poster_cols[k][0], 0.8), Vector3(px, 2.6, back + 0.02), bruno)
-		var deck := mesh_at(box(Vector3(0.22, 0.85, 0.02)), mat("Poster Deck %d" % k, poster_cols[k][1], 0.6), Vector3(px, 2.6, back + 0.05), bruno)
+		var px := -0.6 + k * 0.6
+		mesh_at(box(Vector3(0.5, 0.7, 0.03)), mat("Poster %d" % k, poster_cols[k][0], 0.8), Vector3(px, 2.1, back + 0.04), bruno)
+		var deck := mesh_at(box(Vector3(0.13, 0.5, 0.02)), mat("Poster Deck %d" % k, poster_cols[k][1], 0.6), Vector3(px, 2.1, back + 0.07), bruno)
 		deck.rotation.z = 0.35 * (k - 1)
 	var board := Node3D.new()
 	board.name = "Wall Board"
-	board.position = Vector3(room_w / 2 - 0.25, 1.6, 0.6)
+	board.position = Vector3(room_w / 2 - 0.2, 1.5, 0.2)
 	board.rotation = Vector3(0, PI / 2, PI / 2)
 	bruno.add_child(board)
 	mesh_at(box(Vector3(0.8, 0.03, 0.22)), mat("Deck Top", Color(0.15, 0.15, 0.18), 0.9), Vector3.ZERO, board)
-	kit.kicker(bruno, "Bruno's Ramp", Vector3(0.9, 0, 1.0), PI / 2, 1.0, 0.3, 0.8)
+	# (at the back, so the floor by the door is free for whoever walks in: tools/build_earth.gd _rooms "bruno_room")
+	kit.kicker(bruno, "Bruno's Ramp", Vector3(0.5, 0, -0.5), PI / 2, 0.7, 0.25, 0.6)
 	# Prue's: plushies on the bed and a star lamp
 	for k in 3:
-		mesh_at(ball(0.16, 10), mat("Plush %d" % k, [Color(0.98, 0.75, 0.85), Color(0.75, 0.85, 1.0), Color(1.0, 0.95, 0.7)][k], 0.9),
-			Vector3(-room_w / 2 + 0.9 + k * 0.35, 0.78, -hd / 2.0 + 1.6), prue)
-	mesh_at(ball(0.2, 8), mat("Star Lamp", Color(1.0, 0.9, 0.5), 0.3, 2.0), Vector3(room_w / 2 - 0.8, 1.2, back + 0.6), prue)
+		mesh_at(ball(0.14, 10), mat("Plush %d" % k, [Color(0.98, 0.75, 0.85), Color(0.75, 0.85, 1.0), Color(1.0, 0.95, 0.7)][k], 0.9),
+			Vector3(-room_w / 2 + 0.65, 0.68, -0.35 + k * 0.3), prue)
+	mesh_at(ball(0.18, 8), mat("Star Lamp", Color(1.0, 0.9, 0.5), 0.3, 2.0), Vector3(room_w / 2 - 0.35, 1.2, back + 0.4), prue)
 	# Nina's: her big red bow on the wall, and a little desk with a lamp
 	var red := mat("Nina Red", Color(0.85, 0.1, 0.14), 0.6)
 	for sx in [-1.0, 1.0]:
-		var loop := mesh_at(cyl(0.0, 0.4, 0.6, 3), red, Vector3(sx * 0.32, 2.7, back + 0.08), nina, 0.0, Vector3(0, 0, sx * PI / 2))
+		var loop := mesh_at(cyl(0.0, 0.32, 0.5, 3), red, Vector3(sx * 0.27, 2.3, back + 0.08), nina, 0.0, Vector3(0, 0, sx * PI / 2))
 		loop.scale = Vector3(1, 1, 0.2)
-	mesh_at(ball(0.13, 10), red, Vector3(0, 2.7, back + 0.1), nina)
-	_solid_mesh(Vector3(1.2, 0.75, 0.6), mat("Desk Wood", Color(0.4, 0.26, 0.16), 0.7), Vector3(room_w / 2 - 1.0, 0.38, back + 0.5), nina)
-	mesh_at(cyl(0.1, 0.14, 0.3, 10), mat("Desk Lamp", Color(0.95, 0.85, 0.6), 0.4, 1.5), Vector3(room_w / 2 - 0.7, 0.9, back + 0.5), nina)
+	mesh_at(ball(0.11, 10), red, Vector3(0, 2.3, back + 0.1), nina)
+	_solid_mesh(Vector3(0.75, 0.75, 0.5), mat("Desk Wood", Color(0.4, 0.26, 0.16), 0.7), Vector3(room_w / 2 - 0.5, 0.38, back + 0.3), nina)
+	mesh_at(cyl(0.08, 0.12, 0.28, 10), mat("Desk Lamp", Color(0.95, 0.85, 0.6), 0.4, 1.5), Vector3(room_w / 2 - 0.3, 0.89, back + 0.3), nina)
 	# The living room: a sofa facing the fireplace, a pumpkin on the mantel, the family photo
+	var mid := (cross + hd - 0.3) / 2.0                          # the living room's middle, front to back
 	var stone := mat("Fireplace Stone", Color(0.55, 0.5, 0.48), 0.9)
-	_solid_mesh(Vector3(2.2, 1.6, 0.6), stone, Vector3(-hw + 0.7, 0.8, hd / 2.0), g, PI / 2)
-	mesh_at(box(Vector3(1.0, 0.6, 0.05)), mat("Fire Glow", Color(1.0, 0.55, 0.2), 0.5, 2.5), Vector3(-hw + 1.01, 0.5, hd / 2.0), g, PI / 2)
-	_jack(g, Vector3(-hw + 0.7, 1.6, hd / 2.0 - 0.5), 0.18)
+	_solid_mesh(Vector3(1.6, 1.4, 0.5), stone, Vector3(-hw + 0.55, 0.7, mid), g, PI / 2)
+	mesh_at(box(Vector3(0.8, 0.5, 0.05)), mat("Fire Glow", Color(1.0, 0.55, 0.2), 0.5, 2.5), Vector3(-hw + 0.81, 0.45, mid), g, PI / 2)
+	_jack(g, Vector3(-hw + 0.55, 1.4, mid - 0.4), 0.16)
 	var fire := OmniLight3D.new()
 	fire.light_color = Color(1.0, 0.6, 0.3)
 	fire.light_energy = 1.0
-	fire.omni_range = 5.0
-	fire.position = Vector3(-hw + 1.6, 0.8, hd / 2.0)
+	fire.omni_range = 4.0
+	fire.position = Vector3(-hw + 1.4, 0.8, mid)
 	g.add_child(fire)
 	var sofa := mat("Sofa", Color(0.45, 0.55, 0.4), 0.9)
-	_solid_mesh(Vector3(0.9, 0.5, 2.6), sofa, Vector3(-hw + 4.2, 0.25, hd / 2.0), g)
-	mesh_at(box(Vector3(0.25, 0.9, 2.6)), sofa, Vector3(-hw + 4.6, 0.6, hd / 2.0), g)
-	mesh_at(box(Vector3(1.0, 0.7, 0.04)), mat("Family Photo", Color(0.95, 0.85, 0.6), 0.6), Vector3(hw - 0.33, 2.0, hd / 2.0), g, PI / 2)
-	label(g, "The Blastoffs", Vector3(hw - 0.36, 2.0, hd / 2.0), 22, Color(0.3, 0.15, 0.1)).rotation.y = -PI / 2
+	# A short sofa toward the front, so the way from the middle of the room to the bedroom doors goes round it
+	_solid_mesh(Vector3(0.8, 0.5, 1.4), sofa, Vector3(-hw + 2.4, 0.25, mid + 0.35), g)
+	mesh_at(box(Vector3(0.22, 0.8, 1.4)), sofa, Vector3(-hw + 2.75, 0.6, mid + 0.35), g)
+	mesh_at(box(Vector3(0.9, 0.6, 0.04)), mat("Family Photo", Color(0.95, 0.85, 0.6), 0.6), Vector3(hw - 0.33, 1.8, mid), g, PI / 2)
+	label(g, "The Blastoffs", Vector3(hw - 0.36, 1.8, mid), 22, Color(0.3, 0.15, 0.1)).rotation.y = -PI / 2
 	var bed_spot := Marker3D.new()
 	bed_spot.name = "NinaBed"
-	bed_spot.position = nina.position + Vector3(-room_w / 2 + 1.3, 1.0, -hd / 2.0 + 2.2)
+	bed_spot.position = nina.position + Vector3(-room_w / 2 + 0.65, 1.0, 0.0)
 	g.add_child(bed_spot)
-
 
 # -----------------------------------------------------------------------------
 # The park: Willow Pond, Whisper Creek, Mossy Falls, Lookout Hill, the playground and the pumpkin patch
@@ -2792,10 +2872,13 @@ func _write_places() -> void:
 	var house := world.get_node("Blastoff House") as Node3D
 	for who in ["Nina", "Prue", "Bruno"]:
 		var room := house.get_node("%s's Room" % who) as Node3D
-		var c := _at(room)
 		var id := "%s_room" % who.to_lower()
-		_place(id + "_door", Vector2(c.x, (house.transform * Vector3(room.position.x, 0, -0.5)).z), 0.0)
-		_place(id, Vector2(c.x, c.z), 0.0)
+		# The door spot is in the living room just in front of the doorway (the wall across is at z -0.3), so the walk to
+		# it from the middle of the room doesn't clip the wall, and the room spot is the free floor beside the bed
+		var door := house.transform * Vector3(room.position.x, 0, 0.1)
+		var inside := house.transform * (room.position + Vector3(0.5, 0, 0.45))
+		_place(id + "_door", Vector2(door.x, door.z), 0.0)
+		_place(id, Vector2(inside.x, inside.z), 0.0)
 		_walk(["blastoff", id + "_door", id])
 	# The park: past the Town Hall to the pond's dock and the playground; north over the footbridge to the hill
 	_place("park_gate", Vector2(-25, 14))
