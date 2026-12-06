@@ -1,0 +1,93 @@
+[
+ {
+  "name": "Hollis",
+  "world": "earth",
+  "parts": {
+   "roof": "a gable roof with a round turret on one corner",
+   "storeys": "one and a half storeys, tall and narrow",
+   "porch": "no porch, just three round stone steps up to the door",
+   "siding": "board-and-batten planks",
+   "colours": [
+    "rose pink",
+    "plum trim"
+   ],
+   "windows": "diamond-pane leaded windows",
+   "door": "a Dutch half door",
+   "chimney": "a crooked stone chimney",
+   "extra": "a little bird house on a post by the door"
+  },
+  "prompt": "the Hollis family's little town house: one and a half storeys, tall and narrow, with a gable roof with a round turret on one corner, walls of board-and-batten planks in rose pink with plum trim, diamond-pane leaded windows, a Dutch half door, no porch, just three round stone steps up to the door, a crooked stone chimney, and a little bird house on a post by the door. A cosy storybook New England cottage, standing on its own with its walls going straight down to the ground, no base, no fence, no garden. No pumpkins, hay bales or autumn leaves."
+ },
+ {
+  "name": "Okafor",
+  "world": "earth",
+  "parts": {
+   "roof": "a steep gable roof",
+   "storeys": "one cosy storey with a dormer window in the roof",
+   "porch": "a wraparound porch with railings",
+   "siding": "painted clapboard",
+   "colours": [
+    "sage green",
+    "cream trim"
+   ],
+   "windows": "bay windows with window boxes of flowers",
+   "door": "a door with a little round window",
+   "chimney": "a fat round chimney with a cap",
+   "extra": "a lantern on a curly iron bracket"
+  },
+  "prompt": "the Okafor family's little town house: one cosy storey with a dormer window in the roof, with a steep gable roof, walls of painted clapboard in sage green with cream trim, bay windows with window boxes of flowers, a door with a little round window, a wraparound porch with railings, a fat round chimney with a cap, and a lantern on a curly iron bracket. A cosy storybook New England cottage, standing on its own with its walls going straight down to the ground, no base, no fence, no garden. No pumpkins, hay bales or autumn leaves."
+ },
+ {
+  "name": "Larkspur",
+  "world": "earth",
+  "parts": {
+   "roof": "a saltbox roof, long at the back",
+   "storeys": "two storeys, the top one slightly overhanging the bottom",
+   "porch": "a deep front porch with a swing seat",
+   "siding": "rounded fieldstone with timber above",
+   "colours": [
+    "lilac",
+    "cream trim"
+   ],
+   "windows": "small square windows with heart cut-out shutters",
+   "door": "a round-topped wooden door",
+   "chimney": "a tall twisted brick chimney",
+   "extra": "a moon-shaped window in the gable"
+  },
+  "prompt": "the Larkspur family's little town house: two storeys, the top one slightly overhanging the bottom, with a saltbox roof, long at the back, walls of rounded fieldstone with timber above in lilac with cream trim, small square windows with heart cut-out shutters, a round-topped wooden door, a deep front porch with a swing seat, a tall twisted brick chimney, and a moon-shaped window in the gable. A cosy storybook New England cottage, standing on its own with its walls going straight down to the ground, no base, no fence, no garden. No pumpkins, hay bales or autumn leaves."
+ },
+ {
+  "name": "Dash's House",
+  "world": "void",
+  "parts": {
+   "cap": "a ribbed dome like a seashell",
+   "bands": "a scalloped band at its foot",
+   "windows": "round porthole windows rimmed in brass",
+   "door": "a door shaped like a keyhole",
+   "top": "a curly spire",
+   "colours": [
+    "acid lime",
+    "magenta bands"
+   ],
+   "extra": "a small side bubble room"
+  },
+  "prompt": "Dash's House, a little alien home in a magical town: a ribbed dome like a seashell in acid lime with magenta bands, a scalloped band at its foot, round porthole windows rimmed in brass, a door shaped like a keyhole, a curly spire on top, and a small side bubble room. A round dome house standing on its own, its walls going straight down to the ground, no base, no garden."
+ },
+ {
+  "name": "Melanie's House",
+  "world": "void",
+  "parts": {
+   "cap": "a wide squat dome like a mushroom cap",
+   "bands": "one glowing band round its middle",
+   "windows": "crescent-moon windows",
+   "door": "a sliding oval door with a glowing edge",
+   "top": "a crystal sprouting",
+   "colours": [
+    "teal",
+    "lavender bands"
+   ],
+   "extra": "a little porch of curved glass"
+  },
+  "prompt": "Melanie's House, a little alien home in a magical town: a wide squat dome like a mushroom cap in teal with lavender bands, one glowing band round its middle, crescent-moon windows, a sliding oval door with a glowing edge, a crystal sprouting on top, and a little porch of curved glass. A round dome house standing on its own, its walls going straight down to the ground, no base, no garden."
+ }
+]
