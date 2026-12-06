@@ -2018,7 +2018,8 @@ func _blastoff_house(at: Vector3) -> void:
 	board.rotation = Vector3(0, PI / 2, PI / 2)
 	bruno.add_child(board)
 	mesh_at(box(Vector3(0.8, 0.03, 0.22)), mat("Deck Top", Color(0.15, 0.15, 0.18), 0.9), Vector3.ZERO, board)
-	kit.kicker(bruno, "Bruno's Ramp", Vector3(0.5, 0, 0.45), PI / 2, 0.7, 0.25, 0.6)
+	# (at the back, so the floor by the door is free for whoever walks in: tools/build_earth.gd _rooms "bruno_room")
+	kit.kicker(bruno, "Bruno's Ramp", Vector3(0.5, 0, -0.5), PI / 2, 0.7, 0.25, 0.6)
 	# Prue's: plushies on the bed and a star lamp
 	for k in 3:
 		mesh_at(ball(0.14, 10), mat("Plush %d" % k, [Color(0.98, 0.75, 0.85), Color(0.75, 0.85, 1.0), Color(1.0, 0.95, 0.7)][k], 0.9),
@@ -2045,8 +2046,9 @@ func _blastoff_house(at: Vector3) -> void:
 	fire.position = Vector3(-hw + 1.4, 0.8, mid)
 	g.add_child(fire)
 	var sofa := mat("Sofa", Color(0.45, 0.55, 0.4), 0.9)
-	_solid_mesh(Vector3(0.8, 0.5, 1.8), sofa, Vector3(-hw + 2.4, 0.25, mid), g)
-	mesh_at(box(Vector3(0.22, 0.8, 1.8)), sofa, Vector3(-hw + 2.75, 0.6, mid), g)
+	# A short sofa toward the front, so the way from the middle of the room to the bedroom doors goes round it
+	_solid_mesh(Vector3(0.8, 0.5, 1.4), sofa, Vector3(-hw + 2.4, 0.25, mid + 0.35), g)
+	mesh_at(box(Vector3(0.22, 0.8, 1.4)), sofa, Vector3(-hw + 2.75, 0.6, mid + 0.35), g)
 	mesh_at(box(Vector3(0.9, 0.6, 0.04)), mat("Family Photo", Color(0.95, 0.85, 0.6), 0.6), Vector3(hw - 0.33, 1.8, mid), g, PI / 2)
 	label(g, "The Blastoffs", Vector3(hw - 0.36, 1.8, mid), 22, Color(0.3, 0.15, 0.1)).rotation.y = -PI / 2
 	var bed_spot := Marker3D.new()
@@ -2870,10 +2872,13 @@ func _write_places() -> void:
 	var house := world.get_node("Blastoff House") as Node3D
 	for who in ["Nina", "Prue", "Bruno"]:
 		var room := house.get_node("%s's Room" % who) as Node3D
-		var c := _at(room)
 		var id := "%s_room" % who.to_lower()
-		_place(id + "_door", Vector2(c.x, (house.transform * Vector3(room.position.x, 0, -0.5)).z), 0.0)
-		_place(id, Vector2(c.x, c.z), 0.0)
+		# The door spot is in the living room just in front of the doorway (the wall across is at z -0.3), so the walk to
+		# it from the middle of the room doesn't clip the wall, and the room spot is the free floor beside the bed
+		var door := house.transform * Vector3(room.position.x, 0, 0.1)
+		var inside := house.transform * (room.position + Vector3(0.5, 0, 0.45))
+		_place(id + "_door", Vector2(door.x, door.z), 0.0)
+		_place(id, Vector2(inside.x, inside.z), 0.0)
 		_walk(["blastoff", id + "_door", id])
 	# The park: past the Town Hall to the pond's dock and the playground; north over the footbridge to the hill
 	_place("park_gate", Vector2(-25, 14))

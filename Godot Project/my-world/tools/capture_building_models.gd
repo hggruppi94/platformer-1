@@ -126,4 +126,8 @@ func _finish() -> void:
 	if FileAccess.file_exists(SETTINGS_BACKUP):
 		DirAccess.copy_absolute(SETTINGS_BACKUP, SETTINGS)
 		DirAccess.remove_absolute(SETTINGS_BACKUP)
+	else:
+		# There were no settings before: the ones this saved (tips and the minimap off) must not stay, or the next
+		# test starts with tips off (test_opening did, 6 Dec 2026)
+		DirAccess.remove_absolute(SETTINGS)
 	quit(0)
