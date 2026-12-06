@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b77j2jpwm631t"
-path="res://.godot/imported/moth_kid_b_ai_moth_kid_b_ai_tex.png-779cd37af27491a74a769fd64cda6f49.ctex"
+path.bptc="res://.godot/imported/moth_kid_b_ai_moth_kid_b_ai_tex.png-779cd37af27491a74a769fd64cda6f49.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "5701e1bab553f98200e18c0edcdec282"
@@ -14,12 +15,12 @@ generator_parameters={
 [deps]
 
 source_file="res://models/characters/moth_kid_b_ai_moth_kid_b_ai_tex.png"
-dest_files=["res://.godot/imported/moth_kid_b_ai_moth_kid_b_ai_tex.png-779cd37af27491a74a769fd64cda6f49.ctex"]
+dest_files=["res://.godot/imported/moth_kid_b_ai_moth_kid_b_ai_tex.png-779cd37af27491a74a769fd64cda6f49.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
