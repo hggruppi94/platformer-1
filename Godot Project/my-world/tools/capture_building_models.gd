@@ -53,13 +53,23 @@ func _run() -> void:
 		else:
 			clock.set_time(3, 11 * 60.0, true)
 		await _open(scene_path)
-		for n in BUILDING_MODELS.SCENES[scene_path]:
-			if not ResourceLoader.exists(BUILDING_MODELS.model_path(scene_path, n)):
+		# --only "A,B" shoots just those buildings
+		var only := ""
+		var ua := OS.get_cmdline_user_args()
+		if "--only" in ua and ua.find("--only") + 1 < ua.size():
+			only = ua[ua.find("--only") + 1]
+		var names: Array = BUILDING_MODELS.SCENES[scene_path].duplicate()
+		if scene_path.ends_with("town.tscn"):
+			names.append("Haunted House")    # its own swap (scripts/haunted_house.gd), with its mist
+		for n in names:
+			if only != "" and not n in only.split(","):
+				continue
+			if n != "Haunted House" and not ResourceLoader.exists(BUILDING_MODELS.model_path(scene_path, n)):
 				continue
 			var g := current_scene.find_child(n, true, false) as Node3D
 			if g == null:
 				continue
-			var b := BUILDING_MODELS.box_of(g)
+			var b := BUILDING_MODELS.box_of(g) if n != "Haunted House" else {"size": Vector3(11, 15, 9)}
 			if b.is_empty():
 				continue
 			# The building's front is its own +Z (the way its door faces); stand out in front, a little to one side

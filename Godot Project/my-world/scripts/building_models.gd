@@ -19,6 +19,7 @@ extends RefCounted
 # AI-made models skip the baked-detail step (Hayden, 3 Dec 2026): their painted look is the detail.
 
 const WATCH := preload("res://scripts/batch_watch.gd")
+const HAUNTED := preload("res://scripts/haunted_house.gd")
 const OLD_META := "detail_prop_old"
 const MODEL_NAME := "Building Model"
 const DIR := "res://models/buildings/"
@@ -65,6 +66,9 @@ static func dress(scene: Node) -> Dictionary:
 		model.name = MODEL_NAME
 		g.add_child(model)
 		got.buildings += 1
+	# The Haunted House isn't a box with walls (it's the builder's solid house), so it has its own swap, with its mist
+	if path == "res://scenes/town/town.tscn":
+		got["haunted"] = HAUNTED.dress(scene)
 	return got
 
 

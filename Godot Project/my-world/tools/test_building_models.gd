@@ -27,6 +27,20 @@ func _initialize() -> void:
 				want += 1
 		var got: Dictionary = BM.dress(s)
 		check(got.buildings == want, "%s: all %d buildings with a model got it (%d)" % [path.get_file(), want, got.buildings])
+		if path == "res://scenes/town/town.tscn":
+			# The Haunted House: its model, its mist moving at the foot and the chimney, the old walls hidden and its
+			# doorway kept (5 Dec 2026)
+			var hh := s.get_node("Haunted House") as Node3D
+			check(got.get("haunted", false) and hh.has_node("Building Model"), "the Haunted House has its new model")
+			check(hh.get_node_or_null("Foot Mist") is GPUParticles3D and hh.get_node_or_null("Chimney Mist") is GPUParticles3D,
+				"its green mist moves round its foot and out of its chimney")
+			var shown := 0
+			for c in hh.get_children():
+				if c is MeshInstance3D and (c as MeshInstance3D).layers != 0 and c.material_override \
+						and c.material_override.resource_name == "Haunted Wall":
+					shown += 1
+			check(shown == 0, "the old boxy house is hidden (%d walls still showing)" % shown)
+			check(hh.get_node_or_null("Door") is Area3D, "its doorway is kept")
 		var again: Dictionary = BM.dress(s)
 		check(again.buildings == 0, "...and dressing again adds nothing")
 		for n in BM.SCENES[path]:
