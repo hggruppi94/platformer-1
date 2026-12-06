@@ -3,6 +3,10 @@
 One line per log entry: date, what changed, [file in this folder; main scripts it touched].
 Search this file (or grep docs/log/) for a place, character or script name, then read that entry.
 
+- 2026-12-06: The Bakery and Blastoff House stand as 3D models with smaller rooms; the Haunted House gets its purple dome and moving mist; the old gate is new [2026-12_01-07.md; build_earth.gd, haunted_house.gd, building_models.gd, refit_walls.py, fit_building.py]
+- 2026-12-05: The Library, School, Hardware Store and Maple Inn stand as 3D models, the first three with smaller rooms; characters drawn in an A-pose [2026-12_01-07.md; refit_walls.py, build_earth.gd, insides.gd, jobs.json]
+- 2026-12-05: The Toy Shop, Hollow Diner and bookshop stand as their 3D models; the bookshop is Black, White & Read Bookstore [2026-12_01-07.md; refit_walls.py, dump_flat_round.gd, building_models.gd, build_earth.gd, insides.gd]
+- 2026-12-05: The Fire Station and the Corner Market stand in the game as their new 3D models, refitted by their walls [2026-12_01-07.md; refit_walls.py, dump_flat_round.gd]
 - 2026-12-05: The faction leaders (Aurora, Blaze, Nyx, Flicker) and their kids stand by their booths at the Recruiting Fair [2026-12_01-07.md; faction_fair.gd, trellis_characters/*.json]
 - 2026-12-05: The whole map starts in mist and clears as you explore; names appear once you've been near; quarters misty till visited [2026-12_01-07.md; explored.gd, map_screen.gd, game.gd]
 - 2026-12-05: Before The First Night the quarters are misty, unnamed lands on the map [2026-12_01-07.md; map_screen.gd]

@@ -75,6 +75,7 @@ func _run() -> void:
 	var poles := _poles(s)
 	var named_before := _named(s)
 	var bodies_before := s.find_children("*", "CollisionShape3D", true, false).size()
+	var trees_out_before: int = s.get("trees_left_out") if s.get("trees_left_out") != null else 0
 
 	# --- Everything on (the game's default)
 	detail.detail_props = true
@@ -148,8 +149,11 @@ func _run() -> void:
 		if n is MeshInstance3D and (n as MeshInstance3D).has_meta("detail_prop_old") and (n as MeshInstance3D).layers != 0:
 			old_drawn += 1
 	check(old_drawn == 0, "the old gazebo pieces aren't drawn")
-	check(s.find_children("*", "CollisionShape3D", true, false).size() == bodies_before,
-		"every collision shape is still there (%d, was %d)" % [s.find_children("*", "CollisionShape3D", true, false).size(), bodies_before])
+	# (a tree whose trunk box a detailed prop now stands on is left out, box and all: scripts/plant_clearance.gd)
+	var trees_out: int = (s.get("trees_left_out") if s.get("trees_left_out") != null else 0) - trees_out_before
+	var bodies_now := s.find_children("*", "CollisionShape3D", true, false).size()
+	check(bodies_now <= bodies_before and bodies_now >= bodies_before - maxi(trees_out, 0),
+		"every collision shape is still there (%d, was %d, %d trees left out for a prop)" % [bodies_now, bodies_before, trees_out])
 	var named_after := _named(s)
 	var lost := 0
 	for k in named_before:
@@ -319,8 +323,8 @@ func _run() -> void:
 	var boat_ok := s.find_child("Detailed Boat", true, false) != null
 	check(boat_ok, "the rowing boat by the dock is still the detailed one")
 
-	# Batching
-	check(batch.get("pieces", 0) > 1500 and batch.get("meshes", 0) < batch.get("pieces", 0) / 3,
+	# Batching (the smaller Library of 5 Dec 2026 has fewer shelves, so a few less pieces than the 1500 there were)
+	check(batch.get("pieces", 0) > 1400 and batch.get("meshes", 0) < batch.get("pieces", 0) / 3,
 		"still pieces are merged (%d pieces into %d meshes)" % [batch.get("pieces", 0), batch.get("meshes", 0)])
 	var drawn_after := _drawn(s)
 	check(drawn_after < drawn_before * 0.7, "far fewer meshes are drawn (%d, was %d)" % [drawn_after, drawn_before])

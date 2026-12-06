@@ -14,6 +14,10 @@ extends Node
 #   - Jump hops you off (back from a wall; down from a ceiling), Roll just lets go, and getting bumped knocks you off.
 # Invisible edge-of-the-world walls can't be climbed (CLIMB_NOT, group "no_climb"), nor anything that moves.
 #
+# Vines (group "vine_climb", since 4 Dec 2026: the one up the front of the player's house, Hayden's "make the vine
+# climbable") can be climbed by anyone, gift or no gift, the same way. Without the gift you stay on the vine: no going
+# round onto bare wall or up onto a ceiling, and where the vine stops at the top you pull yourself over.
+#
 # Made by the player (scenes/player/player.gd _ready), which hands its physics over to physics() while active.
 
 const WORLD := "dark_hollow"              # the world whose mending unlocks it
@@ -44,6 +48,7 @@ var _push := 0.0                          # how long she's walked into a wall on
 var _regrab := 0.0
 var _tick := 0.0
 var _vel := Vector3.ZERO
+var vine_only := false                    # climbing a vine without the gift: stay on it
 
 
 func setup(p: CharacterBody3D) -> void:
@@ -84,6 +89,15 @@ static func climbable(collider: Object) -> bool:
 	return true
 
 
+static func is_vine(collider: Object) -> bool:
+	var n := collider as Node
+	while n != null:
+		if n.is_in_group("vine_climb"):
+			return true
+		n = n.get_parent()
+	return false
+
+
 func _wall_hit(from: Vector3, dir: Vector3, reach := REACH) -> Dictionary:
 	# A wall straight ahead of `from` along dir (flat), or {}
 	var hit := _ray(from, from + dir * reach)
@@ -107,7 +121,7 @@ func _input_dir() -> Vector3:
 
 
 func _can() -> bool:
-	if player == null or not unlocked() or Game.riding or player.carried or player.input_locked:
+	if player == null or Game.riding or player.carried or player.input_locked:
 		return false
 	if player.burrow and player.burrow.active or player.swim and player.swim.active:
 		return false
@@ -147,11 +161,16 @@ func check(delta: float) -> bool:
 	if hit.is_empty() or dir.dot(-(hit.normal as Vector3)) < 0.6:
 		_push = 0.0
 		return false
+	var gift := unlocked()
+	if not gift and not is_vine(hit.collider):
+		_push = 0.0
+		return false
 	if player.is_on_floor():
 		_push += delta
 		if _push < GRAB_HOLD:
 			return false
 	_push = 0.0
+	vine_only = not gift
 	start(hit.normal)
 	return true
 
@@ -220,12 +239,12 @@ func _on_wall(delta: float) -> void:
 	for i in player.get_slide_collision_count():
 		var c := player.get_slide_collision(i)
 		var cn := c.get_normal()
-		if absf(cn.y) <= STEEP and cn.dot(normal) < 0.8 and climbable(c.get_collider()) and side.dot(-cn) > 0.3:
+		if absf(cn.y) <= STEEP and cn.dot(normal) < 0.8 and climbable(c.get_collider()) and side.dot(-cn) > 0.3 				and (not vine_only or is_vine(c.get_collider())):
 			normal = Vector3(cn.x, 0, cn.z).normalized()
 			break
 	var p := player.global_position
 	# Up into a ceiling: carry on along it, upside down
-	if _vel.y > 0.5:
+	if _vel.y > 0.5 and not vine_only:
 		var top := _ray(p, p + Vector3.UP * (HANG + 0.25))
 		if not top.is_empty() and (top.normal as Vector3).y < -0.6 and climbable(top.collider):
 			mode = Mode.CEILING
@@ -239,6 +258,8 @@ func _on_wall(delta: float) -> void:
 		return
 	# Still on the wall? Follow its face as it curves (castle towers, cave walls)
 	var mid := _wall_hit(p + Vector3(0, 0.25, 0), into)
+	if not mid.is_empty() and vine_only and not is_vine(mid.collider):
+		mid = {}                                                # bare wall past the vine's top or side: not without the gift
 	if not mid.is_empty():
 		var nn: Vector3 = mid.normal
 		normal = normal.slerp(Vector3(nn.x, 0, nn.z).normalized(), 0.5).normalized()

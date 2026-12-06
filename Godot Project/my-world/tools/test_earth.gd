@@ -463,7 +463,7 @@ func _town_layout() -> void:
 	var off_map := []
 	for n in ["Crumb & Cauldron Bakery", "Gizmo & Gumdrop Toys", "Lantern Hill Library", "Town Hall", "Fire Station No. 1",
 			"Cobweb Corner Antiques", "Nuts & Bolts Hardware", "Old Oak Elementary", "Hollow Skate Yard", "Hollow Diner",
-			"Turn the Page Books", "Corner Market", "Maple Inn", "Home", "Dance Studio", "Covered Bridge"]:
+			"Black, White & Read Bookstore", "Corner Market", "Maple Inn", "Home", "Dance Studio", "Covered Bridge"]:
 		if not n in names:
 			off_map.append(n)
 	for b in tm._earth.buildings:
@@ -503,12 +503,17 @@ func _on_rolls(n: Node, out: Array) -> void:
 	if n.name in ["Land", "Autumn Trees", "Far Hills", "Edge", "Sky", "Townsfolk", "Player"] or n is CharacterBody3D:
 		return
 	if n is VisualInstance3D and not n is MultiMeshInstance3D and not n is Light3D:
-		var bb: AABB = (n as Node3D).global_transform * (n as VisualInstance3D).get_aabb()
+		# The footprint's own corners, edges and middle, turned with it: a turned building's world-aligned box
+		# reaches out past its corners onto ground it doesn't stand on (the Dance Studio's model, Dec 2026)
+		var xf := (n as Node3D).global_transform
+		var lb := (n as VisualInstance3D).get_aabb()
+		var bb: AABB = xf * lb
 		if bb.size.x < 80.0 and bb.size.z < 80.0:
-			for cx in [bb.position.x, bb.get_center().x, bb.end.x]:
-				for cz in [bb.position.z, bb.get_center().z, bb.end.z]:
-					if EarthLand.rolls(cx, cz) > 0.05:
-						out.append("%s at (%.0f, %.0f)" % [n.name, cx, cz])
+			for fx in [0.0, 0.5, 1.0]:
+				for fz in [0.0, 0.5, 1.0]:
+					var p := xf * (lb.position + Vector3(lb.size.x * fx, 0.0, lb.size.z * fz))
+					if EarthLand.rolls(p.x, p.z) > 0.05:
+						out.append("%s at (%.0f, %.0f)" % [n.name, p.x, p.z])
 						return
 	for c in n.get_children():
 		_on_rolls(c, out)

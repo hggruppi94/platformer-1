@@ -34,18 +34,18 @@ const ROOMS := {
 	"Hollow Diner": {"size": Vector3(10, 4.2, 8), "paper": Color(0.96, 0.9, 0.78), "floor": "checker",
 		"furnish": "_diner", "shop": Vector3(0.6, 1.0, -0.6)},
 	"Bookshop": {"size": Vector3(9, 5.0, 8), "paper": Color(0.78, 0.86, 0.78), "floor": Color(0.5, 0.33, 0.2),
-		"furnish": "_bookshop", "label": "Turn the Page Books"},
+		"furnish": "_bookshop", "label": "Black, White & Read Bookstore"},
 	"Corner Market": {"size": Vector3(10, 4.0, 8), "paper": Color(0.95, 0.95, 0.9), "floor": Color(0.82, 0.8, 0.74),
 		"furnish": "_market", "shop": Vector3(-2.6, 1.0, 1.4)},
 	"Maple Inn": {"size": Vector3(11, 6.5, 8), "paper": Color(0.86, 0.8, 0.9), "floor": Color(0.45, 0.28, 0.18),
 		"furnish": "_inn"},
 	"Antiques": {"size": Vector3(10, 5.5, 9), "paper": Color(0.62, 0.5, 0.62), "floor": Color(0.38, 0.25, 0.17),
 		"furnish": "_antiques", "label": "Cobweb Corner Antiques"},
-	"Hardware Store": {"size": Vector3(12, 5.0, 10), "paper": Color(0.86, 0.9, 0.82), "floor": Color(0.62, 0.62, 0.6),
+	"Hardware Store": {"size": Vector3(11.0, 4.1, 9.2), "paper": Color(0.86, 0.9, 0.82), "floor": Color(0.62, 0.62, 0.6),
 		"furnish": "_hardware", "label": "Nuts & Bolts Hardware"},
 	"Fire Station": {"size": Vector3(12, 6.0, 12), "paper": Color(0.92, 0.88, 0.82), "floor": Color(0.55, 0.55, 0.55),
 		"furnish": "_fire_station", "label": "Fire Station No. 1"},
-	"School": {"size": Vector3(26, 7.0, 14), "paper": Color(0.95, 0.9, 0.72), "floor": Color(0.62, 0.45, 0.3),
+	"School": {"size": Vector3(13.0, 6.5, 6.9), "paper": Color(0.95, 0.9, 0.72), "floor": Color(0.62, 0.45, 0.3),
 		"furnish": "_school", "label": "Old Oak Elementary"},
 	"Home 1": {"size": Vector3(8, 5.0, 7), "paper": Color(0.92, 0.85, 0.75), "floor": Color(0.55, 0.38, 0.24),
 		"furnish": "_home"},
@@ -727,7 +727,7 @@ static func _variant(f: Node3D) -> int:
 # The rest of Stars Hollow's rooms
 # -----------------------------------------------------------------------------
 static func _bookshop(f: Node3D, size: Vector3) -> void:
-	# Turn the Page Books: shelves all round, a reading nook with an armchair and a lamp, a table of staff picks, the
+	# Black, White & Read Bookstore: shelves all round, a reading nook with an armchair and a lamp, a table of staff picks, the
 	# rolling ladder, and Mr. Page's counter with the shop cat asleep on it
 	var hw := size.x / 2.0 - WALL
 	var hd := size.z / 2.0 - WALL
