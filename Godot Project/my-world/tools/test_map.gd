@@ -58,6 +58,32 @@ func _run() -> void:
 	var player := town.find_child("Player", true, false) as CharacterBody3D
 	player.global_position = Vector3(-72, 2, 60)
 
+	# The mist (scripts/explored.gd; Hayden, 5 Dec 2026: "I want to make the whole map that way", then "Both"): the
+	# map starts misty and clears round wherever you walk, names only once you've been near, kept in the save
+	var explored := root.get_node("Explored")
+	explored.reset()
+	var here := player.global_position
+	var far := here + Vector3(150, 0, -150)
+	check(not explored.seen(here) and not explored.seen(far), "a new game's map is all mist")
+	check(not map.seen(Vector3(-72, 0, 30), 35.0), "...so Market Square has no name on it yet")
+	explored.reveal_at(here)
+	await _frames(2)
+	check(explored.seen(here) and explored.seen(here + Vector3(15, 0, 0)), "walking clears the mist round you")
+	check(not explored.seen(far), "...and only round you")
+	check(map.seen(Vector3(-72, 0, 30), 35.0), "...and Market Square gets its name once you've been near")
+	check(explored.cleared() > 0.0 and explored.cleared() < 0.05, "...a little of the map cleared (%.1f%%)" % (explored.cleared() * 100.0))
+	var tex: ImageTexture = explored.texture()
+	var cell: Vector2 = map.to_map(here) * explored.GRID
+	check(tex != null and tex.get_image().get_pixelv(Vector2i(cell)).a < 0.1 and tex.get_image().get_pixel(0, 0).a > 0.5,
+		"the mist's picture is clear where you've been and misty elsewhere")
+	var saved: Dictionary = explored.save_data()
+	explored.reset()
+	check(not explored.seen(here), "a new game forgets it")
+	explored.load_data(JSON.parse_string(JSON.stringify(saved)))
+	check(explored.seen(here) and not explored.seen(far), "...and loading the save brings it back")
+	await _frames(int(explored.EVERY * 60.0) + 6)
+	check(explored.seen(player.global_position), "standing about clears the mist where you stand by itself")
+
 	# Everything on the map is inside the picture
 	var all_in := true
 	for b in map.BUILDINGS:
@@ -142,7 +168,7 @@ func _run() -> void:
 	map.zoom_by(2.0)
 	check(is_equal_approx(map.zoom, 2.0) and map._map_rect().size.x > whole.size.x * 1.9, "zooming in makes the map twice as big")
 	map.zoom_by(100.0)
-	check(is_equal_approx(map.zoom, map.ZOOM_MAX), "zoom stops at %.0fx" % map.ZOOM_MAX)
+	check(is_equal_approx(map.zoom, map.zoom_max()), "zoom stops at %.0fx" % map.zoom_max())
 	map.move_by(Vector2(-100000, -100000))
 	check(map._map_rect().grow(1.0).encloses(map._area()), "dragging far away stops at the map's edge (the map still fills the view)")
 	map.find_me()

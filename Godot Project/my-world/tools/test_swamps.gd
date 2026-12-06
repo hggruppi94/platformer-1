@@ -102,6 +102,7 @@ func _lanternmoor() -> void:
 	check(fence_left.is_empty(), "the moor's fence is open where the causeway goes")
 	check(world.find_children("Fence*", "StaticBody3D", true, false).size() >= 45, "...and still goes round everywhere else")
 	_check_ring(lay)
+	await _far_shore(lay)
 	var edge: Vector3 = (swamp.get("islands") as Array)[0].at
 	await _route("from the moor down the causeway to the Mire Edge", Vector3(32, 0, 0), [Vector3(44, 0, 0), Vector3(58, 0, 0), edge], 0.0)
 	check(bool(swamp.get("arrived")), "arriving says hello (\"%s\")" % str(lay.hello))
@@ -117,7 +118,8 @@ func _lanternmoor() -> void:
 	check(_feet() < S.SURFACE and _feet() > S.BED - 0.1, "...your feet on the bed")
 	var hp_before: int = game.hp
 	await _physics(30)
-	check(game.hp == hp_before, "the murk doesn't hurt")
+	check(game.hp == hp_before, "the murk doesn't hurt straight away")
+	await _wading_checks(isl)
 	# The boardwalks: Mire Edge to Reed Isle, the broken stretch (wade), Hut Isle, Glow Isle
 	var a: Vector3 = isl[0].at
 	var b: Vector3 = isl[1].at
@@ -226,23 +228,28 @@ func _dusk() -> void:
 	var edge_node := world.find_child("Edge", false, false)
 	check(edge_node != null and edge_node.get_child_count() >= 30, "the clearing's edge still goes round (%d)" % (edge_node.get_child_count() if edge_node else 0))
 	_check_ring(lay)
+	await _far_shore(lay)
 	var isl: Array = swamp.get("islands")
 	var edge: Vector3 = isl[0].at
 	await _route("from the clearing through the trees and down the causeway to the Mire Edge", Vector3(-12, 0, 0),
 		[Vector3(-26, 0, 0), Vector3(-50, 0, 0), edge], 0.0)
-	# Poison bumps you back where you stood safe
+	# Wading the goo: the poison builds up, and full, it bumps you (and you stay where you are)
 	await _settle()
 	game.hp = game.max_hp
-	var safe: Vector3 = swamp.get("last_safe")
-	check(Vector2(safe.x - edge.x, safe.z - edge.z).length() < float(isl[0].r) + 0.5, "standing on the Mire Edge, that's where you're safe")
 	await _unhurt()
 	var goo := _water_spot(isl)
 	p.global_position = goo + Vector3(0, 1.0, 0)
 	await _physics(60)
-	check(int(swamp.get("bumps")) >= 1, "stepping in the poison bumps you")
-	check(game.hp == game.max_hp - 1, "...by one (hp %d)" % game.hp)
-	check(Vector2(p.global_position.x - edge.x, p.global_position.z - edge.z).length() < float(isl[0].r) + 0.5 and _feet() > -0.05,
-		"...and puts you back on the Mire Edge")
+	check(bool(swamp.get("wading")) and float(swamp.get("poison_level")) > 0.1 and game.hp == game.max_hp,
+		"wading in the goo fills the poison meter (%.2f) without hurting yet" % float(swamp.get("poison_level")))
+	var hud := get_first_node_in_group("hud")
+	check(hud != null and bool(hud.call("poison_shown")), "...and the HUD shows the poison bar")
+	swamp.set("poison_level", 0.98)
+	await _physics(20)
+	check(int(swamp.get("bumps")) >= 1 and game.hp == game.max_hp - 1, "full, it bumps you once (hp %d)" % game.hp)
+	check(_flat_d(p.global_position, goo) < 3.0 and float(swamp.get("poison_level")) < 0.8,
+		"...drops back a bit, and leaves you where you are")
+	await _wading_checks(isl)
 	# The stepping stones and the log hold you
 	var stones: Array = swamp.get("stones")
 	var want_stones := 0
@@ -293,7 +300,8 @@ func _dusk() -> void:
 			crumbled = rub != null and rub.get_child_count() >= 4 and cs.size() > 0 \
 				and (cs[0] as CollisionShape3D).disabled and not (s0.get_node("Look") as Node3D).visible
 	check(crumbled, "...then crumbles apart along its X (pieces, no stone, nothing to stand on)")
-	check(int(swamp.get("bumps")) > bumps, "...and the poison bumps you back")
+	await _physics(20)
+	check(_feet() < S.SURFACE + 0.05, "...and you drop into the goo (feet %.2f)" % _feet())
 	var pieces_sank := false
 	var rub2 := s0.get_node_or_null("Rubble")
 	if rub2:
@@ -345,7 +353,14 @@ func _dusk() -> void:
 	spot.act.call()
 	check(game.sparkles == sp + int(lay.sparkles) and root.get_node("Remnants").count == rem + int(lay.remnants),
 		"the Bog Heart pays %d sparkles and %d Remnants the first time" % [lay.sparkles, lay.remnants])
+	var crossed := str(swamp.call("crossed_flag"))
+	var had_crossed := _flags().has(crossed)
+	_flags().erase(crossed)
+	check(str(ride.offer.call()) == "", "...and till you've crossed the hard way")
+	_flags()[crossed] = true
 	check(str(ride.offer.call()) != "", "...then the bubble offers \"%s\"" % str(ride.offer.call()))
+	if not had_crossed:
+		_flags().erase(crossed)
 	game.hp = game.max_hp
 	ride.act.call()
 	await _physics(int(4.5 * 60.0))
@@ -354,6 +369,65 @@ func _dusk() -> void:
 		"...and floats you home to the Mire Edge, over the goo, unhurt (at %s, hp %d)" % [p.global_position.snapped(Vector3.ONE * 0.1), game.hp])
 	await _dangers(lay)
 	await _wailers((lay.wailers as Array).size())
+	await _boss(lay)
+
+
+func _boss(lay: Dictionary) -> void:
+	# The boss by the way out and its three jobs: built, but off in the game till their models are in (BOSS_READY)
+	check(not S.BOSS_READY, "the swamp boss stays off till its finished models are in (Hayden: no unfinished assets)")
+	S.boss_test = true
+	for k in ["fire", "horn", "bell", "cage"]:
+		_flags().erase("swamp_dusk_job_" + k)
+	_flags().erase("swamp_dusk_boss")
+	await _load(DUSK)
+	var boss := swamp.get("boss") as Node3D
+	var jobs := swamp.get("jobs") as Node3D
+	var gate := swamp.get("gate") as Node3D
+	check(boss != null and jobs != null and gate != null, "with it on: a boss, a Root Gate and the jobs")
+	if boss == null or jobs == null or gate == null:
+		S.boss_test = false
+		return
+	check(bool(boss.get("sleeping")) and not (boss.get("visual") as Node3D).visible, "the boss sleeps under the mud")
+	var list: Array = jobs.get("jobs")
+	check(list.size() == 3, "3 jobs (%s)" % ", ".join(list.map(func(n: Node) -> String: return str(n.name))))
+	var isl: Array = swamp.get("islands")
+	# the gate blocks the causeway
+	await _unhurt()
+	p.global_position = (isl[0].at as Vector3) + Vector3(0, 1.0, 0)
+	await _settle()
+	var to: Vector3 = lay.gap_from
+	for i in 240:
+		await physics_frame
+		game.hp = game.max_hp
+		_steer(((to - p.global_position) * Vector3(1, 0, 1)).normalized())
+	_release()
+	check(_flat_d(p.global_position, to) > 4.0, "the Root Gate blocks the way out")
+	for n: Node3D in list:
+		var kind := str(n.get_meta("kind"))
+		if kind == "fire":
+			var spot := n.get_node("Spot")
+			swamp.set("since_wet", 999.0)
+			check(str(spot.offer.call()) == "", "the fire can't be splashed out dry")
+			for k in 3:
+				(n.get_node("Hit") as Node).call("shot", 1, Vector3.ZERO, Vector3.ZERO)
+		elif kind == "cage":
+			for k in 3:
+				(n.get_node("Spot") as Node).act.call()
+		else:
+			(n.get_node("Spot") as Node).act.call()
+		check(bool(jobs.call("is_done", kind)), "job done: %s" % kind)
+	await _physics(10)
+	check(not bool(boss.get("sleeping")), "all three done: the boss rises")
+	await _physics(150)
+	var hp_max: int = boss.get("hits")
+	for k in hp_max + 2:
+		boss.set("_hurt_cd", 0.0)
+		boss.call("take_hit", 1)
+	await _physics(10)
+	check(bool(boss.get("defeated")) and _flags().has("swamp_dusk_boss"), "popped, it stays popped")
+	await _physics(150)
+	check(not is_instance_valid(gate), "...and the Root Gate sinks away")
+	S.boss_test = false
 
 
 # What makes it hard: no rides, dead ends with a Muck Mimic, a sign that fibs, Snap Traps, Lurkers, the giant; and the
@@ -744,6 +818,67 @@ func _route(what: String, start: Vector3, steps: Array, end_y: float, place := t
 			print("      (blocked at %.1f: %s)" % [hgt, "" if h.is_empty() else "%s %s" % [(h.collider as Node).get_path(), h.position]])
 	check(got and absf(_feet() - end_y) < 0.6 and int(swamp.get("bumps")) == bumps,
 		"you can walk %s (step %d of %d, at %s)" % [what, wpi + 1, steps.size(), p.global_position.snapped(Vector3.ONE * 0.1)])
+
+
+func _flags() -> Dictionary:
+	return root.get_node("Dialogue").flags
+
+
+func _far_shore(lay: Dictionary) -> void:
+	# Not crossed yet: coming in by the way in puts you on the far shore, by the chest island, with a way over
+	var crossed := str(swamp.call("crossed_flag"))
+	_flags().erase(crossed)
+	var ent := world.get_node("Entrance") as Node3D
+	p.global_position = ent.global_position
+	swamp.call("_arrive")
+	await _physics(5)
+	var isl: Array = swamp.get("islands")
+	var land: Dictionary = isl[int(lay.landing)]
+	check(_flat_d(p.global_position, land.at) < float(land.r), "not crossed yet, you arrive on %s, past the swamp" % str(land.name))
+	check(_flat_d(land.at, lay.gap_from) > float(lay.r) * 1.5, "...right across the swamp from the way in (%.0f m)" % _flat_d(land.at, lay.gap_from))
+	await _settle()
+	var c: Vector3 = isl[int(lay.chest)].at
+	await _route("from the Far Shore over to the chest island", land.at, [land.at.lerp(c, 0.5), c], 0.0)
+	check(not _flags().has(crossed), "...that's not crossed yet")
+	await _route("out over the causeway into the world", isl[0].at, [lay.gap_to, lay.gap_from], 0.0)
+	check(_flags().has(crossed), "reaching the world's end of the causeway, you've crossed")
+	p.global_position = ent.global_position
+	swamp.call("_arrive")
+	await _physics(5)
+	check(_flat_d(p.global_position, ent.global_position) < 1.0, "...and next time you come straight in")
+	check(not bool(swamp.call("boss_on")) or swamp.get("boss") != null, "the boss by the way out (only once its models are in)")
+
+
+func _wading_checks(isl: Array) -> void:
+	# In the water: slower, no jump, no roll; and you can wade out onto an island's shore without jumping
+	var wet := _water_spot(isl)
+	swamp.set("poison_level", 0.0)
+	p.global_position = wet + Vector3(0, 1.0, 0)
+	await _settle()
+	check(bool(p.call("in_no_jump_zone")), "wading, you're bogged down")
+	Input.action_press("jump")
+	await _physics(3)
+	Input.action_release("jump")
+	await _physics(3)
+	check(p.velocity.y < 1.0 and _feet() < S.SURFACE, "...and can't jump (vel %.1f)" % p.velocity.y)
+	Input.action_press("dash")
+	await _physics(3)
+	Input.action_release("dash")
+	check(not bool(p.call("is_rolling")), "...or roll")
+	var t0 := p.global_position
+	_steer(Vector3(1, 0, 0))
+	await _physics(60)
+	_release()
+	var moved := _flat_d(t0, p.global_position)
+	check(moved > 1.0 and moved < 4.0, "...and you wade slowly (%.1f m in a second)" % moved)
+	var near: Dictionary = isl[0]
+	for i in isl:
+		if _flat_d(wet, i.at) < _flat_d(wet, near.at):
+			near = i
+	var start: Vector3 = near.at + (wet - near.at).normalized() * (float(near.r) + 2.2)
+	var dry: Vector3 = near.at + (wet - near.at).normalized() * (float(near.r) - 1.2)
+	await _route("out of the water onto %s's shore, no jump" % str(near.name), Vector3(start.x, -0.5, start.z), [dry], 0.0, true)
+	swamp.set("poison_level", 0.0)
 
 
 func _feet() -> float:

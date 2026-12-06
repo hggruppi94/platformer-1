@@ -18,6 +18,7 @@ var mp_bar: ProgressBar
 var sp_bar: ProgressBar                     # stamina, spent by rolling
 var ke_bar: ProgressBar                     # Dash's kinetic charge, under SP once he's taught it (scripts/kinetic.gd)
 var hp_bar: ProgressBar
+var po_bar: ProgressBar                     # the swamps' poison meter, under SP while it's filling (scripts/swamp.gd)
 var xp_bar: ProgressBar
 var todo: PanelContainer                    # the to-do list
 var todo_title: Label
@@ -68,6 +69,11 @@ func _ready() -> void:
 	ke_bar.max_value = 1.0
 	ke_bar.step = 0.0
 	ke_bar.get_parent().visible = false       # hidden until Dash teaches it (set_kinetic)
+	po_bar = _bar_row(v, "PO", "Poison: wading in a swamp fills it. Full, and it hurts! Climb out and it wears off")
+	po_bar.name = "Poison"
+	po_bar.max_value = 1.0
+	po_bar.step = 0.0
+	po_bar.get_parent().visible = false       # only while the swamp's poison is on you (set_poison)
 	sparkle_label = Label.new()
 	sparkle_label.tooltip_text = "Sparkles: bits of broken time. Find them round town, spend them at the market"
 	v.add_child(sparkle_label)
@@ -218,6 +224,15 @@ func _apply_look() -> void:
 	ke_bar.custom_minimum_size = Vector2(_fs(150), _fs(9))
 	bar_labels[3].add_theme_font_size_override("font_size", _fs(14))
 	bar_labels[3].custom_minimum_size.x = _fs(28)
+	var po_fill := StyleBoxFlat.new()
+	po_fill.bg_color = Color(0.4, 1.0, 0.1) if hc else Color(0.55, 0.9, 0.2)                 # poison green
+	po_fill.set_corner_radius_all(4)
+	po_bar.add_theme_stylebox_override("fill", po_fill)
+	po_bar.add_theme_stylebox_override("background", back)
+	po_bar.custom_minimum_size = Vector2(_fs(150), _fs(9))
+	bar_labels[4].add_theme_font_size_override("font_size", _fs(14))
+	bar_labels[4].add_theme_color_override("font_color", Color(1, 1, 1))
+	bar_labels[4].custom_minimum_size.x = _fs(28)
 	var xp_fill := StyleBoxFlat.new()
 	xp_fill.bg_color = Color(1, 1, 0.5) if hc else Color(1.0, 0.85, 0.35)
 	xp_fill.set_corner_radius_all(4)
@@ -448,6 +463,26 @@ func set_kinetic(shown: bool, value: float, full: bool) -> void:
 		l.add_theme_color_override("font_color", Color(1, 1, 1).lerp(Color(1.0, 0.82, 0.25), k))
 	else:
 		l.add_theme_color_override("font_color", Color(1, 1, 1))
+
+
+func set_poison(shown: bool, value: float, filling: bool) -> void:
+	# The swamps' poison meter (scripts/swamp.gd). Filling, its letters pulse green; nearly full, red.
+	if po_bar == null:
+		return
+	po_bar.get_parent().visible = shown
+	if not shown:
+		return
+	po_bar.value = value
+	var l := bar_labels[4]
+	if filling:
+		var k := 0.5 + 0.5 * sin(Time.get_ticks_msec() / 1000.0 * (14.0 if value > 0.75 else 6.0))
+		l.add_theme_color_override("font_color", Color(1, 1, 1).lerp(Color(1.0, 0.35, 0.3) if value > 0.75 else Color(0.55, 1.0, 0.2), k))
+	else:
+		l.add_theme_color_override("font_color", Color(1, 1, 1))
+
+
+func poison_shown() -> bool:
+	return po_bar != null and po_bar.get_parent().visible
 
 
 func kinetic_shown() -> bool:
