@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dat2ull2j2lrl"
-path="res://.godot/imported/nyx_ai_nyx_ai_tex.png-7087e9c2f364b93b92ea159026b0f947.ctex"
+path.bptc="res://.godot/imported/nyx_ai_nyx_ai_tex.png-7087e9c2f364b93b92ea159026b0f947.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "2bc2f4e1802d16325e19575975f878d4"
@@ -14,12 +15,12 @@ generator_parameters={
 [deps]
 
 source_file="res://models/characters/nyx_ai_nyx_ai_tex.png"
-dest_files=["res://.godot/imported/nyx_ai_nyx_ai_tex.png-7087e9c2f364b93b92ea159026b0f947.ctex"]
+dest_files=["res://.godot/imported/nyx_ai_nyx_ai_tex.png-7087e9c2f364b93b92ea159026b0f947.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

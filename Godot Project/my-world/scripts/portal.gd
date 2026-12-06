@@ -22,7 +22,12 @@ const ARRIVE_FURTHER := 5.0          # metres further out than the door marker t
 
 const CRACK := preload("res://scripts/crack.gd")
 const COLOUR := Color(0.5, 0.75, 1.0)
+# Hayden's pick for the Portal to Earth (6 Dec 2026, crack_home2_try4): an oval of moss, stones and roots round the
+# crack, made in 3D from the picture with its glowing middle cut out (tools/prep_crack_rim.py), so the crack itself
+# still works the same. It only shows while the crack is open, like the rest of the crack.
+const RIM := "res://models/props/void_town/portal_to_earth_rim.glb"
 var crack: Node3D
+var _rim: Node3D
 
 var _open := 0.0                     # 0 closed .. 1 fully open
 var _glow_energy := 1.0
@@ -64,6 +69,11 @@ func _make_crack() -> void:
 	if hit:
 		crack.global_position = hit.position
 	CRACK.sink(crack, get_tree().current_scene)
+	if ResourceLoader.exists(RIM):
+		# Laid round the split (its gap runs along the crack's x, the way the split does); no collision, it's moss
+		_rim = (load(RIM) as PackedScene).instantiate() as Node3D
+		_rim.name = "Mossy Rim"
+		crack.add_child(_rim)
 	_door.set_meta("crack", crack)            # (falling in: the crack's tumble, then through)
 	crack.set_meta("door", _door)             # (Interact at the crack goes by the door)
 	CRACK.add_prompt(crack, func() -> String: return "to go home" if _door.closed_message == "" else "")
@@ -97,6 +107,8 @@ func _apply() -> void:
 	_sparkles.emitting = false
 	if crack:
 		CRACK.set_open(crack, k)
+	if _rim:
+		_rim.visible = k > 0.5
 	_ring_mat.emission_energy_multiplier = lerpf(_ring_energy * 0.3, _ring_energy * 2.5, k)
 	# Whether she can go through follows the clock itself, not the swirl fading in or out: when the time jumps (a
 	# save loaded during the Shift, sleeping, the Shift ending) the swirl takes a moment to catch up, and in that

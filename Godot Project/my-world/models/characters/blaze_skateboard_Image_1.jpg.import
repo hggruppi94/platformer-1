@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bogocdgfcbruc"
-path="res://.godot/imported/blaze_skateboard_Image_1.jpg-d5dc4aae286765f58b31d061b816181b.ctex"
+path.bptc="res://.godot/imported/blaze_skateboard_Image_1.jpg-d5dc4aae286765f58b31d061b816181b.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "f2204459bf67c7a7e20d899f6f5ab41b"
@@ -14,12 +15,12 @@ generator_parameters={
 [deps]
 
 source_file="res://models/characters/blaze_skateboard_Image_1.jpg"
-dest_files=["res://.godot/imported/blaze_skateboard_Image_1.jpg-d5dc4aae286765f58b31d061b816181b.ctex"]
+dest_files=["res://.godot/imported/blaze_skateboard_Image_1.jpg-d5dc4aae286765f58b31d061b816181b.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

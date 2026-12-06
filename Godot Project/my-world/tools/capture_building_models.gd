@@ -61,15 +61,16 @@ func _run() -> void:
 		var names: Array = BUILDING_MODELS.SCENES[scene_path].duplicate()
 		if scene_path.ends_with("town.tscn"):
 			names.append("Haunted House")    # its own swap (scripts/haunted_house.gd), with its mist
+			names.append("Portal to Earth")  # the mossy rim round the crack home (scripts/portal.gd)
 		for n in names:
 			if only != "" and not n in only.split(","):
 				continue
-			if n != "Haunted House" and not ResourceLoader.exists(BUILDING_MODELS.model_path(scene_path, n)):
+			if not n in ["Haunted House", "Portal to Earth"] and not ResourceLoader.exists(BUILDING_MODELS.model_path(scene_path, n)):
 				continue
 			var g := current_scene.find_child(n, true, false) as Node3D
 			if g == null:
 				continue
-			var b := BUILDING_MODELS.box_of(g) if n != "Haunted House" else {"size": Vector3(11, 15, 9)}
+			var b := {"size": Vector3(11, 15, 9)} if n == "Haunted House" else ({"size": Vector3(9, 6, 7)} if n == "Portal to Earth" else BUILDING_MODELS.box_of(g))
 			if b.is_empty():
 				continue
 			# The building's front is its own +Z (the way its door faces); stand out in front, a little to one side
@@ -83,6 +84,12 @@ func _run() -> void:
 			var reach := minf(maxf(s.x, s.y + 4.0) * 1.5 + 9.0, 13.0)   # (Main Street's far side is about 14 m out)
 			cam.global_position = g.global_position + front * reach + side * s.x * 0.35 + Vector3.UP * (s.y * 0.5 + 2.5)
 			cam.look_at(g.global_position + Vector3.UP * (s.y * 0.55 + 1.0))
+			if n == "Portal to Earth":
+				# It lies on the ground: look down on it from up and to the side, where the crack runs across the shot
+				var c := g.get_node_or_null("Crack") as Node3D
+				var at := c.global_position if c else g.global_position
+				cam.global_position = at + (c.global_basis.z if c else front) * 7.0 + Vector3.UP * 6.5
+				cam.look_at(at)
 			await _shot(n.to_snake_case().replace("'", "").replace("&", "and"))
 	_finish()
 

@@ -5,7 +5,7 @@ RGBA, 4 bytes a pixel. A 4096 x 4096 character texture took 85 MB of video memor
 alone held 7 to 9 GB. Godot's "Detect 3D" only switches a picture to VRAM compression when the editor sees it used in
 3D, and these were made by the bake scripts and imported headless, so it never happened.
 
-This sets compress/mode to VRAM Compressed (BC on desktop: 4 to 8 times smaller on the card) for every .png/.jpg
+This sets compress/mode to VRAM Compressed (BC on desktop: 4 to 8 times smaller on the card) for every .png/.jpg/.webp
 under models/, and keeps mipmaps on:
   - normal maps (*normal*): high quality (BC7) and never squeezed into two channels, because our own shaders read
     .rgb from them (scenes/town/trees.gd, foliage.gd) and Godot's two-channel normal map format would lose blue
@@ -44,7 +44,7 @@ def main():
     seen = 0
     for d, _dirs, files in os.walk(MODELS):
         for name in files:
-            if not name.lower().endswith((".png.import", ".jpg.import", ".jpeg.import")):
+            if not name.lower().endswith((".png.import", ".jpg.import", ".jpeg.import", ".webp.import")):
                 continue
             path = os.path.join(d, name)
             with open(path, encoding="utf-8", newline="") as f:
